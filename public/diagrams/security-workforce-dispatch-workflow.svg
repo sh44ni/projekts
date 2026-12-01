@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Security Workforce Dispatch and Guard Roster CRM Workflow</title>
+  <desc id="desc">Workflow diagram showing corporate security quote intake, site risk brief, supervisor capacity gate, committed guard roster CRM, and RBAC personnel privacy.</desc>
+  <defs>
+    <linearGradient id="swdbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090a10" />
+      <stop offset="55%" stop-color="#111626" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="swdgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#swdbg)" />
+  <rect width="1200" height="675" fill="url(#swdgrid)" />
+
+  <!-- Header -->
+  <rect x="64" y="40" width="1072" height="54" rx="12" fill="#13172a" stroke="#303966" stroke-width="1.5" />
+  <circle cx="92" cy="67" r="6" fill="#38bdf8" />
+  <text x="110" y="73" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Security Workforce Dispatch &amp; Corporate Guard Roster CRM</text>
+  <text x="1112" y="72" text-anchor="end" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">NIST RBAC · Shift Conflict Gate</text>
+
+  <!-- Stage 01 -->
+  <rect x="64" y="122" width="242" height="196" rx="14" fill="#111527" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="82" y="150" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">STAGE 01 · SLA INTAKE</text>
+  <text x="82" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Corporate Quote</text>
+  <text x="82" y="202" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Multi-city hub inquiry</text>
+  <text x="82" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Site address &amp; shift hours</text>
+  <text x="82" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Named corporate contact</text>
+  <text x="82" y="296" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">State: Inquiry</text>
+
+  <path d="M 309 220 L 331 220" stroke="#818cf8" stroke-width="2" stroke-linecap="round" />
+  <polygon points="329,215 337,220 329,225" fill="#818cf8" />
+
+  <!-- Stage 02 -->
+  <rect x="340" y="122" width="242" height="196" rx="14" fill="#11192b" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="358" y="150" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">STAGE 02 · ASSESSMENT</text>
+  <text x="358" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Site Risk Brief</text>
+  <text x="358" y="202" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Post count &amp; clearance rule</text>
+  <text x="358" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Supervisor capacity check</text>
+  <text x="358" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Quote != active deployment</text>
+  <text x="358" y="296" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">State: Proposal</text>
+
+  <path d="M 585 220 L 607 220" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  <polygon points="605,215 613,220 605,225" fill="#38bdf8" />
+
+  <!-- Stage 03 -->
+  <rect x="616" y="122" width="242" height="196" rx="14" fill="#16142b" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="634" y="150" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">STAGE 03 · COMMITMENT</text>
+  <text x="634" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Guard Roster CRM</text>
+  <text x="634" y="202" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Shift interval overlap check</text>
+  <text x="634" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">License &amp; rest-window gate</text>
+  <text x="634" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Named supervisor sign-off</text>
+  <text x="634" y="296" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">Illustrative Site S-18</text>
+
+  <path d="M 861 220 L 883 220" stroke="#34d399" stroke-width="2" stroke-linecap="round" />
+  <polygon points="881,215 889,220 881,225" fill="#34d399" />
+
+  <!-- Stage 04 -->
+  <rect x="892" y="122" width="244" height="196" rx="14" fill="#0f201d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="910" y="150" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">STAGE 04 · CHANGE AUDIT</text>
+  <text x="910" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Relief &amp; SLA Review</text>
+  <text x="910" y="202" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Relief swap re-checks hours</text>
+  <text x="910" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Gap &amp; incident notes logged</text>
+  <text x="910" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Operator + reason audit row</text>
+  <text x="910" y="296" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">State: Change Requested</text>
+
+  <!-- Bottom Left: Commitment and Overlap Engine -->
+  <rect x="64" y="346" width="520" height="170" rx="14" fill="#111827" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="88" y="378" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHIFT CAPACITY &amp; OVERLAP VALIDATION</text>
+  <text x="88" y="408" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Inquiry → Proposal → Assignment → Change Requested</text>
+  <text x="88" y="436" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Illustrative Site S-18: sales quote stays pending until supervisor locks guards</text>
+  <text x="88" y="460" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Blocks double-booked shifts &amp; expired post clearances before dispatch</text>
+  <text x="88" y="492" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">OWASP Append-Only Audit Log · Explicit Override Reasons</text>
+
+  <!-- Bottom Right: Scoped Personnel Privacy -->
+  <rect x="616" y="346" width="520" height="170" rx="14" fill="#141326" stroke="#facc15" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="640" y="378" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">ROLE-SCOPED PERSONNEL PRIVACY &amp; SCOPE HONESTY</text>
+  <text x="640" y="408" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Client, Coordinator, Supervisor &amp; HR Views</text>
+  <text x="640" y="436" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Clients view assigned post coverage, never home addresses or HR files</text>
+  <text x="640" y="460" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Separates core Inquiry &amp; Roster CRM from optional GPS or payroll phases</text>
+  <text x="640" y="492" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">NIST RBAC Model · Server-Side Endpoint Authorization</text>
+
+  <!-- Footer -->
+  <rect x="64" y="542" width="1072" height="84" rx="12" fill="#0d111f" stroke="#262d47" stroke-width="1.5" />
+  <text x="88" y="574" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHIPPED SCOPE · HIMALAYA SECURITY SERVICES (PAKISTAN)</text>
+  <text x="88" y="602" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Unifies multi-city commercial landing hubs with SLA corporate quote intake, site risk briefs, and guard roster CRM workflows.</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Wallet Passes vs Dedicated Loyalty App: Staged Three-Surface Architecture</title>
+  <desc id="desc">Architecture diagram comparing Phase 1 native Wallet passes plus responsive web portal against Phase 2 optional Expo React Native companion app, all connected to one shared REST API and PostgreSQL reward ledger.</desc>
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080912" />
+      <stop offset="55%" stop-color="#11162b" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="lgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#lbg)" />
+  <rect width="1200" height="675" fill="url(#lgrid)" />
+
+  <rect x="64" y="42" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="70" r="6" fill="#a78bfa" />
+  <text x="114" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Wallet Passes vs Loyalty App: Staged Surfaces on One Shared Backend</text>
+  <text x="1112" y="75" text-anchor="end" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Phase 1 -&gt; Phase 2</text>
+
+  <!-- Surface 1 -->
+  <rect x="64" y="128" width="336" height="310" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="88" y="160" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PHASE 1A · NATIVE WALLET PASS</text>
+  <text x="88" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Lock-Screen Member Card</text>
+  <text x="88" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Zero App Store download friction</text>
+  <text x="88" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Live stamp &amp; reward tier display</text>
+  <text x="88" y="282" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Opaque QR lookup at reception</text>
+  <text x="88" y="310" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Silent APNs &amp; Google REST sync</text>
+  <text x="88" y="346" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Not built for: multi-step booking,</text>
+  <text x="88" y="368" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">photo uploads, or complex forms</text>
+  <text x="88" y="410" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Apple Wallet + Google Wallet</text>
+
+  <!-- Surface 2 -->
+  <rect x="432" y="128" width="336" height="310" rx="14" fill="#111c2e" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="456" y="160" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PHASE 1B · RESPONSIVE WEB PORTAL</text>
+  <text x="456" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Browser /card &amp; /book</text>
+  <text x="456" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Instant deep link from pass back</text>
+  <text x="456" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Reschedule, deposits &amp; intake</text>
+  <text x="456" y="282" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Fallback for non-Wallet phones</text>
+  <text x="456" y="310" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Deploys immediately without</text>
+  <text x="456" y="332" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  waiting on App Store review</text>
+  <text x="456" y="410" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Next.js SSR + Mobile Safari/Chrome</text>
+
+  <!-- Surface 3 -->
+  <rect x="800" y="128" width="336" height="310" rx="14" fill="#17132b" stroke="#c084fc" stroke-opacity="0.8" stroke-width="1.5" />
+  <text x="824" y="160" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PHASE 2 · OPTIONAL COMPANION APP</text>
+  <text x="824" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Expo React Native Binary</text>
+  <text x="824" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Repeated photo/media uploads</text>
+  <text x="824" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Persistent push inbox &amp; chat</text>
+  <text x="824" y="282" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Native camera / offline queues</text>
+  <text x="824" y="318" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Commitments: Expo dev builds,</text>
+  <text x="824" y="340" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">store review &amp; old-binary API</text>
+  <text x="824" y="362" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">compatibility</text>
+  <text x="824" y="410" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Expo ~54.0.0 · React Native 0.81</text>
+
+  <!-- Connectors down -->
+  <path d="M 232 438 L 232 478" stroke="#34d399" stroke-width="2.5" />
+  <path d="M 600 438 L 600 478" stroke="#38bdf8" stroke-width="2.5" />
+  <path d="M 968 438 L 968 478" stroke="#c084fc" stroke-width="2.5" />
+
+  <!-- Unified Backend -->
+  <rect x="64" y="480" width="1072" height="146" rx="14" fill="#121829" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="92" y="514" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SINGLE SHARED BACKEND, IDENTITY &amp; REWARD LEDGER</text>
+  <text x="92" y="546" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">One member identity, one permission model, and one PostgreSQL stamp &amp; booking database</text>
+  <text x="92" y="576" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Shipped example: Glitz &amp; Glamour Studio runs Apple/Google Wallet, web /card, and Expo app on one API.</text>
+  <text x="92" y="604" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Never maintain separate point balances for web, Wallet, and mobile clients.</text>
+</svg>

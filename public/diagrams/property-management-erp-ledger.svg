@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Property Management ERP Ledger and Bilingual Contract Architecture</title>
+  <desc id="desc">Architecture diagram of Telal Al-Bidaya v2 property management ERP showing bulk building registration, 14-day lease status tracking, bilingual EN/AR Puppeteer PDF contracts, 3-decimal OMR ledger, and 5% Oman VAT tax invoices on FastAPI and SQLite WAL.</desc>
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080e" />
+      <stop offset="55%" stop-color="#101322" />
+      <stop offset="100%" stop-color="#07080c" />
+    </linearGradient>
+    <pattern id="pgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#pbg)" />
+  <rect width="1200" height="675" fill="url(#pgrid)" />
+
+  <!-- Header Bar -->
+  <rect x="76" y="42" width="1048" height="54" rx="12" fill="#131629" stroke="#333a68" stroke-width="1.5" />
+  <circle cx="104" cy="69" r="6" fill="#facc15" />
+  <text x="122" y="75" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bilingual EN/AR Property Management ERP &amp; 5% VAT Operational Ledger</text>
+  <text x="1100" y="74" text-anchor="end" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">FastAPI · SQLite WAL</text>
+
+  <!-- Stage 01: Portfolio Registry -->
+  <rect x="76" y="124" width="322" height="184" rx="14" fill="#111425" stroke="#6366f1" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="98" y="154" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · BUILDING &amp; UNIT REGISTRY</text>
+  <text x="98" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bulk Register Building</text>
+  <text x="98" y="212" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">POST /properties/bulk generates</text>
+  <text x="98" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">multi-floor apartments in one pass</text>
+  <text x="98" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Villa, Apartment, Shop, Office, Land</text>
+  <text x="98" y="286" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Prefixed IDs: PRP-YYXXXX</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 404 216 L 432 216" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="430,210 440,216 430,222" fill="#818cf8" />
+
+  <!-- Stage 02: Lease & Rent State Machine -->
+  <rect x="439" y="124" width="322" height="184" rx="14" fill="#111827" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="461" y="154" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · LEASE &amp; OVERDUE ENGINE</text>
+  <text x="461" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">14-Day Status Evaluation</text>
+  <text x="461" y="212" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Evaluates paid, pending (&lt;=14d),</text>
+  <text x="461" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">overdue (&gt;14d), &amp; terminated leases</text>
+  <text x="461" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Bilingual EN/AR Resend reminders</text>
+  <text x="461" y="286" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Prefixed IDs: RNT-YYXXXX</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 767 216 L 795 216" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="793,210 803,216 793,222" fill="#c084fc" />
+
+  <!-- Stage 03: Bilingual PDF Contracts -->
+  <rect x="802" y="124" width="322" height="184" rx="14" fill="#161329" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="824" y="154" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · EN/AR RTL PDF CONTRACTS</text>
+  <text x="824" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Puppeteer Contract Engine</text>
+  <text x="824" y="212" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">5-section rental &amp; 7-section sale</text>
+  <text x="824" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Civil ID, CR, passport, &amp; signatory</text>
+  <text x="824" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">numberToArabicWords() OMR &amp; baisa</text>
+  <text x="824" y="286" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">RNT-YYYY-XXXX · SLE-YYYY-XXXX</text>
+
+  <!-- Bottom Left: Financial Ledger & VAT -->
+  <rect x="76" y="336" width="510" height="178" rx="14" fill="#0f201d" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="100" y="368" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · 3-DECIMAL OMR LEDGER &amp; 5% OMAN VAT</text>
+  <text x="100" y="398" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Charges, Allocations, &amp; Owner Payouts</text>
+  <text x="100" y="426" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Tracks income, expense, &amp; owner_payout with commission_rate</text>
+  <text x="100" y="448" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Issues INV-YYXXXX 5% VAT TaxInvoice (net before/after tax)</text>
+  <text x="100" y="470" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Soft-cancels rows via mandatory cancel_reason (zero deletes)</text>
+  <text x="100" y="496" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">TRX-YYXXXX · 1,000 baisa = 1.000 OMR</text>
+
+  <!-- Bottom Right: Reports, Exports & Vault -->
+  <rect x="614" y="336" width="510" height="178" rx="14" fill="#131629" stroke="#facc15" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="638" y="368" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">05 · EXECUTIVE REPORTS &amp; HARDENED FILE VAULT</text>
+  <text x="638" y="398" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">4-in-1 Analytics, SheetJS .xlsx &amp; Storage</text>
+  <text x="638" y="426" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Occupancy, financial, unit availability, &amp; 30/60/90d expiry</text>
+  <text x="638" y="448" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Multi-period Excel (.xlsx) &amp; vector PDF owner statements</text>
+  <text x="638" y="470" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Path-confined 25 MB nosniff vault (.heic/.heif, no SVG/HTML/JS)</text>
+  <text x="638" y="496" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">12 API router groups · HS256 HttpOnly JWT</text>
+
+  <!-- Footer Summary Strip -->
+  <rect x="76" y="540" width="1048" height="86" rx="12" fill="#0d101d" stroke="#28304d" stroke-width="1.5" />
+  <text x="100" y="572" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHIPPED ARCHITECTURE · TELAL AL-BIDAYA V2 (MUSCAT, SULTANATE OF OMAN)</text>
+  <text x="100" y="600" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Next.js 16.3 + Python FastAPI + SQLite WAL (PRAGMA journal_mode=WAL) running bilingual RTL/LTR portfolio &amp; VAT operations.</text>
+</svg>

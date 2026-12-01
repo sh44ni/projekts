@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Wallet Loyalty Cards for Business: Build vs SaaS Decision Matrix</title>
+  <desc id="desc">Comparison diagram of three business loyalty architectures: managed Wallet SaaS, owned booking-linked Apple and Google Wallet passes, and Wallet passes paired with a companion mobile app.</desc>
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080911" />
+      <stop offset="50%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="mgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#mbg)" />
+  <rect width="1200" height="675" fill="url(#mgrid)" />
+
+  <rect x="64" y="44" width="1072" height="56" rx="12" fill="#13182e" stroke="#313d6b" stroke-width="1.5" />
+  <circle cx="94" cy="72" r="6" fill="#60a5fa" />
+  <text x="114" y="78" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Wallet Loyalty Cards for Business: Choosing the Right Delivery Architecture</text>
+  <text x="1112" y="77" text-anchor="end" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Build vs SaaS vs App</text>
+
+  <!-- Column 1: Managed SaaS -->
+  <rect x="64" y="128" width="336" height="390" rx="14" fill="#121424" stroke="#64748b" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="88" y="162" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPTION A · MANAGED PASS SAAS</text>
+  <text x="88" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Rented QR Pass Tool</text>
+  <text x="88" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Fast launch for basic punch rules</text>
+  <text x="88" y="258" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Staff scan QR barcodes by hand</text>
+  <text x="88" y="286" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Separate balance from booking DB</text>
+  <text x="88" y="314" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Monthly per-location / tier fees</text>
+  <text x="88" y="342" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Vendor controls pass templates</text>
+  <rect x="88" y="384" width="288" height="106" rx="10" fill="#191d30" />
+  <text x="106" y="414" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">BEST FIT WHEN</text>
+  <text x="106" y="440" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Testing a short promo at a single</text>
+  <text x="106" y="462" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">counter without POS or booking sync.</text>
+
+  <!-- Column 2: Owned Wallet + Web -->
+  <rect x="432" y="128" width="336" height="390" rx="14" fill="#111c2d" stroke="#38bdf8" stroke-width="2" />
+  <text x="456" y="162" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPTION B · OWNED WALLET + /CARD</text>
+  <text x="456" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">First-Party Pass Ledger</text>
+  <text x="456" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Zero app install; 1-tap Wallet save</text>
+  <text x="456" y="258" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Auto-stamps on COMPLETED booking</text>
+  <text x="456" y="286" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Signed .pkpass APNs + RS256 PATCH</text>
+  <text x="456" y="314" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Fixed build quote; zero SaaS rent</text>
+  <text x="456" y="342" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Client owns certs, DB &amp; /card web</text>
+  <rect x="456" y="384" width="288" height="106" rx="10" fill="#162840" />
+  <text x="474" y="414" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">BEST FIT WHEN</text>
+  <text x="474" y="440" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Salons, clinics &amp; multi-site brands</text>
+  <text x="474" y="462" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">want automated POS/booking sync.</text>
+
+  <!-- Column 3: Companion App -->
+  <rect x="800" y="128" width="336" height="390" rx="14" fill="#161329" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="824" y="162" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPTION C · WALLET + EXPO APP</text>
+  <text x="824" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Shared-API Ecosystem</text>
+  <text x="824" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Keeps Wallet card for fast checkout</text>
+  <text x="824" y="258" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Adds iOS &amp; Android store binaries</text>
+  <text x="824" y="286" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Photo uploads, chat &amp; push inbox</text>
+  <text x="824" y="314" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Shares exact PostgreSQL ledger</text>
+  <text x="824" y="342" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Requires ongoing store release QA</text>
+  <rect x="824" y="384" width="288" height="106" rx="10" fill="#211c3a" />
+  <text x="842" y="414" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">BEST FIT WHEN</text>
+  <text x="842" y="440" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Members repeat rich tasks between</text>
+  <text x="842" y="462" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">visits beyond showing a balance.</text>
+
+  <!-- Footer -->
+  <rect x="64" y="544" width="1072" height="84" rx="12" fill="#101524" stroke="#334155" stroke-width="1.5" />
+  <text x="90" y="578" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Core Architectural Rule:</text>
+  <text x="275" y="578" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Start with Option B (Wallet + Web /card) on one ledger; layer Option C later without migrating member data.</text>
+  <text x="90" y="606" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Modelled in 24-month cost terms via /tools/wallet-loyalty-cost-calculator</text>
+</svg>

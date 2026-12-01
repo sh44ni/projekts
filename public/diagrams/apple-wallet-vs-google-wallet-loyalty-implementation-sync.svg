@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Apple Wallet PassKit vs Google Wallet REST Loyalty Protocol Comparison</title>
+  <desc id="desc">Side-by-side engineering diagram showing one authoritative PostgreSQL member ledger projecting updates via Apple PassKit signed pkpass archives and HTTP/2 APNs pull callbacks versus Google Wallet LoyaltyClass, LoyaltyObject, RS256 JWT save links, and REST PATCH mutations.</desc>
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080810" />
+      <stop offset="50%" stop-color="#111427" />
+      <stop offset="100%" stop-color="#07090f" />
+    </linearGradient>
+    <pattern id="pgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#pbg)" />
+  <rect width="1200" height="675" fill="url(#pgrid)" />
+
+  <!-- Top Shared Ledger -->
+  <rect x="64" y="40" width="1072" height="92" rx="14" fill="#12182b" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="92" y="70" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHARED AUTHORITATIVE LEDGER (POSTGRESQL)</text>
+  <text x="92" y="102" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Member M-42 Balance: 6 -&gt; 7 Stamps · Opaque Barcode Token · Redemption Authority Stays on Server</text>
+
+  <!-- Arrows down -->
+  <path d="M 320 132 L 320 166" stroke="#c084fc" stroke-width="2.5" />
+  <polygon points="314,164 320,174 326,164" fill="#c084fc" />
+  <path d="M 880 132 L 880 166" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="874,164 880,174 886,164" fill="#34d399" />
+
+  <!-- Left Lane: Apple Wallet -->
+  <rect x="64" y="176" width="516" height="452" rx="14" fill="#151226" stroke="#c084fc" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="90" y="210" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">APPLE WALLET · PASSKIT PULL MODEL</text>
+  <text x="90" y="242" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Signed .pkpass Archive + APNs Signal</text>
+
+  <rect x="90" y="264" width="464" height="74" rx="10" fill="#1d1836" />
+  <text x="108" y="290" fill="#f3e8ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">1. Package &amp; Sign Bundle</text>
+  <text x="108" y="316" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">pass.json + strip/icon PNGs + SHA manifest + PKCS#7 signature</text>
+
+  <rect x="90" y="352" width="464" height="74" rx="10" fill="#1d1836" />
+  <text x="108" y="378" fill="#f3e8ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">2. Device Registration Web Service</text>
+  <text x="108" y="404" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">iPhone POSTs pushToken to /v1/devices/{id}/registrations/{type}/{sn}</text>
+
+  <rect x="90" y="440" width="464" height="74" rx="10" fill="#1d1836" />
+  <text x="108" y="466" fill="#f3e8ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">3. Empty HTTP/2 APNs -&gt; Device Pull</text>
+  <text x="108" y="492" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">APNs wakes iOS; iPhone GETs updated .pkpass (ApplePass auth)</text>
+
+  <rect x="90" y="528" width="464" height="78" rx="10" fill="#261b3d" />
+  <text x="108" y="554" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPERATIONAL WATCHPOINTS</text>
+  <text x="108" y="578" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Annual Pass Type ID ($99/yr Apple Dev) renewal &amp; 410 Gone prune</text>
+  <text x="108" y="596" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Lock-screen banner requires changed field + %@ changeMessage</text>
+
+  <!-- Right Lane: Google Wallet -->
+  <rect x="620" y="176" width="516" height="452" rx="14" fill="#0f1f1c" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="646" y="210" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">GOOGLE WALLET · CLOUD OBJECT PUSH MODEL</text>
+  <text x="646" y="242" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">LoyaltyClass + LoyaltyObject REST API</text>
+
+  <rect x="646" y="264" width="464" height="74" rx="10" fill="#142b27" />
+  <text x="664" y="290" fill="#ecfdf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">1. Separate Class from Member Object</text>
+  <text x="664" y="316" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">LoyaltyClass holds shared brand; LoyaltyObject holds M-42 points</text>
+
+  <rect x="646" y="352" width="464" height="74" rx="10" fill="#142b27" />
+  <text x="664" y="378" fill="#ecfdf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">2. Server-Signed RS256 Save JWT</text>
+  <text x="664" y="404" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Service account signs Save link (integrity only, not encryption)</text>
+
+  <rect x="646" y="440" width="464" height="74" rx="10" fill="#142b27" />
+  <text x="664" y="466" fill="#ecfdf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">3. Authenticated REST PATCH Sync</text>
+  <text x="664" y="492" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Backend PATCHes walletobjects API; Google syncs Android devices</text>
+
+  <rect x="646" y="528" width="464" height="78" rx="10" fill="#19352f" />
+  <text x="664" y="554" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPERATIONAL WATCHPOINTS</text>
+  <text x="664" y="578" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• PUT clears omitted fields; PATCH replaces entire target arrays</text>
+  <text x="664" y="596" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Google throttles push alerts per 24h; Smart Tap needs cert</text>
+</svg>

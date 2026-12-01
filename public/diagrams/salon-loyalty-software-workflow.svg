@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Salon Loyalty Software Chair-to-Wallet Workflow</title>
+  <desc id="desc">Four-step salon loyalty software workflow from online booking and one-tap pass enrolment through idempotent appointment completion, Apple and Google Wallet sync, and server-verified counter redemption.</desc>
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090812" />
+      <stop offset="55%" stop-color="#131126" />
+      <stop offset="100%" stop-color="#080a12" />
+    </linearGradient>
+    <pattern id="sgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sbg)" />
+  <rect width="1200" height="675" fill="url(#sgrid)" />
+
+  <rect x="64" y="44" width="1072" height="56" rx="12" fill="#16142c" stroke="#3b3668" stroke-width="1.5" />
+  <circle cx="94" cy="72" r="6" fill="#f472b6" />
+  <text x="114" y="78" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Salon Loyalty Software Workflow: Chair Completion to Lock-Screen Pass</text>
+  <text x="1112" y="77" text-anchor="end" fill="#f9a8d4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">10-Stamp · Referral · Spin</text>
+
+  <!-- Step 1 -->
+  <rect x="64" y="132" width="242" height="252" rx="14" fill="#121426" stroke="#ec4899" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="84" y="164" fill="#f9a8d4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · BOOK &amp; ENROL</text>
+  <text x="84" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Zero-Download Save</text>
+  <text x="84" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Client books hair, nail, or</text>
+  <text x="84" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">brow visit on /book</text>
+  <text x="84" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">One tap saves pass to Apple</text>
+  <text x="84" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">or Google Wallet</text>
+  <text x="84" y="326" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Browser /card fallback stays</text>
+  <text x="84" y="347" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">live for any phone</text>
+
+  <path d="M 310 258 L 336 258" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="334,252 344,258 334,264" fill="#f472b6" />
+
+  <!-- Step 2 -->
+  <rect x="346" y="132" width="250" height="252" rx="14" fill="#121829" stroke="#818cf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="366" y="164" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · VISIT COMPLETED</text>
+  <text x="366" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Idempotent Stamp Guard</text>
+  <text x="366" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Desk marks visit COMPLETED</text>
+  <text x="366" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">(no manual QR scanner)</text>
+  <text x="366" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Checks !stampAwarded inside</text>
+  <text x="366" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">PostgreSQL transaction</text>
+  <text x="366" y="326" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">currentStamps (% 10) +1</text>
+  <text x="366" y="348" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">stampAwarded = true</text>
+
+  <path d="M 600 258 L 626 258" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="624,252 634,258 624,264" fill="#818cf8" />
+
+  <!-- Step 3 -->
+  <rect x="636" y="132" width="246" height="252" rx="14" fill="#131926" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="656" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · PASS PROJECTION</text>
+  <text x="656" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Silent Lock-Screen Sync</text>
+  <text x="656" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Apple HTTP/2 APNs triggers</text>
+  <text x="656" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">signed .pkpass refresh</text>
+  <text x="656" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Google Wallet REST PATCH</text>
+  <text x="656" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">updates LoyaltyObject</text>
+  <text x="656" y="326" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Unlocks 10-stamp reward spin</text>
+  <text x="656" y="347" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; GLAM-* referral perks</text>
+
+  <path d="M 886 258 L 912 258" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="910,252 920,258 910,264" fill="#38bdf8" />
+
+  <!-- Step 4 -->
+  <rect x="922" y="132" width="214" height="252" rx="14" fill="#101f1d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="942" y="164" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · REDEEM SAFELY</text>
+  <text x="942" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Server Check</text>
+  <text x="942" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Desk checks live ledger,</text>
+  <text x="942" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">never a screenshot</text>
+  <text x="942" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Commits redemption once</text>
+  <text x="942" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">with staff audit record</text>
+  <text x="942" y="326" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Refunds append signed</text>
+  <text x="942" y="347" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">reversal entries</text>
+
+  <!-- Bottom Bar -->
+  <rect x="64" y="420" width="1072" height="196" rx="14" fill="#111424" stroke="#334155" stroke-width="1.5" />
+  <text x="90" y="454" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SALON EXCEPTION &amp; OWNERSHIP RULES BUILT INTO THE LEDGER</text>
+  <text x="90" y="486" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">No-Shows &amp; Cancellations:</text>
+  <text x="300" y="486" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Earn zero stamps; status toggles never trigger a second credit once stampAwarded is true.</text>
+  <text x="90" y="520" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">Omnichannel Parity:</text>
+  <text x="260" y="520" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Apple Wallet, Google Wallet, web /card, and optional Expo app read the same PostgreSQL balance.</text>
+  <text x="90" y="554" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">Direct Studio Custody:</text>
+  <text x="275" y="554" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Salon owns Apple Pass Type ID, Google Wallet Issuer account, customer list, and source code.</text>
+  <text x="90" y="588" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Verified production pattern: Glitz &amp; Glamour Studio (San Marcos, CA · Suite 101 · 28 services)</text>
+</svg>

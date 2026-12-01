@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">CRM Lead Qualification Automation and Deterministic Routing Pipeline</title>
+  <desc id="desc">Workflow diagram showing Turnstile anti-spam intake, typed AI extraction separating supplied, inferred, and unknown fields, contact deduplication, 53-permission RBAC routing, and 5-macro / 15-Kanban stage SLA timers.</desc>
+  <defs>
+    <linearGradient id="bgCrm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08090f" />
+      <stop offset="50%" stop-color="#111528" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="gridCrm" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgCrm)" />
+  <rect width="1200" height="675" fill="url(#gridCrm)" />
+
+  <!-- Header -->
+  <rect x="72" y="42" width="1056" height="56" rx="12" fill="#13162b" stroke="#333b6b" stroke-width="1.5" />
+  <circle cx="102" cy="70" r="6" fill="#a78bfa" />
+  <text x="122" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">CRM Lead Qualification Automation: Typed Intake, RBAC Routing &amp; Stage SLAs</text>
+  <text x="1102" y="75" text-anchor="end" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Rules + Human Review</text>
+
+  <!-- Node 1: Intake & Spam Shield -->
+  <rect x="72" y="132" width="242" height="214" rx="14" fill="#111425" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="92" y="164" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · INTAKE &amp; SHIELD</text>
+  <text x="92" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Verified Lead Capture</text>
+  <text x="92" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Web forms, chat threads,</text>
+  <text x="92" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">UTM &amp; landing-page source</text>
+  <text x="92" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Cloudflare Turnstile check</text>
+  <text x="92" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">preserves raw message text</text>
+  <text x="92" y="324" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Provenance locked</text>
+
+  <path d="M 318 239 L 342 239" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="340,233 350,239 340,245" fill="#818cf8" />
+
+  <!-- Node 2: Typed AI Extraction -->
+  <rect x="354" y="132" width="248" height="214" rx="14" fill="#161329" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="374" y="164" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · TYPED EXTRACTION</text>
+  <text x="374" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Fact vs Guess Split</text>
+  <text x="374" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Tags every field state:</text>
+  <text x="374" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">supplied · inferred · unknown</text>
+  <text x="374" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Never invents missing budget</text>
+  <text x="374" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">or authority; flags gaps</text>
+  <text x="374" y="324" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Constrained JSON schema</text>
+
+  <path d="M 606 239 L 630 239" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="628,233 638,239 628,245" fill="#38bdf8" />
+
+  <!-- Node 3: Deduplication & Deterministic Routing -->
+  <rect x="642" y="132" width="246" height="214" rx="14" fill="#101929" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="662" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · DEDUPE &amp; ROUTING</text>
+  <text x="662" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Explicit Rule Engine</text>
+  <text x="662" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Matches email / phone to</text>
+  <text x="662" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">avoid duplicate deals</text>
+  <text x="662" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Routes by city, service &amp;</text>
+  <text x="662" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">53 RBAC role permissions</text>
+  <text x="662" y="324" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">leads.claim · leads.reassign</text>
+
+  <path d="M 892 239 L 916 239" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="914,233 924,239 914,245" fill="#34d399" />
+
+  <!-- Node 4: SLA Kanban & Takeover -->
+  <rect x="928" y="132" width="200" height="214" rx="14" fill="#0f211d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="946" y="164" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · KANBAN &amp; SLA</text>
+  <text x="946" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Staff Action Queue</text>
+  <text x="946" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">5 macro / 15 Kanban</text>
+  <text x="946" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">stages + Proposal Studio</text>
+  <text x="946" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">24h–168h SLA badges:</text>
+  <text x="946" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">ok · warning · breached</text>
+  <text x="946" y="324" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Audit log recorded</text>
+
+  <!-- Lower Left: Glitz AI Concierge Proof -->
+  <rect x="72" y="382" width="516" height="132" rx="14" fill="#151328" stroke="#f472b6" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="94" y="414" fill="#f9a8d4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PROOF A · GLITZ &amp; GLAMOUR STUDIO (KITTY 2.0 CONCIERGE)</text>
+  <text x="94" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">Multimodal Claude (up to 4 inspo photos) + 10 typed tools</text>
+  <text x="94" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Captures discovery source, checks San Marcos Suite 101 slots, and hands</text>
+  <text x="94" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">bridal/group requests to staff via isTakenOver in /admin/chats.</text>
+
+  <!-- Lower Right: Rise Up Roofing CRM Proof -->
+  <rect x="612" y="382" width="516" height="132" rx="14" fill="#121729" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="634" y="414" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PROOF B · RISE UP ROOFING &amp; CONSTRUCTION (FASTAPI + REACT 19 CRM)</text>
+  <text x="634" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">5-macro / 15-Kanban pipeline + 53 RBAC permissions (rbac_seed.py)</text>
+  <text x="634" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">24h lead-gen, 48h initial-contact, 72h site-visit/estimate, 48h closing,</text>
+  <text x="634" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">and 168h follow-up SLAs; 68 GSC clicks &amp; 24,081 impr (as of Oct 11, 2026).</text>
+
+  <!-- Bottom Guardrail Strip -->
+  <rect x="72" y="542" width="1056" height="88" rx="14" fill="#0d111f" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="96" y="573" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">HUMAN-IN-THE-LOOP &amp; PRIVACY BOUNDARIES</text>
+  <text x="96" y="600" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Ambiguous leads enter an unassigned staff queue rather than vanishing; outbound SMS/email honors explicit consent and opt-out rules.</text>
+</svg>

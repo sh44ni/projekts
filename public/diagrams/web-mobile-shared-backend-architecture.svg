@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Shared Backend Architecture for Web and Mobile Applications</title>
+  <desc id="desc">Architecture diagram showing a Next.js web client with HttpOnly cookies and an Expo React Native mobile app with Keychain tokens sharing one versioned backend API, PostgreSQL database, and idempotent push and Wallet webhook fan-out.</desc>
+  <defs>
+    <linearGradient id="bgShared" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080e" />
+      <stop offset="50%" stop-color="#0f1427" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="gridShared" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgShared)" />
+  <rect width="1200" height="675" fill="url(#gridShared)" />
+
+  <!-- Header -->
+  <rect x="72" y="42" width="1056" height="56" rx="12" fill="#13162b" stroke="#333b6b" stroke-width="1.5" />
+  <circle cx="102" cy="70" r="6" fill="#34d399" />
+  <text x="122" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Shared Backend for Web and Mobile: Auth Split, Versioned API &amp; Push Sync</text>
+  <text x="1102" y="75" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Next.js · Expo · PostgreSQL</text>
+
+  <!-- Left Top: Web Client -->
+  <rect x="72" y="128" width="300" height="148" rx="14" fill="#111425" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="92" y="158" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01A · WEB &amp; ADMIN CLIENT</text>
+  <text x="92" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Next.js 16 + React 19</text>
+  <text x="92" y="213" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">SSR public SEO pages + staff console</text>
+  <text x="92" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">HttpOnly SameSite=Lax cookies + CSRF</text>
+  <text x="92" y="258" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Deploys instantly on release</text>
+
+  <!-- Left Bottom: Mobile Client -->
+  <rect x="72" y="294" width="300" height="148" rx="14" fill="#161329" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="92" y="324" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01B · COMPANION MOBILE APP</text>
+  <text x="92" y="352" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Expo ~54 / React Native 0.81</text>
+  <text x="92" y="379" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Keychain / Keystore JWT + Email OTP</text>
+  <text x="92" y="400" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Apple Sign-In + cached read states</text>
+  <text x="92" y="424" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Coexists across store versions</text>
+
+  <!-- Arrows to Shared Backend -->
+  <path d="M 376 202 L 424 252" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="424,244 430,256 417,253" fill="#818cf8" />
+  <path d="M 376 368 L 424 318" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="417,317 430,314 424,326" fill="#c084fc" />
+
+  <!-- Center: Shared Backend & PostgreSQL Authority -->
+  <rect x="434" y="136" width="332" height="298" rx="14" fill="#101929" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="456" y="168" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · SHARED API &amp; DATABASE AUTHORITY</text>
+  <text x="456" y="198" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Single Business-Rule Engine</text>
+  <text x="456" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Versioned JSON schemas &amp; RBAC checks</text>
+  <text x="456" y="252" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Principal split: user session vs api_key</text>
+  <text x="456" y="276" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Authoritative bookings, slots &amp; balances</text>
+  <text x="456" y="300" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Idempotent request keys for retries</text>
+  <text x="456" y="324" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Presigned private MinIO S3 media URLs</text>
+  <rect x="456" y="350" width="288" height="62" rx="10" fill="#0b1322" stroke="#1e3a5f" stroke-width="1.2" />
+  <text x="472" y="375" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">POSTGRESQL + PRISMA / SQLALCHEMY</text>
+  <text x="472" y="397" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">One member, booking &amp; ledger source of truth</text>
+
+  <!-- Arrows to Fan-Out -->
+  <path d="M 770 212 L 818 196" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="814,191 826,194 818,202" fill="#34d399" />
+  <path d="M 770 356 L 818 372" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="818,366 826,374 814,377" fill="#facc15" />
+
+  <!-- Right Top: Push & Wallet Fan-out -->
+  <rect x="828" y="128" width="300" height="148" rx="14" fill="#0f211d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="848" y="158" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03A · PUSH &amp; WALLET FAN-OUT</text>
+  <text x="848" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">One Event, Four Surfaces</text>
+  <text x="848" y="213" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">!booking.stampAwarded updates web</text>
+  <text x="848" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">/card, Expo Push, APNs &amp; Google Wallet</text>
+  <text x="848" y="258" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Zero duplicate reward grants</text>
+
+  <!-- Right Bottom: Compatibility & Store Gate -->
+  <rect x="828" y="294" width="300" height="148" rx="14" fill="#1b1812" stroke="#facc15" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="848" y="324" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03B · VERSION &amp; OFFLINE RULES</text>
+  <text x="848" y="352" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Additive Contract Window</text>
+  <text x="848" y="379" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Additive fields keep older apps live</text>
+  <text x="848" y="400" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Minimum-version banner for hard breaks</text>
+  <text x="848" y="424" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Pending != Server-committed</text>
+
+  <!-- Footer Proof Strip -->
+  <rect x="72" y="476" width="1056" height="152" rx="14" fill="#0d111f" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="96" y="508" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PRODUCTION PATTERNS · GLITZ &amp; GLAMOUR STUDIO + RISE UP ROOFING</text>
+  <text x="96" y="536" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Glitz: Next.js 16.1.1 web + com.glitzandglamours.member Expo ~54 app on one PostgreSQL + Prisma 6.4 backend</text>
+  <text x="96" y="562" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">266 GSC clicks &amp; 11,851 impressions (90d) · 64/69 URLs indexed (as of Dec 1, 2026) · Apple Sign-In active; Google OAuth gated until verified.</text>
+  <text x="96" y="590" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Rise Up: FastAPI 0.115.6 + PostgreSQL 16 + Redis 7 serving React 19 CRM SPA &amp; Next.js 16.3.3 site (68 clicks &amp; 24,081 impr as of Oct 11, 2026).</text>
+  <text x="96" y="613" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Client owns Apple Developer, Google Play Console, API keys, source repositories, and database backups.</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Wallet Loyalty Cohort Retention Measurement Funnel</title>
+  <desc id="desc">Four-stage cohort measurement diagram separating member enrolment, platform pass save confirmation, fixed-window repeat visits, and committed reward redemptions without causal overclaims.</desc>
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12" />
+      <stop offset="55%" stop-color="#0f1829" />
+      <stop offset="100%" stop-color="#080b12" />
+    </linearGradient>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#cbg)" />
+  <rect width="1200" height="675" fill="url(#cgrid)" />
+
+  <rect x="64" y="44" width="1072" height="56" rx="12" fill="#121b2e" stroke="#2d426b" stroke-width="1.5" />
+  <circle cx="94" cy="72" r="6" fill="#34d399" />
+  <text x="114" y="78" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Honest Wallet Loyalty Measurement: Events, Denominators &amp; 60-Day Cohorts</text>
+  <text x="1112" y="77" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Illustrative Cohort</text>
+
+  <!-- Stage 1 -->
+  <rect x="64" y="132" width="244" height="236" rx="14" fill="#111827" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="84" y="164" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · ENROLLED COHORT</text>
+  <text x="84" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">100 New Members</text>
+  <text x="84" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Joined during calendar month</text>
+  <text x="84" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Fixed denominator (N = 100)</text>
+  <text x="84" y="282" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Distinct from anonymous</text>
+  <text x="84" y="303" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">save-link clicks</text>
+  <text x="84" y="340" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Event: member_enrolled</text>
+
+  <path d="M 312 250 L 338 250" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="336,244 346,250 336,256" fill="#60a5fa" />
+
+  <!-- Stage 2 -->
+  <rect x="348" y="132" width="248" height="236" rx="14" fill="#13182b" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="368" y="164" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · VERIFIED SAVE</text>
+  <text x="368" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">68 Active Passes</text>
+  <text x="368" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">iOS: PassKit device callback</text>
+  <text x="368" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Android: Wallet callback or</text>
+  <text x="368" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">labelled save-link proxy</text>
+  <text x="368" y="303" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Tracks unregister / 410 Gone</text>
+  <text x="368" y="340" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Event: pass_registered</text>
+
+  <path d="M 600 250 L 626 250" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="624,244 634,250 624,256" fill="#a78bfa" />
+
+  <!-- Stage 3 -->
+  <rect x="636" y="132" width="244" height="236" rx="14" fill="#111d2b" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="656" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · 60-DAY RETURN</text>
+  <text x="656" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">35 Repeat Visits</text>
+  <text x="656" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Completed qualifying visit</text>
+  <text x="656" y="247" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">within 60 days of enrolment</text>
+  <text x="656" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Excludes cancelled or</text>
+  <text x="656" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">refunded appointments</text>
+  <text x="656" y="340" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">35 / 100 observed return</text>
+
+  <path d="M 884 250 L 910 250" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="908,244 918,250 908,256" fill="#38bdf8" />
+
+  <!-- Stage 4 -->
+  <rect x="920" y="132" width="216" height="236" rx="14" fill="#0f221d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="940" y="164" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · REWARD USED</text>
+  <text x="940" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">12 Redeemed</text>
+  <text x="940" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Server-committed reward</text>
+  <text x="940" y="247" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">redemptions in window</text>
+  <text x="940" y="275" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Tracks discount cost vs</text>
+  <text x="940" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">collected ticket value</text>
+  <text x="940" y="340" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">12 / 100 redeemed</text>
+
+  <!-- Guardrail Panel -->
+  <rect x="64" y="404" width="1072" height="214" rx="14" fill="#121626" stroke="#475569" stroke-width="1.5" />
+  <text x="90" y="438" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">MEASUREMENT GUARDRAILS (ILLUSTRATIVE COHORT NUMBERS ABOVE — NOT A CLIENT BENCHMARK)</text>
+  <text x="90" y="472" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">1. Never call a save-link click an installed card:</text>
+  <text x="462" y="472" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Log PassKit device registrations separately from button taps.</text>
+  <text x="90" y="508" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">2. Avoid self-selection overclaims:</text>
+  <text x="366" y="508" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Frequent buyers join loyalty first; 35 of 100 returning is not a 35% causal uplift.</text>
+  <text x="90" y="544" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">3. Minimize stored PII (W3C):</text>
+  <text x="330" y="544" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Use opaque member IDs in pass barcodes; keep personal history in authorized DB tables.</text>
+  <text x="90" y="584" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Always report numerator, denominator (N), and exact day window side by side.</text>
+</svg>

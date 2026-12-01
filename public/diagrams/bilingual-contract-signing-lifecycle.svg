@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Bilingual Contract Signing Workflow and Immutable PDF Archive Architecture</title>
+  <desc id="desc">Workflow diagram showing versioned bilingual EN/ES and EN/AR RTL templates, server-side deposit, VAT, and 3-decimal OMR math, mobile tap-to-initial checkpoints, and private Puppeteer PDF archival.</desc>
+  <defs>
+    <linearGradient id="bgContract" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09080f" />
+      <stop offset="50%" stop-color="#131328" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="gridContract" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgContract)" />
+  <rect width="1200" height="675" fill="url(#gridContract)" />
+
+  <!-- Header -->
+  <rect x="72" y="42" width="1056" height="56" rx="12" fill="#14152b" stroke="#363c6e" stroke-width="1.5" />
+  <circle cx="102" cy="70" r="6" fill="#facc15" />
+  <text x="122" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bilingual Contract Signing: Version Parity, Server Math &amp; Private PDF Audit</text>
+  <text x="1102" y="75" text-anchor="end" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">EN/ES · EN/AR RTL</text>
+
+  <!-- Step 1: Versioned Parity -->
+  <rect x="72" y="132" width="244" height="214" rx="14" fill="#111425" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="92" y="164" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · TEMPLATE PARITY</text>
+  <text x="92" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Paired Clause IDs</text>
+  <text x="92" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Counsel-approved language</text>
+  <text x="92" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">templates share version ID</text>
+  <text x="92" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">EN/ES (LTR) or EN/AR with</text>
+  <text x="92" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">explicit dir=&quot;rtl&quot; layout</text>
+  <text x="92" y="324" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Zero machine-translation drift</text>
+
+  <path d="M 320 239 L 344 239" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="342,233 352,239 342,245" fill="#818cf8" />
+
+  <!-- Step 2: Trusted Server Math -->
+  <rect x="356" y="132" width="244" height="214" rx="14" fill="#101929" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="376" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · SERVER PRICING</text>
+  <text x="376" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Authoritative Totals</text>
+  <text x="376" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Computes packages, fees,</text>
+  <text x="376" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">deposits &amp; installments</text>
+  <text x="376" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Handles 5% Oman VAT &amp;</text>
+  <text x="376" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">3-decimal OMR / baisa words</text>
+  <text x="376" y="324" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Rejects browser-edited sums</text>
+
+  <path d="M 604 239 L 628 239" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="626,233 636,239 626,245" fill="#c084fc" />
+
+  <!-- Step 3: Mobile Review & Checkpoints -->
+  <rect x="640" y="132" width="244" height="214" rx="14" fill="#171429" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="660" y="164" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · MOBILE SIGNING</text>
+  <text x="660" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Clause Checkpoints</text>
+  <text x="660" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Guided section review with</text>
+  <text x="660" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">tap-to-initial checkpoints</text>
+  <text x="660" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Typed / drawn signature +</text>
+  <text x="660" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">admin countersignature</text>
+  <text x="660" y="324" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">DRAFT -&gt; SENT -&gt; SIGNED</text>
+
+  <path d="M 888 239 L 912 239" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="910,233 920,239 910,245" fill="#34d399" />
+
+  <!-- Step 4: PDF Archive & Revision Control -->
+  <rect x="924" y="132" width="204" height="214" rx="14" fill="#0f211d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="942" y="164" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · PDF &amp; AUDIT</text>
+  <text x="942" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Immutable Vault</text>
+  <text x="942" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Puppeteer / pdf-lib PDF</text>
+  <text x="942" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">stored in private S3/vault</text>
+  <text x="942" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Logs IP, timestamp, locale</text>
+  <text x="942" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; void/revision history</text>
+  <text x="942" y="324" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Never in /public static</text>
+
+  <!-- Proof Box A: Glitz EN/ES -->
+  <rect x="72" y="382" width="516" height="132" rx="14" fill="#151328" stroke="#f472b6" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="94" y="414" fill="#f9a8d4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PROOF A · GLITZ &amp; GLAMOUR STUDIO (ENGLISH / SPANISH)</text>
+  <text x="94" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">7-stage section review (29 mobile steps) · 31 clauses · 23 initials</text>
+  <text x="94" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">4 active templates (GGS-SVC-001, 002, 001ES, 002ES), 6 signature fonts,</text>
+  <text x="94" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">MinIO S3 PDF archival, and ContractAuditLog on San Marcos bridal events.</text>
+
+  <!-- Proof Box B: Telal v2 EN/AR RTL -->
+  <rect x="612" y="382" width="516" height="132" rx="14" fill="#141826" stroke="#facc15" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="634" y="414" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PROOF B · TELAL AL-BIDAYA V2 ERP (ENGLISH / ARABIC RTL, MUSCAT)</text>
+  <text x="634" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">FastAPI + SQLite WAL · RentalContract &amp; SaleContract PDFs</text>
+  <text x="634" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">3-decimal OMR (baisa) math, numberToArabicWords(), 5% Oman VAT TaxInvoice,</text>
+  <text x="634" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Civil ID / CR / Sponsor metadata, SignaturePad, and Puppeteer PDF output.</text>
+
+  <!-- Revision & Legal Boundary Strip -->
+  <rect x="72" y="542" width="1056" height="88" rx="14" fill="#0d111f" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="96" y="573" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">AMENDMENT RULE &amp; LEGAL SCOPE</text>
+  <text x="96" y="600" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Package or date edits after signing spawn a new versioned agreement — never overwriting the signed PDF; legal text is approved by client counsel.</text>
+</svg>

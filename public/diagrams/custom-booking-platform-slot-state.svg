@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Booking Platform Slot Hold and Webhook State Machine</title>
+  <desc id="desc">Workflow diagram showing multi-resource conflict checks, time-boxed PostgreSQL holds, idempotent payment webhook reconciliation, and atomic reschedule swaps.</desc>
+  <defs>
+    <linearGradient id="bgBooking" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080e" />
+      <stop offset="50%" stop-color="#101326" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="gridBooking" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgBooking)" />
+  <rect width="1200" height="675" fill="url(#gridBooking)" />
+
+  <!-- Header -->
+  <rect x="72" y="42" width="1056" height="56" rx="12" fill="#13162b" stroke="#333b6b" stroke-width="1.5" />
+  <circle cx="102" cy="70" r="6" fill="#38bdf8" />
+  <text x="122" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Custom Booking Platform: Multi-Resource Holds, Deposits &amp; Staff Takeover</text>
+  <text x="1102" y="75" text-anchor="end" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">PostgreSQL · ACID</text>
+
+  <!-- Step 1 -->
+  <rect x="72" y="132" width="240" height="214" rx="14" fill="#111425" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="92" y="164" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · RESOURCE CHECK</text>
+  <text x="92" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Live Window Query</text>
+  <text x="92" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Checks staff, chair/room,</text>
+  <text x="92" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">prep &amp; cleanup buffers</text>
+  <text x="92" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Reads Booking, BlockedDate</text>
+  <text x="92" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; ManualBlock in studio TZ</text>
+  <text x="92" y="324" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Read-only proposal</text>
+
+  <path d="M 316 239 L 340 239" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="338,233 348,239 338,245" fill="#818cf8" />
+
+  <!-- Step 2 -->
+  <rect x="352" y="132" width="244" height="214" rx="14" fill="#101929" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="372" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · ATOMIC HOLD</text>
+  <text x="372" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Time-Boxed Lock</text>
+  <text x="372" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Row lock / exclusion guard</text>
+  <text x="372" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">blocks parallel overbooking</text>
+  <text x="372" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Stores BookingConsent,</text>
+  <text x="372" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">inspo photos &amp; request key</text>
+  <text x="372" y="324" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Status: PENDING / HOLD</text>
+
+  <path d="M 600 239 L 624 239" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="622,233 632,239 622,245" fill="#38bdf8" />
+
+  <!-- Step 3 -->
+  <rect x="636" y="132" width="244" height="214" rx="14" fill="#171429" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="656" y="164" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · DEPOSIT WEBHOOK</text>
+  <text x="656" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Idempotent Commit</text>
+  <text x="656" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Verifies signed webhook &amp;</text>
+  <text x="656" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">deduplicates event ID</text>
+  <text x="656" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Late payment after expiry</text>
+  <text x="656" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">routes to staff review queue</text>
+  <text x="656" y="324" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Status: CONFIRMED</text>
+
+  <path d="M 884 239 L 908 239" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="906,233 916,239 906,245" fill="#34d399" />
+
+  <!-- Step 4 -->
+  <rect x="920" y="132" width="208" height="214" rx="14" fill="#0f211d" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="940" y="164" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · FULFILLMENT</text>
+  <text x="940" y="194" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Visit &amp; Loyalty</text>
+  <text x="940" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Staff mark COMPLETED</text>
+  <text x="940" y="243" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Checks !stampAwarded</text>
+  <text x="940" y="271" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Awards 1 stamp &amp; syncs</text>
+  <text x="940" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Apple / Google Wallet</text>
+  <text x="940" y="324" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">stampAwarded = true</text>
+
+  <!-- Bottom Band 1: Reschedule & Exception Guardrails -->
+  <rect x="72" y="382" width="516" height="122" rx="14" fill="#121629" stroke="#475569" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="94" y="414" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">ATOMIC RESCHEDULE &amp; LATE-PAYMENT GUARDRAILS</text>
+  <text x="94" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">Old slot stays reserved until replacement capacity commits</text>
+  <text x="94" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Prevents losing an existing appointment when a new window conflicts;</text>
+  <text x="94" y="488" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">expired holds with late payment enter IN TALKS / staff reconciliation.</text>
+
+  <!-- Bottom Band 2: AI Assistant & Human Takeover -->
+  <rect x="612" y="382" width="516" height="122" rx="14" fill="#151328" stroke="#f472b6" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="634" y="414" fill="#f9a8d4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">AI CONCIERGE &amp; FRONT-DESK HUMAN TAKEOVER</text>
+  <text x="634" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">10 typed server tools + instant isTakenOver staff lock</text>
+  <text x="634" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">AI reads catalog &amp; slots; custom group quotes trigger transfer_to_human</text>
+  <text x="634" y="488" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">so staff step into /admin/chats without restarting the client thread.</text>
+
+  <!-- Footer summary strip -->
+  <rect x="72" y="532" width="1056" height="96" rx="14" fill="#0d111f" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="96" y="564" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PRODUCTION PROOF · GLITZ &amp; GLAMOUR STUDIO (SAN MARCOS, CA SUITE 101)</text>
+  <text x="96" y="591" fill="#f1f5f9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Next.js 16.1.1 + Prisma 6.4 + PostgreSQL across 28 services in 5 hubs · 266 GSC clicks &amp; 11,851 impressions (90d) · 64/69 URLs indexed (as of Dec 1, 2026)</text>
+  <text x="96" y="613" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Client owns full source repository, database, Stripe/payment keys, domain, and customer booking history.</text>
+</svg>

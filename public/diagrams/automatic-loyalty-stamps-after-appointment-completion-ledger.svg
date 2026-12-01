@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Automatic Loyalty Stamps: Idempotent Ledger, Outbox, and Redemption Lock</title>
+  <desc id="desc">Engineering diagram showing appointment completion passing through a unique SQL constraint and transactional outbox to update Wallet passes, plus row-locked counter redemption and append-only refund reversals.</desc>
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070910" />
+      <stop offset="50%" stop-color="#10172a" />
+      <stop offset="100%" stop-color="#080a11" />
+    </linearGradient>
+    <pattern id="agrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#abg)" />
+  <rect width="1200" height="675" fill="url(#agrid)" />
+
+  <rect x="64" y="42" width="1072" height="56" rx="12" fill="#131b30" stroke="#31436e" stroke-width="1.5" />
+  <circle cx="94" cy="70" r="6" fill="#38bdf8" />
+  <text x="114" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Automatic Loyalty Stamps: Idempotent Earning, Outbox Retries &amp; Redemption Locks</text>
+  <text x="1112" y="75" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">ACID · Outbox · Audit</text>
+
+  <!-- Row 1: Earning Flow -->
+  <rect x="64" y="126" width="328" height="218" rx="14" fill="#111827" stroke="#60a5fa" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="86" y="158" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · APPOINTMENT EVENT</text>
+  <text x="86" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Qualifying Completion Only</text>
+  <text x="86" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Booking A-88 marked COMPLETED</text>
+  <text x="86" y="242" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">BOOKED, NO_SHOW, and CANCELLED</text>
+  <text x="86" y="263" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">states never qualify</text>
+  <text x="86" y="295" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Duplicate webhook A-88 blocked</text>
+  <text x="86" y="317" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Returns original ledger result</text>
+
+  <path d="M 396 235 L 430 235" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="428,229 438,235 428,241" fill="#60a5fa" />
+
+  <rect x="440" y="126" width="332" height="218" rx="14" fill="#111d2e" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="462" y="158" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · ACID TRANSACTION</text>
+  <text x="462" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Ledger + Outbox Commit</text>
+  <text x="462" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">UNIQUE (booking_id, event_type)</text>
+  <text x="462" y="242" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Sets stampAwarded = true &amp;</text>
+  <text x="462" y="263" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">increments balance atomically</text>
+  <text x="462" y="295" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Writes wallet_sync_outbox row</text>
+  <text x="462" y="317" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">in the same SQL commit</text>
+
+  <path d="M 776 235 L 810 235" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="808,229 818,235 808,241" fill="#38bdf8" />
+
+  <rect x="820" y="126" width="316" height="218" rx="14" fill="#151429" stroke="#a78bfa" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="842" y="158" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · RETRYABLE WORKER</text>
+  <text x="842" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Idempotent Pass Push</text>
+  <text x="842" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Reads current committed balance</text>
+  <text x="842" y="242" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Sends Apple APNs + Google PATCH</text>
+  <text x="842" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Network timeouts retry projection</text>
+  <text x="842" y="295" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">without adding another stamp</text>
+
+  <!-- Row 2: Redemption & Reversal -->
+  <rect x="64" y="378" width="520" height="244" rx="14" fill="#0f211d" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="88" y="410" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · CONCURRENT REDEMPTION PROTECTION</text>
+  <text x="88" y="440" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Row Lock + Request Key (K-1)</text>
+  <text x="88" y="472" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• QR barcode is a member lookup key, never proof of balance</text>
+  <text x="88" y="500" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Terminal A locks reward R-9 via SELECT ... FOR UPDATE</text>
+  <text x="88" y="528" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Concurrent Terminal B request receives clean 409 conflict</text>
+  <text x="88" y="556" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Retrying request K-1 replays the original committed receipt</text>
+  <text x="88" y="592" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">States: AVAILABLE -&gt; RESERVED -&gt; REDEEMED</text>
+
+  <rect x="616" y="378" width="520" height="244" rx="14" fill="#1d1626" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="640" y="410" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">05 · APPEND-ONLY REFUNDS &amp; CORRECTIONS</text>
+  <text x="640" y="440" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Compensating Ledger Entries</text>
+  <text x="640" y="472" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Never DELETE prior stamp or redemption rows silently</text>
+  <text x="640" y="500" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Full refund appends -1 reversal linked to original booking_id</text>
+  <text x="640" y="528" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Records authorized operator_id, timestamp, and reason</text>
+  <text x="640" y="556" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Queues fresh Wallet projection so pass reflects net balance</text>
+  <text x="640" y="592" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Full audit trail preserved for staff &amp; member disputes</text>
+</svg>
