@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Three regional delivery hubs and four milestone handover gates since 2021">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#10101a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#abg)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="64" y="78" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">PROJEKTS VISION · EST. 2021 · REGIONAL HUBS &amp; DELIVERY WORKFLOW</text>
+  <text x="64" y="114" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700">Three Operating Regions Shipping One Shared Engineering Standard</text>
+
+  <!-- 3 Hub Cards -->
+  <rect x="64" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="88" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">HUB 01 · AMERICAS</text>
+  <text x="88" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Client Strategy &amp; Scoping</text>
+  <text x="88" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Commercial scoping &amp; milestone governance</text>
+  <text x="88" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Glitz &amp; Glamour Studio (San Marcos, CA)</text>
+  <text x="88" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Rise Up Roofing &amp; Construction (CA, USA)</text>
+  <text x="88" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Led by Christian Lavalle (CEO USA)</text>
+
+  <rect x="432" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="456" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">HUB 02 · SULTANATE OF OMAN</text>
+  <text x="456" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">GCC ERPs, Portals &amp; Retail</text>
+  <text x="456" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Telal Al-Bidaya v2 EN/AR RTL Property ERP</text>
+  <text x="456" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Al Ghawali Manpower &amp; Think On Trip</text>
+  <text x="456" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Opulique Oman E-Commerce &amp; Order CRM</text>
+  <text x="456" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Active GCC client delivery since 2021</text>
+
+  <rect x="800" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="824" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">HUB 03 · PAKISTAN</text>
+  <text x="824" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Core Engineering &amp; Search Lab</text>
+  <text x="824" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Python, Node.js, Next.js &amp; PostgreSQL</text>
+  <text x="824" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Technical SEO, Google/Meta Ads &amp; AI Lab</text>
+  <text x="824" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Himalaya Security Services (Multi-City)</text>
+  <text x="824" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Zeeshan Khan · Umar Farooq · Bilal Ahmed</text>
+
+  <!-- 4 Handover Gates -->
+  <text x="64" y="404" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">FOUR-GATE SENIOR DELIVERY &amp; FACT-CHECK WORKFLOW</text>
+
+  <rect x="64" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="84" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 01 · DAY 1</text>
+  <text x="84" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Written Scope</text>
+  <text x="84" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Fixed project quote or</text>
+  <text x="84" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">monthly plan agreed up</text>
+  <text x="84" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">front—zero hourly billing.</text>
+
+  <rect x="338" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="358" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 02 · WEEKLY</text>
+  <text x="358" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Staging Demos</text>
+  <text x="358" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Live overlap across time</text>
+  <text x="358" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">zones with testable</text>
+  <text x="358" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">staging increments.</text>
+
+  <rect x="612" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="632" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 03 · VERIFY</text>
+  <text x="632" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Named SME Audit</text>
+  <text x="632" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Code, schema, security</text>
+  <text x="632" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; primary-doc checks by</text>
+  <text x="632" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">named engineering leads.</text>
+
+  <rect x="886" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="906" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 04 · HANDOVER</text>
+  <text x="906" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">100% IP Custody</text>
+  <text x="906" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Full source repositories,</text>
+  <text x="906" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Figma files, Wallet keys</text>
+  <text x="906" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; ad accounts transferred.</text>
+</svg>

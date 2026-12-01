@@ -13,7 +13,7 @@ export interface PricingModel {
 }
 
 export const PRICING_CANONICAL_LONG =
-  'Every engagement is scoped to your workflow—fixed project quotes for new builds and monthly contracts for ongoing growth or support, locked in writing before any work starts.';
+  'You get written fixed project quotes for new software builds and flat monthly plans for ongoing SEO, ads, or care. We lock scope in writing before work starts.';
 
 export const PRICING_CANONICAL_SHORT = 'Tailored to your scope';
 
@@ -23,14 +23,14 @@ export const PRICING_MODELS: PricingModel[] = [
     title: 'Project-based (fixed quote)',
     badge: 'New builds & defined scopes',
     usedFor:
-      'Custom software, web applications, mobile apps, startup MVPs, UI/UX product design, AI automation builds, and custom websites or landing pages.',
+      'Custom software, web apps, mobile apps, six-week MVPs, UI/UX design, Next.js SEO audits, and initial AI or Wallet builds.',
     howItWorks:
-      'Discovery call to lock requirements -> written scope broken into clear milestones -> one fixed price agreed before engineering or design starts.',
-    billing: 'Paid per milestone as defined in the written proposal.',
+      'We run a free scoping call, map your milestones in writing, and lock one fixed price before design or coding begins.',
+    billing: 'Paid per completed milestone as defined in your written quote.',
     highlights: [
-      'Total project price agreed up front before work begins',
-      'Written milestone deliverables and staging review checkpoints',
-      'Full source code, schema, and design ownership upon final payment',
+      'Full project price locked up front before work begins.',
+      'Weekly staging links and clear milestone sign-off gates.',
+      '100% source code, Figma, and database ownership at handover.',
     ],
   },
   {
@@ -38,14 +38,14 @@ export const PRICING_MODELS: PricingModel[] = [
     title: 'Monthly contract',
     badge: 'Ongoing growth & product care',
     usedFor:
-      'Technical SEO, Google Ads and Meta Ads management, post-launch maintenance and support, ongoing feature iterations, and AI workflow monitoring.',
+      'Technical SEO, Google Ads and Meta Ads management, post-launch software care, feature updates, and AI workflow monitoring.',
     howItWorks:
-      'Fixed monthly fee covering an agreed recurring scope, prioritized engineering or growth deliverables, and regular performance reporting.',
-    billing: 'Billed monthly against an agreed recurring scope.',
+      'One flat monthly fee covers an agreed recurring scope, prioritized engineering or search tasks, and clear monthly reporting.',
+    billing: 'Billed monthly on a predictable flat rate with zero hourly overages.',
     highlights: [
-      'Predictable monthly fee with clear deliverables and priorities',
-      'Direct senior execution across code, search architecture, and ad tracking',
-      'Regular Search Console, conversion, or engineering progress reporting',
+      'Flat monthly fee with written deliverables and clear priorities.',
+      'Direct execution by senior engineers and search leads.',
+      'Monthly Search Console, conversion, and release reporting.',
     ],
   },
 ];
@@ -70,24 +70,24 @@ export const PRICING_MODEL_COPY: Record<
   project: {
     label: 'Project-based fixed quote',
     summary:
-      'Scoped around milestones in a written proposal before work starts, with zero hourly billing or timesheets.',
+      'Priced per milestone in a written quote before coding starts. Zero hourly billing.',
   },
   monthly: {
     label: 'Monthly contract',
     summary:
-      'Delivered on a fixed monthly contract covering ongoing execution, reporting, and priority updates—never billed by the hour.',
+      'Run on a flat monthly plan covering updates, reports, and priority fixes.',
   },
   'project-plus-monthly': {
     label: 'Fixed project build + optional monthly care',
     summary:
-      'Initial workflow build and guardrails are priced as a fixed project quote; ongoing monitoring, tuning, and expansion run on an optional monthly contract.',
+      'Initial build ships on a fixed quote. Ongoing tuning runs on an optional monthly plan.',
   },
 };
 
 export const NEVER_LIST: string[] = [
-  'Hourly billing or per-hour rates',
-  'Timesheets or open-ended time-and-materials contracts',
-  'Surprise invoices or unapproved mid-project overages',
+  'Hourly billing or per-hour rates.',
+  'Timesheets or open-ended time-and-materials contracts.',
+  'Surprise invoices or unapproved mid-project overages.',
 ];
 
 export const PRICING_FAQS: FaqItem[] = [
@@ -95,37 +95,36 @@ export const PRICING_FAQS: FaqItem[] = [
     id: 'hourly-billing',
     question: 'Do you charge by the hour?',
     answer:
-      'No. We never bill hourly, track timesheets, or run open-ended time-and-materials contracts. New builds use a fixed project quote agreed before work starts, and ongoing work runs on a monthly contract.',
+      'No. We never charge hourly rates, log timesheets, or sell open-ended time-and-materials contracts. New builds use a fixed project quote, and ongoing work uses a flat monthly plan.',
   },
   {
     id: 'how-much-does-it-cost',
-    question: 'How much does a project or monthly contract cost?',
+    question: 'What determines the price of a fixed quote or monthly plan?',
     answer:
-      'Every quote is tailored to your scope and fixed in a written proposal (or monthly plan) before any work starts—never billed by the hour. Cost is driven by user roles, external integrations, compliance states, and target platforms, and we send a written milestone scope within 1 business day of discovery.',
+      'Price depends on user roles, external API sync, bilingual or tax rules, and target platforms. After a short call, we send a written milestone quote within 1 business day.',
   },
   {
     id: 'what-fixed-price-includes',
     question: 'What does a fixed project quote include?',
     answer:
-      'Every fixed project quote lists the exact deliverables, milestone schedule, staging review cadence, automated checks on critical paths, production deployment, and full source code and design ownership upon completion.',
+      'Every fixed quote lists exact features, staging milestones, automated tests on critical flows, live deployment, and 100% source code and Figma ownership upon final payment.',
   },
   {
     id: 'scope-changes',
-    question: 'What happens if our requirements change mid-project?',
+    question: 'What happens if our scope changes mid-project?',
     answer:
-      'If you decide to add a new feature or integration after the initial quote is approved, we scope that addition separately as a fixed add-on quote for your approval before building it—never as unapproved hourly billing.',
+      'If you want a new feature or API mid-build, we price it as a separate optional fixed add-on quote. You approve the cost before we build it, keeping your main budget safe.',
   },
   {
     id: 'switch-to-monthly',
-    question: 'Can we start with a fixed project and move to a monthly contract later?',
+    question: 'Can we start with a fixed build and add a monthly plan later?',
     answer:
-      'Yes. Most clients launch with a fixed-quote MVP, web platform, or integration build and then transition into a monthly contract for continuous feature delivery, AI monitoring, technical SEO, or Google and Meta Ads management.',
+      'Yes. Most teams launch their MVP, CRM, or Wallet pass build on a fixed quote first. Later, they add a flat monthly plan for new features, AI tuning, SEO, or paid ads.',
   },
   {
     id: 'ad-spend-billing',
     question: 'Who pays Google Ads and Meta Ads media spend?',
-    // CONFIRM: Confirm ad spend is always billed directly by Google/Meta to the client's own ad account.
     answer:
-      'Your company pays media spend directly inside your own Google Ads and Meta Business Manager accounts. Our monthly contract covers strategy, campaign management, landing optimization, and verified conversion tracking.',
+      'You pay media spend directly to Google and Meta inside your own ad accounts. Our flat monthly fee covers campaign setup, landing pages, creative tests, and server-side tracking.',
   },
 ];

@@ -5,215 +5,278 @@ export const webApplicationDevelopmentService: ServiceItem = {
   title: 'Web application development',
   h1: 'Web application development services',
   seoTitle: 'Web Application Development Services | Projekts Vision',
+  ogTitle: 'Web Application Development Services — Next.js Portals & Booking Apps',
   metaDescription:
-    'Web application development services for fast Next.js customer portals, booking engines, and operational dashboards built with strict role permissions.',
+    'Web application development services for Next.js customer portals, booking platforms, and admin consoles. Fixed quotes, RBAC security, and owned code.',
+  primaryKeyword: 'web application development services',
+  secondaryKeywords: [
+    'custom web application development',
+    'Next.js web application agency',
+    'customer portal development',
+    'custom booking platform development',
+    'B2B operational dashboard development',
+  ],
+  searchIntent: 'commercial',
+  author: 'zeeshan-khan',
+  reviewedBy: 'umar-farooq',
+  reviewerId: 'umar-farooq',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  review: 'pending-sme',
+  sources: [
+    {
+      label: 'Next.js Documentation — Server and Client Components',
+      url: 'https://nextjs.org/docs/app/building-your-application/rendering/server-components',
+      claim: 'Server Components send clean HTML from the server and cut browser JavaScript weight.',
+    },
+    {
+      label: 'W3C Recommendation — Web Content Accessibility Guidelines (WCAG) 2.2',
+      url: 'https://www.w3.org/TR/WCAG22/',
+      claim: 'Accessible web forms require clear labels, visible focus states, and helpful error text.',
+    },
+    {
+      label: 'Google web.dev — Core Web Vitals Thresholds',
+      url: 'https://web.dev/articles/vitals',
+      claim: 'Fast pages aim for LCP at or under 2.5 s, INP under 200 ms, and CLS under 0.1.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Glitz & Glamour Studio Next.js 16.1.1 + PostgreSQL platform earned 266 clicks and 11,851 GSC impressions over 90 days, with 64 of 69 sitemap URLs indexed as of Dec 1, 2026 and 80/80 single-H1 pass.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/booking-pipeline.webp',
+      note: 'Live Glitz & Glamour Studio front-desk booking queue, first-party traffic dashboard, and service catalog.',
+    },
+    {
+      type: 'data',
+      ref: '.local-seo/evidence/others.md',
+      note: 'Documented multi-role web portal builds for Al Ghawali Manpower (Muscat), Think On Trip (Oman), and Opulique Oman.',
+    },
+  ],
   pricingModel: 'project',
   shortLine:
-    'Fast, accessible customer portals, booking platforms and real-time operational dashboards.',
+    'Fast client portals, direct booking apps, and staff admin desks built with Next.js and PostgreSQL.',
   tags: ['Customer portals', 'Web platforms', 'Dashboards'],
   preview: 'web',
   previewCaption:
-    'Interactive customer portals and admin consoles engineered with role-based permissions, server validation, and responsive speed.',
-  workbenchH2: 'Built for everyday customer self-service and fast internal operations',
-  painPointsHeading: 'When a marketing site is no longer enough',
-  whatWeBuildHeading: 'Web applications we engineer',
-  useCasesHeading: 'Live web portals & production platforms we have shipped',
+    'Illustrative browser portal with role checks, server rules, and mobile-first screens.',
+  workbenchH2: 'Web application development services for fast portals and staff desks',
+  painPointsHeading: 'When your team needs web application development services',
+  whatWeBuildHeading: 'Client portals and web apps we build',
+  useCasesHeading: 'Live portals shipped with our web application development services',
   heroScene: {
     src: '/services/web-application-development.webp',
-    alt: 'Product lead working on a fast dark-mode web platform in an architectural dusk studio',
-    contextLabel: 'Customer portals & live dashboards',
-    caption: 'Sub-second server-rendered pages, typed APIs, and responsive account portals on every screen.',
+    alt: 'Product engineer delivering web application development services on a dark-mode customer portal screen',
+    contextLabel: 'Client portals & live desks',
+    caption: 'Fast server HTML pages paired with safe member logins and staff queues.',
     width: 1280,
     height: 720,
   },
   proboRole: 'Web Platform Lead',
-  proboTip: 'Every route ships with server-side validation, role checks, and keyboard-accessible states.',
+  proboTip: 'Every route checks inputs on the server, guards user rows, and works cleanly by keyboard.',
   contactScene: 'software',
-  reviewerId: 'zeeshan-khan',
-  updatedAt: '2026-11-27',
   intro:
-    'When your customers need to book appointments, track documents, sign agreements, or log into an account dashboard, a static marketing website hits its limit fast. Our web application development services turn messy inbox handoffs and spreadsheet trackers into dependable browser platforms built with Next.js, React, TypeScript, and PostgreSQL—scoped upfront on a written fixed project quote with zero hourly billing.',
+    'Our web application development services turn messy inbox threads and shared sheets into fast browser portals for bookings, file uploads, payments, and staff queues. We build Next.js and PostgreSQL web apps on a written fixed project quote with strict role checks and 100% code ownership. When buyers need to log in, check status, sign forms, or pick open slots on any phone, a plain brochure site hits a wall.',
   painPoints: [
     {
-      title: 'Customers keep emailing for status updates',
+      title: 'Clients message all day for status checks',
       detail:
-        'Without a self-service portal, staff spend hours copying dates, receipts, and approval status from internal sheets into manual replies.',
+        'Without an account view, your team wastes hours pasting dates, receipts, and visa steps into chat replies.',
     },
     {
-      title: 'Slow client-side dashboards stall field teams',
+      title: 'Heavy browser scripts freeze on phones',
       detail:
-        'Heavy browser bundles that fetch unindexed tables make simple lookups painful on mobile connections or shared front-desk tablets.',
+        'Slow single-page apps ship large bundles that lag on cell networks and front-desk tablets.',
     },
     {
-      title: 'Public pages fail to rank in Google',
+      title: 'Public service pages fail to rank on Google',
       detail:
-        'Single-page JavaScript apps often hide service catalogs and location pages from search crawlers instead of shipping server-rendered HTML with clean [technical SEO architecture](/services/search-engine-optimization).',
+        'Blank JavaScript shells hide your catalog from search bots instead of serving fast HTML backed by a [Next.js SEO audit](/services/nextjs-seo-audit).',
     },
     {
-      title: 'Fragile plugins break every quarter',
+      title: 'Stacked plugins break every few months',
       detail:
-        'Stitching together form builders, booking embeds, and third-party automation zaps leaves gaps in authentication, audit trails, and billing reconciliation.',
+        'Gluing form widgets, booking embeds, and third-party zaps splits logins and drops payment logs.',
     },
   ],
   whatWeBuild: [
-    'Customer portals, self-service account dashboards, and multi-language onboarding flows',
-    'Booking, scheduling, ordering, and custom quote engines with real-time slot logic',
-    'Operational admin consoles with approval queues, audit logs, and first-party UTM analytics',
-    'B2B partner and vendor portals with granular role-based permissions and document storage',
+    'Client self-service portals with safe login, file uploads, status timelines, and EN/ES or EN/AR toggles.',
+    'Direct booking, event quote, and slot-lock engines with zero marketplace commission fees.',
+    'Staff admin desks with review queues, manual date blocks, role guards, and UTM tracking.',
+    'Staffing, travel visa, and B2B partner portals with clear step-by-step document checks.',
+    'Fast mobile storefronts linked straight to order queues and repeat-buyer CRM tables.',
   ],
-  // CONFIRM: Confirm standard deliverables for web application projects.
   deliverables: [
-    'Responsive Next.js and React interface tested across desktop, tablet, and mobile viewports',
-    'Typed backend API routes with session authentication, role checks, and schema validation',
-    'Relational PostgreSQL database schema, versioned migrations, and S3-compatible document storage',
-    'Staging preview, production deployment checklist, and full repository handover under your ownership',
+    'Responsive Next.js and React 19 UI tested across phones, tablets, and desktops.',
+    'Typed server API routes enforcing session auth, row ownership, and input rules.',
+    'Clean PostgreSQL tables with Prisma or SQLAlchemy migrations and private S3/MinIO storage.',
+    'Staging link, launch checklist, Core Web Vitals checks, and full Git repo handover.',
   ],
   useCases: [
     {
-      title: 'Customer booking & loyalty portals',
+      title: 'Owned salon booking & loyalty web app',
       body:
-        'Direct scheduling portals that validate staff availability in real time, capture intake preferences, and sync completed appointments to member loyalty accounts without third-party commission fees.',
+        'Runs 28 services across 5 hubs, multi-service booking with photo uploads, member stamp cards, and a front-desk admin panel in one app.',
       example:
-        'Example shipped: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) combines bilingual EN/ES service booking, digital member cards, and live staff scheduling in one Next.js 16 application.',
+        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA (Suite 101) runs a [custom booking platform](/solutions/custom-booking-platform) on Next.js 16.1.1 and PostgreSQL, earning 266 clicks and 11,851 search impressions over 90 days with 64 of 69 sitemap URLs indexed (as of Dec 1, 2026).',
     },
     {
-      title: 'Travel & visa document portals',
+      title: 'Travel & visa document portal',
       body:
-        'Step-by-step application workflows where travelers submit destination requirements, upload supporting paperwork, and track review milestones while staff process queues cleanly.',
-      example: 'Example shipped: Think On Trip (thinkontrip.com) travel booking and multi-entry visa assistance portal.',
+        'Guides travelers through package choice, passport uploads, and embassy stages while staff clear missing items from one queue.',
+      example:
+        'Shipped proof: Think On Trip (thinkontrip.com) in Oman runs a [travel document workflow](/solutions/travel-document-workflow) portal paired with destination search pages.',
     },
     {
-      title: 'Recruitment & candidate placement portals',
+      title: 'Staffing & sponsor placement portal',
       body:
-        'Multi-role portals uniting candidate profiles, employer requests, document checks, and interview pipelines alongside indexable public listings.',
-      example: 'Example shipped: Al Ghawali Manpower (alghawalimanpower.com) recruitment and candidate placement portal in Muscat.',
+        'Links candidate profiles, sponsor requests, visa checks, and placement handover inside one clean web app.',
+      example:
+        'Shipped proof: Al Ghawali Manpower (alghawalimanpower.com) in Muscat runs a [recruitment agency portal](/solutions/recruitment-agency-portal) and local search hub.',
     },
     {
-      title: 'High-speed storefronts with order CRM',
+      title: 'Fast storefront & order CRM',
       body:
-        'Custom commerce platforms that tie storefront browsing, product catalogs, checkout states, and fulfillment tracking into one backend instead of slow plug-in chains.',
-      example: 'Example shipped: Opulique Oman (opuliqueoman.com) high-speed e-commerce platform and order/buyer CRM.',
+        'Pairs fast catalog pages and Product schema with mobile checkout, order tracking, and repeat-buyer records.',
+      example:
+        'Shipped proof: Opulique Oman (opuliqueoman.com) connects an e-commerce web app to [order management workflows](/solutions/ecommerce-order-management).',
     },
   ],
   comparison: {
-    title: 'Web app vs marketing website vs custom internal software',
+    title: 'Web app vs brochure site vs internal ERP',
     intro:
-      'Choosing the right architecture keeps scope lean. Here is how a browser web application differs from a brochure site or an internal [custom software platform](/services/custom-software-development).',
-    columns: ['Dimension', 'Marketing website', 'Web application', 'Custom internal platform'],
+      'Pick the right shape before you scope. Compare a browser web app against a brochure site or an internal [custom software ERP](/services/custom-software-development), or read our [web app vs website guide](/blog/web-app-vs-website-which-does-your-business-need).',
+    columns: ['Area', 'Brochure site', 'Web application', 'Internal ERP'],
     rows: [
-      ['Primary user job', 'Read services and submit a contact form', 'Log in, book, upload docs, pay, or manage live orders', 'Run multi-department back-office ERP, dispatch, and ledger rules'],
-      ['Authentication & roles', 'Public content only (or single admin login)', 'Customer, member, partner, and staff role boundaries', 'Granular department approvals, audit logs, and legacy sync'],
-      ['Data model', 'CMS pages, blog posts, and lead forms', 'Relational bookings, user state, transactions, and storage objects', 'Multi-system state synchronized across ERP, accounting, and CRM'],
-      ['Best Next.js pattern', 'Static & server-rendered landing pages', 'Hybrid SSR public routes plus dynamic authenticated app routes', 'API-first backend with background workers and [AI automation](/services/ai-automation)'],
+      ['Main task', 'Read pages and send a lead form.', 'Log in, book, upload files, or pay.', 'Run branch ledgers, SLA dispatch, and VAT.'],
+      ['Access rules', 'Public pages plus one editor login.', 'Client, partner, and staff sessions.', 'Strict role matrices and full audit logs.'],
+      ['Data tables', 'Copy, blog posts, and lead rows.', 'Live bookings, user state, and S3 files.', 'Cross-tool money rows and job queues.'],
+      ['Next.js setup', 'Static or server HTML pages.', 'SSR public pages plus logged-in routes.', 'Private desk backed by API workers.'],
     ],
   },
   bodySections: [
     {
-      id: 'modernizing-existing-web-app',
-      h2: 'Modernizing an existing web application without breaking live users',
+      id: 'modernizing-legacy-web-apps',
+      h2: 'Upgrading an old web app without breaking live users',
       paragraphs: [
-        'Many growing teams already have an older customer portal, WordPress plug-in stack, or slow client-rendered dashboard that frustrates users and blocks new features. Replacing everything in one risky big-bang rewrite is rarely the smartest move.',
-        'We modernize existing web apps incrementally: profiling slow database queries, moving public landing routes to fast server-rendered Next.js pages, introducing typed validation boundaries on fragile endpoints, and migrating user sessions safely alongside your live traffic. When your roadmap also calls for a companion phone client, the same backend powers [mobile app development](/services/mobile-app-development) cleanly.',
+        'Many growing teams run an old PHP portal, a slow WordPress stack, or a heavy single-page app that blocks new work. Compare options in our [Next.js vs WordPress portal guide](/blog/nextjs-vs-wordpress-for-business-sites-portals).',
+        'We upgrade live apps step by step: fixing slow SQL queries, moving public pages to [Next.js Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components), and keeping ranking URLs safe via our [website migration URL checklist](/blog/website-migration-url-preservation-checklist). Later, the same API can power [mobile app development](/services/mobile-app-development) with zero duplicate logic.',
       ],
     },
     {
-      id: 'security-performance-baseline',
-      h2: 'Performance, security & accessibility baseline on every route',
+      id: 'security-speed-accessibility',
+      h2: 'Security, speed, and clean forms on every web route',
       paragraphs: [
-        'A web application feels trustworthy when pages respond quickly on average phones, interactive forms fail gracefully, and permissions hold up under adversarial inputs. We build those checks into the template layer before visual polish.',
+        'Every API route checks session ownership before sending bookings or short-lived S3 file links, and inputs pass Zod or Pydantic checks on the server. Forms follow [W3C WCAG 2.2 rules](https://www.w3.org/TR/WCAG22/) for labels and keyboard focus, while public routes target [Google Core Web Vitals](https://web.dev/articles/vitals) (LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1).',
       ],
-      h3s: [
-        {
-          title: 'Role-based access control (RBAC)',
-          text: 'Every protected page and API handler verifies the caller session and ownership record on the server—never trusting hidden UI buttons or client flags.',
-        },
-        {
-          title: 'Server-side schema validation',
-          text: 'Booking inputs, file uploads, and webhook payloads are parsed against strict runtime schemas so malformed requests return clear field errors without corrupting database rows.',
-        },
-        {
-          title: 'Keyboard & semantic HTML accessibility',
-          // CONFIRM: Confirm target WCAG conformance level committed in standard web delivery.
-          text: 'Forms carry explicit labels, interactive tabs manage focus properly, and single-H1 semantic landmarks stay intact across breakpoints.',
-        },
-        {
-          title: 'Server rendering & Core Web Vitals discipline',
-          // CONFIRM: Confirm standard Core Web Vitals budget benchmarks.
-          text: 'Critical catalog and landing routes render server-side with sized images and minimal client JavaScript so search bots and mobile visitors get fast first paint.',
-        },
+    },
+    {
+      id: 'fit-boundaries-acceptance',
+      h2: 'Where web apps fit, failure rules, and launch checks',
+      paragraphs: [
+        'Build a web app when clients or staff repeat structured tasks each week—like slot booking, [customer self-service portal](/solutions/customer-self-service-portal) checks, file review, or order tracking—tied to live SQL tables. Payment and email timeouts save pending states safely with manual staff overrides.',
+        'Before handover, we run four staging checks with you: two isolated client accounts, bad inputs, a faked API failure, and one complete end-to-end booking or upload.',
+      ],
+    },
+    {
+      id: 'sources',
+      h2: 'Sources',
+      paragraphs: [
+        '1. [Next.js Docs — Server and Client Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components) for server HTML.',
+        '2. [W3C WCAG 2.2 Guidelines](https://www.w3.org/TR/WCAG22/) for accessible forms and focus.',
+        '3. [Google web.dev — Core Web Vitals](https://web.dev/articles/vitals) for speed targets.',
       ],
     },
   ],
-  // CONFIRM: Confirm standard web application stack choices (Next.js, React, TypeScript, Node.js, PostgreSQL, Prisma).
   stack: [
     {
-      name: 'Next.js & React (App Router)',
-      why: 'Serves fast SEO-friendly HTML for public acquisition routes alongside dynamic, interactive portals inside a single codebase.',
+      name: 'Next.js 16 & React 19',
+      why: 'Serves crawlable HTML for public pages and fast logged-in desks in one repo.',
     },
     {
-      name: 'TypeScript end to end',
-      why: 'Shared static types between database queries, API payloads, and browser forms catch breaking changes before staging deploys.',
+      name: 'TypeScript & Zod',
+      why: 'Shares strict data types across SQL queries, API routes, and browser forms.',
     },
     {
       name: 'Node.js & Python workers',
-      why: 'Clean server runtimes for auth, payment webhooks, PDF generation, and background integrations with external services.',
+      why: 'Runs auth, PDF rendering, Resend emails, and external webhooks cleanly.',
     },
     {
-      name: 'PostgreSQL & Prisma ORM',
-      why: 'Predictable relational integrity for bookings, ledgers, role permissions, and audit history with versioned schema migrations.',
+      name: 'PostgreSQL & Prisma',
+      why: 'Guards bookings, user roles, consent logs, and payments with clean migrations.',
     },
     {
-      name: 'S3-compatible object storage (e.g. MinIO)',
-      why: 'Private signed URLs and durable bucket storage for uploaded contracts, IDs, receipts, and media without bloating the database.',
+      name: 'MinIO & S3 storage',
+      why: 'Keeps private IDs, signed contracts, and photos behind short-lived signed links.',
     },
     {
-      name: 'First-party analytics & server telemetry',
-      why: 'Track funnel drop-off and UTM attribution accurately alongside [technical SEO](/services/search-engine-optimization) improvements.',
+      name: 'First-party UTM stats',
+      why: 'Tracks funnel drop-off and search leads beside [technical SEO](/services/search-engine-optimization).',
     },
   ],
   timeline: [
     {
       label: 'Stage 01',
       title: 'Role map & fixed quote',
-      body: 'Map customer, staff, and admin user journeys, confirm third-party integrations, and lock a written fixed project quote tailored to scope with zero hourly billing.',
+      body: 'We map guest, client, and staff tasks, list external APIs, and sign a fixed quote with zero hourly fees.',
     },
     {
       label: 'Stage 02',
-      title: 'Clickable flows & API contract',
-      body: 'Approve desktop and mobile wireframes alongside database models and endpoint schemas before engineering ramps up.',
+      title: 'Flows & API specs',
+      body: 'You approve phone and desktop screens via [product design](/services/product-design) plus table specs before full build.',
     },
     {
       label: 'Stage 03',
-      title: 'Iterative staging releases',
-      body: 'Test live browser builds every cycle on staging with real test accounts, permissions, and validation error states.',
+      title: 'Staging releases',
+      body: 'We ship live browser slices to staging so your staff can test real logins, uploads, and errors.',
     },
     {
       label: 'Stage 04',
-      title: 'Hardening, launch & handover',
-      body: 'Run cross-device QA, metadata/SEO verification, and monitoring setup, then hand over the full codebase or transition to a [monthly care plan](/pricing).',
+      title: 'QA, SEO & handover',
+      body: 'We test phone speed, role guards, and meta tags, then hand over the repo or start a [monthly plan](/pricing).',
     },
   ],
   costDrivers: {
     title: 'Web app scope & fixed quote drivers',
     status: 'Fixed project quote',
     steps: [
-      { label: '01 · Roles', title: 'User roles & portals', meta: 'Customer vs staff vs B2B partner views' },
-      { label: '02 · Logic', title: 'Workflow rules', meta: 'Booking availability, quotas, multi-step forms' },
-      { label: '03 · Sync', title: 'Payments & APIs', meta: 'Gateways, webhooks, storage, legacy feeds' },
-      { label: '04 · Scale', title: 'Public SEO routes', meta: 'SSR service catalogs & localized hubs' },
+      {
+        code: '01',
+        title: 'User roles',
+        detail: 'Guests, logged-in clients, partners, and multi-tier staff.',
+      },
+      {
+        code: '02',
+        title: 'Slot & form rules',
+        detail: 'Live slot locks, blocked dates, and multi-step intake.',
+      },
+      {
+        code: '03',
+        title: 'Pay, PDFs & files',
+        detail: 'Checkout hooks, private S3 vaults, and EN/ES or EN/AR emails.',
+      },
+      {
+        code: '04',
+        title: 'Public SEO hubs',
+        detail: 'Server-rendered service pages, city hubs, and JSON-LD.',
+      },
     ],
   },
   processSummary: [
-    'Map user roles, core customer journeys, and data integrity rules with your team.',
-    'Design responsive screen flows and lock relational schema and API contracts early.',
-    'Ship frontend views and backend endpoints in regular browser-testable staging builds.',
-    'Verify speed, security boundaries, accessibility, and SEO metadata before launch.',
+    'Map user roles, core tasks, and access rules in a written fixed quote.',
+    'Approve responsive screen flows, SQL tables, and API specs early.',
+    'Test live browser builds on staging with real accounts and error cases.',
+    'Check role safety, mobile speed, keyboard access, and SEO tags before launch.',
   ],
   proofPillarId: 'crm-mobile',
   proofScreens: ['booking-pipeline', 'admin-analytics', 'services-catalog'],
   portfolioIds: ['al-ghawali-manpower', 'think-on-trip', 'opulique-oman'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
-  relatedServiceSlugs: ['custom-software-development', 'mobile-app-development', 'search-engine-optimization', 'product-design'],
+  relatedServiceSlugs: ['custom-software-development', 'mobile-app-development', 'nextjs-seo-audit', 'product-design'],
   relatedPostSlugs: [
     'web-app-vs-website-which-does-your-business-need',
     'nextjs-vs-wordpress-for-business-sites-portals',
@@ -224,44 +287,32 @@ export const webApplicationDevelopmentService: ServiceItem = {
     {
       question: 'How much do web application development services cost?',
       answer:
-        'Pricing depends on user roles, integrations, and workflow complexity, and is always locked in a written fixed project quote tailored to scope before work starts—with zero hourly billing—plus optional ongoing care on a monthly contract. See our [pricing policy](/pricing) and [cost breakdown guide](/blog/how-much-does-custom-software-development-cost).',
+        'Your price is locked in writing before work starts—never hourly. See our [fixed project quotes and monthly plans](/pricing) and [software cost guide](/blog/how-much-does-custom-software-development-cost).',
     },
     {
-      question: 'How long does it take to build a custom web application?',
+      question: 'How long does it take to launch a custom web app?',
       answer:
-        'Focused portals or booking modules can launch in weeks when scoped tightly, while multi-role platforms with third-party integrations take several staged milestones. You receive an itemized milestone schedule inside your written fixed proposal.',
+        'Focused booking tools or client portals ship in a few milestone weeks, while multi-role apps roll out in clear phases.',
     },
     {
-      question: 'Why does Next.js server rendering matter for web app SEO?',
+      question: 'Why pick Next.js server HTML over a blank React SPA?',
       answer:
-        'Traditional single-page apps send an empty shell and wait for browser JavaScript, which can delay or drop search indexing. Next.js renders clean HTML on the server for public pages while keeping logged-in dashboards responsive inside the same app.',
+        'Next.js sends fast server HTML for public search pages while keeping logged-in desks snappy inside one app.',
     },
     {
-      question: 'Who owns the source code, database, and cloud hosting?',
+      question: 'Who owns the code, database, and cloud accounts?',
       answer:
-        'Upon final payment under our standard agreement, your company owns 100% of the custom source code repository, database schemas, and cloud infrastructure accounts with zero proprietary license lock-in.',
+        'At final payment, your company owns 100% of the Git repo, SQL tables, domain setup, and cloud servers.',
     },
     {
-      question: 'What web technologies do you typically use?',
-      // CONFIRM: Confirm preferred web stack (Next.js, React, TypeScript, Node.js, PostgreSQL).
+      question: 'How do you keep one client from seeing another user’s files?',
       answer:
-        'We typically build modern web applications with Next.js, React, TypeScript, Node.js, and PostgreSQL, selecting proven tools your future engineers or our monthly maintenance team can support cleanly.',
+        'Every API route checks session ownership against the row ID, and private files use short-lived signed S3 links.',
     },
     {
-      question: 'Will our web application work well on mobile browsers?',
+      question: 'Can we add a mobile app or Wallet pass to the same backend later?',
       answer:
-        'Yes. Every portal and admin dashboard we ship is designed mobile-first and tested across narrow phone and desktop widths so customers and staff can complete workflows from any screen.',
-    },
-    {
-      question: 'How do you handle security and user permissions?',
-      // CONFIRM: Confirm baseline security practices for web apps.
-      answer:
-        'We enforce session authentication, server-side role-based access control, and schema validation at every API boundary so sensitive pricing, records, and administrative routes stay protected.',
-    },
-    {
-      question: 'How is ongoing maintenance handled after launch?',
-      answer:
-        'New builds ship under a fixed project quote. After launch, you can run independently with full documentation or continue on a predictable [monthly contract](/pricing) for feature iterations, security updates, and technical SEO growth.',
+        'Yes. Clean PostgreSQL tables and typed API routes let future iOS, Android, or Wallet passes share the same backend.',
     },
   ],
   published: true,

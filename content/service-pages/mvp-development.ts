@@ -5,194 +5,278 @@ export const mvpDevelopmentService: ServiceItem = {
   title: 'MVP development for startups',
   h1: 'MVP development for startups',
   seoTitle: 'MVP Development for Startups in 6 Weeks | Projekts Vision',
+  ogTitle: 'MVP Development for Startups — 6-Week Fixed-Quote Production Builds',
   metaDescription:
-    'MVP development company helping startup founders cut bloat, validate core revenue workflows, and ship clean production web or mobile apps on a fixed quote.',
+    'MVP development for startups: isolate one revenue workflow and launch a clean Next.js or Expo V1 in 6 weeks. Fixed milestone quotes and 100% IP owned.',
+  primaryKeyword: 'MVP development for startups',
+  secondaryKeywords: [
+    'startup MVP development company',
+    '6-week MVP development',
+    'fixed-price MVP software build',
+    'lean SaaS and marketplace MVP',
+    'production-ready startup prototype',
+  ],
+  searchIntent: 'commercial',
+  author: 'zeeshan-khan',
+  reviewedBy: 'christian-lavalle',
+  reviewerId: 'christian-lavalle',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  review: 'pending-sme',
+  sources: [
+    {
+      label: 'OWASP Cheat Sheet Series — Authentication Cheat Sheet',
+      url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html',
+      claim: 'Early web and mobile products still need strong password hashes, safe cookies, and login rate limits.',
+    },
+    {
+      label: 'PostgreSQL Documentation — Constraints & Foreign Keys',
+      url: 'https://www.postgresql.org/docs/current/ddl-constraints.html',
+      claim: 'Foreign keys and unique rules keep early tables clean so Version 2 never hits corrupt rows.',
+    },
+    {
+      label: 'Stripe Documentation — Receive Stripe events in your webhook endpoint',
+      url: 'https://docs.stripe.com/webhooks',
+      claim: 'Live billing routes must check Stripe webhook signatures on the server and ignore duplicate events.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'code',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Glitz & Glamour Studio modular Next.js 16.1.1 + Prisma 6.4 + PostgreSQL core supporting staged rollout of booking, 3-step quote quiz, Wallet cards, and contracts without a rewrite.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/special-events-quiz.webp',
+      note: 'Live 3-step special-event quote micro-quiz and booking queue testing buyer demand on clean PostgreSQL tables.',
+    },
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/glitz.md',
+      note: '266 organic clicks and 11,851 GSC impressions over 90 days (64 of 69 sitemap URLs indexed as of Dec 1, 2026) alongside live product routes.',
+    },
+  ],
   pricingModel: 'project',
   shortLine:
-    'Launch-ready web and mobile MVPs scoped to the core workflow that proves demand—built to scale after.',
+    'Launch-ready web and phone MVPs scoped to the one workflow that proves demand—built on clean code you keep.',
   tags: ['Lean scoping', 'Rapid build', 'Launch-ready'],
   preview: 'roadmap',
   previewCaption:
-    'Focused six-week roadmap isolating the single core loop that proves user demand without disposable code.',
-  workbenchH2: 'Ship the core value loop fast on code you never have to throw away',
-  painPointsHeading: 'Why first-time MVPs stall before reaching real users',
-  whatWeBuildHeading: 'Startup MVPs we take from idea to first traction',
-  useCasesHeading: 'Where lean MVP scoping unlocks traction fastest',
+    'Illustrative six-week sprint shipping one core buyer loop on a clean database.',
+  workbenchH2: 'MVP development for startups on clean code you keep',
+  painPointsHeading: 'Why first-time startup MVPs stall before launch',
+  whatWeBuildHeading: 'Startup MVPs we take from rough notes to live users',
+  useCasesHeading: 'Where MVP development for startups proves demand fast',
   heroScene: {
     src: '/services/mvp-development.webp',
-    alt: 'Two startup founders reviewing mobile product prototypes and clean wireframe sketches under studio lighting',
+    alt: 'Two founders reviewing clickable flows and wireframes during MVP development for startups',
     contextLabel: 'Six-week founder sprints',
-    caption: 'Scoped strictly to the core workflow that proves customer demand—on a codebase built to keep.',
+    caption: 'Scoped to the one workflow that tests real buyer demand—on code built to keep.',
     width: 1280,
     height: 720,
   },
   proboRole: 'MVP Launch Partner',
-  proboTip: 'We cut secondary wish-list features—never auth, database integrity, or deployment automation.',
+  proboTip: 'We cut wish-list screens, never login safety, table keys, or clean staging deploys.',
   contactScene: 'listen',
-  reviewerId: 'zeeshan-khan',
-  updatedAt: '2026-11-27',
   intro:
-    'A great startup MVP is neither a fragile no-code mockup that breaks at 100 users nor an overbuilt six-month V1 stuffed with admin settings nobody asked for yet. As a focused MVP development company, we help founders trim scope down to the one workflow that validates real demand and revenue—then engineer it on a clean PostgreSQL, Next.js, or React Native codebase under a written fixed project quote tailored to scope with zero hourly billing.',
+    'MVP development for startups trims your idea down to the one workflow that proves real buyers will use it and pay, then ships it on clean Next.js or Expo code in six weeks. You get a written fixed project quote, solid PostgreSQL tables you keep for Version 2, and 100% code ownership. Skip brittle no-code glue and six-month wish lists. Put a working V1 in front of real users while protecting your runway.',
   painPoints: [
     {
-      title: 'Feature creep expands the first release before validation',
+      title: 'Wish-list creep delays your first buyer',
       detail:
-        'Trying to satisfy every theoretical edge case—multi-theme builders, deep role trees, referral engines—keeps the product out of user hands for months.',
+        'Building theme pickers, sub-roles, and CSV tools before launch hides your product from real users for months.',
     },
     {
-      title: 'Disposable prototypes force a costly rewrite',
+      title: 'Throwaway hacks force a full V1 rewrite',
       detail:
-        'Shortcuts taken on database relations, authentication, or hardcoded state mean seed funding goes straight into rebuilding Version 1 from scratch.',
+        'Skipping table keys or login checks in a rush means your seed round gets spent rebuilding Version 1 from scratch.',
     },
     {
-      title: 'Hourly agencies reward slow scoping',
+      title: 'Hourly dev shops burn founder cash',
       detail:
-        'Open-ended time-and-materials contracts burn founder runway whenever requirements shift mid-sprint.',
+        'Open-ended sprint billing rewards slow calls and turns small UI tweaks into surprise monthly bills.',
     },
     {
-      title: 'No plan for user acquisition on day one',
+      title: 'No search pages or tracking on day one',
       detail:
-        'Launching a locked web app without fast indexable landing pages or basic conversion tracking leaves founders guessing why signups stay flat.',
+        'Launching a closed app without fast SSR landing pages or funnel events leaves you guessing why sign-ups stall.',
     },
   ],
   whatWeBuild: [
-    'Focused SaaS web MVPs with clean onboarding, core workflow, and billing hooks',
-    'Booking, service-marketplace, and quote-funnel MVPs connecting buyers and operators',
-    'Cross-platform mobile MVPs in React Native/Expo paired with a lean admin dashboard',
-    'AI-assisted workflow MVPs grounded in your proprietary prompts, rules, and human approval checks',
+    'Single-loop B2B SaaS MVPs with clean sign-up, core task flow, and Stripe webhook billing.',
+    'Two-sided booking, quote, and service marketplace MVPs pairing buyer forms with a lean admin desk.',
+    'Focused [customer self-service portal](/solutions/customer-self-service-portal) MVPs where early clients upload files and track status.',
+    'iOS and Android phone MVPs built in React Native and Expo over one shared TypeScript API.',
+    'Guarded AI product pilots wired to strict schemas, spend caps, and fast founder review queues.',
   ],
-  // CONFIRM: Confirm standard MVP deliverables for startup founders.
   deliverables: [
-    'Prioritized V1 scope separating launch must-haves from post-traction Phase 2 backlog',
-    'Clickable Figma UI flows built alongside engineering so screen states match reality',
-    'Production-deployed web or mobile MVP with auth, clean migrations, and basic analytics',
-    'Full source repository handover ready for in-house hires or ongoing monthly iterations',
+    'Written V1 scope locking your demand test, launch checks, and clear Phase 2 exclusions.',
+    'Clickable Figma flows built with engineers so empty and error states match live code.',
+    'Live Next.js or Expo app with safe logins, clean PostgreSQL migrations, and funnel tracking.',
+    'Full Git repo, server runbooks, and 100% IP transfer ready for investors or first hires.',
   ],
   useCases: [
     {
-      title: 'Single-loop SaaS & workflow tools',
+      title: 'Single-loop B2B SaaS tools',
       body:
-        'Validate whether customers will complete your core workflow and pay for it before adding advanced billing tiers, custom exports, or self-serve team invites.',
+        'Prove companies will finish your core job and pay monthly before you build team billing portals or enterprise SSO.',
       example:
-        'Combines [UI/UX product design](/services/product-design) clickable validation with production Next.js + PostgreSQL delivery.',
+        'Combines clickable [product design](/services/product-design) flows in Weeks 1–2 with a fast Next.js and PostgreSQL build.',
     },
     {
-      title: 'Two-sided marketplaces & booking platforms',
+      title: 'Modular booking & quote funnels',
       body:
-        'Launch streamlined buyer booking or quote request flows alongside simple internal triage tools—upgrading manual operator approvals to automated queues once volume justifies it.',
+        'Ship your main buyer loop first—like a 3-step quote quiz or slot booking—and add loyalty or contract modules on the same database later.',
       example:
-        'Read how [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) expanded a focused Next.js platform modularly across booking, Wallet loyalty, AI concierge, and contracts.',
+        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) grew one Next.js 16 and PostgreSQL core across a [custom booking platform](/solutions/custom-booking-platform), 3-step event quiz, Wallet cards, and 64/69 indexed URLs (266 clicks and 11,851 GSC impressions over 90 days as of Dec 1, 2026).',
     },
     {
-      title: 'Mobile companion & consumer apps',
+      title: 'Phone-first consumer MVPs',
       body:
-        'Ship an iOS and Android V1 over a shared API using [mobile app development](/services/mobile-app-development) practices without maintaining two separate native codebases.',
+        'Test a repeat phone habit on iPhone and Android from one repo using our [mobile app development](/services/mobile-app-development) pipeline and TestFlight builds.',
+      example:
+        'Budget check: compare build vs SaaS spend over 24 months with our [custom software TCO calculator](/tools/custom-software-tco-calculator).',
     },
     {
-      title: 'Grounded AI product pilots',
+      title: 'Human-checked AI pilots',
       body:
-        'Test whether buyers trust an [AI workflow assistant](/services/ai-automation) on real customer inputs, backed by strict validation schemas and quick staff fallback.',
+        'Verify buyers value automated PDF parsing or draft quotes by routing tricky early cases through a quick founder queue.',
+      example:
+        'Uses the same schema guards and takeover controls as our [AI workflow automation services](/services/ai-automation).',
     },
   ],
   comparison: {
-    title: 'Proof of concept vs prototype vs production MVP',
+    title: 'PoC vs clickable prototype vs production startup MVP',
     intro:
-      'Founders often pay for the wrong stage. Pick the leanest artifact that answers your riskiest assumption right now.',
-    columns: ['Artifact', 'Main goal', 'Real users?', 'Code kept after?', 'Typical fit'],
+      'Pick the smallest stage that answers your biggest risk right now. Compare all three below, or read our [step-by-step MVP guide](/blog/what-is-an-mvp-and-how-do-you-build-one).',
+    columns: ['Artifact', 'Question answered', 'Live users?', 'Code kept?', 'Best fit'],
     rows: [
-      ['Proof of Concept (PoC)', 'Prove a tricky API, AI model, or technical limit works', 'Internal only', 'Rarely (spike code)', 'Validating unknown technical risk first'],
-      ['Clickable Prototype', 'Test user comprehension and show investors the vision', 'Usability tests only', 'Figma assets reused in V1', 'Non-technical founders validating UX pre-code'],
-      ['Production MVP', 'Prove paying users complete the core loop in live market', 'Yes — live customers', 'Yes — clean schema & repo', 'Founders ready to launch V1 and learn from traction'],
+      ['Technical PoC', 'Does this API, parser, or model work?', 'Team only.', 'No (short spike).', 'One hard tech risk blocks the plan.'],
+      ['Figma Prototype', 'Do buyers grasp the flow on calls?', 'Test calls only.', 'UI carries to V1.', 'Testing UX and pitch before code.'],
+      ['Production MVP', 'Will real buyers finish the loop and pay?', 'Yes — live users.', 'Yes — clean repo.', 'Ready to launch V1 and measure use.'],
     ],
   },
   bodySections: [
     {
-      id: 'what-we-cut-vs-never-cut',
-      h2: 'What we cut in Version 1 vs what we never cut',
+      id: 'cut-vs-never-cut',
+      h2: 'What we cut in a V1 MVP vs foundations we never cut',
       paragraphs: [
-        'Speed in an MVP comes from cutting secondary screens—not from cutting engineering discipline. Check our [step-by-step MVP guide](/blog/what-is-an-mvp-and-how-do-you-build-one) for deeper examples of how founders scope cleanly.',
+        'Real MVP speed comes from cutting extra screens, never from shipping weak auth or messy tables. Startup blogs often tell you to write throwaway code, hiding the four-month stall that hits once ten paying users ask for updates. Read our [startup design systems guide](/blog/design-systems-for-startups-when-to-build-one) to see how lean UI tokens keep V1 fast and neat.',
+        'We protect your runway with three day-one baselines: safe password and session rules from the [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), clean data integrity via [PostgreSQL foreign keys](https://www.postgresql.org/docs/current/ddl-constraints.html), and verified payment hooks following [Stripe webhook docs](https://docs.stripe.com/webhooks).',
       ],
       h3s: [
         {
-          title: 'What waits for Phase 2',
-          text: 'Custom billing portals, multi-level sub-roles, full white-label theming, bulk CSV importers, and complex notification preferences wait until active users ask for them.',
+          title: 'Saved for Phase 2',
+          text: 'Self-serve invoice portals, deep sub-roles, dark/light themes, bulk CSV uploads, and drip emails wait until live users ask for them.',
         },
         {
-          title: 'What we never cut',
-          text: 'Real password/session security, normalized database foreign keys, server-side input validation, clean repository hygiene, and repeatable staging deploys stay in from day one.',
+          title: 'Kept on Day 1',
+          text: 'Server role checks, clean SQL migrations, input schemas, staging deploys, indexable landing pages, and funnel events ship in every V1.',
         },
       ],
     },
     {
-      id: 'for-non-technical-founders-and-pricing',
-      h2: 'For non-technical founders: what to bring & how pricing stays safe',
+      id: 'non-technical-founders-fixed-pricing',
+      h2: 'How non-technical founders launch on a fixed project quote',
       paragraphs: [
-        'You do not need technical specs or wireframes to start. Bring rough notes, a pitch deck, or competitor examples you dislike. During Week 1 discovery we translate those goals into clickable [product design](/services/product-design) flows and a written fixed project quote tailored to scope before code begins—never billed hourly.',
-        // CONFIRM: Confirm whether Glitz initially launched as a phased Phase 1 MVP before subsequent pillars rolled out.
-        'Note on Glitz & Glamour Studio: the platform architecture spans public storefront booking, Wallet loyalty, AI concierge, and contracts in modular layers built on one clean PostgreSQL core.',
-        'After Version 1 goes live, you keep complete code ownership: either bring your own engineering hire into a clean repository or switch to a predictable [monthly contract](/pricing) to ship post-launch user feedback, [technical SEO](/services/search-engine-optimization), and landing iteration.',
+        'You do not need a spec doc or technical co-founder to begin. Bring rough notes, a Loom video, a manual sheet, or a pitch deck. In Week 1, **Zeeshan Khan** and **Christian Lavalle** help you trim low-value ideas, lock your core loop, and sign a fixed quote with zero hourly billing.',
+        'At final milestone payment, your startup owns 100% of the GitHub repo, database tables, and Figma files. Hand the repo to your first in-house hire, scope Phase 2 as a fixed quote, or use a clear [monthly care plan](/pricing). Check our [15-point software partner checklist](/blog/how-to-choose-a-software-development-company-checklist) to compare ownership terms.',
+      ],
+    },
+    {
+      id: 'validation-exclusions-acceptance',
+      h2: 'Testing your MVP goal, clear exclusions, and launch checks',
+      paragraphs: [
+        'Start by writing one clear demand test—for instance, whether contractors upload job photos and send a quote within ten minutes of sign-up. Judge success by finished tasks or paid orders, not button clicks. See our [custom software cost breakdown](/blog/how-much-does-custom-software-development-cost) for how single-loop web builds stay lean.',
+        'Every written quote lists Phase 2 exclusions next to V1 deliverables so nothing drifts mid-sprint. Where a V1 step stays manual—like approving payouts in a simple admin table—we note the exact volume point to upgrade into full [web application development](/services/web-application-development).',
+        'Before go-live, we run four staging checks with you. We watch a test user finish the main loop on phone and desktop, test failed cards and bad inputs, check client-vs-admin isolation, and verify the conversion event logs a real completed task.',
+      ],
+    },
+    {
+      id: 'sources',
+      h2: 'Sources',
+      paragraphs: [
+        '1. [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) for safe logins, cookies, and rate limits.',
+        '2. [PostgreSQL Constraints Docs](https://www.postgresql.org/docs/current/ddl-constraints.html) for foreign keys that prevent V2 rewrites.',
+        '3. [Stripe Webhooks Guide](https://docs.stripe.com/webhooks) for signed, retry-safe billing updates.',
       ],
     },
   ],
   stack: [
     {
-      name: 'Next.js + TypeScript monolith',
-      why: 'Avoids premature microservices overhead—frontend UI, API routes, and server rendering deploy cleanly as one fast unit.',
+      name: 'Next.js 16 + TypeScript',
+      why: 'Deploys SEO pages, user screens, and API routes in one fast unit with zero microservice bloat.',
     },
     {
-      name: 'PostgreSQL + Prisma migrations',
-      why: 'Clean relational schema ensures early traction never hits dead-end data migrations when V2 features arrive.',
+      name: 'PostgreSQL + Prisma',
+      why: 'Locks clean table keys on day one so V2 features add columns cleanly without a rewrite.',
     },
     {
-      name: 'React Native / Expo (when mobile is V1)',
-      why: 'Shares validation logic and TypeScript types cleanly across iOS, Android, and web admin consoles.',
+      name: 'React Native & Expo',
+      why: 'Shares types and checks across iOS and Android when your V1 habit lives on a phone.',
     },
     {
-      name: 'Managed auth & payment-provider webhooks',
-      why: 'Uses proven authentication and checkout rails out of the box so engineering budget goes into your unique product value.',
+      name: 'Stripe & Resend rails',
+      why: 'Uses proven checkout hooks and email delivery so your budget goes into your core loop.',
     },
   ],
-  // CONFIRM: Confirm 6-week MVP sprint milestone framing as standard target cadence for scoped single-loop web MVPs.
   timeline: [
     {
       label: 'Weeks 1–2',
-      title: 'Discovery, flows & clickable prototype',
-      body: 'Cut scope down to one testable revenue loop, align Figma screens on desktop/mobile, and lock database architecture.',
+      title: 'Scope trim & Figma flow',
+      body: 'We lock your one demand loop, list Phase 2 cuts, approve clickable screens, and set SQL tables.',
     },
     {
       label: 'Weeks 3–4',
-      title: 'Core workflow & staging preview',
-      body: 'Ship authentication, primary user loop, admin oversight table, and live staging links you can click every few days.',
+      title: 'Core loop on staging',
+      body: 'We ship login, the main user task, and a lean admin table with live staging links every few days.',
     },
     {
       label: 'Week 5',
-      title: 'QA, edge states & telemetry',
-      body: 'Test empty states, mobile viewports, validation errors, SEO basics, and core conversion events across real scenarios.',
+      title: 'Edge states & billing',
+      body: 'We wire Stripe hooks, phone layouts, error states, SSR meta tags, and funnel tracking.',
     },
     {
       label: 'Week 6',
-      title: 'Production launch & V2 roadmap',
-      body: 'Deploy live on your domain, verify backups, hand over full documentation, and prioritize V2 items driven by early users.',
+      title: 'Go-live & repo handover',
+      body: 'We launch on your domain, check backups, transfer 100% repo control, and rank V2 feedback.',
     },
   ],
   costDrivers: {
     title: 'What drives startup MVP cost & timeline',
     status: 'Fixed-scope clarity',
     steps: [
-      { label: '01 · Surface', title: 'Web vs mobile V1', meta: 'Single browser platform ships leanest' },
-      { label: '02 · Actors', title: 'One side vs marketplace', meta: 'Buyer + seller dashboards double screens' },
-      { label: '03 · Sync', title: 'Third-party APIs', meta: 'Payments, maps, calendars, LLM providers' },
-      { label: '04 · Polish', title: 'Interactive Figma phase', meta: 'Saves engineering rework mid-build' },
+      {
+        code: '01',
+        title: 'Web vs phone V1',
+        detail: 'A browser V1 ships fastest; store apps add review tracks.',
+      },
+      {
+        code: '02',
+        title: 'One role vs two sides',
+        detail: 'One buyer flow plus admin costs far less than dual marketplaces.',
+      },
+      {
+        code: '03',
+        title: 'External APIs',
+        detail: 'Standard Stripe is quick; custom escrow or OCR adds test cases.',
+      },
+      {
+        code: '04',
+        title: 'Figma prototype',
+        detail: 'Locking screen flows early prevents mid-build code rework.',
+      },
     ],
   },
   processSummary: [
-    'Challenge every feature on the wish list to isolate one clear user outcome.',
-    'Validate the primary journey visually in clickable prototypes before heavy engineering.',
-    'Build the core V1 loop with solid database design and automated staging builds.',
-    'Launch cleanly to first users, track real behavior, and iterate without rewriting.',
+    'Cut secondary wish-list ideas to lock one testable user loop and a fixed quote.',
+    'Confirm UX clarity in clickable Figma screens and SQL specs before heavy coding.',
+    'Ship the working V1 loop on staging with real auth and clean table keys.',
+    'Launch on your domain, verify funnel events, and hand over code built to grow.',
   ],
   proofPillarId: 'crm-mobile',
-  proofScreens: ['storefront', 'special-events-quiz'],
+  proofScreens: ['special-events-quiz', 'booking-pipeline'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: ['product-design', 'web-application-development', 'mobile-app-development', 'custom-software-development'],
   relatedPostSlugs: [
@@ -203,47 +287,44 @@ export const mvpDevelopmentService: ServiceItem = {
   ],
   faqs: [
     {
-      question: 'How much does it cost to build a startup MVP?',
+      question: 'How much does MVP development for startups cost?',
       answer:
-        'Every MVP is tailored to your core loop, user roles, and integrations under a written fixed project quote before work begins—zero hourly billing—with optional post-launch work on a monthly contract. Explore our [pricing policy](/pricing) and [cost breakdown post](/blog/how-much-does-custom-software-development-cost).',
+        'Each MVP is priced around your core loop, user roles, and APIs on a written fixed quote before code starts. We never bill hourly. Check our [fixed quotes and monthly plans](/pricing) and read our [software cost guide](/blog/how-much-does-custom-software-development-cost).',
     },
     {
-      question: 'Can a 6-week MVP actually launch ready for real users?',
-      // CONFIRM: Confirm 6-week timeline holds for single-workflow web MVPs vs multi-platform builds.
+      question: 'Can a 6-week startup MVP handle real paying users?',
       answer:
-        'Yes, when V1 focuses strictly on the single workflow that tests demand rather than secondary settings or multi-platform apps. Larger multi-role or iOS+Android builds are broken into sequenced fixed milestones.',
+        'Yes, when Version 1 sticks to one core loop on a responsive web stack. Two-sided marketplaces or iOS and Android store builds split into sequenced fixed milestones.',
     },
     {
-      question: 'Do you accept equity-only or deferred payment for MVPs?',
-      // CONFIRM: Confirm commercial payment policy (fixed milestone cash fee vs equity/deferred arrangements).
+      question: 'Will we have to rewrite the MVP code once we raise funding?',
       answer:
-        'Our standard model is a written fixed project quote tailored to scope and paid per milestone—never hourly billing—so you keep full ownership of your code. Ask us about your situation during scoping.',
+        'No. We save time by deferring extra screens, never by skipping TypeScript types, PostgreSQL keys, or server auth. Your first hires can extend the V1 repo directly.',
     },
     {
-      question: 'Will we have to rewrite the codebase once we get users or funding?',
-      // CONFIRM: Confirm architectural approach for MVPs so founders know what scales vs what is deferred.
+      question: 'Do you take equity instead of fixed project fees?',
       answer:
-        'No. We save time by trimming feature count, never by sacrificing relational database integrity, authentication boundaries, or TypeScript maintainability.',
+        'No. We work on clear fixed milestone quotes paid per stage so you keep 100% of your cap table and source code.',
     },
     {
-      question: 'Do you sign an NDA before reviewing our pitch deck?',
+      question: 'Will you sign an NDA before reviewing our pitch deck?',
       answer:
-        'Yes. Mention your NDA preference when submitting your brief on our [contact page](/contact) and we will execute mutual confidentiality before deep technical review.',
-    },
-    {
-      question: 'Is the MVP strong enough for investor demos and live beta testing?',
-      answer:
-        'Yes. You get a clickable prototype early for initial conversations, followed by a production-deployed URL you can demo live and onboard early customers onto safely.',
+        'Yes. Ask for a mutual NDA on our [MVP contact form](/contact?service=mvp-development) and we will sign before reviewing your deck or notes.',
     },
     {
       question: 'What if I am a non-technical founder with only rough notes?',
       answer:
-        'That is a common starting point. We turn notes into clear user flows, clickable Figma screens, and plain-English milestone deliverables before engineering begins.',
+        'Rough notes and spreadsheets work great. In Week 1 we turn them into plain user flows, clickable Figma screens, and clear milestone checks.',
     },
     {
-      question: 'How do updates work after launch once early feedback arrives?',
+      question: 'Can we demo the product to investors before Week 6?',
       answer:
-        'You can pause cleanly with complete source ownership, hire an internal team onto the repo, or move to a predictable [monthly contract](/pricing) for steady iteration.',
+        'Yes. You get a clickable Figma prototype in Weeks 1–2 for early calls, followed by live staging URLs in Weeks 3–5.',
+    },
+    {
+      question: 'How do updates work after V1 goes live?',
+      answer:
+        'You own the full repo at launch. Pause spend while testing traction, bring in an internal dev with our runbooks, or use a monthly plan for steady updates.',
     },
   ],
   published: true,

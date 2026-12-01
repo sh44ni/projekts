@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Next.js SEO Audit and Implementation Pipeline</title>
+  <desc id="desc">Five-stage Next.js App Router SEO audit workflow from raw SSR HTML crawl and HTTP status checks through canonicals, Core Web Vitals, and CI release verification.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080f" />
+      <stop offset="55%" stop-color="#0d0f1c" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.28" />
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+
+  <!-- Header bar (safe zone x: 100..1100, y: 44..490) -->
+  <rect x="104" y="46" width="992" height="54" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <circle cx="132" cy="73" r="6" fill="#34d399" />
+  <text x="150" y="79" fill="#f4f4f8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Next.js App Router SEO Audit &amp; PR Verification Pipeline</text>
+  <text x="1072" y="78" text-anchor="end" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">SSR · HTTP · GSC</text>
+
+  <!-- Top Row: 3 Audit Stages -->
+  <!-- Stage 01 -->
+  <rect x="104" y="126" width="308" height="158" rx="14" fill="#111322" stroke="url(#cardStroke)" stroke-width="1.5" />
+  <rect x="124" y="146" width="78" height="24" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="163" y="163" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 01</text>
+  <text x="124" y="198" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Raw SSR HTML Crawl</text>
+  <text x="124" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Inspect &lt;main&gt; server HTML,</text>
+  <text x="124" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">single H1, &amp; Suspense S: divs</text>
+  <text x="124" y="268" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">dynamic(ssr:false) check</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 416 205 L 440 205" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="438,199 448,205 438,211" fill="#818cf8" />
+
+  <!-- Stage 02 -->
+  <rect x="446" y="126" width="308" height="158" rx="14" fill="#111322" stroke="url(#cardStroke)" stroke-width="1.5" />
+  <rect x="466" y="146" width="78" height="24" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="505" y="163" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 02</text>
+  <text x="466" y="198" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Status &amp; Metadata Gate</text>
+  <text x="466" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Verify generateMetadata(),</text>
+  <text x="466" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">real 404s, &amp; soft-200 streams</text>
+  <text x="466" y="268" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">notFound() before flush</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 758 205 L 782 205" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="780,199 790,205 780,211" fill="#818cf8" />
+
+  <!-- Stage 03 -->
+  <rect x="788" y="126" width="308" height="158" rx="14" fill="#111322" stroke="url(#cardStroke)" stroke-width="1.5" />
+  <rect x="808" y="146" width="78" height="24" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="847" y="163" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 03</text>
+  <text x="808" y="198" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Canonical &amp; Sitemap Sync</text>
+  <text x="808" y="224" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Self-canonicals, 301/308 hops,</text>
+  <text x="808" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">sitemap.ts &amp; JSON-LD graph</text>
+  <text x="808" y="268" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">0 redirect links in &lt;main&gt;</text>
+
+  <!-- Bottom Row: 2 Execution & Verification Stages -->
+  <!-- Stage 04 -->
+  <rect x="104" y="316" width="474" height="160" rx="14" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5" />
+  <rect x="124" y="336" width="78" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="163" y="353" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 04</text>
+  <text x="124" y="388" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Core Web Vitals &amp; RSC Payload Budget</text>
+  <text x="124" y="415" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Trim client props in self.__next_f, add image width/height,</text>
+  <text x="124" y="437" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">and target field p75 LCP &lt;= 2.5s, INP &lt;= 200ms, CLS &lt;= 0.1</text>
+  <text x="124" y="461" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Leaf client islands · clean server HTML</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <path d="M 584 396 L 614 396" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="612,390 622,396 612,402" fill="#34d399" />
+
+  <!-- Stage 05 -->
+  <rect x="622" y="316" width="474" height="160" rx="14" fill="#0f1f1c" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="642" y="336" width="78" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="681" y="353" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 05</text>
+  <text x="642" y="388" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">PR Fixes, CI Release Gate &amp; Search Console</text>
+  <text x="642" y="415" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Verify candidate build before deploy; track URL Inspection.</text>
+  <text x="642" y="437" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Glitz proof: 64/69 URLs indexed · 80/80 single-H1 pass</text>
+  <text x="642" y="461" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">266 clicks / 11,851 impr (90d GSC)</text>
+</svg>

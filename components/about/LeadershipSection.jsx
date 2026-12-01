@@ -11,7 +11,7 @@ import './about-team.css';
 
 const HUB_PILL_BY_GLYPH = {
   ops: 'Global Delivery',
-  americas: 'All of America',
+  americas: 'Americas Hub',
   systems: 'Pakistan Hub',
   growth: 'Search & AI Lab',
 };
@@ -30,6 +30,11 @@ function getInitials(name = '') {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() || '')
     .join('');
+}
+
+function cleanGlitzLocation(loc = '') {
+  const cleaned = String(loc || '').replace(/\s*&\s*Vista/gi, '').trim();
+  return cleaned || 'San Marcos, CA';
 }
 
 function LeaderGlyph({ glyph }) {
@@ -106,8 +111,8 @@ function buildRegionalColumns(publishedCaseStudies, upcomingProjects) {
             id: glitz.slug,
             client: glitz.client,
             descriptor: glitz.heroVisual?.captionTitle || 'glitzandglamours.com',
-            meta: `${glitz.location || 'California, USA'} · Booking Platform, Wallet Loyalty CRM & Local SEO`,
-            badge: 'Custom Build + Wallet CRM + Technical SEO',
+            meta: `${cleanGlitzLocation(glitz.location)}. Booking app, Wallet loyalty & local SEO.`,
+            badge: 'Next.js 16 + Wallet Passes + SEO.',
             caseStudyHref: `/case-studies/${glitz.slug}`,
           },
         ]
@@ -118,8 +123,8 @@ function buildRegionalColumns(publishedCaseStudies, upcomingProjects) {
         id: item.id,
         client: item.client,
         descriptor: item.domain || item.sector,
-        meta: `${item.locationLabel} · ${item.sector}`,
-        badge: 'Custom Platform + Bespoke CRM + Technical SEO',
+        meta: `${item.locationLabel}. ${item.sector}.`,
+        badge: `${item.deliveredStack[0]} + ${item.deliveredStack[1]} + SEO.`,
       })),
   ];
 
@@ -133,9 +138,9 @@ function buildRegionalColumns(publishedCaseStudies, upcomingProjects) {
     .map((item) => ({
       id: item.id,
       client: item.client,
-      descriptor: item.domain || 'Oman Property ERP',
-      meta: `${item.locationLabel} · ${item.sector}`,
-      badge: `${item.deliveredStack[0]} + ${item.deliveredStack[1]} + SEO`,
+      descriptor: item.domain || 'Internal Property ERP',
+      meta: `${item.locationLabel}. ${item.sector}.`,
+      badge: `${item.deliveredStack.slice(0, 3).join(' + ')}.`,
     }));
 
   const pakistanItems = upcomingProjects
@@ -144,13 +149,13 @@ function buildRegionalColumns(publishedCaseStudies, upcomingProjects) {
       id: item.id,
       client: item.client,
       descriptor: item.domain || item.sector,
-      meta: `${item.locationLabel} · ${item.sector}`,
-      badge: 'Web Platform + Lead & Dispatch CRM + National SEO',
+      meta: `${item.locationLabel}. ${item.sector}.`,
+      badge: 'Web Platform + Dispatch CRM + SEO.',
     }));
 
   const itemsByRegion = {
     Americas: {
-      code: 'HUB 01 · ALL OF AMERICA',
+      code: 'HUB 01 · AMERICAS',
       items: americasItems,
     },
     'Sultanate of Oman': {
@@ -158,7 +163,7 @@ function buildRegionalColumns(publishedCaseStudies, upcomingProjects) {
       items: omanItems,
     },
     Pakistan: {
-      code: 'HUB 03 · ENGINEERING & ENTERPRISE',
+      code: 'HUB 03 · ENGINEERING & SEARCH LAB',
       items: pakistanItems,
     },
   };
@@ -187,21 +192,21 @@ export default function LeadershipSection() {
   const ledgerEntries = [
     {
       meta: `EST. ${FOUNDED_YEAR}`,
-      title: `Since ${FOUNDED_YEAR} · International Delivery`,
+      title: `Shipping Since ${FOUNDED_YEAR}.`,
       detail:
-        'Continuous multi-region software architecture, operational tooling, and verified search growth with 100% client code ownership.',
+        'Seven live client systems run in use today. Every build hands 100% source code ownership to you.',
     },
     {
-      meta: 'ACTIVE CORRIDORS',
-      title: '3 Operating Regions · Americas · Oman · Pakistan',
+      meta: 'OPERATING REGIONS',
+      title: 'Americas, Oman & Pakistan.',
       detail:
-        'Commercial scoping and client strategy across all of America paired with GCC delivery in Oman and our Pakistan engineering hub.',
+        'Scoping across the Americas connects with GCC builds in Oman and our core Pakistan engineering lab.',
     },
     {
-      meta: 'UNIFIED MANDATE',
-      title: '100% Full-Stack + Custom CRM + SEO',
+      meta: 'COMMERCIAL TERMS',
+      title: 'Fixed Quotes & Flat Monthly Plans.',
       detail:
-        'Every production build pairs custom full-stack software with bespoke CRM workflows and end-to-end Technical SEO from day one.',
+        'New software ships on a written fixed quote. Ongoing SEO, ads, and care run on flat monthly plans.',
     },
   ];
 
@@ -215,15 +220,15 @@ export default function LeadershipSection() {
         <div className="pv-about-team-head">
           <div className="pv-about-team-head-copy">
             <h2 id="about-leadership-heading" className="pv-about-team-h2">
-              Executive leadership &amp; international engineering command
+              {`Founders and leads guiding our software company since ${FOUNDED_YEAR}`}
             </h2>
             <p className="pv-about-team-lead">
-              Direct access to the founders, regional executives, and search architects steering custom software, database systems, and acquisition pipelines since {FOUNDED_YEAR}.
+              You work directly with the four founders and technical leads who scope, code, review, and ship your system.
             </p>
           </div>
         </div>
 
-        <ul className="pv-about-ledger" aria-label="International operating ledger">
+        <ul className="pv-about-ledger" aria-label="Company operating summary">
           {ledgerEntries.map((item) => (
             <li key={item.title} className="pv-about-ledger-item">
               <span className="pv-about-ledger-meta">{item.meta}</span>
@@ -244,7 +249,7 @@ export default function LeadershipSection() {
 
                 <div className="pv-leader-index-bar">
                   <span className="pv-leader-index-code">
-                    {leader.code} // {leader.hub.toUpperCase()}
+                    {`${leader.code} // ${leader.hub.toUpperCase()}`}
                   </span>
                   <span className="pv-leader-hub-pill">{hubPill}</span>
                 </div>
@@ -255,9 +260,9 @@ export default function LeadershipSection() {
                       <LeaderGlyph glyph={leader.glyph} />
                     </div>
                     <div className="pv-leader-titles">
-                      <h3 className="pv-leader-name">{leader.name}</h3>
-                      <p className="pv-leader-role">{leader.role}</p>
-                      <p className="pv-leader-specialty">{leader.specialty}</p>
+                      <h3 className="pv-leader-name">{`${leader.name}.`}</h3>
+                      <p className="pv-leader-role">{`${leader.role}.`}</p>
+                      <p className="pv-leader-specialty">{`${leader.specialty}.`}</p>
                     </div>
                   </div>
 
@@ -267,7 +272,7 @@ export default function LeadershipSection() {
                 <div className="pv-leader-footer">
                   <ul
                     className="pv-leader-pills"
-                    aria-label={`${leader.name} technical and operational focus`}
+                    aria-label={`${leader.name} focus areas`}
                   >
                     {leader.stack.map((skill) => (
                       <li key={skill}>{skill}</li>
@@ -284,10 +289,10 @@ export default function LeadershipSection() {
         <div className="pv-footprint-head">
           <div className="pv-footprint-head-copy">
             <h2 id="about-footprint-heading" className="pv-about-team-h2">
-              Global operating hubs &amp; shipped client systems since {FOUNDED_YEAR}
+              Regional hubs and 7 live client software platforms
             </h2>
             <p className="pv-about-team-lead">
-              Active delivery across the Americas, the Sultanate of Oman, and Pakistan—shipping production platforms where custom engineering, internal CRM operations, and organic search work as one system.
+              Our teams across the Americas, Oman, and Pakistan ship internal ERPs, custom CRMs, Wallet loyalty apps, and search-ready storefronts.
             </p>
           </div>
 
@@ -297,7 +302,7 @@ export default function LeadershipSection() {
               <polyline points="7.2,10.2 9.2,12.2 13.2,8.2" />
             </svg>
             <span>
-              <strong>Universal build standard:</strong> Every shipped platform combines custom software engineering, bespoke CRM workflows, and full Technical SEO.
+              <strong>Delivery standard:</strong> You get weekly staging demos, named technical review, and 100% repository and account custody.
             </span>
           </div>
         </div>
@@ -309,14 +314,14 @@ export default function LeadershipSection() {
                 <div className="pv-footprint-region-top">
                   <span className="pv-footprint-hub-code">{col.code}</span>
                   <span className="pv-footprint-count">
-                    {col.items.length} {col.items.length === 1 ? 'Live System' : 'Live Systems'}
+                    {`${col.items.length} ${col.items.length === 1 ? 'Live System' : 'Live Systems'}`}
                   </span>
                 </div>
                 <h3 className="pv-footprint-region-title">{col.region}</h3>
                 <p className="pv-footprint-region-summary">{col.summary}</p>
               </div>
 
-              <ul className="pv-footprint-roster" aria-label={`${col.region} shipped client systems`}>
+              <ul className="pv-footprint-roster" aria-label={`${col.region} live client builds`}>
                 {col.items.map((clientItem) => (
                   <li key={clientItem.id} className="pv-footprint-item">
                     <div className="pv-footprint-client-line">
@@ -328,16 +333,8 @@ export default function LeadershipSection() {
                       <span className="pv-footprint-arch-badge">{clientItem.badge}</span>
                       {clientItem.caseStudyHref ? (
                         <Link href={clientItem.caseStudyHref} className="pv-footprint-cs-link">
-                          <span>Verified case study</span>
-                          <svg
-                            viewBox="0 0 16 16"
-                            width="13"
-                            height="13"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <use href="#pv-arrow-right" />
-                          </svg>
+                          <span>Read Glitz case study</span>
+                          <span aria-hidden="true">→</span>
                         </Link>
                       ) : null}
                     </div>

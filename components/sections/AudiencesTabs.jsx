@@ -225,55 +225,44 @@ export default function AudiencesTabs({ tabs = [] }) {
 
         <div className="pv-audience-stage-card">
           <div className="pv-audience-panels">
-            {safeTabs.map((tab, idx) => {
-              const isActive = idx === activeIndex;
-              const serviceHref = `/services/${tab.serviceSlug}`;
-              const caseStudyHref = tab.caseStudyHref || '/#work';
+            {activeTab ? (
+              <div
+                key={activeTab.id}
+                role="tabpanel"
+                id={`panel-${activeTab.id}`}
+                aria-labelledby={`tab-${activeTab.id}`}
+                className={`pv-audience-panel is-active${
+                  tabSwaps > 0 && !motionDisabled ? ' pv-audience-panel-enter' : ''
+                }`}
+              >
+                <div className="pv-audience-panel-body">
+                  <h3 className="pv-audience-h3">{activeTab.headline}</h3>
 
-              return (
-                <div
-                  key={tab.id}
-                  role="tabpanel"
-                  id={`panel-${tab.id}`}
-                  aria-labelledby={`tab-${tab.id}`}
-                  aria-hidden={!isActive}
-                  className={`pv-audience-panel${
-                    isActive
-                      ? ` is-active${tabSwaps > 0 && !motionDisabled ? ' pv-audience-panel-enter' : ''}`
-                      : ' is-visually-hidden'
-                  }`}
-                >
-                  <div className="pv-audience-panel-body">
-                    <h3 className="pv-audience-h3">{tab.headline}</h3>
+                  <ul className="pv-audience-bullets">
+                    {(activeTab.bullets || []).map(bullet => (
+                      <li key={bullet} className="pv-audience-bullet">
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
 
-                    <ul className="pv-audience-bullets">
-                      {(tab.bullets || []).map(bullet => (
-                        <li key={bullet} className="pv-audience-bullet">
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="pv-audience-links">
-                      <a
-                        href={serviceHref}
-                        className="pv-audience-link pv-audience-link--primary"
-                        tabIndex={isActive ? undefined : -1}
-                      >
-                        {tab.serviceLabel || `Explore ${tab.label.toLowerCase()} services`}
-                      </a>
-                      <a
-                        href={caseStudyHref}
-                        className="pv-audience-link pv-audience-link--secondary"
-                        tabIndex={isActive ? undefined : -1}
-                      >
-                        {tab.caseStudyLabel || 'Read matching case studies'}
-                      </a>
-                    </div>
+                  <div className="pv-audience-links">
+                    <a
+                      href={`/services/${activeTab.serviceSlug}`}
+                      className="pv-audience-link pv-audience-link--primary"
+                    >
+                      {activeTab.serviceLabel || `Explore ${activeTab.label.toLowerCase()} services`}
+                    </a>
+                    <a
+                      href={activeTab.caseStudyHref || '/case-studies'}
+                      className="pv-audience-link pv-audience-link--secondary"
+                    >
+                      {activeTab.caseStudyLabel || 'Browse client case studies'}
+                    </a>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ) : null}
           </div>
 
           <aside

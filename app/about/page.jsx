@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import Container from '../../components/shared/Container';
 import ProboCameo from '../../components/shared/ProboCameo';
-import Reveal from '../../components/shared/Reveal';
 import SubpageLayout from '../../components/shared/SubpageLayout';
 import InlineText from '../../lib/inline-text';
 import LeadershipSection from '../../components/about/LeadershipSection';
 import ClientsStrip from '../../components/sections/ClientsStrip';
-import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import { CLIENTS } from '../../content/clients';
 import { FOUNDED_YEAR } from '../../content/portfolio';
 import { getPublishedCaseStudies } from '../../content/case-studies';
@@ -21,7 +19,7 @@ import {
 export const metadata = buildMetadata({
   title: `About Us | Software Company Since 2021 | ${SITE.name}`,
   description:
-    'Meet the engineering and growth team behind Projekts Vision delivering custom software, AI automation, technical SEO, and paid ads since 2021.',
+    'Meet Projekts Vision, a software company since 2021 shipping 7 live client platforms across the Americas, Oman, and Pakistan with 100% code ownership.',
   path: '/about',
   published: true,
 });
@@ -29,72 +27,74 @@ export const metadata = buildMetadata({
 const OPERATING_PRINCIPLES = [
   {
     code: '01',
-    title: 'Direct Senior Engineering',
+    title: 'Direct Senior Founders & Leads.',
     detail:
-      'Every product, automation workflow, and search architecture is designed and shipped by senior engineers—zero handoffs to junior account layers.',
+      'You speak straight with the four leads who plan, code, and test your build. We never pass you to account reps.',
   },
   {
     code: '02',
-    title: 'Unified Product & Acquisition',
+    title: 'Code, AI & Search Built Together.',
     detail:
-      'Clean semantic HTML, server-rendered Core Web Vitals, technical SEO, Google Ads, and Meta CAPI tracking are built alongside the application from week one.',
+      'We build clean HTML, fast pages, schema, GA4, and Meta CAPI tracking into your app from week one.',
   },
   {
     code: '03',
-    title: '100% Code & Infrastructure Ownership',
+    title: '100% Code, Key & Account Custody.',
     detail:
-      'Upon completion under our agreement, clients own every repository, database schema, Wallet pass key, ad account, and cloud configuration without vendor lock-in.',
+      'When you finish final payment, you own every Git repo, SQL schema, Figma file, Wallet key, and ad account.',
   },
   {
     code: '04',
-    title: 'Measured Verification Over Hypotheticals',
+    title: 'Dated Search & Code Proof.',
     detail:
-      'We publish exact Google Search Console windows, technical audit pass counts, and verified production routes rather than synthetic projections.',
+      'We share real Search Console dates, crawl pass counts, and exact tech stacks instead of made-up numbers.',
   },
 ];
 
 const DELIVERY_PILLARS = [
   {
     code: '01 · Build',
-    title: 'Custom software, web portals, mobile apps & MVPs',
+    title: 'Custom apps, web portals, mobile & Wallet passes.',
     body:
-      'Full-stack TypeScript, Next.js, Python, PostgreSQL, and React Native / Expo products scoped on written fixed project quotes tailored to your workflow—built for complete code ownership.',
+      'We build Next.js, Python, Node.js, SQL, and Expo mobile apps on written fixed quotes. You own 100% of the code.',
     links: [
-      { label: 'Custom software', href: '/services/custom-software-development' },
-      { label: 'Web applications', href: '/services/web-application-development' },
-      { label: 'MVP development', href: '/services/mvp-development' },
-      { label: 'Mobile apps & Wallet', href: '/services/mobile-app-development' },
-      { label: 'UI/UX design', href: '/services/product-design' },
+      { label: 'Custom software.', href: '/services/custom-software-development' },
+      { label: 'Web apps.', href: '/services/web-application-development' },
+      { label: 'Startup MVPs.', href: '/services/mvp-development' },
+      { label: 'Mobile apps.', href: '/services/mobile-app-development' },
+      { label: 'Wallet passes.', href: '/services/apple-google-wallet-development' },
+      { label: 'UI/UX design.', href: '/services/product-design' },
     ],
   },
   {
     code: '02 · Automate',
-    title: 'Schema-validated AI workflows with staff takeover',
+    title: 'Guarded AI workflows with staff takeover.',
     body:
-      'Multimodal intake triage, grounded booking concierges, and CRM integrations enforcing strict schema checks and one-click human handoff rather than unguarded chat wrappers.',
+      'We build vision intake tools, live slot concierges, and proposal helpers. Strict schema checks and one-click staff takeover stop bad writes.',
     links: [
-      { label: 'AI automation services', href: '/services/ai-automation' },
-      { label: 'See Kitty 2.0 in action', href: '/case-studies/glitz-and-glamour-studio' },
+      { label: 'AI workflows.', href: '/services/ai-automation' },
+      { label: 'See Kitty 2.0 in Glitz.', href: '/case-studies/glitz-and-glamour-studio' },
     ],
   },
   {
     code: '03 · Grow',
-    title: 'Engineering-led technical SEO & attribution-verified ads',
+    title: 'Technical SEO, Next.js audits & paid ads.',
     body:
-      'Server-rendered landing architecture, structured schema, local search hubs, Google Ads, and Meta Conversions API tracking run on straightforward monthly contracts with zero hourly billing.',
+      'We ship fast SSR pages, JSON-LD schema, Next.js SEO fixes, and Google and Meta Ads on flat monthly plans.',
     links: [
-      { label: 'Technical SEO services', href: '/services/search-engine-optimization' },
-      { label: 'Google & Meta Ads', href: '/services/paid-advertising' },
-      { label: 'View pricing policy', href: '/pricing' },
+      { label: 'Technical SEO.', href: '/services/search-engine-optimization' },
+      { label: 'Next.js audits.', href: '/services/nextjs-seo-audit' },
+      { label: 'Google & Meta Ads.', href: '/services/paid-advertising' },
+      { label: 'Fixed quotes & plans.', href: '/pricing' },
     ],
   },
 ];
 
 export default function AboutPage() {
   const caseStudies = getPublishedCaseStudies();
-  const pageTitle = `About ${SITE.name} — Software Development Company Since ${FOUNDED_YEAR}`;
+  const pageTitle = `About ${SITE.name} — Software Company Since ${FOUNDED_YEAR}`;
   const pageDescription =
-    'Full-stack software development, AI workflow automation, technical SEO, and attribution-backed growth built across the Americas, Oman, and Pakistan.';
+    'Software development company building owned web apps, mobile apps, guarded AI workflows, and technical SEO across the Americas, Oman, and Pakistan since 2021.';
 
   const breadcrumbs = [
     { label: 'Home', href: '/' },
@@ -122,25 +122,25 @@ export default function AboutPage() {
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
             <span className="pv-eyebrow">
-              About {SITE.name} · Est. {FOUNDED_YEAR}
+              {`About ${SITE.name} · Est. ${FOUNDED_YEAR}`}
             </span>
             <h1 className="pv-subpage-h1">
-              Software development company engineering apps, AI workflows &amp; search growth since {FOUNDED_YEAR}
+              {`Software development company: inside our software company since ${FOUNDED_YEAR}`}
             </h1>
             <p className="pv-subpage-lead">
-              Senior product designers, full-stack engineers, and search specialists building owned software infrastructure under one roof—with zero junior handoffs and zero hourly billing.
+              {`Projekts Vision is a software company since ${FOUNDED_YEAR} that builds web apps, mobile apps, AI tools, and search growth. You work straight with our four founders and leads across the Americas, Oman, and Pakistan. New builds use fixed quotes, and ongoing work uses flat monthly plans.`}
             </p>
             <p className="pv-subpage-intro">
               <InlineText
-                text={`Operating across the Americas, the Sultanate of Oman, and Pakistan since ${FOUNDED_YEAR}, we partner with founders and growing operations teams on [custom software](/services/custom-software-development), [web](/services/web-application-development) and [mobile platforms](/services/mobile-app-development), guarded [AI workflows](/services/ai-automation), and compounding [technical SEO](/services/search-engine-optimization) & [paid acquisition](/services/paid-advertising).`}
+                text="We help startups and busy teams replace messy sheets and rented SaaS tools with owned [custom software](/services/custom-software-development), [web portals](/services/web-application-development), [mobile apps](/services/mobile-app-development), [AI workflows](/services/ai-automation), and [technical SEO](/services/search-engine-optimization). Today, 7 client builds run live across retail, salon loyalty, roofing, property ERPs, staffing, travel, and security."
               />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
                 Start a project
               </Link>
-              <Link className="btn-secondary" href="/pricing">
-                Read pricing policy
+              <Link className="btn-secondary" href="/case-studies">
+                Browse client case studies
               </Link>
             </div>
           </div>
@@ -151,40 +151,53 @@ export default function AboutPage() {
               sceneKey="discover"
               width={250}
               height={200}
-              caption="Discovery, architecture clarity & full client handover"
+              caption="Written scopes, weekly staging & 100% IP transfer"
               priority
               mobileStatic
             />
           </aside>
         </header>
 
-        {/* CONFIRM: Add founder origin story (200-300 words), 2021-2026 milestone timeline, team photos, LinkedIn URLs, and registered office address once approved by ownership. */}
         <LeadershipSection />
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="about-principles-heading">
+        <section className="pv-subpage-band" aria-labelledby="about-principles-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
             How we operate
           </span>
           <h2 id="about-principles-heading" className="pv-subpage-h2">
-            Architecture, growth &amp; handover standards
+            Engineering, pricing &amp; full IP handover standards
           </h2>
           <div className="pv-two-col-cards">
             {OPERATING_PRINCIPLES.map((item) => (
               <article key={item.code} className="pv-surface-box pv-stack-sm">
-                <span className="pv-work-bp-kicker">Standard {item.code}</span>
+                <span className="pv-work-bp-kicker">{`Standard ${item.code}`}</span>
                 <h3 className="pv-card-h pv-card-h--lg">{item.title}</h3>
                 <p className="pv-card-p">{item.detail}</p>
               </article>
             ))}
           </div>
-        </Reveal>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="about-pillars-heading">
+          <figure className="pv-prose-figure pv-mt-20">
+            <img
+              src="/diagrams/about-delivery-hubs.svg"
+              alt="Three-hub delivery workflow of our software company since 2021 across the Americas, Oman, and Pakistan"
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              How our Americas, Oman, and Pakistan hubs collaborate across four milestone gates from written scope to 100% IP handover.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className="pv-subpage-band" aria-labelledby="about-pillars-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Integrated practice
           </span>
           <h2 id="about-pillars-heading" className="pv-subpage-h2">
-            Build, Automate &amp; Grow under one technical roadmap
+            How software, AI automation &amp; search growth work together
           </h2>
           <div className="pv-three-col-cards">
             {DELIVERY_PILLARS.map((pillar) => (
@@ -208,32 +221,67 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-        </Reveal>
+        </section>
+
+        <section className="pv-subpage-band" aria-labelledby="about-editorial-heading">
+          <div className="pv-surface-box pv-stack-lg">
+            <span className="pv-work-bp-kicker">Verification &amp; editorial standards</span>
+            <h2 id="about-editorial-heading" className="pv-subpage-h2 pv-m-0">
+              Editorial, fact-checking &amp; AI review policy
+            </h2>
+            <p className="pv-card-p pv-card-p--wide">
+              Every guide, cost tool, and case study on this site has a named author and reviewer. We follow{' '}
+              <a
+                href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+                target="_blank"
+                rel="noopener"
+                className="pv-inline-link"
+              >
+                Google Search Central content rules
+              </a>{' '}
+              and check app security against{' '}
+              <a
+                href="https://owasp.org/www-project-application-security-verification-standard/"
+                target="_blank"
+                rel="noopener"
+                className="pv-inline-link"
+              >
+                OWASP ASVS checks
+              </a>
+              .
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              When we share client results, we cite exact dates and export files. Glitz &amp; Glamour Studio hit 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026. Rise Up Roofing hit 68 clicks and 24,081 impressions as of Oct 11, 2026. AI tools help us draft outlines, but a human engineer checks every code block and number before launch.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              Each service page, cost calculator, and technical guide records its author, technical reviewer, and last-reviewed date in source control. When client repositories or Search Console exports change, we update published figures before release.
+            </p>
+          </div>
+        </section>
       </Container>
 
       <ClientsStrip clients={CLIENTS} />
 
       <Container>
-        <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="about-entity-heading">
+        <section className="pv-subpage-band pv-subpage-band--last" aria-labelledby="about-entity-heading">
           <div className="pv-two-col-cards">
             <div className="pv-surface-box pv-stack-md">
               <span className="pv-work-bp-kicker">Company contact</span>
               <h2 id="about-entity-heading" className="pv-subpage-h2 pv-m-0">
-                Studio &amp; contact details
+                Company details &amp; direct project contact
               </h2>
               <p className="pv-card-p">
-                Studio: <strong className="pv-text-link">{SITE.name}</strong>
+                Company: <strong className="pv-text-link">{SITE.name}</strong>{` (Est. ${FOUNDED_YEAR})`}
               </p>
               <p className="pv-card-p">
                 Operating hubs: <strong className="pv-text-link">Americas · Sultanate of Oman · Pakistan</strong>
               </p>
               <p className="pv-card-p">
-                Direct contact:{' '}
+                Direct email:{' '}
                 <a href={`mailto:${SITE.email}`} className="pv-text-link">
                   {SITE.email}
                 </a>
               </p>
-              {/* CONFIRM: Add registered street address, corporate registration number, and official social URLs once confirmed. */}
               {caseStudies.length ? (
                 <div className="pv-work-tags pv-mt-4">
                   {caseStudies.map((cs) => (
@@ -242,11 +290,14 @@ export default function AboutPage() {
                       href={`/case-studies/${cs.slug}`}
                       className="pv-filter-pill pv-pill-link"
                     >
-                      {cs.client} Case Study
+                      {`${cs.client} Case Study`}
                     </Link>
                   ))}
                   <Link href="/services" className="pv-filter-pill pv-pill-link">
-                    All 8 Services
+                    All 10 Services
+                  </Link>
+                  <Link href="/case-studies" className="pv-filter-pill pv-pill-link">
+                    Client Case Studies
                   </Link>
                 </div>
               ) : null}
@@ -254,22 +305,22 @@ export default function AboutPage() {
 
             <div className="pv-surface-box pv-stack-lg pv-stack-center">
               <h3 className="pv-card-h pv-card-h--xl">
-                Planning a fixed-quote software build or monthly growth plan?
+                Ready for a written fixed quote or flat monthly plan?
               </h3>
               <p className="pv-card-p">
-                New software builds run on written fixed project quotes and ongoing work runs on predictable monthly contracts—zero hourly billing. Share your goals and our senior leads reply within 1 business day.
+                New builds use fixed milestone quotes and ongoing SEO, ads, or care use flat monthly plans. Share your goals and a senior lead will reply within 1 business day.
               </p>
               <div className="pv-subpage-actions">
                 <Link className="btn-primary" href="/contact">
                   Start a project
                 </Link>
                 <Link className="btn-secondary" href="/blog">
-                  Read guides
+                  Browse technical guides
                 </Link>
               </div>
             </div>
           </div>
-        </Reveal>
+        </section>
       </Container>
     </SubpageLayout>
   );

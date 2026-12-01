@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Section from '../shared/Section';
 import ServicesInteractive from './ServicesInteractive';
 import { SERVICES_SUMMARY as SERVICES } from '../../content/services-summary';
@@ -17,10 +18,16 @@ export default function ServicesSection({ services = SERVICES }) {
     <Section
       id="services"
       rhythm="spacious"
-      heading="One team across software development, product design, AI & growth."
-      intro="Design, software, AI systems and demand generation — hover or select any capability to inspect the live deliverable."
+      heading="Eight core software, design, AI & search capabilities"
+      intro="You get one senior team across product design, full-stack code, guarded AI, and paid or organic demand. Select any row to preview how we build."
+      headerAside={
+        <Link href="/services" prefetch={false} className="pv-section-link">
+          <span>Compare all 10 services</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      }
     >
-      <ServicesInteractive services={safeServices} />
+      <ServicesInteractive services={safeServices} showTags={false} />
     </Section>
   );
 }

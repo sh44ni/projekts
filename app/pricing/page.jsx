@@ -7,7 +7,6 @@ import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import InlineText from '../../lib/inline-text';
 import {
   NEVER_LIST,
-  PRICING_CANONICAL_LONG,
   PRICING_FAQS,
   PRICING_MODEL_COPY,
   PRICING_MODELS,
@@ -23,46 +22,70 @@ import {
 } from '../../lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Pricing: Project Quotes & Monthly Plans | Projekts Vision',
+  title: 'Software Development Pricing & Plans | Projekts Vision',
   description:
-    'Fixed project quotes for new software builds and monthly contracts for ongoing SEO, ads, and product care—scoped in writing with zero hourly billing.',
+    'Clear software development pricing with written fixed project quotes for new builds, flat monthly plans for SEO and ads, and zero hourly timesheets.',
   path: '/pricing',
   published: true,
 });
 
 const PRICING_COMPARISON_ROWS = [
-  ['Best fit when', 'Building new software, web apps, mobile apps, MVPs, UI/UX, or AI workflows', 'Running ongoing technical SEO, Google & Meta Ads, AI monitoring, or software care'],
-  ['Scope definition', 'Itemized written milestones locked before design or coding begins', 'Agreed recurring deliverables, reporting cadence, and monthly priorities'],
-  ['Billing structure', 'Fixed total project price paid across completed staging milestones', 'Predictable flat monthly contract fee'],
-  ['Hourly timesheets', 'None — zero per-hour billing or open-ended T&M', 'None — zero per-hour billing or ticket surcharges'],
-  ['Mid-stream changes', 'Isolated into a separate written add-on quote for approval first', 'Priorities adjust smoothly month-to-month within agreed scope'],
-  ['Code & account custody', '100% repo, database, Figma, and Wallet ownership upon final payment', '100% Google Ads, Meta Business Manager, GA4 & codebase ownership'],
+  [
+    'Best fit when.',
+    'Building custom software, web apps, mobile apps, 6-week MVPs, UI/UX, or Next.js SEO audits.',
+    'Running ongoing technical SEO, Google & Meta Ads, AI tuning, or software care.',
+  ],
+  [
+    'Scope definition.',
+    'Written milestones and exclusions locked before design or coding starts.',
+    'Agreed monthly deliverables, report cadence, and priority queue.',
+  ],
+  [
+    'Billing model.',
+    'Locked total price paid across completed staging milestones.',
+    'Flat monthly fee with zero ticket surcharges.',
+  ],
+  [
+    'Overrun risk.',
+    'Absorbed by Projekts Vision inside the agreed scope.',
+    'Capped at your flat monthly plan. Zero surprise hourly bills.',
+  ],
+  [
+    'Mid-build changes.',
+    'Priced as a separate optional fixed add-on quote before work starts.',
+    'Priorities adjust cleanly month to month within your plan.',
+  ],
+  [
+    'Code & ad custody.',
+    '100% Git repo, SQL schema, Figma, and Wallet keys on final payment.',
+    '100% Google Ads, Meta, GA4 & Search Console custody.',
+  ],
 ];
 
 const QUOTE_STEPS = [
   {
     code: '01',
-    title: 'Focused discovery call',
+    title: 'Free senior scoping call',
     detail:
-      'We map user roles, workflows, external integrations, or search and campaign baselines with senior engineers—not junior sales reps.',
+      'You map user roles, workflows, APIs, or search baselines directly with senior engineers—never a junior sales script.',
   },
   {
     code: '02',
-    title: 'Written milestone scope',
+    title: '1-day written milestone plan',
     detail:
-      'Within 1 business day, you receive a plain-English scope separating Phase 1 essentials from optional later phases.',
+      'Within 1 business day, you receive a plain-English proposal separating Phase 1 essentials from optional Phase 2 ideas.',
   },
   {
     code: '03',
-    title: 'Fixed price agreed up front',
+    title: 'Fixed price locked up front',
     detail:
-      'Every milestone carries an agreed deliverable and fixed cost before a line of code or design is started—zero hourly billing.',
+      'Every milestone shows its exact deliverable and fixed price before design or coding begins, with zero hourly billing.',
   },
   {
     code: '04',
-    title: 'Staging reviews & handover',
+    title: 'Weekly staging & full handover',
     detail:
-      'You test real builds on staging throughout delivery and receive full repository, schema, and account ownership upon completion.',
+      'You test live staging links each week and take 100% custody of repos, schemas, and accounts upon completion.',
   },
 ];
 
@@ -77,10 +100,10 @@ export default function PricingPage() {
   const webPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Pricing: Project Quotes & Monthly Plans',
+    name: 'Software Development Pricing: Fixed Quotes & Monthly Plans',
     url: `${SITE.url}/pricing`,
     description:
-      'How Projekts Vision prices software, web and mobile builds, AI automation, SEO, and paid ads using fixed project quotes and monthly contracts.',
+      'Transparent software development pricing from Projekts Vision: fixed milestone project quotes for new builds and flat monthly plans for SEO, ads, and care.',
     isPartOf: { '@id': `${SITE.url}/#website` },
   };
 
@@ -102,20 +125,22 @@ export default function PricingPage() {
       <Container>
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
-            <span className="pv-eyebrow">Transparent pricing policy</span>
+            <span className="pv-eyebrow">Written commercial terms · Zero hourly billing</span>
             <h1 className="pv-subpage-h1">
-              How our pricing works: fixed project quotes and monthly plans
+              Software development pricing: fixed project quotes and monthly plans
             </h1>
-            <p className="pv-subpage-lead">{PRICING_CANONICAL_LONG}</p>
+            <p className="pv-subpage-lead">
+              Our software development pricing uses two written models: fixed milestone quotes for new software builds and flat monthly plans for ongoing SEO, paid ads, and product care. You approve the full scope in writing before work starts, with zero hourly billing or timesheets.
+            </p>
             <p className="pv-subpage-intro">
-              We do not bill hourly, track timesheets, or lock clients into open-ended time-and-materials contracts. New software, web, mobile, design, and MVP builds use a fixed project price; ongoing SEO, paid ads, and product care run on a monthly contract.
+              <InlineText text="Want to compare 24-month custom ownership against recurring SaaS fees before requesting a quote? Test your numbers in our free [custom software TCO calculator](/tools/custom-software-tco-calculator) or [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
-                Get a fixed quote
+                Request a fixed quote
               </Link>
-              <Link className="btn-secondary" href="/services">
-                Explore services
+              <Link className="btn-secondary" href="/tools/custom-software-tco-calculator">
+                Run 24-month TCO calculator
               </Link>
             </div>
           </div>
@@ -126,7 +151,7 @@ export default function PricingPage() {
               sceneKey="strategize"
               width={250}
               height={200}
-              caption="Written milestone scope delivered within 1 business day"
+              caption="Written milestone scope delivered in 1 business day"
               priority
               mobileStatic
             />
@@ -138,7 +163,7 @@ export default function PricingPage() {
             Two engagement models
           </span>
           <h2 id="pricing-models-heading" className="pv-subpage-h2">
-            Fixed project quotes vs. monthly contracts
+            How our software development pricing models compare
           </h2>
           <div className="pv-two-col-cards">
             {PRICING_MODELS.map((model) => (
@@ -148,13 +173,13 @@ export default function PricingPage() {
                   {model.title}
                 </h3>
                 <p className="pv-card-p">
-                  <strong style={{ color: 'var(--text)' }}>Used for:</strong> {model.usedFor}
+                  <strong className="pv-text-link">Used for:</strong> {model.usedFor}
                 </p>
                 <p className="pv-card-p">
-                  <strong style={{ color: 'var(--text)' }}>How it works:</strong> {model.howItWorks}
+                  <strong className="pv-text-link">How it works:</strong> {model.howItWorks}
                 </p>
                 <p className="pv-card-p">
-                  <strong style={{ color: 'var(--text)' }}>Billing:</strong> {model.billing}
+                  <strong className="pv-text-link">Billing:</strong> {model.billing}
                 </p>
                 <ul className="pv-check-list pv-list-md">
                   {model.highlights.map((item) => (
@@ -165,20 +190,20 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="pv-prose-table-wrap" style={{ marginTop: '24px' }}>
+          <div className="pv-prose-table-wrap pv-mt-20">
             <table className="pv-comparison-table">
               <thead>
                 <tr>
-                  <th>Comparison dimension</th>
+                  <th>Comparison factor</th>
                   <th>Project-based fixed quote</th>
-                  <th>Monthly contract</th>
+                  <th>Flat monthly contract</th>
                 </tr>
               </thead>
               <tbody>
                 {PRICING_COMPARISON_ROWS.map((row) => (
                   <tr key={row[0]}>
                     <td>
-                      <strong style={{ color: 'var(--text)' }}>{row[0]}</strong>
+                      <strong className="pv-text-link">{row[0]}</strong>
                     </td>
                     <td>{row[1]}</td>
                     <td>{row[2]}</td>
@@ -187,14 +212,28 @@ export default function PricingPage() {
               </tbody>
             </table>
           </div>
+
+          <figure className="pv-prose-figure pv-mt-20">
+            <img
+              src="/diagrams/pricing-engagement-models.svg"
+              alt="Software development pricing diagram comparing fixed milestone project quotes with flat monthly plans"
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              How fixed milestone quotes, flat monthly plans, and hybrid AI or Wallet care work without hourly timesheets.
+            </figcaption>
+          </figure>
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-service-map-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Service-by-service breakdown
+            Service-by-service map
           </span>
           <h2 id="pricing-service-map-heading" className="pv-subpage-h2">
-            Which pricing model fits your work
+            Pricing model map across all 10 software and growth services
           </h2>
           <div className="pv-two-col-cards">
             {services.map((svc) => {
@@ -208,11 +247,11 @@ export default function PricingPage() {
                       {svc.title}
                     </Link>
                   </h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.56 }}>
+                  <p className="pv-card-p pv-card-p--sm">
                     {modelCopy.summary}
                   </p>
                   <Link className="pv-work-bp-link" href={`/services/${svc.slug}`}>
-                    <span>Explore {svc.title.toLowerCase()}</span>
+                    <span>Inspect {svc.title.toLowerCase()} scope</span>
                     <ArrowRightIcon />
                   </Link>
                 </article>
@@ -223,11 +262,14 @@ export default function PricingPage() {
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-quote-flow-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            From idea to fixed proposal
+            Scope drivers &amp; milestones
           </span>
           <h2 id="pricing-quote-flow-heading" className="pv-subpage-h2">
-            How a fixed project quote is built
+            What drives a fixed software quote and how changes work
           </h2>
+          <p className="pv-card-p--intro">
+            <InlineText text="Real software cost comes from workflow complexity, not arbitrary page counts. Adding a 5-macro / 15-Kanban stage pipeline with SLA timers, bilingual EN/AR RTL tax invoices with 3-decimal OMR math, or auto-stamped Wallet passes takes more engineering than a single-role CRUD portal. Read our [custom software cost breakdown guide](/blog/how-much-does-custom-software-development-cost) and [SaaS vs custom TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide) for concrete examples." />
+          </p>
           <div className="pv-two-col-cards">
             {QUOTE_STEPS.map((step) => (
               <article key={step.code} className="pv-surface-box pv-stack-sm">
@@ -242,25 +284,43 @@ export default function PricingPage() {
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-no-hourly-heading">
           <div className="pv-two-col-cards">
             <article className="pv-surface-box pv-stack-lg pv-stack-start">
-              <span className="pv-work-bp-kicker">Why we work this way</span>
+              <span className="pv-work-bp-kicker">Ownership &amp; direct vendor billing</span>
               <h2 id="pricing-no-hourly-heading" className="pv-subpage-h2 pv-m-0">
-                Why we don&rsquo;t bill by the hour
+                Code custody, ad spend billing &amp; what we never charge
               </h2>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.65 }}>
-                <InlineText text="Hourly billing rewards slow execution and leaves buyers guessing what the final invoice will be. When we quote a fixed project price—whether for [custom software development](/services/custom-software-development), a modular portal like [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), or an MVP—you know the exact cost and deliverable list before engineering begins. Read our [software cost breakdown guide](/blog/how-much-does-custom-software-development-cost) for what drives scope." />
+              <p className="pv-card-p">
+                <InlineText text="Hourly billing rewards slow work and leaves buyers guessing what the final invoice will be. When we quote a fixed project price—such as replacing monthly loyalty SaaS fees in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio)—you know the exact deliverables and total cost up front." />
               </p>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.65 }}>
-                <InlineText text="For ongoing [technical SEO](/services/search-engine-optimization), [Google & Meta Ads management](/services/paid-advertising), and post-launch software care, a monthly contract keeps priorities flexible without turning every email or fix into a timesheet line item." />
+              <p className="pv-card-p">
+                Third-party vendor accounts stay in your name too. Your company holds its own{' '}
+                <a
+                  href="https://developer.apple.com/programs/"
+                  target="_blank"
+                  rel="noopener"
+                  className="pv-inline-link"
+                >
+                  Apple Developer Program membership
+                </a>{' '}
+                for PassKit signing keys, and you pay ad budgets directly inside your own{' '}
+                <a
+                  href="https://support.google.com/google-ads/answer/1704418"
+                  target="_blank"
+                  rel="noopener"
+                  className="pv-inline-link"
+                >
+                  Google Ads billing profile
+                </a>{' '}
+                and Meta Business Manager—never marked up through an agency wallet.
               </p>
             </article>
 
-            <div style={{ display: 'grid', gap: '18px', alignContent: 'start' }}>
+            <div className="pv-stack-2xl pv-stack-start">
               <article className="pv-surface-box pv-stack-md">
                 <span className="pv-work-bp-kicker">Hard policy</span>
                 <h3 className="pv-card-h pv-card-h--lg">
-                  What we never do
+                  What we never charge
                 </h3>
-                <ul className="pv-check-list" style={{ fontSize: '0.94rem' }}>
+                <ul className="pv-check-list pv-list-md">
                   {NEVER_LIST.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -270,10 +330,10 @@ export default function PricingPage() {
               <article className="pv-surface-box pv-stack-md">
                 <span className="pv-work-bp-kicker">Mid-project updates</span>
                 <h3 className="pv-card-h pv-card-h--lg">
-                  Changes and new requests
+                  How new requests are handled
                 </h3>
                 <p className="pv-card-p">
-                  If your team requests a new integration or feature after a fixed quote is signed, we isolate the addition, agree on a separate fixed add-on quote before building it, and keep the original milestone plan intact.
+                  If your team asks for a new API or module after signing a fixed quote, we price that addition in a separate written add-on quote first. Your original milestone schedule and budget stay untouched.
                 </p>
               </article>
             </div>
@@ -282,7 +342,7 @@ export default function PricingPage() {
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-faq-heading">
           <h2 id="pricing-faq-heading" className="pv-subpage-h2">
-            Pricing questions
+            Frequently asked questions
           </h2>
           <div className="pv-faq-grid">
             {PRICING_FAQS.map((faq, idx) => (
@@ -305,19 +365,19 @@ export default function PricingPage() {
 
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="pricing-cta-heading">
           <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
-            <div style={{ display: 'grid', gap: '12px', maxWidth: '58ch' }}>
+            <div className="pv-stack-lg pv-max-58">
               <h2 id="pricing-cta-heading" className="pv-subpage-h2 pv-m-0">
-                Ready for a written fixed quote or monthly plan?
+                Request a written software quote or monthly growth plan
               </h2>
               <p className="pv-card-p">
-                Share your goals and timeline and we will send a tailored milestone scope within 1 business day. {PRICING_CANONICAL_LONG}
+                Send your goals or live URL and a senior lead will reply within 1 business day with a clear milestone scope and fixed price.
               </p>
               <div className="pv-subpage-actions">
                 <Link className="btn-primary" href="/contact">
                   Get a fixed quote
                 </Link>
-                <Link className="btn-secondary" href="/blog/how-much-does-custom-software-development-cost">
-                  Read cost breakdown guide
+                <Link className="btn-secondary" href="/services">
+                  Compare all 10 services
                 </Link>
               </div>
             </div>
@@ -327,7 +387,7 @@ export default function PricingPage() {
               width={180}
               height={180}
               caption="Senior scope review"
-              style={{ flex: '0 0 auto', marginInline: 'auto' }}
+              className="pv-cameo-auto"
               mobileStatic
             />
           </div>

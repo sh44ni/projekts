@@ -10,31 +10,31 @@ const STAGE_WORKBENCH_META = {
     cadence: 'Week 1',
     role: 'Discovery Audit',
     gateSignOff:
-      'Signed scope boundary, baseline metrics, and priority backlog before engineering starts.',
+      'You sign off a written scope, baseline audit, and fixed quote before coding starts.',
   },
   strategize: {
     cadence: 'Week 1–2',
-    role: 'Architecture Blueprint',
+    role: 'System Blueprint',
     gateSignOff:
-      'Approved database contracts, navigable wireframes, and event measurement plan.',
+      'You approve SQL schemas, clickable wireframes, and event tracking rules.',
   },
   create: {
     cadence: 'Weekly Sprints',
-    role: 'Build & Iterate',
+    role: 'Build & Test',
     gateSignOff:
-      'Working staging demo every Friday tested against documented acceptance cases.',
+      'You test a live staging build every Friday against written checks.',
   },
   launch: {
     cadence: 'Release Window',
-    role: 'Verified Rollout',
+    role: 'Live Rollout',
     gateSignOff:
-      'Zero-downtime deploy, verified analytics attribution, and clean codebase handover.',
+      'We deploy with zero downtime, verify tracking, and transfer 100% repo custody.',
   },
   improve: {
-    cadence: 'Ongoing',
-    role: 'Compound Growth',
+    cadence: 'Monthly Plan',
+    role: 'Ongoing Care',
     gateSignOff:
-      'Bi-weekly velocity, SEO ranking wins, and creative tests tied to qualified pipeline.',
+      'You get monthly Search Console, ad conversion, and feature updates.',
   },
 };
 
@@ -165,59 +165,42 @@ export default function ProcessWorkbench({ steps = [] }) {
           </div>
 
           <div className="pv-process-panels-wrap">
-            {safeSteps.map((step, idx) => {
-              const isActive = idx === clampedIndex;
-              const meta = STAGE_WORKBENCH_META[step.id] || {
-                cadence: 'Milestone review',
-                role: 'Delivery Lead',
-                gateSignOff: 'Written artifact and live walkthrough signed off.',
-              };
-              return (
-                <div
-                  key={step.id}
-                  id={`pv-process-console-panel-${step.id}`}
-                  role="tabpanel"
-                  aria-labelledby={`pv-process-tab-${step.id}`}
-                  aria-hidden={!isActive}
-                  data-step-dir={isActive ? stepDirection : undefined}
-                  className={`pv-process-console-main pv-process-panel${
-                    isActive
-                      ? shouldAnimateSwap
-                        ? ' pv-process-stage-swap'
-                        : ''
-                      : ' is-visually-hidden'
-                  }`}
-                >
-                  <div className="pv-process-console-meta">
-                    <span className="pv-process-stage-num">
-                      Stage 0{idx + 1} / 0{safeSteps.length}
-                    </span>
-                    <span className="pv-process-console-sep" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="pv-process-pill-cadence">{meta.cadence}</span>
-                  </div>
+            {activeStep ? (
+              <div
+                key={activeStep.id}
+                id={`pv-process-console-panel-${activeStep.id}`}
+                data-step-dir={stepDirection}
+                className={`pv-process-console-main pv-process-panel${
+                  shouldAnimateSwap ? ' pv-process-stage-swap' : ''
+                }`}
+              >
+                <div className="pv-process-console-meta">
+                  <span className="pv-process-stage-num">
+                    Stage 0{clampedIndex + 1} / 0{safeSteps.length}
+                  </span>
+                  <span className="pv-process-console-sep" aria-hidden="true">·</span>
+                  <span className="pv-process-pill-cadence">{stageMeta.cadence}</span>
+                </div>
 
-                  <h3 className="pv-process-console-title">{step.title}</h3>
-                  <p className="pv-process-console-outcome">{step.outcome}</p>
+                <h3 className="pv-process-console-title">{activeStep.title}</h3>
+                <p className="pv-process-console-outcome">{activeStep.outcome}</p>
 
-                  <div className="pv-process-console-cols">
-                    <ul className="pv-process-stage-tags pv-process-console-list">
-                      {step.deliverables.map(item => (
-                        <li key={item} className="pv-process-stage-tag">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                <div className="pv-process-console-cols">
+                  <ul className="pv-process-stage-tags pv-process-console-list">
+                    {activeStep.deliverables.map(item => (
+                      <li key={item} className="pv-process-stage-tag">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
 
-                    <div className="pv-process-gate">
-                      <span className="pv-process-gate-label">Client sign-off gate</span>
-                      <p className="pv-process-gate-text">{meta.gateSignOff}</p>
-                    </div>
+                  <div className="pv-process-gate">
+                    <span className="pv-process-gate-label">Client sign-off gate</span>
+                    <p className="pv-process-gate-text">{stageMeta.gateSignOff}</p>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ) : null}
 
             <div className="pv-process-console-controls">
               <div className="pv-process-nav-group">
@@ -227,20 +210,7 @@ export default function ProcessWorkbench({ steps = [] }) {
                   disabled={clampedIndex === 0}
                   onClick={() => selectStep(clampedIndex - 1, -1)}
                 >
-                  <svg
-                    className="pv-process-nav-arrow"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <span aria-hidden="true">←</span>
                   <span>Prev stage</span>
                 </button>
                 <button
@@ -250,27 +220,13 @@ export default function ProcessWorkbench({ steps = [] }) {
                   onClick={() => selectStep(clampedIndex + 1, 1)}
                 >
                   <span>Next stage</span>
-                  <svg
-                    className="pv-process-nav-arrow"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <use href="#pv-arrow-right" />
-                  </svg>
+                  <span aria-hidden="true">→</span>
                 </button>
               </div>
 
               <a href="#contact" className="pv-process-scope-link">
                 <span>Plan Stage 0{clampedIndex + 1} with our team</span>
-                <svg
-                  className="pv-process-scope-arrow"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <use href="#pv-arrow-right" />
-                </svg>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

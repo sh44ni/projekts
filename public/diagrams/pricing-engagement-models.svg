@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Software development pricing diagram comparing fixed project quotes and flat monthly plans">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#101019"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#pbg)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="64" y="78" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">PROJEKTS VISION · COMMERCIAL &amp; PRICING STRUCTURE</text>
+  <text x="64" y="114" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700">Two Written Pricing Models · Zero Hourly Timesheets</text>
+
+  <!-- Left Card: Fixed Project Quote -->
+  <rect x="64" y="152" width="516" height="352" rx="18" fill="#151324" stroke="#6f5db6" stroke-width="1.8"/>
+  <text x="94" y="192" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">MODEL 01 · DEFINED SOFTWARE &amp; AUDIT BUILDS</text>
+  <text x="94" y="226" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700">Project-Based Fixed Quote</text>
+  <text x="94" y="264" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">• Used for: Custom software, web apps, mobile apps,</text>
+  <text x="94" y="288" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">  6-week MVPs, UI/UX design &amp; Next.js SEO audits</text>
+  <text x="94" y="324" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">• Billing: Locked total price paid across approved</text>
+  <text x="94" y="348" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">  staging milestones—we absorb overrun risk</text>
+  <text x="94" y="384" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">• Mid-build changes: Quoted as separate optional</text>
+  <text x="94" y="408" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">  fixed add-ons before any extra work begins</text>
+  <text x="94" y="464" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600">Handover: 100% repo, database, Figma &amp; Wallet keys</text>
+
+  <!-- Right Card: Flat Monthly Contract -->
+  <rect x="620" y="152" width="516" height="352" rx="18" fill="#13131f" stroke="#3c355b" stroke-width="1.5"/>
+  <text x="650" y="192" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">MODEL 02 · ONGOING GROWTH &amp; PRODUCT CARE</text>
+  <text x="650" y="226" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700">Flat Monthly Contract</text>
+  <text x="650" y="264" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">• Used for: Technical SEO, Google &amp; Meta Ads,</text>
+  <text x="650" y="288" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">  post-launch software care &amp; AI workflow tuning</text>
+  <text x="650" y="324" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">• Billing: Predictable monthly fee for agreed</text>
+  <text x="650" y="348" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">  recurring deliverables and reporting cadence</text>
+  <text x="650" y="384" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">• Media spend: Paid directly by your company to</text>
+  <text x="650" y="408" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">  Google &amp; Meta inside your own ad accounts</text>
+  <text x="650" y="464" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600">Custody: 100% Search Console, GA4 &amp; ad accounts</text>
+
+  <!-- Hybrid Bridge -->
+  <rect x="64" y="532" width="1072" height="80" rx="14" fill="#11111a" stroke="#2e2e44" stroke-width="1.5"/>
+  <text x="94" y="565" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Hybrid Track (AI Automation &amp; Apple / Google Wallet Loyalty)</text>
+  <text x="94" y="591" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Launch the initial pipeline, pass issuer, and guardrails on a Fixed Project Quote, then add an optional Flat Monthly Plan for monitoring and iteration.</text>
+</svg>

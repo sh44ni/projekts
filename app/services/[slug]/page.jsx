@@ -152,22 +152,8 @@ export default async function ServiceDetailPage({ params }) {
   const afterContactSteps = PROCESS_STEPS.slice(0, 3);
 
   return (
+    <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={service.evidence?.length}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
-
       <Container>
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
@@ -510,11 +496,13 @@ export default async function ServiceDetailPage({ params }) {
                   {matchedPillar.title}
                 </h3>
                 <p className="pv-card-p">
-                  {matchedPillar.summary}
+                  <InlineText text={matchedPillar.summary} />
                 </p>
                 <ul className="pv-check-list pv-list-md">
                   {matchedPillar.highlights.map((hl) => (
-                    <li key={hl}>{hl}</li>
+                    <li key={hl}>
+                      <InlineText text={hl} />
+                    </li>
                   ))}
                 </ul>
                 <div>
@@ -806,5 +794,20 @@ export default async function ServiceDetailPage({ params }) {
         </Reveal>
       </Container>
     </SubpageLayout>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
+    {faqSchema ? (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    ) : null}
+    </>
   );
 }

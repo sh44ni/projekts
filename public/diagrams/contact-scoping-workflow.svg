@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Four-step custom software quote and project scoping workflow">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#0f0f18"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#cbg)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="64" y="78" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">PROJEKTS VISION · SCOPING &amp; NDA TIMELINE</text>
+  <text x="64" y="114" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700">From Brief Submission to Written Fixed Proposal in 1 Business Day</text>
+
+  <!-- 4 Sequential Cards -->
+  <rect x="64" y="160" width="250" height="330" rx="16" fill="#13131f" stroke="#3c355b" stroke-width="1.5"/>
+  <text x="86" y="198" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">STEP 01 · INTAKE</text>
+  <text x="86" y="232" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Brief or Mutual NDA</text>
+  <text x="86" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Submit form or email</text>
+  <text x="86" y="294" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  info@projektsvision.com</text>
+  <text x="86" y="326" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Request mutual NDA</text>
+  <text x="86" y="350" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  before sharing private</text>
+  <text x="86" y="374" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  schemas or spreadsheets</text>
+  <text x="86" y="446" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Cost: $0 (free scoping)</text>
+
+  <rect x="338" y="160" width="250" height="330" rx="16" fill="#13131f" stroke="#3c355b" stroke-width="1.5"/>
+  <text x="360" y="198" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">STEP 02 · &lt;= 1 BUSINESS DAY</text>
+  <text x="360" y="232" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Senior Lead Audit</text>
+  <text x="360" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Reviewed directly by</text>
+  <text x="360" y="294" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  engineering &amp; SEO leads</text>
+  <text x="360" y="326" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Live URL, crawl, API</text>
+  <text x="360" y="350" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  &amp; role boundary check</text>
+  <text x="360" y="374" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Focused scoping call</text>
+  <text x="360" y="446" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Zero SDR sales queues</text>
+
+  <rect x="612" y="160" width="250" height="330" rx="16" fill="#161428" stroke="#7663be" stroke-width="1.8"/>
+  <text x="634" y="198" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">STEP 03 · WRITTEN SCOPE</text>
+  <text x="634" y="232" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Fixed Quote or Plan</text>
+  <text x="634" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Phase 1 essentials</text>
+  <text x="634" y="294" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  separated from Phase 2</text>
+  <text x="634" y="326" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Fixed milestone quote</text>
+  <text x="634" y="350" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  or flat monthly contract</text>
+  <text x="634" y="374" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Explicit exclusions list</text>
+  <text x="634" y="446" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Zero hourly billing</text>
+
+  <rect x="886" y="160" width="250" height="330" rx="16" fill="#13131f" stroke="#3c355b" stroke-width="1.5"/>
+  <text x="908" y="198" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">STEP 04 · EXECUTION</text>
+  <text x="908" y="232" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Staging &amp; Custody</text>
+  <text x="908" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Weekly staging links</text>
+  <text x="908" y="294" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  &amp; milestone sign-offs</text>
+  <text x="908" y="326" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• 100% repo, Figma,</text>
+  <text x="908" y="350" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  Wallet &amp; ad-account</text>
+  <text x="908" y="374" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  ownership on completion</text>
+  <text x="908" y="446" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">No vendor lock-in</text>
+
+  <!-- Footer Strip -->
+  <rect x="64" y="524" width="1072" height="84" rx="14" fill="#11111a" stroke="#2e2e44" stroke-width="1.5"/>
+  <text x="92" y="558" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">What Speeds Up Your Custom Software Quote</text>
+  <text x="92" y="584" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">1. Core bottleneck · 2. User roles · 3. Existing URLs or sheets · 4. External APIs (POS, Wallet, CRM) · 5. Phase 1 must-haves · 6. Target launch window</text>
+</svg>

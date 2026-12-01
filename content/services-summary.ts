@@ -4,93 +4,73 @@ export type ServiceSummary = Pick<ServiceItem, 'slug' | 'title' | 'shortLine' | 
 
 export const SERVICES_SUMMARY: ServiceSummary[] = [
   {
-    "slug": "custom-software-development",
-    "title": "Custom software development",
-    "shortLine": "Internal portals, operations platforms and two-way integrations built around how your team actually works.",
-    "tags": [
-      "Internal portals",
-      "Integrations",
-      "Architecture"
-    ],
-    "preview": "architecture"
+    slug: 'custom-software-development',
+    title: 'Custom software development',
+    shortLine: 'Custom CRMs, internal ERPs, and two-way API sync built to fit how your staff works.',
+    tags: ['Custom CRMs', 'API sync', 'Full ownership'],
+    preview: 'architecture',
   },
   {
-    "slug": "web-application-development",
-    "title": "Web application development",
-    "shortLine": "Fast, accessible customer portals, booking platforms and real-time operational dashboards.",
-    "tags": [
-      "Customer portals",
-      "Web platforms",
-      "Dashboards"
-    ],
-    "preview": "web"
+    slug: 'web-application-development',
+    title: 'Web application development',
+    shortLine: 'Fast Next.js booking systems, client portals, and role-based web dashboards.',
+    tags: ['Client portals', 'Booking apps', 'Next.js'],
+    preview: 'web',
   },
   {
-    "slug": "mobile-app-development",
-    "title": "Mobile app development",
-    "shortLine": "Native-feel iOS and Android apps with shared backends, offline resilience and store release support.",
-    "tags": [
-      "iOS & Android",
-      "Cross-platform",
-      "Store launch"
-    ],
-    "preview": "phone"
+    slug: 'mobile-app-development',
+    title: 'Mobile app development',
+    shortLine: 'iOS and Android apps built on Expo React Native with shared APIs and store release.',
+    tags: ['iOS & Android', 'Expo RN', 'Store launch'],
+    preview: 'phone',
   },
   {
-    "slug": "mvp-development",
-    "title": "MVP development for startups",
-    "shortLine": "Launch-ready web and mobile MVPs scoped to the core workflow that proves demand—built to scale after.",
-    "tags": [
-      "Lean scoping",
-      "Rapid build",
-      "Launch-ready"
-    ],
-    "preview": "roadmap"
+    slug: 'mvp-development',
+    title: 'MVP development for startups',
+    shortLine: 'Focused six-week web and mobile MVPs that test real demand on clean owned code.',
+    tags: ['6-week scope', 'Rapid build', 'Owned repo'],
+    preview: 'roadmap',
   },
   {
-    "slug": "ai-automation",
-    "title": "AI automation",
-    "shortLine": "Grounded AI agents, document pipelines and workflow automations with human-in-the-loop guardrails.",
-    "tags": [
-      "AI agents",
-      "Document intake",
-      "Workflow sync"
-    ],
-    "preview": "flow"
+    slug: 'ai-automation',
+    title: 'AI automation',
+    shortLine: 'Schema-checked AI concierges, intake pipelines, and CRM tools with staff takeover.',
+    tags: ['AI agents', 'Staff takeover', 'Schema checks'],
+    preview: 'flow',
   },
   {
-    "slug": "product-design",
-    "title": "Product design (UI/UX)",
-    "shortLine": "User flows, interactive Figma prototypes and production design systems engineers can ship cleanly.",
-    "tags": [
-      "UX flows",
-      "Figma prototypes",
-      "Design systems"
-    ],
-    "preview": "design-canvas"
+    slug: 'product-design',
+    title: 'Product design (UI/UX)',
+    shortLine: 'Clear user flows, clickable Figma prototypes, and UI token kits ready for code.',
+    tags: ['User flows', 'Figma kits', 'UI tokens'],
+    preview: 'design-canvas',
   },
   {
-    "slug": "search-engine-optimization",
-    "title": "Search Engine Optimization (SEO)",
-    "shortLine": "Technical SEO, search-intent site architecture and structured schema that compound qualified organic discovery.",
-    "tags": [
-      "Technical SEO",
-      "Search intent",
-      "Schema"
-    ],
-    "preview": "seo-discovery"
+    slug: 'search-engine-optimization',
+    title: 'Search Engine Optimization (SEO)',
+    shortLine: 'Server-rendered HTML, clean URLs, JSON-LD schema, and content built to rank.',
+    tags: ['Technical SEO', 'Search intent', 'JSON-LD'],
+    preview: 'seo-discovery',
   },
   {
-    "slug": "paid-advertising",
-    "title": "Paid Advertising — Google Ads & Meta Ads",
-    "shortLine": "High-intent Google Search and Meta creative campaigns paired with dedicated landing pages and verified attribution.",
-    "tags": [
-      "Google Ads",
-      "Meta Ads",
-      "Attribution"
-    ],
-    "preview": "campaign-lab"
+    slug: 'paid-advertising',
+    title: 'Paid Advertising — Google Ads & Meta Ads',
+    shortLine: 'Google Search and Meta campaigns paired with fast landing pages and CAPI tracking.',
+    tags: ['Google Ads', 'Meta CAPI', 'Landing UX'],
+    preview: 'campaign-lab',
   },
-  { slug: 'apple-google-wallet-development', title: 'Apple & Google Wallet development', shortLine: 'Booking-linked loyalty passes, reward ledgers and reliable customer updates.', tags: ['Wallet passes', 'Loyalty ledger', 'CRM integration'], preview: 'phone' },
-  { slug: 'nextjs-seo-audit', title: 'Next.js SEO audit & implementation', shortLine: 'Rendering, canonical and route diagnostics with implementation checks.', tags: ['Rendering', 'Indexability', 'Implementation'], preview: 'seo-discovery' },
+  {
+    slug: 'apple-google-wallet-development',
+    title: 'Apple & Google Wallet development',
+    shortLine: 'Auto-stamped Apple PassKit and Google Wallet loyalty cards tied to bookings or POS.',
+    tags: ['PassKit', 'Google Wallet', 'Loyalty stamps'],
+    preview: 'phone',
+  },
+  {
+    slug: 'nextjs-seo-audit',
+    title: 'Next.js SEO audit & implementation',
+    shortLine: 'SSR streaming, canonical, sitemap, and Core Web Vitals fixes shipped in your repo.',
+    tags: ['App Router SSR', 'Indexability', 'Code fixes'],
+    preview: 'seo-discovery',
+  },
 ];

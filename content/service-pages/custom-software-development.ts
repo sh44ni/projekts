@@ -5,200 +5,280 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   title: 'Custom software development',
   h1: 'Custom software development',
   seoTitle: 'Custom Software Development Company | Projekts Vision',
+  ogTitle: 'Custom Software Development — Fixed Quotes & Full Code Ownership',
   metaDescription:
-    'Custom software development company building internal portals, custom CRMs, and ERP integrations around your workflows with full IP ownership.',
+    'Custom software development for CRMs, ERPs, and 2-way API integrations. Fixed project quotes, shipped client proof, and 100% source code ownership.',
+  primaryKeyword: 'custom software development',
+  secondaryKeywords: [
+    'custom software development company',
+    'custom CRM and ERP development',
+    'internal operations software',
+    'legacy spreadsheet to database migration',
+    'two-way API and webhook integration',
+  ],
+  searchIntent: 'commercial',
+  author: 'zeeshan-khan',
+  reviewedBy: 'umar-farooq',
+  reviewerId: 'umar-farooq',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  review: 'pending-sme',
+  sources: [
+    {
+      label: 'PostgreSQL 16 Documentation — Transaction Isolation',
+      url: 'https://www.postgresql.org/docs/current/transaction-iso.html',
+      claim: 'ACID transaction isolation protects concurrent financial balances, ledger writes, and status updates from race conditions.',
+    },
+    {
+      label: 'OWASP Cheat Sheet Series — Authorization Cheat Sheet',
+      url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html',
+      claim: 'Access checks must run on the server on every request using deny-by-default rules and row-level ownership checks.',
+    },
+    {
+      label: 'SQLite Documentation — Write-Ahead Logging (WAL)',
+      url: 'https://www.sqlite.org/wal.html',
+      claim: 'Write-Ahead Logging supports fast concurrent reads alongside single-file writes on private VPS deployments.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/riseup.md',
+      note: 'Rise Up Roofing 5-macro / 15-Kanban stage CRM with 24h–168h SLA timers, 13-scenario / 103-page Proposal Studio PDF parity, and 68 clicks / 24,081 GSC impressions (as of Oct 11, 2026).',
+    },
+    {
+      type: 'code',
+      ref: '.local-seo/evidence/telal.md',
+      note: 'Telal Al-Bidaya v2 Python FastAPI + SQLite WAL property ERP with 12 API router groups, bilingual EN/AR RTL UI, 3-decimal OMR math, and 5% Oman VAT TaxInvoice ledger.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/contract-signing-wizard.webp',
+      note: 'Glitz & Glamour Studio EN/ES contract wizard (7 section groups / 29 mobile steps across 31 clauses and 23 tap-to-initial checkpoints) and 266 clicks / 11,851 GSC impressions over 90 days (as of Dec 1, 2026).',
+    },
+  ],
   pricingModel: 'project',
   shortLine:
-    'Internal portals, operations platforms and two-way integrations built around how your team actually works.',
+    'Owned internal tools, custom CRMs, property ERPs, and two-way API links built for how your team actually works.',
   tags: ['Internal portals', 'Integrations', 'Architecture'],
   preview: 'architecture',
   previewCaption:
-    'Engineered around strict database schemas, approval queues, and auditable third-party sync.',
-  workbenchH2: 'Engineered around real operations, not generic templates',
-  painPointsHeading: '6 signs your team has outgrown off-the-shelf SaaS tools',
-  whatWeBuildHeading: 'Custom software systems we engineer',
-  useCasesHeading: 'Production business systems built around real operations',
+    'Illustrative system map showing role checks, approval queues, and retry-safe sync.',
+  workbenchH2: 'Custom software development built for daily work, not generic templates',
+  painPointsHeading: '6 signs your team needs custom software development',
+  whatWeBuildHeading: 'Custom software systems we design and build',
+  useCasesHeading: 'Real workflows solved with custom software development',
   heroScene: {
     src: '/services/custom-software-development.webp',
-    alt: 'Two senior software engineers reviewing operations architecture beside dark workstation monitors in an industrial studio',
-    contextLabel: 'Operations & ERP command systems',
-    caption: 'Engineered around real dispatch desks, approval queues, and multi-system permissions.',
+    alt: 'Two senior engineers planning custom software development schemas and role queues on dark studio monitors',
+    contextLabel: 'Operations & ERP systems',
+    caption: 'Built for real dispatch desks, approval queues, and strict role rules.',
     width: 1280,
     height: 720,
   },
   proboRole: 'Systems Architect',
-  proboTip: 'We lock database schemas, role boundaries, and two-way webhook retry rules before writing UI code.',
+  proboTip: 'We lock database tables, role checks, and webhook retries before we draw UI screens.',
   contactScene: 'software',
-  reviewerId: 'zeeshan-khan',
-  updatedAt: '2026-11-27',
   intro:
-    'Off-the-shelf SaaS works until your staff spends half their week copying numbers between spreadsheets, PDF agreements, and disconnected tools. As a custom software development company, we design and build internal operations platforms, custom CRMs, and two-way integrations tailored to how your business runs—scoped under a written fixed project quote with full source ownership and zero hourly billing.',
+    'Custom software development gives your company owned internal tools, CRMs, ERPs, and two-way API sync when off-the-shelf apps no longer fit. We build clean databases, strict role rules, and tested workflows on a fixed project quote, and you own 100% of the code. Your staff stops copying rows across sheets, chats, and flat PDFs. Every job runs in one fast, clear place.',
   painPoints: [
     {
-      title: 'Critical processes run in fragile spreadsheets',
+      title: 'Core work lives in fragile sheets',
       detail:
-        'Estimating, scheduling, lease ledgers, or approvals live in shared sheets where one broken formula or overwritten cell halts the team.',
+        'Quotes, rent rows, and schedules sit in shared tabs where one stray edit stalls your desk.',
     },
     {
-      title: 'Staff re-enter the same customer data three times',
+      title: 'Staff type the same client three times',
       detail:
-        'Intake leads arrive in email, get copied into a CRM, then typed again into contracts or billing because existing SaaS apps refuse to sync cleanly.',
+        'Leads land in email, get pasted into a CRM, and get retyped into bills.',
     },
     {
-      title: 'Per-seat SaaS costs punish headcount growth',
+      title: 'Per-seat fees punish team growth',
       detail:
-        'Adding seasonal field reps, dispatchers, or external partners multiplies monthly software bills for features you barely touch.',
+        'Adding field crews raises SaaS bills fast. Check break-even in our [custom software TCO calculator](/tools/custom-software-tco-calculator).',
     },
     {
-      title: 'Permissions are all-or-nothing',
+      title: 'Role rules are all or nothing',
       detail:
-        'Generic tools expose sensitive margins, customer phone numbers, or admin billing settings because role rules cannot match your real approval chain.',
+        'Stock tools expose margins or client lists because basic tiers miss your real team rules.',
     },
     {
-      title: 'Bilingual or custom legal workflows rely on manual PDFs',
+      title: 'Contracts still use flat PDF files',
       detail:
-        'Printing, scanning, and chasing initials over messaging apps creates delays and unsigned clauses when terms differ by service package.',
+        'Chasing signatures and initials by chat slows down retainers and hides price splits.',
     },
     {
-      title: 'Zero reliable audit trail across changes',
+      title: 'Edits leave zero audit trail',
       detail:
-        'When a status, price, or agreement changes mid-job, nobody can see who updated the record, when it happened, or what was triggered downstream.',
+        'When a stage, tax rate, or quote shifts, nobody can see who changed the row.',
     },
   ],
   whatWeBuild: [
-    'Internal operations portals, back-office tools, and multi-stage approval queues',
-    'Custom CRM platforms for construction inspections, property management, staffing, and dispatch',
-    'Two-way API and webhook integrations synchronizing databases, billing, inventory, and legacy systems',
-    'Structured agreement builders, PDF generators, and audit-ready PostgreSQL record ledgers',
+    'Internal portals, dispatch boards, and multi-step staff approval queues.',
+    'Custom CRMs for roofing estimates, staffing teams, security crews, and field work.',
+    'Property ERPs with OMR math, 5% VAT tax bills, and owner payout ledgers.',
+    'Two-way API and webhook workers linking billing, storage, email, and legacy tools.',
+    'Guided EN/ES and EN/AR contract wizards, PDF engines, and clear audit logs.',
   ],
-  // CONFIRM: Confirm standard deliverables handed over at the end of custom software engagements.
   deliverables: [
-    'System architecture notes, relational data model diagrams, and endpoint contracts',
-    'Clean application source code committed directly to your organization repository',
-    'Automated validation and test coverage around financial calculations and state transitions',
-    'Environment runbooks, staging verification, and operational handover for your staff',
+    'Written system plan, table diagrams, role charts, and API specs.',
+    'Clean TypeScript and Python code in your own Git repo.',
+    'Automated tests for price math, tax rules, and role guards.',
+    'Tested import scripts matching row counts from your old sheets.',
+    'Server runbooks, backup checks, and recorded staff guides.',
   ],
   useCases: [
     {
-      title: 'Inspection-to-estimate construction CRM',
+      title: '5-macro / 15-stage roofing CRM',
       body:
-        'Field inspectors, estimators, and office managers work from one structured pipeline—capturing roof and site details on mobile without losing revisions between quote drafts.',
+        'Inspectors and office staff share one job board. Built-in 24h to 168h SLA timers flag late leads, and Proposal Studio builds clean Letter PDFs.',
       example:
-        'Example shipped: Rise Up Roofing & Construction (riseuprac.com) operations CRM paired with regional search visibility in California.',
+        'Shipped proof: Rise Up Roofing (riseuprac.com) runs a FastAPI, PostgreSQL 16, and React 19 [roofing and construction CRM](/solutions/roofing-construction-crm) with 53 granular RBAC permissions, Proposal Studio passing 13 PDF QA checks (103 pages), and 68 clicks across 24,081 Search Console impressions (as of Oct 11, 2026).',
     },
     {
-      title: 'Multi-unit property management ERP & ledger',
+      title: 'Property ERP & 5% VAT ledger',
       body:
-        'Lease tracking, tenant communication logs, billing schedules, and maintenance tickets live inside one governed database tailored to multi-building portfolios.',
+        'Managers add whole apartment blocks at once and track 14-day late rent states. They issue 5% VAT tax bills, split owner fees, and print signed contracts.',
       example:
-        'Example shipped: Telal Al-Bidaya (Sultanate of Oman) multi-unit property management ERP and lease billing platform.',
+        'Shipped proof: Telal Al-Bidaya in Muscat runs a v2 [property management ERP](/solutions/property-management-erp) on Python FastAPI and SQLite WAL with English and Arabic RTL views, 3-decimal OMR baisa math, and Puppeteer PDF contracts.',
     },
     {
-      title: 'Bilingual interactive contract signing wizard',
+      title: 'Guided EN/ES contract wizard',
       body:
-        'Replaced manual PDF attachments with a 10-phase EN/ES mobile signing workflow that calculates 50% retainers, collects 23 tap-to-initial confirmations, and archives immutable PDFs.',
+        'Event teams swap flat PDF attachments for a clear mobile signing flow. The server computes 50% retainers, checks clause initials, and saves locked PDFs.',
       example:
-        'Example shipped: [Glitz & Glamour Studio Contract Wizard](/case-studies/glitz-and-glamour-studio) stored directly inside MinIO object storage.',
+        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA runs an EN/ES [contract signing wizard](/solutions/bilingual-contract-signing) with 7 section groups (29 mobile steps) across 31 clauses and 23 tap-to-initial marks, plus 266 clicks and 11,851 search impressions over 90 days (as of Dec 1, 2026).',
     },
     {
-      title: 'Security dispatch & workforce operations hub',
+      title: 'Security quote & guard dispatch CRM',
       body:
-        'Unified guard deployment schedules, client account directories, and inbound lead dispatch alongside structured [web portal workflows](/services/web-application-development).',
+        'Coordinators route corporate security requests, log site risk notes, and track guard rosters next to fast [web portals](/services/web-application-development).',
       example:
-        'Example shipped: Himalaya Security Services (himalayasecurity.com) dispatch CRM and national acquisition hub.',
+        'Shipped proof: Himalaya Security Services (himalayasecurity.com) runs a corporate lead and [security workforce dispatch](/solutions/security-workforce-dispatch) system across Pakistan.',
     },
   ],
   comparison: {
-    title: 'Build vs buy vs integrate: choosing the right path',
+    title: 'Custom software vs SaaS, low-code, and API bridges',
     intro:
-      'We tell clients plainly when buying off-the-shelf software is smarter. Use this matrix to decide when custom code earns back its investment.',
-    columns: ['Factor', 'Off-the-shelf SaaS', 'Low-code / No-code', 'Integration layer', 'Custom software'],
+      'We tell you plainly when an existing tool is the smarter buy. Use this table to compare all four options.',
+    columns: ['Factor', 'Off-the-shelf SaaS', 'Low-code tools', 'API sync bridge', 'Custom software'],
     rows: [
-      ['Cost curve', 'Low upfront; per-seat fees rise every year', 'Fast start; platform limits force workarounds later', 'Targeted fixed build connecting existing tools', 'Fixed project quote up front; zero per-seat fees to us'],
-      ['Code & data ownership', 'Vendor-hosted; limited export schemas', 'Tied to platform runtime and pricing tiers', 'You own middleware; source apps stay SaaS', 'Full IP, database schema, and repo ownership'],
-      ['Workflow fit', 'Team adapts habits to generic templates', 'Covers simple CRUD; struggles on complex rules', 'Synchronizes two or more existing systems cleanly', 'Built 1:1 around approvals, math, and permissions'],
-      ['Best fit', 'Commodity accounting, email, or payroll', 'Quick internal experiments with low risk', 'When core SaaS tools work well except manual sync', 'When operational speed or proprietary IP is your edge'],
+      ['24-month cost', 'Low start, then seat fees climb.', 'Fast start, then tier caps bite.', 'Fixed quote to link tools you keep.', 'Fixed quote up front; zero seat fees.'],
+      ['Code control', 'Vendor owns tables and exports.', 'Locked to vendor runtime.', 'You own sync code; apps stay SaaS.', 'You own 100% of code and tables.'],
+      ['Rule fit', 'Staff bends work to stock forms.', 'Fits simple lists; breaks on complex math.', 'Syncs rows when both APIs allow it.', 'Built 1:1 around your rules and roles.'],
+      ['Best fit', 'Email, payroll, or basic books.', 'Short internal tests with low risk.', 'Two good SaaS apps lacking sync.', 'Core work where speed or IP wins.'],
     ],
   },
   bodySections: [
     {
-      id: 'architecture-and-integrations',
-      h2: 'Architecture we deliver & systems we integrate safely',
+      id: 'architecture-migration-integrations',
+      h2: 'Custom software tables, data moves, and safe API sync',
       paragraphs: [
-        'Reliable custom software follows clear separation of concerns: **Client & Staff Portal** -> **Authenticated API & Validation Layer** -> **Workflow & Pricing Engine** -> **External Sync Queue (webhooks/retries)** -> **PostgreSQL & Object Storage**. Keeping business math and permission checks on the server ensures desktop browsers, mobile clients, and [AI workflow automations](/services/ai-automation) all obey one set of rules.',
-        // CONFIRM: Confirm specific named third-party ERP/CRM connectors completed across client engagements.
-        'If an existing accounting tool, calendar, payment processor, messaging gateway, or ERP exposes a REST API, GraphQL endpoint, webhook, or structured CSV/database feed, we build idempotent sync adapters with retry queues and human-readable error logs—never silent failures.',
+        'Good business software keeps core rules on the server. Web and phone views call a typed API that checks [OWASP access rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) on every request. Balances, retainers, and counts commit inside [PostgreSQL ACID transactions](https://www.postgresql.org/docs/current/transaction-iso.html), while single-office ERPs like Telal Al-Bidaya v2 run [SQLite Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html) on a private Linux VPS.',
+        'Following our [spreadsheet-to-custom-CRM steps](/solutions/spreadsheet-to-custom-crm), we clean bad dates, merge duplicate contacts, and match staging row counts against your books before cutover. Links to Stripe, S3, email, or [AI workflow automation](/services/ai-automation) use retry-safe webhook keys so network hiccups never bill twice.',
       ],
     },
     {
-      id: 'pricing-and-senior-team',
-      h2: 'How custom software is priced & who leads your build',
+      id: 'pricing-ownership-leadership',
+      h2: 'Custom software pricing, code ownership, and senior leads',
       paragraphs: [
-        // CONFIRM: Confirm standard post-launch warranty period on fixed-scope software builds.
-        'We scope every custom software build under a **written fixed project quote** tied to clear milestones before a single line of production code is written—never billed by the hour. Once launched, optional bug-fix care or ongoing feature work runs on a clear [monthly contract](/pricing), or you can transition cleanly to your internal engineers.',
-        'You work directly with senior builders rather than account managers: **Zeeshan Khan** (Founder & Head of Operations, Python, Next.js & PostgreSQL architecture) and **Umar Farooq** (Co-Founder & CEO Pakistan, Node.js, distributed APIs & custom CRM systems) oversee architecture, code quality, and production handover across every timezone we serve. Read more about our [leadership team and regional hubs](/about).',
+        'Every build starts with a written fixed quote tied to clear milestones—never hourly billing. Read our [custom software cost guide](/blog/how-much-does-custom-software-development-cost) and compare [fixed quotes and monthly care plans](/pricing) before you commit.',
+        'At final payment, your company owns 100% of the Git repo, tables, and server docs. **Zeeshan Khan** and **Umar Farooq** lead every build directly; meet them on our [team page](/about) or use our [15-point software buyer checklist](/blog/how-to-choose-a-software-development-company-checklist).',
+      ],
+    },
+    {
+      id: 'fit-limits-acceptance',
+      h2: 'When custom software fits, real limits, and launch checks',
+      paragraphs: [
+        'Pick a custom build when your price math, tax laws, or role rules break stock SaaS apps, and check our [24-month custom vs SaaS TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide). Name a clear owner for cloud hosting, backups, and API keys; if a stock tool already fits well, keep it.',
+        'Before handover, we verify four live staging checks with your lead: one full job from intake to bill, two restricted staff roles, a void or error case, and a reconciled sheet import.',
+      ],
+    },
+    {
+      id: 'sources',
+      h2: 'Sources',
+      paragraphs: [
+        '1. [PostgreSQL 16 Docs — Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) for safe balance writes.',
+        '2. [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) for server role checks.',
+        '3. [SQLite Docs — Write-Ahead Logging](https://www.sqlite.org/wal.html) for single-node ERP reads and writes.',
       ],
     },
   ],
   stack: [
     {
-      name: 'Python services & background workers',
-      why: 'Ideal for document processing, billing rules, scheduled ERP reconciliations, and data transformation jobs.',
+      name: 'Python & FastAPI',
+      why: 'Runs strict data checks, SLA timers, VAT math, PDF output, and background task queues.',
     },
     {
-      name: 'Next.js, React & TypeScript',
-      why: 'Clean internal back-office consoles, customer self-service views, and strict payload validation from form to database.',
+      name: 'Next.js, React 19 & TypeScript',
+      why: 'Powers fast staff desks, Kanban boards, RTL/LTR views, and shared form checks.',
     },
     {
-      name: 'Node.js APIs & webhook queues',
-      why: 'Handles real-time booking updates, idempotent external webhooks, and payment state changes predictably.',
+      name: 'Node.js APIs & webhooks',
+      why: 'Handles payment events, Resend emails, and external sync with safe retry keys.',
     },
     {
-      name: 'PostgreSQL & transactional ledgers',
-      why: 'ACID transactions protect financial balances, loyalty stamp crediting, and multi-user status transitions from race conditions.',
+      name: 'PostgreSQL, SQLite WAL & S3',
+      why: 'Pairs strict table keys with private MinIO or S3 storage for signed PDFs and photos.',
     },
   ],
   timeline: [
     {
       label: 'Phase 01',
-      title: 'Workflow audit & fixed proposal',
-      body: 'Shadow your current spreadsheets, permissions, and failure cases to lock a written milestone scope before coding.',
+      title: 'Audit & fixed quote',
+      body: 'We check your sheets, PDFs, and roles, then sign a written milestone quote.',
     },
     {
       label: 'Phase 02',
-      title: 'Schema & integration design',
-      body: 'Finalize database entities, role access matrices, API integration contracts, and UI wireframes with your operations lead.',
+      title: 'Tables & wireframes',
+      body: 'We lock SQL tables, role rules, API shapes, and screen flows with your lead.',
     },
     {
       label: 'Phase 03',
-      title: 'Milestone staging builds',
-      body: 'Deliver tested working slices on staging so staff validate real workflows early instead of waiting until final delivery.',
+      title: 'Staging builds',
+      body: 'Your staff tests working slices on a private staging link at each milestone.',
     },
     {
       label: 'Phase 04',
-      title: 'Data migration & staff rollout',
-      body: 'Cleanly import active records, verify edge cases, deploy production backups, and train administrators with runbooks.',
+      title: 'Data move & go-live',
+      body: 'We verify imported rows, check backups, train admins, and hand over the repo.',
     },
   ],
   costDrivers: {
     title: 'Four factors that shape custom software cost',
     status: 'Written quote drivers',
     steps: [
-      { label: '01 · Rules', title: 'Business & pricing logic', meta: 'Retainers, state machines, audit requirements' },
-      { label: '02 · Sync', title: 'External integrations', meta: 'Two-way webhooks, payment or ERP bridges' },
-      { label: '03 · Roles', title: 'Permissions & portals', meta: 'Staff, inspectors, customers, multi-branch access' },
-      { label: '04 · Data', title: 'Legacy cleanup & migration', meta: 'Normalizing messy spreadsheets into clean tables' },
+      {
+        code: '01',
+        title: 'Price & state rules',
+        detail: 'Approvals, SLA timers, VAT math, and soft-cancel logs.',
+      },
+      {
+        code: '02',
+        title: 'API sync links',
+        detail: 'Two-way webhooks, payment rails, email tools, and retry queues.',
+      },
+      {
+        code: '03',
+        title: 'Roles & languages',
+        detail: 'Field, office, and client views, plus EN/ES or EN/AR RTL screens.',
+      },
+      {
+        code: '04',
+        title: 'Old data cleanup',
+        detail: 'Merging messy spreadsheet tabs into clean database tables.',
+      },
     ],
   },
   processSummary: [
-    'Audit existing spreadsheets, tools, and manual handoffs to lock an unambiguous scope.',
-    'Model database schemas, user roles, and external integration retries before writing UI.',
-    'Ship testable software milestones in regular staging reviews with direct engineering feedback.',
-    'Migrate live records cleanly, train operators, and hand over full repository ownership.',
+    'Review your sheets, PDFs, and handoffs to lock a written fixed quote.',
+    'Model clean tables, role rules, and retry queues before building UI.',
+    'Ship working slices to staging so your staff tests real tasks early.',
+    'Verify imported rows, check backups, and hand over 100% repo control.',
   ],
   proofPillarId: 'contract-wizard',
-  proofScreens: ['contract-signing-wizard', 'booking-pipeline'],
-  portfolioIds: ['rise-up-construction', 'telal-al-bidaya'],
+  proofScreens: ['contracts', 'booking-pipeline'],
+  portfolioIds: ['rise-up-construction', 'telal-al-bidaya', 'himalaya-security'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: ['web-application-development', 'ai-automation', 'mvp-development', 'product-design'],
   relatedPostSlugs: [
@@ -211,44 +291,32 @@ export const customSoftwareDevelopmentService: ServiceItem = {
     {
       question: 'How much does custom software development cost?',
       answer:
-        'Every project is scoped to your workflow rules, permissions, and integrations and delivered under a written fixed project quote up front—never hourly rates—with optional post-launch care on a monthly contract. Review our [software cost guide](/blog/how-much-does-custom-software-development-cost) and [pricing page](/pricing).',
+        'Each build is priced on a written fixed quote before work starts—never hourly. Read our [software cost guide](/blog/how-much-does-custom-software-development-cost) and check our [fixed quotes and monthly plans](/pricing).',
     },
     {
-      question: 'When does custom software make more sense than off-the-shelf SaaS?',
+      question: 'When does custom software beat off-the-shelf SaaS?',
       answer:
-        'Custom software pays off when your workflow is your competitive edge, when per-seat licensing rises faster than team margin, or when staff waste hours bridging disconnected tools by hand. We will advise you honestly during discovery if configuring an existing SaaS tool is cheaper.',
+        'Custom wins when stock tools force double entry, lack strict role rules, or charge seat fees that pass your build cost in two years. If SaaS fits well, we tell you up front.',
     },
     {
-      question: 'Can you integrate with legacy tools or software we already use?',
-      // CONFIRM: Confirm scope of third-party API/webhook/database integration capabilities.
+      question: 'Can you link new software to tools we already run?',
       answer:
-        'Yes. Any system with an API, webhook, database access, or structured file export can be synchronized cleanly with validation checks, idempotency keys, and retry logs.',
+        'Yes. Any billing app, calendar, payment rail, or database with an API, webhook, or clean CSV feed can sync with retry logs.',
     },
     {
-      question: 'How long does a typical custom software build take?',
+      question: 'How long does a custom build take to launch?',
       answer:
-        'Targeted internal tools and workflow portals ship in focused multi-week milestones, while multi-module CRMs and ERPs roll out in phased releases so your team sees usable software early rather than waiting months.',
+        'Focused workflow tools ship in a few milestone weeks, while multi-role CRMs and ERPs launch in clear phases so staff use Phase 1 early.',
     },
     {
-      question: 'How do you migrate existing customer data and spreadsheets?',
+      question: 'Who owns the code and database after final payment?',
       answer:
-        'We inspect your legacy exports, write repeatable migration scripts that flag malformed or duplicate rows, validate totals against test imports on staging, and cut over cleanly during a scheduled window.',
+        'Your company owns 100% of the Git repo, database tables, and runbooks upon final payment, with zero license fees owed to us.',
     },
     {
-      question: 'Who owns the source code once the system is delivered?',
-      // CONFIRM: Confirm IP assignment terms upon final payment in your client contract.
+      question: 'Do you sign an NDA and how do you protect private data?',
       answer:
-        'Upon final payment under our standard agreement, your company owns 100% of the custom repository, database schemas, and architecture documentation with zero ongoing license fees to Projekts Vision.',
-    },
-    {
-      question: 'Can you sign an NDA and how do you handle system security?',
-      answer:
-        'Yes—mutual NDAs are available on request via our [contact page](/contact) before sharing internal schemas or proprietary workflows. Systems ship with hashed credentials, server-side authorization checks, and least-privilege secrets.',
-    },
-    {
-      question: 'What happens after launch if we need changes or maintenance?',
-      answer:
-        'After fixed-project handover, you can either maintain the documented repo in-house or add a predictable [monthly contract](/pricing) for security patching, integration monitoring, and new feature milestones.',
+        'Yes. Request a mutual NDA on our [project contact page](/contact?service=custom-software-development). Every app ships with hashed logins, httpOnly cookies, CSRF checks, and server role guards.',
     },
   ],
   published: true,

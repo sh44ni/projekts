@@ -6,23 +6,23 @@ import { AUDIENCE_TABS } from '../../content/audiences';
 const DIFFERENTIATORS = [
   {
     num: '01',
-    title: 'Product, AI & Growth under one roof',
-    copy: 'Design, software engineering, AI automation and search/paid acquisition built as one connected system.',
+    title: 'Software, AI & SEO in one build',
+    copy: 'You get design, full-stack code, AI guardrails, and search tracking from one team.',
   },
   {
     num: '02',
-    title: 'Written scope before build or spend',
-    copy: 'Clear architecture, deliverables and milestone checkpoints before engineering or media budgets begin.',
+    title: 'Written scope before work starts',
+    copy: 'You approve exact milestones and a fixed quote or flat monthly plan up front.',
   },
   {
     num: '03',
-    title: 'Full code, design & account ownership',
-    copy: 'Your company owns the repository, Figma files, schemas, analytics and ad accounts with zero lock-in.',
+    title: '100% code, key & account custody',
+    copy: 'You own every Git repo, Figma file, Wallet key, GA4 property, and ad account.',
   },
   {
     num: '04',
-    title: 'Direct senior collaboration',
-    copy: 'Work directly with the designers, engineers and growth specialists building your system.',
+    title: 'Direct senior engineers & leads',
+    copy: 'You talk straight to the founders and leads building your system—no account layers.',
   },
 ];
 
@@ -44,8 +44,8 @@ export default function AudiencesSection({ tabs = AUDIENCE_TABS }) {
     <Section
       id="audiences"
       rhythm="spacious"
-      heading="Why startups, growing businesses & enterprises build with us"
-      intro="Whether you are proving a new product, replacing manual bottlenecks, or scaling customer acquisition, our delivery model adapts to your constraints."
+      heading="How startups, growing teams & enterprises work with us"
+      intro="Whether you need a six-week MVP, a custom CRM, or an internal ERP, our scoping fits your stage."
     >
       <Reveal className="pv-why-grid" role="list" aria-label="Why teams work with Projekts Vision">
         {DIFFERENTIATORS.map(item => (

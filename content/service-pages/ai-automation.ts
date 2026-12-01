@@ -4,205 +4,289 @@ export const aiAutomationService: ServiceItem = {
   slug: 'ai-automation',
   title: 'AI automation',
   h1: 'AI workflow automation services',
-  seoTitle: 'AI Automation Services for Workflows | Projekts Vision',
+  seoTitle: 'AI Workflow Automation Services | Projekts Vision',
+  ogTitle: 'AI Workflow Automation Services — Guarded Agents & Human Takeover',
   metaDescription:
-    'AI workflow automation services for document extraction, grounded support agents, and CRM sync with Zod schema validation, audit logs, and human takeover.',
+    'AI workflow automation services for booking concierges, document extraction, and CRM routing. Typed schemas, human takeover, and fixed project quotes.',
+  primaryKeyword: 'AI workflow automation services',
+  secondaryKeywords: [
+    'human-in-the-loop AI automation',
+    'AI booking and lead qualification concierge',
+    'AI document extraction pipeline',
+    'custom AI agent integration',
+    'CRM AI workflow automation',
+  ],
+  searchIntent: 'commercial',
+  author: 'bilal-ahmed',
+  reviewedBy: 'zeeshan-khan',
+  reviewerId: 'zeeshan-khan',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  review: 'pending-sme',
+  sources: [
+    {
+      label: 'OWASP GenAI Security Project — Top 10 for Large Language Model Applications',
+      url: 'https://genai.owasp.org/llm-top-10/',
+      claim: 'Model output is untrusted input; server code must check permissions outside the prompt.',
+    },
+    {
+      label: 'Anthropic Documentation — Tool Use with Claude',
+      url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview',
+      claim: 'Claude only proposes tool names and JSON inputs; your server checks rules and runs the query.',
+    },
+    {
+      label: 'OpenAI Platform Documentation — Structured Outputs',
+      url: 'https://platform.openai.com/docs/guides/structured-outputs',
+      claim: 'JSON Schema locks field shapes, while server code still checks prices, dates, and policy.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'code',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Glitz & Glamour Studio Kitty 2.0 Claude endpoint (/api/chat) checking up to 4 MinIO style photos across 10 server tools with one-click isTakenOver staff takeover.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/admin-ai-chats.webp',
+      note: 'Live /admin/chats staff desk showing AI booking threads, tool calls, and instant manual takeover.',
+    },
+    {
+      type: 'data',
+      ref: '.local-seo/evidence/riseup.md',
+      note: 'Rise Up Roofing AI + manual Proposal Studio (OpenAI Responses API + Playwright PDF engine) passing 13 QA scenarios, 103 Letter pages, and 189 tests.',
+    },
+  ],
   pricingModel: 'project-plus-monthly',
   shortLine:
-    'Grounded AI agents, document pipelines and workflow automations with human-in-the-loop guardrails.',
+    'Guarded AI booking chats, PDF intake workers, and CRM routing with strict schemas and one-click staff takeover.',
   tags: ['AI agents', 'Document intake', 'Workflow sync'],
   preview: 'flow',
   previewCaption:
-    'Schema-validated AI routing with explicit confidence gates, audit logs, and instant human staff takeover.',
-  workbenchH2: 'Quiet operational AI wired to strict schemas and instant human takeover',
-  painPointsHeading: 'Why bolted-on AI chat widgets fail operations teams',
-  whatWeBuildHeading: 'Guarded AI automations & document pipelines we ship',
-  useCasesHeading: 'Where AI workflow automation pays off first',
+    'Illustrative AI queue with schema checks, audit logs, and instant human takeover.',
+  workbenchH2: 'AI workflow automation services wired to schemas and staff takeover',
+  painPointsHeading: 'Why raw chatbots fail and where AI workflow automation services help',
+  whatWeBuildHeading: 'Guarded AI agents and document queues we build',
+  useCasesHeading: 'High-return queues for AI workflow automation services',
   heroScene: {
     src: '/services/ai-automation.webp',
-    alt: 'Operations specialist reviewing documents alongside an ambient AI workflow console in a dark control studio',
-    contextLabel: 'Human-in-the-loop AI operations',
-    caption: 'Schema-validated agents and document pipelines with clear confidence thresholds and staff takeover.',
+    alt: 'Operations lead reviewing guarded queues built with AI workflow automation services on studio screen',
+    contextLabel: 'Human-in-the-loop AI',
+    caption: 'Typed tool calls, spend caps, clear audit logs, and one-click staff takeover.',
     width: 1280,
     height: 720,
   },
   proboRole: 'Workflow Copilot',
-  proboTip: 'Every automated write passes strict schema validation and routes low-confidence cases to a human.',
+  proboTip: 'Models suggest typed JSON; your server checks roles, prices, and staff sign-off before saving.',
   contactScene: 'software',
-  reviewerId: 'bilal-ahmed',
-  updatedAt: '2026-11-27',
   intro:
-    'Useful AI is not an ungrounded chatbot guessing answers on your homepage. Our AI workflow automation services target repetitive intake triage, document extraction, booking concierges, and CRM updates—engineered with strict output schemas, grounded knowledge retrieval, and instant staff takeover. Initial automation builds use a written fixed project quote tailored to scope—never billed hourly—with optional ongoing tuning on a clear monthly contract.',
+    'Our AI workflow automation services replace manual inbox sorting, PDF retyping, and missed night inquiries with schema-checked AI workers and one-click staff takeover. We build Python and TypeScript automations on a written fixed project quote, keeping business rules on your server with optional tuning on a monthly plan. Skip loose homepage bots that guess prices. Wire safe AI steps straight into your live CRM, booking slots, or file queue.',
   painPoints: [
     {
-      title: 'Manual triage eats hours out of skilled staff time',
+      title: 'Skilled staff lose hours copying intake forms',
       detail:
-        'Operations managers spend their mornings reading unstructured forms, attachments, and WhatsApp or inbox threads just to copy fields into your CRM.',
+        'Managers spend mornings reading emails, PDFs, and chat photos just to type names and dates into CRM rows.',
     },
     {
-      title: 'Unchecked prompts invent policies or corrupt records',
+      title: 'Raw prompts invent prices and break data',
       detail:
-        'Sending raw LLM text straight into database writes or customer emails risks hallucinated pricing, broken formatting, and silent data errors.',
+        'Letting unchecked model text write to your tables or email clients risks fake discounts and wrong dates.',
     },
     {
-      title: 'Staff cannot step seamlessly into an active AI thread',
+      title: 'Buyers get stuck when staff cannot step in',
       detail:
-        'Generic chat widgets trap customers in bot loops when an edge case needs a real person—forcing the customer to start over in a separate inbox.',
+        'Basic chat widgets loop on hard questions and force annoyed buyers to start over in a separate inbox.',
     },
     {
-      title: 'No-code automation zaps become brittle at scale',
+      title: 'Drag-and-drop zaps break under retries',
       detail:
-        'Multi-branch visual workflows lack idempotency keys, version-controlled tests, and quiet-hour controls when API volume spikes.',
+        'Long visual chains lack retry keys, saved test sets, token caps, and safe recovery when APIs spike.',
     },
   ],
   whatWeBuild: [
-    'Document intake, classification, and structured field extraction pipelines for forms and attachments',
-    'Knowledge-grounded booking and support concierges executing validated server-side tool calls',
-    'CRM, ticketing, and database sync automations with idempotency keys and retry logging',
-    'Human-in-the-loop review queues with one-click staff takeover and complete thread audit history',
+    'Photo-aware booking and quote concierges wired to live slot tools and instant staff takeover.',
+    'PDF and image intake workers turning bills, IDs, and forms into checked JSON rows.',
+    'Guarded [CRM lead qualification and routing](/solutions/crm-lead-qualification-automation) tagging urgency, service fit, and missing info.',
+    'AI-assisted quote and proposal builders tied to fixed price catalogs and staff sign-off.',
+    'Retry-safe webhook queues, token spend caps, and full prompt audit logs in your admin desk.',
   ],
-  // CONFIRM: Confirm standard AI automation deliverables and evaluation guardrails.
   deliverables: [
-    'Workflow audit mapping trigger inputs, validation schemas, failure states, and escalation triggers',
-    'Production automation backend wired cleanly to your existing CRM, calendar, or database APIs',
-    'Evaluation test suite checking extraction accuracy and schema compliance on real sample inputs',
-    'Cost controls, audit logging views, and plain-English handover runbooks for your operations team',
+    'Written boundary map listing inputs, read/write tools, error paths, and human handoff rules.',
+    'Clean Python or Node.js worker code wired to your database, calendar, or CRM APIs.',
+    'Test suite scoring 20 to 50 real past inputs for schema fit and factual accuracy.',
+    'Admin takeover screens, per-chat token caps, and clear runbooks in your own Git repo.',
   ],
   useCases: [
     {
-      title: 'Multimodal booking & quote concierge',
+      title: 'Photo booking concierge with staff takeover',
       body:
-        'Trigger: a customer sends service questions or reference images. What the AI does: inspects inputs alongside live slot/catalog tools. Human check: staff can take over the thread immediately inside `/admin/chats`.',
+        'Clients send style photos or ask slot questions at night. The chat checks real openings via server tools, and staff can mute the bot in one click.',
       example:
-        'Example shipped: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) runs Kitty 2.0 (`/api/chat`) inspecting up to 4 inspo photos across 10 calendar/booking tools with seamless `isTakenOver` staff handoff.',
+        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) runs Kitty 2.0 (`claude-sonnet-5-5` on `/api/chat`) inside its [custom booking platform](/solutions/custom-booking-platform), checking up to 4 MinIO photos (4 MB cap) across 10 server tools with `isTakenOver` staff controls in `/admin/chats`.',
     },
     {
-      title: 'Document intake & structured field extraction',
+      title: 'AI-assisted roofing Proposal Studio',
       body:
-        'Trigger: an invoice, application form, or visa document arrives. What the AI does: extracts typed fields (dates, totals, client IDs) into validated JSON. Human check: low-confidence fields pause in an approval queue before database write.',
-    },
-    {
-      title: 'Inbound lead qualification & routing',
-      body:
-        'Trigger: a prospect submits a web brief or chat inquiry. What the AI does: classifies service fit, urgency, and regional hub using strict enum constraints. Human check: flags ambiguous briefs cleanly for senior review.',
+        'Estimators pair roof measurements and locked price catalogs with AI draft text, then check every line before printing clean client PDFs.',
       example:
-        'Aligned closely with our [human-in-the-loop AI guardrails guide](/blog/ai-workflow-automation-human-in-the-loop-guardrails).',
+        'Shipped proof: Rise Up Roofing (`riseuprac.com`) pairs the OpenAI Responses API with manual page edits and Playwright Letter PDFs passing 13 QA checks (103 pages) and 189 tests.',
     },
     {
-      title: 'CRM follow-up drafts grounded in account history',
+      title: 'PDF intake & human check queues',
       body:
-        'Trigger: an inspection note or ticket closes. What the AI does: drafts a concise recap from verified job records without inventing dates or pricing. Human check: coordinator reviews and approves before any customer message sends.',
+        'New bills, receipts, or visa forms pass through OCR into strict Pydantic or Zod schemas. Clear rows fill drafts; unsure fields wait for staff review.',
+      example:
+        'Deep dive: read our [AI human-in-the-loop guardrails guide](/blog/ai-workflow-automation-human-in-the-loop-guardrails).',
+    },
+    {
+      title: 'Lead triage & grounded draft replies',
+      body:
+        'New web inquiries get tagged against fixed service enums, checked for duplicate contacts, and paired with a draft reply using real account facts.',
+      example:
+        'Buyer guide: compare options in our [AI booking and lead chatbot build-vs-buy guide](/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy).',
     },
   ],
   comparison: {
-    title: 'Custom AI workflow code vs Zapier, Make, or n8n',
+    title: 'Custom AI workflow code vs Zapier, Make, and n8n',
     intro:
-      'No-code orchestration works great for quick internal alerts. Once customer records, multi-step branching, or compliance logs enter the picture, typed code saves money and headaches.',
-    columns: ['Criterion', 'Zapier / Make / n8n', 'Custom AI workflow (TypeScript / Python)'],
+      'Visual tools fit quick Slack pings. When AI touches live bookings, money, or private files, typed server code stops costly bugs.',
+    columns: ['Check', 'Zapier / Make / n8n', 'Custom AI code (Python / TS)'],
     rows: [
-      ['Schema enforcement', 'Fragile JSON parsing between visual steps', 'Strict runtime validation (Zod / Pydantic) before any DB write'],
-      ['Human takeover & UI', 'Separate Slack pings with fragmented thread context', 'Embedded inside your CRM dashboard with live takeover state'],
-      ['Idempotency & retries', 'Hard to prevent duplicate writes on webhook timeouts', 'Explicit idempotency keys and dead-letter retry queues'],
-      ['Unit costs at volume', 'Per-task platform tiers escalate rapidly', 'Predictable infrastructure + commercial LLM token spend only'],
-      ['When to pick', 'Simple internal CRM alerts with low failure cost', 'Customer-facing workflows, documents, or production [custom software](/services/custom-software-development)'],
+      ['Schema checks', 'Fragile text steps between nodes.', 'Strict Zod or Pydantic checks before DB writes.'],
+      ['Staff takeover', 'Separate Slack pings out of context.', 'Built into your CRM desk with live `isTakenOver`.'],
+      ['Retry safety', 'Timeouts can double-book or double-send.', 'Unique event keys stop duplicate side effects.'],
+      ['Scale cost', 'Per-task fees stack on top of tokens.', 'Flat server host plus direct API token spend.'],
+      ['Best fit', 'Simple internal alerts with low risk.', 'Client chats, PDFs, and [custom software](/services/custom-software-development).'],
     ],
   },
   bodySections: [
     {
-      id: 'guardrails-and-kitty-production',
-      h2: 'Production AI guardrails: inside Kitty 2.0 & every workflow we build',
+      id: 'guardrails-kitty-proposal-studio',
+      h2: 'Live AI guardrails inside Kitty 2.0 and Proposal Studio',
       paragraphs: [
-        'In Glitz & Glamour Studio, our production Kitty 2.0 concierge processes text and up to 4 reference photos inside one drawer, checking real database openings through 10 scoped tools. Every write flows through server validation, and whenever salon staff toggle human takeover in `/admin/chats`, the AI steps back silently without breaking thread continuity.',
+        'Safe operational AI keeps the model on a tight leash. In Glitz & Glamour Studio, Kitty 2.0 never touches SQL tables on its own. Using [Anthropic tool-use patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview), the model can only ask to run 10 narrow tools—like `get_services`, `check_availability`, `create_booking`, or `transfer_to_human`. Server code checks studio hours, blocked dates, and slot lengths before saving.',
+        'In Rise Up Roofing’s Proposal Studio, the model drafts scope notes via [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs), while roof squares, pitch math, 30% margins, and 60-month payment terms stay locked in Python code. Staff get fast first drafts with zero fake math on signed quotes.',
       ],
       h3s: [
         {
-          title: 'Strict schema validation',
-          text: 'Models never write raw text directly into your database—outputs must pass typed field constraints, date formats, and enum allowlists first.',
+          title: 'Prompt-injection defense',
+          text: 'Per the [OWASP Top 10 for LLMs](https://genai.owasp.org/llm-top-10/), buyer chat text can never grant tool rights or cross user accounts. Access binds strictly to the server session.',
         },
         {
-          title: 'Idempotency & duplicate protection',
-          text: 'Webhook retries or double-clicks share a deterministic idempotency key so bookings, invoices, or emails never fire twice.',
+          title: 'Unique retry keys & logs',
+          text: 'Webhook retries and double clicks share one event key so bookings, texts, and tasks run once and log full trace IDs.',
         },
         {
-          title: 'Quiet hours & rate ceilings',
-          text: 'Outbound customer alerts respect timezone windows, and per-thread token budgets stop infinite retry loops before bills spike.',
+          title: 'Spend caps & quiet hours',
+          text: 'Per-chat token caps and upload limits (like Glitz’s 4-photo, 4 MB rule) stop runaway bills, and alerts pause during quiet hours.',
         },
         {
-          title: 'Complete decision audit trail',
-          text: 'Every prompt version, tool invocation, confidence signal, and human override timestamp stays inspectable inside your staff console.',
+          title: 'Instant staff takeover',
+          text: 'Coordinators watch live chats in your [web app console](/services/web-application-development) and click `isTakenOver` anytime to mute the bot in place.',
         },
       ],
     },
     {
-      id: 'security-and-data-handling',
-      h2: 'AI security, commercial model privacy & fixed pilot pricing',
-      // CONFIRM: Confirm approved LLM providers, data residency regions, and retention windows committed per agreement.
+      id: 'privacy-costs-pilot-pricing',
+      h2: 'Data privacy, token caps, and fixed pilot quotes',
       paragraphs: [
-        'Sensitive operational records require strict boundaries. We connect via commercial API tiers where inputs and outputs are excluded from public foundation-model training, strip unnecessary fields before prompting, and avoid sending raw credentials or full client exports into context windows.',
-        'Rather than selling vague AI transformation retainers up front, we isolate one measurable workflow into a written fixed-quote build or focused pilot tailored to scope with zero hourly billing—then offer an optional [monthly contract](/pricing) for prompt evaluation, latency checks, and workflow expansion once production savings are proven. Can also pair with a [web application portal](/services/web-application-development) for staff review.',
+        'Your private client rows never train public AI models. We connect strictly to commercial API tiers (Claude, OpenAI API, or private cloud hosts) where zero-training terms apply, strip extra PII fields from prompts, and keep keys on your own server.',
+        'We also split build cost from token cost cleanly. Your workflow build, test set, and takeover UI ship on a written fixed quote with zero hourly billing. Raw API tokens bill at cost on your own account, and optional monthly care covers drift checks on a clear [monthly plan](/pricing). See our [software cost guide](/blog/how-much-does-custom-software-development-cost) for how fixed quotes work.',
+      ],
+    },
+    {
+      id: 'boundaries-failure-evaluation',
+      h2: 'Read vs write AI rules, outage fallbacks, and staging tests',
+      paragraphs: [
+        'Always split read tools from write tools first. Read steps—checking open slots or summarizing notes—carry low risk. Write steps—saving a booking or updating a bill—must pass server rules or wait for one-click staff sign-off.',
+        'Valid JSON can still hold a bad assumption, and AI APIs sometimes time out. Every queue we ship fails safely: if a model times out or fails schema checks twice, the lead drops straight into your normal staff inbox so zero revenue slips.',
+        'Before live writes turn on, we run five staging checks with you: broken JSON output, a prompt trick asking for another client’s row, a duplicate webhook, a faked API outage, and staff takeover right after a tool suggestion.',
+      ],
+    },
+    {
+      id: 'sources',
+      h2: 'Sources',
+      paragraphs: [
+        '1. [OWASP Top 10 for LLM Apps](https://genai.owasp.org/llm-top-10/) for prompt-injection and agency limits.',
+        '2. [Anthropic Tool Use Docs](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview) for server-checked tool calls.',
+        '3. [OpenAI Structured Outputs Guide](https://platform.openai.com/docs/guides/structured-outputs) for strict JSON Schema shapes.',
       ],
     },
   ],
   stack: [
     {
-      name: 'Typed Python & Node.js workers',
-      why: 'Clean server orchestration combining Pydantic/Zod output schemas, structured tool execution, and predictable error recovery.',
+      name: 'Python FastAPI & Node.js',
+      why: 'Runs Pydantic and Zod checks, price math, retry queues, and server tool code.',
     },
     {
-      // CONFIRM: Confirm provider-adapter abstraction is standard in delivered AI workers.
-      name: 'Commercial LLM & vision APIs',
-      why: 'Swappable model adapters allow choosing the fastest, lowest-cost, zero-training API tier per task type without vendor lock-in.',
+      name: 'Claude & OpenAI APIs',
+      why: 'Clean adapter layer uses commercial zero-training APIs and lets you swap models fast.',
     },
     {
-      name: 'PostgreSQL audit logs & SQL retrieval',
-      why: 'Keeps business documents, prompt logs, confidence scores, and relational CRM tables inside one transactional store.',
+      name: 'PostgreSQL audit tables',
+      why: 'Logs prompt versions, tool inputs, token spend, retry keys, and `takenOverBy` flags.',
     },
     {
-      name: 'First-party admin takeover views',
-      why: 'Gives human coordinators clean visibility into active threads, tool calls, and instant pause/resume overrides.',
+      name: 'Staff takeover desks',
+      why: 'Lets your team watch live chats, approve unsure rows, or mute the bot in one click.',
     },
   ],
-  // CONFIRM: Confirm typical 2-week AI workflow pilot structure for single-workflow deployments.
   timeline: [
     {
       label: 'Days 1–3',
-      title: 'Workflow selection & sample dataset',
-      body: 'Collect 20–50 real example emails, forms, or conversations and define strict pass/fail accuracy criteria.',
+      title: 'Queue pick & sample set',
+      body: 'We pick one busy queue, gather 20 to 50 past samples, and lock pass/fail rules in a fixed quote.',
     },
     {
       label: 'Days 4–8',
-      title: 'Schema, tools & shadow testing',
-      body: 'Build extraction schemas and tool bindings, running side-by-side shadow tests against historical examples before live writes.',
+      title: 'Schemas & shadow tests',
+      body: 'We build typed schemas and tool handlers, testing them offline against your real past samples.',
     },
     {
       label: 'Days 9–12',
-      title: 'Human queue & fallback integration',
-      body: 'Wire confidence thresholds, staff takeover UI, quiet hours, and idempotent CRM API writes on staging.',
+      title: 'Takeover UI & fallbacks',
+      body: 'We wire staff queues, `isTakenOver` switches, spend caps, and outage fallbacks on staging.',
     },
     {
       label: 'Days 13–14+',
-      title: 'Controlled production rollout',
-      body: 'Go live on one high-value queue with token budgets enabled, audit every edge case, and tune monthly if needed.',
+      title: 'Live launch & handover',
+      body: 'We launch on one bounded queue with alerts on, check early overrides, and hand over the repo.',
     },
   ],
   costDrivers: {
     title: 'Factors determining AI automation quote scope',
     status: 'Fixed build + optional care',
     steps: [
-      { label: '01 · Inputs', title: 'Input formats & OCR', meta: 'Clean JSON vs messy PDFs, handwriting, photos' },
-      { label: '02 · Actions', title: 'Read vs write tools', meta: 'Drafting replies vs mutating live ERP/calendar state' },
-      { label: '03 · UI', title: 'Approval & takeover queue', meta: 'Using existing CRM vs custom staff dashboard' },
-      { label: '04 · Care', title: 'Monthly tuning & evals', meta: 'Optional recurring contract for drift checks' },
+      {
+        code: '01',
+        title: 'Input files',
+        detail: 'Clean web forms cost less than messy scans or multi-photo chats.',
+      },
+      {
+        code: '02',
+        title: 'Read vs write',
+        detail: 'Drafting replies for staff is simpler than writing live bookings.',
+      },
+      {
+        code: '03',
+        title: 'Takeover UI',
+        detail: 'Using an existing admin table vs building a new chat desk.',
+      },
+      {
+        code: '04',
+        title: 'Monthly evals',
+        detail: 'Optional monthly plan for drift checks and new model releases.',
+      },
     ],
   },
   processSummary: [
-    'Pick one repetitive high-volume workflow and gather representative historical inputs.',
-    'Benchmark schema extraction, tool execution, and retrieval reliability against test samples.',
-    'Integrate with live calendars, CRMs, or databases behind validation and staff takeover gates.',
-    'Monitor token usage, latency, and human override rates cleanly in production.',
+    'Pick one busy queue, collect 20–50 sample inputs, and lock a written fixed quote.',
+    'Score schema accuracy and tool safety offline before turning on live writes.',
+    'Gate CRM or booking writes behind server role checks and one-click staff takeover.',
+    'Track token spend, outage fallbacks, and human overrides in production.',
   ],
   proofPillarId: 'crm-mobile',
-  proofScreens: ['ai-kitty-concierge', 'admin-ai-chats'],
+  proofScreens: ['vision-ai', 'admin-ai-chats'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: ['custom-software-development', 'web-application-development', 'mvp-development', 'search-engine-optimization'],
   relatedPostSlugs: [
@@ -214,45 +298,42 @@ export const aiAutomationService: ServiceItem = {
     {
       question: 'How much do AI workflow automation services cost?',
       answer:
-        'Focused automations and scoped pilots are delivered under a written fixed project quote tailored to your workflow scope—never hourly billing. Optional ongoing monitoring, prompt tuning, and model updates run on a transparent [monthly contract](/pricing).',
+        'Workflow builds and focused two-week pilots use a written fixed project quote with zero hourly billing. API tokens bill at cost on your own provider account, and optional tuning uses a clear [monthly plan](/pricing).',
     },
     {
-      question: 'How do you stop AI automations from hallucinating or making silent mistakes?',
-      // CONFIRM: Confirm human-in-the-loop and schema validation practices.
+      question: 'How do you stop AI from inventing prices or breaking records?',
       answer:
-        'Every structured write must pass strict schema validation against your allowed fields, answers are grounded strictly in approved business rules, and low-confidence or sensitive updates route automatically to a human queue.',
+        'Models never write raw text to tables or compute prices. Outputs pass strict Zod or Pydantic schemas, prices run in Python or TypeScript code, and unsure rows wait for staff sign-off.',
     },
     {
-      question: 'Is our company data used to train public AI models?',
-      // CONFIRM: Confirm API data privacy posture.
+      question: 'Will our private files or chats train public AI models?',
       answer:
-        'We configure commercial API endpoints where prompts and responses are excluded from public training corpora, and limit context payloads strictly to fields the workflow requires.',
+        'No. We use commercial API tiers where your prompts and files are excluded from training, and we strip unneeded fields before each call.',
     },
     {
-      // CONFIRM: Confirm provider-adapter abstraction is standard in delivered AI workers.
-      question: 'Which LLM providers do you support, and can we switch later?',
+      question: 'Can staff mute the bot and take over a live chat?',
       answer:
-        'Our workers abstract model calls behind clean provider adapters so you are not locked to a single vendor—allowing swaps as accuracy, latency, or token pricing improves.',
+        'Yes. Using the `isTakenOver` switch running in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), staff click once in the admin desk to mute the bot and reply in the same thread.',
     },
     {
-      question: 'Can staff pause the AI and take over a customer conversation manually?',
+      question: 'What happens if OpenAI or Anthropic goes down?',
       answer:
-        'Yes. Following the human takeover pattern shipped in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), coordinators can flip a thread to manual mode from the CRM console without resetting history.',
+        'Every workflow has timeout and fallback rules. If a model API fails, the form or chat drops straight into your normal staff queue so zero leads are lost.',
     },
     {
-      question: 'When should we choose custom AI code instead of Zapier or n8n?',
+      question: 'Are we locked into one AI vendor forever?',
       answer:
-        'Keep Zapier or n8n for lightweight internal alerts. Move to custom code when writing to customer databases, enforcing complex schemas, handling file attachments, or needing human-in-the-loop approval UIs.',
+        'No. Model calls sit behind a clean adapter and your test set lives in your repo, so you can swap models whenever faster or cheaper options pass your checks.',
     },
     {
-      question: 'Can the automation run inside our own cloud infrastructure or private endpoints?',
+      question: 'When does custom AI code beat Zapier or n8n?',
       answer:
-        'Yes. Orchestration workers, databases, and logs deploy inside infrastructure your company controls, keeping API keys and audit records inside your environment.',
+        'Keep Zapier or n8n for simple Slack alerts. Use custom Python or TypeScript code when parsing PDFs or photos, checking strict schemas, stopping duplicate writes, or needing staff takeover UI.',
     },
     {
-      question: 'How do we verify ROI before rolling automation across the whole company?',
+      question: 'How do we prove ROI before expanding to more teams?',
       answer:
-        'Start with one clear queue—such as intake triage or booking concierge—measure staff time saved and override rates over the first two weeks, and only expand once metrics hold up.',
+        'Start with one clear bottleneck—like night booking chats or PDF intake—score accuracy on 20 to 50 real samples, and expand only once saved hours and override rates prove out.',
     },
   ],
   published: true,

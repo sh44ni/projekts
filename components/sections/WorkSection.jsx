@@ -19,35 +19,63 @@ const BLUEPRINTS = [
     kicker: '01 · Interfaces & Platforms',
     title: 'Product Design, Web & Mobile Apps',
     summary:
-      'Interactive Figma design systems, responsive web portals and cross-platform iOS & Android apps engineered for speed and clarity.',
-    flow: ['UX & Figma System', 'Web & Mobile Build', 'Shared API Layer', 'Store & Web Release'],
-    deliverable: 'Production web & mobile apps with unified design tokens',
+      'Clickable Figma kits, fast web portals, and Expo iOS and Android apps built on shared APIs.',
+    flow: ['UX & Figma', 'Web & Mobile', 'Shared API', 'Store & Web Launch'],
+    deliverable: 'Live web and mobile apps with shared UI tokens',
     href: '/services/web-application-development',
-    cta: 'Explore web & mobile engineering',
+    cta: 'Explore web & mobile builds',
   },
   {
     id: 'software-mvp-ai',
     kicker: '02 · Systems & Automation',
     title: 'Custom Software, MVPs & AI Agents',
     summary:
-      'Launch-ready startup MVPs, multi-tenant operations portals and grounded AI workflows with human-in-the-loop approval gates.',
-    flow: ['Workflow Scope', 'Data & API Contracts', 'AI Guardrails', 'Staging & Handover'],
-    deliverable: 'Source repository, CI/CD pipelines & schema-validated automations',
+      'Six-week startup MVPs, custom CRMs, and schema-checked AI tools with staff takeover.',
+    flow: ['Written Scope', 'SQL & APIs', 'AI Guardrails', 'Full Handover'],
+    deliverable: 'Owned source repo, tests, and audited AI tools',
     href: '/services/custom-software-development',
-    cta: 'Explore software & AI systems',
+    cta: 'Explore software & AI builds',
   },
   {
     id: 'seo-paid-growth',
     kicker: '03 · Discovery & Demand',
     title: 'Technical SEO & Paid Acquisition',
     summary:
-      'Crawlable site architecture, JSON-LD schema and high-intent Google Search & Meta campaigns wired to verified conversion tracking.',
-    flow: ['Technical Audit', 'Intent Architecture', 'Landing Experience', 'GA4 & CAPI Attribution'],
-    deliverable: 'Indexed search architecture & conversion-tracked ad campaigns',
+      'Server-rendered HTML, JSON-LD schema, and Google and Meta Ads wired to server-side tracking.',
+    flow: ['URL Audit', 'Search Architecture', 'Fast Pages', 'GA4 & Meta CAPI'],
+    deliverable: 'Indexed pages and tracked ad campaigns',
     href: '/services/search-engine-optimization',
-    cta: 'Explore search & paid growth',
+    cta: 'Explore SEO & paid ads',
   },
 ];
+
+const GLITZ_VERIFIED_HOME_METRICS = [
+  {
+    value: 64,
+    suffix: '/69',
+    shortLabel: 'Indexed Sitemap URLs',
+    delta: 'Dec 1, 2026 GSC',
+    label: 'Submitted sitemap URLs indexed as of Dec 1, 2026',
+  },
+  {
+    value: 266,
+    shortLabel: 'Clicks (90d GSC)',
+    delta: 'as of Dec 1, 2026',
+    label: 'Google Search Console clicks over 90 days (as of Dec 1, 2026)',
+  },
+  {
+    value: 11851,
+    shortLabel: 'Impressions (90d)',
+    delta: '+77.7% vs prior 90d',
+    label: 'Google Search Console impressions over 90 days (as of Dec 1, 2026)',
+  },
+];
+
+function sanitizeVistaText(str = '') {
+  return String(str || '')
+    .replace(/\s*&\s*Vista,\s*CA/gi, ', CA')
+    .replace(/\s*&\s*Vista/gi, '');
+}
 
 export function CaseStudiesDirectory({
   caseStudies = [],
@@ -60,7 +88,8 @@ export function CaseStudiesDirectory({
     : [];
   const allUpcoming = Array.isArray(upcomingProjects) ? upcomingProjects : [];
   const visibleUpcoming = mode === 'all' ? allUpcoming : [];
-  const slimHomeProjects = mode === 'home' ? allUpcoming : [];
+  const slimHomeProjects =
+    mode === 'home' ? allUpcoming.filter((p) => p.featuredOnHome !== false) : [];
   const SubheaderTag = mode === 'all' ? 'h2' : 'h3';
 
   if (publishedStudies.length > 0 || allUpcoming.length > 0) {
@@ -69,15 +98,43 @@ export function CaseStudiesDirectory({
         {publishedStudies.length > 0 ? (
           <div className="pv-work-grid" role="list">
             {publishedStudies.map((study, idx) => {
+              const isGlitz = study.slug === 'glitz-and-glamour-studio';
+              const cleanLoc = isGlitz
+                ? 'San Marcos, CA'
+                : sanitizeVistaText(study.location || '');
+              const rawScreens = Array.isArray(study.showcaseScreens)
+                ? (mode === 'home' ? study.showcaseScreens.slice(0, 2) : study.showcaseScreens)
+                : [];
+              const cleanScreens = rawScreens.map((s) => ({
+                ...s,
+                alt: sanitizeVistaText(s.alt || ''),
+                caption: sanitizeVistaText(s.caption || ''),
+              }));
+              const cleanHero = study.heroVisual
+                ? {
+                    ...study.heroVisual,
+                    alt: sanitizeVistaText(study.heroVisual.alt || ''),
+                  }
+                : undefined;
+
               const stageEntry = {
                 slug: study.slug,
                 client: study.client,
                 clientLogoFile: study.clientLogoFile,
-                location: study.location,
+                location: cleanLoc,
                 sample: study.sample,
-                heroVisual: study.heroVisual,
-                showcaseScreens: study.showcaseScreens,
+                heroVisual: cleanHero,
+                showcaseScreens: cleanScreens,
               };
+
+              const cardTitle = isGlitz
+                ? 'Owned salon booking app, Apple & Google Wallet passes, and local SEO.'
+                : study.cardHeadline || study.headline || study.title;
+              const cardCopy = isGlitz
+                ? 'Built in San Marcos, CA (Suite 101) on Next.js 16 and PostgreSQL. Bookings auto-stamp Wallet cards, Kitty 2.0 vision AI checks live slots with staff takeover, a 7-stage (29-step) EN/ES wizard signs contracts, and Search Console reached 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026.'
+                : sanitizeVistaText(study.cardSummary || study.result || study.problem);
+              const displayMetrics = isGlitz ? GLITZ_VERIFIED_HOME_METRICS : study.metrics;
+
               return (
                 <Reveal
                   key={study.slug}
@@ -97,44 +154,40 @@ export function CaseStudiesDirectory({
                     <div className="pv-work-meta-row">
                       <ClientMark entry={stageEntry} clients={clients} showLocation />
                       {study.featured ? (
-                        <span className="pv-work-tag pv-work-tag--core">Featured case study</span>
+                        <span className="pv-work-tag pv-work-tag--core">Verified case study</span>
                       ) : null}
                     </div>
 
                     <h3 className="pv-work-h3">
                       <Link href={`/case-studies/${study.slug}`} prefetch={false} className="pv-work-h3-link">
-                        {study.cardHeadline || study.headline || study.title}
+                        {cardTitle}
                       </Link>
                     </h3>
-                    <p className="pv-work-summary">
-                      {study.cardSummary || study.result || study.problem}
-                    </p>
+                    <p className="pv-work-summary">{cardCopy}</p>
 
-                    {Array.isArray(study.metrics) && study.metrics.length > 0 ? (
-                      <div className="pv-work-metrics pv-work-metrics--ledger">
-                        {study.metrics.map((metric, mIdx) => (
-                          <AnimatedMetric
-                            key={`${study.slug}-m-${mIdx}`}
-                            metric={metric}
-                            compact
-                          />
-                        ))}
-                      </div>
+                    {Array.isArray(displayMetrics) && displayMetrics.length > 0 ? (
+                      mode === 'home' ? (
+                        <ul className="pv-work-tags" aria-label="Verified metrics">
+                          <li className="pv-work-tag">64/69 Indexed Sitemap URLs.</li>
+                          <li className="pv-work-tag">266 Clicks (90d GSC).</li>
+                          <li className="pv-work-tag">11,851 Impressions (as of Dec 1, 2026).</li>
+                        </ul>
+                      ) : (
+                        <div className="pv-work-metrics pv-work-metrics--ledger">
+                          {displayMetrics.map((metric, mIdx) => (
+                            <AnimatedMetric
+                              key={`${study.slug}-m-${mIdx}`}
+                              metric={metric}
+                              compact
+                            />
+                          ))}
+                        </div>
+                      )
                     ) : null}
 
                     <div className="pv-work-card-footer">
-                      {Array.isArray(study.tags) && study.tags.length > 0 ? (
-                        <ul className="pv-work-tags" aria-label="Delivered capabilities">
-                          {study.tags.slice(0, 4).map((tag) => (
-                            <li key={tag} className="pv-work-tag">
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-
                       <Link href={`/case-studies/${study.slug}`} prefetch={false} className="pv-work-cta">
-                        <span>Explore case study</span>
+                        <span>{`Read ${study.client} case study`}</span>
                         <ArrowRightIcon />
                       </Link>
                     </div>
@@ -147,82 +200,50 @@ export function CaseStudiesDirectory({
 
         {slimHomeProjects.length > 0 ? (
           <div className="pv-frosted-section-block">
-            <Reveal className="pv-frosted-subheader">
+            <div className="pv-frosted-subheader">
               <SubheaderTag className="pv-frosted-subheader-title">
-                Also live in production
+                More live client builds
               </SubheaderTag>
               <p className="pv-frosted-subheader-note">
-                Six additional client platforms running across the Americas, Oman, and Pakistan—pairing custom software and CRMs with technical SEO.
+                Production software, bilingual ERPs, custom CRMs, staffing portals, and multi-city search builds running daily across California, the Sultanate of Oman, and Pakistan.
               </p>
-            </Reveal>
+            </div>
 
             <div className="pv-slim-project-grid" role="list">
-              {slimHomeProjects.map((project, idx) => {
-                const clientEntry = {
-                  client: project.client,
-                  clientLogoFile: project.clientLogoFile,
-                  location: project.locationLabel,
-                };
-                const stackTags = Array.isArray(project.deliveredStack)
-                  ? project.deliveredStack.slice(0, 3)
-                  : [];
-                return (
-                  <Reveal
-                    key={project.id}
-                    as="div"
-                    stagger={idx % 3}
-                    role="listitem"
-                    className="pv-slim-project-card"
-                  >
-                    <div className="pv-slim-project-head">
-                      {project.clientLogoFile ? (
-                        <ClientMark entry={clientEntry} clients={clients} showLocation />
-                      ) : (
-                        <span className="pv-work-client">
-                          <span className="pv-frosted-monogram" aria-hidden="true">
-                            {project.monogram}
-                          </span>
-                          <span className="pv-work-client-name">{project.client}</span>
-                          {project.locationLabel ? (
-                            <>
-                              <span className="pv-work-client-sep" aria-hidden="true">·</span>
-                              <span className="pv-work-client-loc">{project.locationLabel}</span>
-                            </>
-                          ) : null}
-                        </span>
-                      )}
-                      {project.sector ? (
-                        <span className="pv-slim-project-sector">{project.sector}</span>
-                      ) : null}
-                    </div>
+              {slimHomeProjects.map((project) => (
+                <div
+                  key={project.id}
+                  role="listitem"
+                  className="pv-slim-project-card"
+                >
+                  <div className="pv-slim-project-head">
+                    <span className="pv-work-client">
+                      <span className="pv-frosted-monogram" aria-hidden="true">
+                        {project.monogram}
+                      </span>
+                      <span className="pv-work-client-name">{project.client}</span>
+                    </span>
+                    <span className="pv-slim-project-sector">
+                      {`${project.locationLabel} · ${project.sector}`}
+                    </span>
+                  </div>
 
-                    <h4 className="pv-slim-project-title">{project.headline}</h4>
+                  <h4 className="pv-slim-project-title">{project.headline}</h4>
 
+                  {project.domain ? (
                     <div className="pv-slim-project-foot">
-                      {stackTags.length > 0 ? (
-                        <ul className="pv-work-tags" aria-label="Capabilities">
-                          {stackTags.map((tag) => (
-                            <li key={`${project.id}-${tag}`} className="pv-work-tag">
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                      {project.domain ? (
-                        <a
-                          href={`https://${project.domain}`}
-                          target="_blank"
-                          rel="noopener"
-                          className="pv-slim-project-domain"
-                        >
-                          <span>{project.domain}</span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : null}
+                      <a
+                        href={`https://${project.domain}`}
+                        target="_blank"
+                        rel="noopener"
+                        className="pv-slim-project-domain"
+                      >
+                        {`${project.domain}.`}
+                      </a>
                     </div>
-                  </Reveal>
-                );
-              })}
+                  ) : null}
+                </div>
+              ))}
             </div>
           </div>
         ) : null}
@@ -234,7 +255,7 @@ export function CaseStudiesDirectory({
                 Live client systems
               </SubheaderTag>
               <p className="pv-frosted-subheader-note">
-                Every shipped platform pairs custom full-stack engineering with a bespoke Custom CRM and end-to-end Technical SEO across the Americas, Oman, and Pakistan.
+                Six additional production platforms across the Americas, Oman, and Pakistan—spanning field CRMs, bilingual ERPs, staffing portals, and commercial SEO.
               </p>
             </Reveal>
 
@@ -308,16 +329,16 @@ export default function WorkSection({
       <span id="case-studies" className="pv-anchor-alias" aria-hidden="true" />
 
       <div className="pv-container">
-        <Reveal className="pv-work-header">
+        <div className="pv-work-header">
           <div className="pv-work-header-text">
-            <span className="pv-eyebrow">Our work</span>
+            <span className="pv-eyebrow">Verified client work</span>
             <h2 id="work-heading" className="pv-work-title">
-              Case studies &amp; live client systems
+              Case studies &amp; live client software systems
             </h2>
             <p className="pv-work-subtitle">
               {hasPublished
-                ? 'Shipped client platforms since 2021 across the Americas, Oman, and Pakistan—highlighting our verified Glitz & Glamour Studio build alongside six additional production deployments.'
-                : 'Architecture blueprints and delivery tracks spanning web platforms, mobile apps, AI workflow engines, and conversion systems.'}
+                ? 'Seven live client platforms built since 2021 across the Americas, Oman, and Pakistan. Inspect real UI screens, stacks, and Search Console results.'
+                : 'Delivery tracks spanning web portals, mobile apps, AI workflows, and search growth.'}
             </p>
           </div>
           <div className="pv-work-hero-actions">
@@ -326,10 +347,10 @@ export default function WorkSection({
               <span aria-hidden="true">→</span>
             </Link>
             <a href="#contact" className="pv-work-text-link">
-              Discuss a similar project →
+              Scope a similar build →
             </a>
           </div>
-        </Reveal>
+        </div>
 
         <CaseStudiesDirectory caseStudies={caseStudies} clients={clients} />
       </div>

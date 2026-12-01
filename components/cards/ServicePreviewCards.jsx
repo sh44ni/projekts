@@ -498,7 +498,7 @@ export function SeoPreviewCard({ paused = false }) {
 
         <div className="pv-seo-serp-card">
           <div className="pv-seo-serp-crumb">
-            <span>projekts.vision › services › custom-software-development</span>
+            <span>projektsvision.com › services › custom-software-development</span>
             <span className="pv-seo-serp-rank">Top organic result</span>
           </div>
           <div className="pv-seo-serp-split">
@@ -521,9 +521,9 @@ export function SeoPreviewCard({ paused = false }) {
             />
           </div>
           <div className="pv-seo-serp-rich">
-            <span className="pv-seo-serp-chip">Service Schema</span>
-            <span className="pv-seo-serp-chip">FAQPage Rich Result</span>
-            <span className="pv-seo-serp-chip">LCP 0.9s</span>
+            <span className="pv-seo-serp-chip">Article + Service Schema</span>
+            <span className="pv-seo-serp-chip">Breadcrumb Schema</span>
+            <span className="pv-seo-serp-chip">Core Web Vitals Verified</span>
           </div>
         </div>
 

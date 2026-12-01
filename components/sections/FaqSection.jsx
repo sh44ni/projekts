@@ -21,23 +21,20 @@ export default function FaqSection({ items = FAQ_ITEMS }) {
         <div className="pv-faq-layout">
           <Reveal className="pv-faq-sidebar">
             <h2 id="faq-heading" className="pv-h2">
-              Custom software, pricing &amp; growth FAQs
+              Frequently asked questions
             </h2>
             <p className="pv-section-intro">
-              Straight answers on scope, timelines, code ownership and how we work together.
+              Clear answers on fixed quotes, timelines, AI guardrails, and code ownership.
             </p>
 
             <div className="pv-faq-copilot">
               <div className="pv-faq-copilot-copy">
                 <span className="pv-faq-copilot-kicker">Bottom line</span>
                 <p className="pv-faq-copilot-summary">
-                  You sign off written architecture, fixed milestone quotes or monthly plans, and 100% source ownership before build begins.
+                  You approve a written scope and fixed price before work starts, and you own 100% of your code.
                 </p>
                 <a href="#contact" className="pv-faq-copilot-cta">
-                  <span>Discuss your project</span>
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <use href="#pv-arrow-right" />
-                  </svg>
+                  <span>Ask our team a question →</span>
                 </a>
               </div>
             </div>

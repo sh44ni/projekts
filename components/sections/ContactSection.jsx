@@ -228,6 +228,7 @@ function readServiceFromLocation(allowedServices) {
 export default function ContactSection({
   services = SERVICES,
   defaultService = '',
+  heading = 'Tell us what software or workflow you are building.',
 }) {
   const resolvedServices = useMemo(() => {
     const base =
@@ -518,11 +519,10 @@ export default function ContactSection({
             <div className="pv-contact-header">
               <span className="pv-eyebrow">Start a project</span>
               <h2 id="contact-heading" className="pv-h2">
-                Tell us what you&apos;re building.
+                {heading}
               </h2>
               <p className="pv-section-intro">
-                Share a few details about your product, workflow or growth goals and we&apos;ll
-                reply with a clear scope and next steps.
+                Share your goals, bottleneck, or live URL. A senior lead replies within 1 business day with next steps and a written scope.
               </p>
             </div>
 
@@ -752,20 +752,7 @@ export default function ContactSection({
                     ) : (
                       <>
                         <span>Start your project</span>
-                        <svg
-                          className="btn-primary-arrow"
-                          viewBox="0 0 16 16"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                            stroke="currentColor"
-                            strokeWidth="1.75"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <span aria-hidden="true">→</span>
                       </>
                     )}
                   </button>

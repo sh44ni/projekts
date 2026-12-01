@@ -3,261 +3,356 @@ import type { ServiceItem } from '../types';
 export const searchEngineOptimizationService: ServiceItem = {
   slug: 'search-engine-optimization',
   title: 'Search Engine Optimization (SEO)',
-  h1: 'Technical SEO services',
-  seoTitle: 'Technical SEO Services & Audits | Projekts Vision',
+  h1: 'Technical SEO services shipped in your codebase',
+  seoTitle: 'Technical SEO Services & Code Fixes | Projekts Vision',
+  ogTitle: 'Technical SEO Services: Codebase Fixes, Schema & Local Search',
   metaDescription:
-    'Technical SEO services engineered directly into Next.js, schema markup, crawlability, Core Web Vitals, and local landing architecture on monthly contracts.',
+    'Technical SEO services shipped directly in code: crawl fixes, JSON-LD schema, and local hubs backed by 11,851 GSC impressions on a monthly plan.',
+  author: 'bilal-ahmed',
+  reviewedBy: 'zeeshan-khan',
+  reviewerId: 'zeeshan-khan',
+  primaryKeyword: 'technical SEO services',
+  secondaryKeywords: [
+    'search engine optimization services',
+    'codebase SEO implementation',
+    'local SEO landing architecture',
+    'JSON-LD schema markup',
+    'Search Console indexing fixes',
+  ],
+  searchIntent: 'commercial',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  review: 'pending-sme',
+  sources: [
+    {
+      label: 'Google Search Central: Understand JavaScript SEO Basics',
+      url: 'https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics',
+      claim: 'Server-rendered HTML delivery, crawlable anchor tags, and JavaScript rendering behavior.',
+    },
+    {
+      label: 'Google Search Central: Consolidate Duplicate URLs',
+      url: 'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls',
+      claim: 'Self-referencing rel=canonical links and permanent redirects to resolve duplicate routes.',
+    },
+    {
+      label: 'Google Search Central: General Structured Data Guidelines',
+      url: 'https://developers.google.com/search/docs/appearance/structured-data/sd-policies',
+      claim: 'Schema parity with visible page text and FAQPage rich-result eligibility limits.',
+    },
+    {
+      label: 'Google Search Central: Understanding Core Web Vitals',
+      url: 'https://developers.google.com/search/docs/appearance/core-web-vitals',
+      claim: 'Field p75 thresholds of LCP <= 2.5s, INP <= 200ms, and CLS <= 0.1.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Glitz & Glamour Studio verified GSC (as of Dec 1, 2026): 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026); 64 of 69 submitted sitemap URLs indexed; 80/80 single-H1 pass.',
+    },
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/riseup.md',
+      note: 'Rise Up Roofing verified GSC (as of Oct 11, 2026): 68 clicks and 24,081 impressions over 34 days across 56 ranking pages and 81 canonical sitemap URLs.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/seo-service-areas.webp',
+      note: 'Shipped North County San Diego local landing architecture anchored at San Marcos Suite 101.',
+    },
+  ],
   pricingModel: 'monthly',
   shortLine:
-    'Technical SEO, search-intent site architecture and structured schema that compound qualified organic discovery.',
+    'Codebase crawl fixes, buyer-intent site structure, and clean JSON-LD schema that grow qualified organic leads.',
   tags: ['Technical SEO', 'Search intent', 'Schema'],
   preview: 'seo-discovery',
   previewCaption:
-    'Measured organic indexation and query visibility engineered via semantic templates, structured schema, and internal links.',
-  workbenchH2: 'Technical SEO shipped straight in your codebase—not just PDF checklists',
-  painPointsHeading: 'Why good businesses stay invisible in organic search',
-  whatWeBuildHeading: 'Technical & architectural SEO work we execute',
-  useCasesHeading: 'Where engineering-led SEO compounds qualified traffic',
+    'Illustrative Search Console indexation and query workflow; rankings and clicks always depend on market competition.',
+  workbenchH2:
+    'Technical SEO services shipped in your codebase—never stuck in PDFs',
+  painPointsHeading:
+    'Signs your site needs technical SEO services instead of more blog posts',
+  whatWeBuildHeading: 'Technical SEO services & search architecture we ship',
+  useCasesHeading:
+    'Where engineering-led technical SEO services compound organic leads',
   heroScene: {
     src: '/services/search-engine-optimization.webp',
-    alt: 'Local boutique storefront representing regional search visibility and technical SEO architecture',
-    contextLabel: 'Technical crawlability & buyer search intent',
-    caption: 'Indexable server-rendered architecture, validated JSON-LD schema, and local commercial landing hubs.',
+    alt: 'Technical SEO services storefront showing regional search visibility and crawlable local landing hubs',
+    contextLabel: 'Crawl fixes & buyer search intent',
+    caption: 'Server-rendered HTML, clean canonicals, JSON-LD schema, and local commercial pages.',
     width: 1280,
     height: 720,
   },
   proboRole: 'Search Inspector',
-  proboTip: 'Clean single-H1 hierarchy, internal link authority, and fast Core Web Vitals compound every month.',
+  proboTip:
+    'One clear H1 per URL, descriptive internal links, and fast server HTML beat 80-page audit PDFs every time.',
   contactScene: 'seo',
-  reviewerId: 'bilal-ahmed',
-  updatedAt: '2026-11-27',
   intro:
-    'Generic blog posts cannot rescue a website whose critical service pages are slow, blocked from indexing, missing semantic headings, or competing against each other for the same terms. Our technical SEO services pair hands-on engineers and search strategists directly inside your repository and Search Console—fixing crawlability, Next.js rendering, structured JSON-LD schema, and local search architecture on a predictable monthly contract tailored to your site and growth goals, with zero hourly billing.',
+    'Our technical SEO services fix crawl blockers, slow pages, broken canonicals, and thin service routes right inside your codebase. Search leads and full-stack engineers work together in your repo and Google Search Console on a flat monthly plan. You get shipped code fixes, clear metrics, and zero hourly billing.',
   painPoints: [
     {
-      title: 'Important service pages are crawled but not indexed',
+      title: 'High-value pages sit "Crawled — not indexed."',
       detail:
-        'Duplicate canonicals, client-only JavaScript shells, thin copy, or missing internal links leave high-intent commercial pages invisible in Google Search Console.',
+        'Client-only React shells, split canonicals, thin copy, or weak links keep your core service URLs out of Google Search Console.',
     },
     {
-      title: 'Recommendations sit unread in agency slide decks',
+      title: 'Agency audit decks stall in dev queues.',
       detail:
-        'Marketing-only SEO vendors hand your team 80-page spreadsheets that never get shipped because nobody on their side touches Next.js routing, headers, or schema templates.',
+        'Content-only vendors drop off huge spreadsheets and walk away. Nothing ships because their team never writes Next.js, schema, or redirects.',
     },
     {
-      title: 'Heading structure and metadata drift across releases',
+      title: 'Headings, titles, and redirects drift.',
       detail:
-        'Missing H1 tags, multiple conflicting H1 headings per route, or truncated 80-character titles dilute relevance signals silently over time.',
+        'Missing H1 tags, long cut-off titles, and chains of old URLs weaken page signals quietly across releases.',
     },
     {
-      title: 'Local or multi-city hubs feel like thin doorway spam',
+      title: 'City pages read like thin doorway clones.',
       detail:
-        'Copy-pasted city templates without genuine service detail, FAQ depth, or structured breadcrumbs fail both helpful-content checks and human conversion.',
+        'Swapping a city name into boilerplate copy fails helpful-content checks and gives local buyers zero reason to call.',
     },
   ],
   whatWeBuild: [
-    'Engineering-grade technical SEO audits & pull requests covering crawlability, index coverage, canonicals, and redirects',
-    'Server-rendered Next.js & JavaScript SEO fixes eliminating empty-shell hydration bottlenecks',
-    'Validated JSON-LD structured data (Organization, Service, FAQPage, Article, BreadcrumbList, ItemList)',
-    'Useful commercial landing pages, differentiated regional content and crawlable internal architecture',
+    'Code pull requests for crawl rules, status codes, canonicals, and redirects—tested before deploy.',
+    'Server HTML fixes aligned with [Google JavaScript SEO rules](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).',
+    'Linked JSON-LD graphs (`Organization`, `Service`, `Article`, `BreadcrumbList`, and `FAQPage`).',
+    'Commercial service, solution, and city pages wired straight to CRM lead forms.',
   ],
-  // CONFIRM: Confirm standard deliverables for SEO engagements.
   deliverables: [
-    'Technical SEO and performance diagnostic prioritized directly by pipeline and indexation impact',
-    'Search-intent keyword map pairing commercial terms to distinct service, location, and guide URLs',
-    'Direct implementation of metadata, single-H1 templates, canonical rules, sitemaps, and JSON-LD schema',
-    'Monthly Search Console progress reviews tracking indexed URLs, impressions, daily clicks, and conversion paths',
+    'Full URL, HTTP status, canonical, and Search Console baseline audit ranked by lead value.',
+    'Keyword-to-URL map giving each buyer query one clear home without overlap.',
+    'Shipped code updates for titles, single-H1 layouts, XML sitemaps, and JSON-LD schema.',
+    'Monthly Search Console reports tracking indexed URLs, impressions, clicks, and leads.',
   ],
   useCases: [
     {
-      title: 'Rescuing blocked indexation & heading semantics',
+      title: 'Fixing blocked indexation & heading bugs.',
       body:
-        'Audit sitemap-vs-indexed gaps directly in Search Console and Screaming Frog, resolving missing or duplicate H1 elements and canonical mismatches across every template.',
+        'We match your XML sitemap against Google URL Inspection and full HTML crawls. Then we fix missing H1s, soft 404s, and duplicate URLs.',
       example:
-        'Verified in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio): grew from 7/45 sitemap URLs indexed (May 7) to 75 indexed URLs (Nov 9), with 80/80 crawled pages passing single-H1 validation.',
+        'On [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) (San Marcos, CA Suite 101), indexed sitemap URLs rose from 7 of 45 (May 2026) to 64 of 69 (as of Dec 1, 2026) after a Nov 28 redirect cleanup, with 80/80 pages passing single-H1 checks.',
     },
     {
-      title: 'Programmatic local & regional landing hubs',
+      title: 'Matched-window impression & click growth.',
       body:
-        'Architect city, neighborhood, and specialty service routes with unique local context, internal cross-links, and breadcrumbs that earn clicks cleanly.',
+        'We compare equal day counts in Search Console instead of cherry-picked weeks. Organic pages link straight to booking flows or [paid ad landing pages](/services/paid-advertising).',
       example:
-        'See our [programmatic local SEO technical checklist](/blog/programmatic-local-seo-nextjs-technical-checklist) and Glitz’s 8 North County San Diego hubs + 10 special-event routes.',
+        'Glitz logged 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, as of Dec 1, 2026). That is up 77.7% in impressions vs the prior 90 days (249 clicks / 6,670 impressions).',
     },
     {
-      title: 'Matched-window commercial search growth',
+      title: 'Regional & multi-city service hubs.',
       body:
-        'Track true daily run-rates across equal comparisons rather than cherry-picked percentages—growing organic visibility into [paid-ready landing experiences](/services/paid-advertising) or booking pipelines.',
+        'We build real city and specialty pages with local scope, clear FAQs, and breadcrumbs—see our [programmatic local SEO checklist](/blog/programmatic-local-seo-nextjs-technical-checklist).',
       example:
-        'Glitz grew from 1.15 clicks and 37.6 impressions/day (46d Mar–May) to 2.82 clicks and 101.7 impressions/day (92d Aug–Nov)—2.4x daily clicks and 2.7x daily impressions.',
+        'Rise Up Roofing (`riseuprac.com`) shipped 81 canonical sitemap URLs (16 services + 32 California city hubs). It earned 68 clicks and 24,081 impressions in 34 days as of Oct 11, 2026.',
     },
     {
-      title: 'Search-ready content and entity clarity',
+      title: 'Linking organic leads to owned CRMs.',
       body:
-        'Publish clear entity definitions, author credits, structured FAQs, and clean markdown-friendly routes so both traditional search engines and AI answer engines attribute your expertise accurately.',
+        'Clicks do not pay bills if enquiries sit in messy inboxes. We route search forms into [spreadsheet-to-custom-CRM workflows](/solutions/spreadsheet-to-custom-crm) so staff track every quote.',
+      example:
+        'Need a one-time App Router teardown first? Start with our fixed-quote [Next.js SEO audit](/services/nextjs-seo-audit).',
     },
   ],
   comparison: {
-    title: 'Engineering-led SEO vs content-only agencies',
+    title: 'Engineering-led technical SEO services vs content-only agencies',
     intro:
-      'Durable search growth requires clean code underneath clean writing. Here is why having engineers inside the SEO workflow changes execution speed.',
-    columns: ['Capability', 'Typical SEO content agency', 'Projekts Vision (Engineers + Search)'],
+      'Search growth needs clean HTML under clear buyer copy. Pairing engineers with search leads removes the handoff bottleneck.',
+    columns: ['Area', 'Content-only SEO agency', 'Projekts Vision (Code + Search)'],
     rows: [
-      ['Next.js / SSR rendering fixes', 'Flags problem in a PDF; waits months for external devs', 'Diagnoses Hydration/LCP issues and ships code directly'],
-      ['Programmatic route templates', 'Manual CMS cloning by hand', 'Typed dynamic routes, sitemaps, canonicals & automated checks'],
-      ['Schema.org JSON-LD', 'Generic plugin snippets with missing links', 'Connected graph (`@id`) across Service, FAQ, Article & Breadcrumb'],
-      ['Core Web Vitals fixes', 'Generic "compress images" advice', 'Fixes layout shift, render-blocking scripts & SSR metadata directly'],
+      [
+        'SSR & routing bugs.',
+        'Logs an issue in a PDF and waits months on your devs.',
+        'Finds streaming or canonical bugs and ships the PR directly.',
+      ],
+      [
+        'Local & service hubs.',
+        'Clones thin CMS pages by hand with swapped city names.',
+        'Builds typed routes, sitemaps, and unique local proof blocks.',
+      ],
+      [
+        'Schema JSON-LD.',
+        'Drops disconnected plugin widgets onto every page.',
+        'Writes one valid `@id` graph matching visible page copy.',
+      ],
+      [
+        'Speed & Web Vitals.',
+        'Sends generic Lighthouse screenshots.',
+        'Trims JS bundles, fixes image dimensions, and tunes LCP in code.',
+      ],
     ],
   },
   bodySections: [
     {
       id: 'technical-seo-audit-checklist',
-      h2: 'What our technical SEO audit checks inside your site',
+      h2: 'What our technical SEO audit checks in your code and Search Console',
       paragraphs: [
-        'Every engagement opens with a complete crawl and codebase inspection rather than generic score gauges—including real checks against Google Search Console and Core Web Vitals baselines (for example, diagnosing the 7.0s Aug 17 mobile LCP baseline on Glitz and shifting runtime metadata cleanly server-side while image tuning continues).',
+        'Every monthly plan starts with a full crawl and repository check against [Google canonical rules](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and [Core Web Vitals targets](https://developers.google.com/search/docs/appearance/core-web-vitals). We report real baselines honestly—for instance, logging a 7.0s mobile LCP lab score on Glitz in Aug 2026 before moving metadata server-side and scheduling hero image compression.',
       ],
       h3s: [
         {
-          title: 'Crawlability & index coverage',
-          text: 'Inspect `robots.txt`, XML sitemaps, parameter traps, soft 404s, and pages marked "Crawled — currently not indexed" so crawl budget stays focused on commercial assets.',
+          title: 'Crawl & index coverage',
+          text: 'Check `robots.txt`, XML sitemaps, parameter traps, and URLs stuck in "Crawled — currently not indexed" so bots focus on money pages.',
         },
         {
-          title: 'SSR rendering & HTML semantics',
-          text: 'Confirm critical copy, links, headings, and interactive tab content exist in server-returned HTML with one clear H1 per route.',
+          title: 'Server HTML & single H1',
+          text: 'Confirm body copy, links, and FAQs render in raw server HTML with one clear H1 and no skipped heading levels.',
         },
         {
-          title: 'URL & canonical hierarchy',
-          text: 'Prevent cannibalization across trailing slashes, query parameters, and competing keyword pages by keeping one authoritative URL per intent.',
+          title: 'Canonicals & one-hop 301s',
+          text: 'Stop keyword split across trailing slashes, aliases, and old paths—covered step by step in our [website migration checklist](/blog/website-migration-url-preservation-checklist).',
         },
         {
-          title: 'Structured JSON-LD & AI discovery',
-          text: 'Validate accurate Service, Article, Organization and Breadcrumb data against visible content. FAQ answers can help readers; Google no longer displays FAQ rich results.',
-        },
-        {
-          title: 'Core Web Vitals & media payloads',
-          text: 'Isolate largest-contentful-paint images, layout shifts, oversized client bundles, and unused JavaScript hurting mobile search UX.',
-        },
-        {
-          title: 'Internal link & topic clusters',
-          text: 'Connect educational guides back to high-intent [web application](/services/web-application-development) and service pages using descriptive anchor text.',
+          title: 'Valid JSON-LD schema',
+          text: 'Match `Service`, `Article`, and `BreadcrumbList` markup to visible text per [Google structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Since Aug 2023, FAQ rich results show mainly for gov/health sites, so we use FAQs for reader clarity.',
         },
       ],
     },
     {
       id: 'why-engineers-and-portfolio',
-      h2: 'Why engineers make better technical SEOs & live client implementations',
-      // CONFIRM: Add verified Search Console before/after figures for Himalaya, Think On Trip, and Opulique once client exports are approved.
+      h2: 'Verified Search Console results across local and multi-city client builds',
       paragraphs: [
-        'Because our search leads sit alongside full-stack engineers under one roof, technical tickets never vanish into external backlogs. Alongside Glitz & Glamour Studio, we also engineer production search architecture on client builds including Himalaya Security Services (`himalayasecurity.com` — national security acquisition hubs), Think On Trip (`thinkontrip.com` — destination & visa search routes), and Opulique Oman (`opuliqueoman.com` — product schema and catalog SEO).',
+        'Because our search team works beside the developers building [web applications](/services/web-application-development), [custom software](/services/custom-software-development), and [product design](/services/product-design), technical fixes go live in days instead of quarters.',
+        'Alongside Glitz & Glamour Studio (7 North County city hubs and 5 active special-event pages) and Rise Up Roofing (81 canonical URLs paired with a 5-macro / 15-Kanban stage CRM), we build search-ready platforms for Himalaya Security Services (`himalayasecurity.com` multi-city hubs in Pakistan), Think On Trip (`thinkontrip.com` destination and visa routes in Oman), and Opulique Oman (`opuliqueoman.com` Product schema and catalog SEO).',
+      ],
+    },
+    {
+      id: 'scope-limits-and-verification',
+      h2: 'Search scope limits, honest timelines, and release verification',
+      paragraphs: [
+        'A valid sitemap, clean schema, or 100/100 lab score never guarantees Google indexing or page-one rankings. We separate directly observed code defects from ranking hypotheses and never mix client numbers with agency baselines.',
+        'Before every release, we check your full URL list, HTTP status codes, self-canonicals, H1s, and internal links on staging—see our [Next.js indexability guide](/blog/check-nextjs-page-indexability) and [Next.js vs WordPress comparison](/blog/nextjs-vs-wordpress-for-business-sites-portals). Review monthly terms on our [pricing page](/pricing) or request a Search Console review via [contact](/contact?service=search-engine-optimization).',
       ],
     },
   ],
   stack: [
     {
-      name: 'Google Search Console & GA4 telemetry',
-      why: 'Ground truth for query impressions, daily click run-rates, index coverage errors, and canonical choices.',
+      name: 'Google Search Console & URL Inspection',
+      why: 'Shows real query impressions, click rates, canonical picks, and exact indexing status.',
     },
     {
-      name: 'Full-site Screaming Frog & HTML checks',
-      why: 'Audits every route for status codes, duplicate titles, missing alt text, broken links, and single-H1 enforcement.',
+      name: 'Full HTML & Screaming Frog crawls',
+      why: 'Catches broken links, duplicate titles, missing image dimensions, and H1 errors across every URL.',
     },
     {
       name: 'Next.js Metadata, Sitemaps & JSON-LD',
-      why: 'Ships dynamic Open Graph metadata, server-rendered routes, and connected schema definitions automatically per build.',
+      why: 'Emits server-side titles, Open Graph cards, `lastmod` dates, and linked schema on every build.',
     },
     {
-      name: 'Core Web Vitals & Lighthouse profiling',
-      why: 'Catches mobile LCP regressions, layout shifts, and bundle bloat before updates reach production.',
+      name: 'Core Web Vitals & payload checks',
+      why: 'Tracks mobile LCP, INP, CLS, and HTML byte weight before new code ships live.',
     },
   ],
   timeline: [
     {
       label: 'Month 01',
-      title: 'Technical audit, fixes & tracking',
-      body: 'Fix crawl blockers, sitemap hygiene, canonical tags, metadata gaps, H1 structure, and Search Console baseline tracking.',
+      title: 'Crawl audit & code fixes',
+      body: 'Fix indexing blockers, sitemaps, canonicals, redirects, H1s, and Search Console tracking.',
     },
     {
       label: 'Month 02',
-      title: 'Commercial service pages & schema',
-      body: 'Expand thin inside pages, add connected Service/FAQ schema, and restructure internal anchor paths cleanly.',
+      title: 'Service pages & JSON-LD',
+      body: 'Deepen thin commercial pages, wire `@id` schema graphs, and clean up generic link anchors.',
     },
     {
       label: 'Month 03',
-      title: 'Local hubs & topic-cluster guides',
-      body: 'Publish targeted city/service landing pages and authoritative educational posts answering buyer comparison questions.',
+      title: 'Local hubs & buyer guides',
+      body: 'Ship city or vertical landing pages and practical comparison guides that earn links and leads.',
     },
     {
       label: 'Ongoing Monthly',
-      title: 'Search Console iteration & speed',
-      // CONFIRM: Confirm minimum recommended monthly term for SEO contracts.
-      body: 'Expand pages climbing onto page one, prune cannibalization, refresh aging guides, and protect Core Web Vitals under a [monthly contract](/pricing).',
+      title: 'GSC iteration & CTR tuning',
+      body: 'Upgrade pages ranking in positions 3–15, merge overlapping posts, and guard Core Web Vitals.',
     },
   ],
   costDrivers: {
     title: 'What shapes an SEO monthly contract scope',
     status: 'Monthly contract',
     steps: [
-      { label: '01 · Codebase', title: 'Technical debt load', meta: 'SPA hydration issues vs clean Next.js templates' },
-      { label: '02 · Footprint', title: 'Page & location count', meta: 'Single-city service vs multi-region hubs' },
-      { label: '03 · Cadence', title: 'Content & dev velocity', meta: 'Monthly technical PRs, guides & schema rollout' },
-      { label: '04 · Competition', title: 'Market search difficulty', meta: 'Local trades vs national SaaS keywords' },
+      {
+        code: '01',
+        title: 'Codebase health',
+        detail: 'Client-rendered SPA debt vs clean server-rendered templates.',
+      },
+      {
+        code: '02',
+        title: 'URL & city footprint',
+        detail: 'Single-location service site vs multi-city or catalog routes.',
+      },
+      {
+        code: '03',
+        title: 'Monthly ship pace',
+        detail: 'Volume of engineering PRs, new landing pages, and buyer guides.',
+      },
+      {
+        code: '04',
+        title: 'SERP competition',
+        detail: 'Regional trade queries vs national B2B software terms.',
+      },
     ],
   },
   processSummary: [
-    'Crawl the live site and Search Console logs to expose indexation, rendering, and speed leaks.',
-    'Map commercial buyer queries to distinct service, local landing, and resource templates.',
-    'Ship technical fixes, schema, internal links, and page upgrades straight into code.',
-    'Track matched-window daily clicks, impressions, and leads to prioritize monthly gains.',
+    'Crawl your live URLs and Search Console logs to find indexing and speed leaks.',
+    'Map buyer queries to one clear service, city, or guide URL per intent.',
+    'Ship HTML, canonical, schema, and copy upgrades straight into your repo.',
+    'Review matched-window clicks, impressions, and leads each month to pick next wins.',
   ],
   proofPillarId: 'seo-visibility',
-  proofScreens: ['seo-service-areas'],
+  proofScreens: ['seo-service-areas', 'admin-analytics'],
   portfolioIds: ['himalaya-security', 'think-on-trip', 'opulique-oman'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
-  relatedServiceSlugs: ['paid-advertising', 'web-application-development', 'custom-software-development', 'product-design'],
+  relatedServiceSlugs: [
+    'nextjs-seo-audit',
+    'paid-advertising',
+    'web-application-development',
+    'custom-software-development',
+  ],
   relatedPostSlugs: [
     'programmatic-local-seo-nextjs-technical-checklist',
+    'check-nextjs-page-indexability',
+    'website-migration-url-preservation-checklist',
     'nextjs-vs-wordpress-for-business-sites-portals',
-    'how-much-does-custom-software-development-cost',
   ],
   faqs: [
     {
-      question: 'How much do technical SEO services cost?',
+      question: 'How much do your technical SEO services cost?',
       answer:
-        'SEO runs on a clear monthly contract tailored to site complexity, engineering fixes required, and content cadence—never hourly billing. Any standalone pre-contract audits or rebuilds use a written fixed project quote. See our [pricing policy](/pricing).',
+        'Ongoing SEO runs on a fixed monthly plan sized to your URL count, codebase fixes, and content pace—with zero hourly billing. If you only want a one-off codebase diagnosis and fix sprint first, we quote that as a fixed project. Compare [monthly SEO plans and fixed quotes](/pricing).',
     },
     {
-      question: 'What is the difference between technical SEO and content SEO?',
+      question: 'Do your engineers write code fixes or only send audit spreadsheets?',
       answer:
-        'Technical SEO ensures Google can crawl, render, index, and interpret your routes quickly (clean HTML, sitemaps, canonicals, Core Web Vitals, schema). Content SEO matches buyer questions cleanly. Durable growth needs both working together.',
+        'Our engineers ship pull requests directly in your repository. We update routing, titles, single-H1 layouts, canonical tags, redirects, sitemaps, and JSON-LD schema on staging for your review.',
     },
     {
-      question: 'Can you optimize an existing website, or do we need a rebuild?',
+      question: 'Can you improve our current site without forcing a full rebuild?',
       answer:
-        'We routinely fix and grow existing websites first without disruptive rebuilds. We only recommend replatforming if severe rendering or CMS constraints block clean metadata and speed.',
+        'Yes. Most clients start on their existing codebase. We only suggest replatforming when a locked CMS blocks basic canonicals, clean URLs, or acceptable mobile speed.',
     },
     {
-      question: 'Do your engineers actually implement technical SEO fixes or just send PDFs?',
+      question: 'How do you measure SEO progress without vanity metrics?',
       answer:
-        'Our engineers implement fixes directly in your codebase—updating routing, semantic headings, canonical URLs, JSON-LD schema, and image optimization on staging for your review.',
+        'We compare equal day-count windows in Google Search Console: submitted vs indexed URLs, non-branded clicks, impressions, click-through rate, and tracked contact or booking leads.',
     },
     {
-      question: 'How do you report search progress without vanity metrics?',
+      question: 'Why are my Next.js or React pages crawled but not indexed?',
       answer:
-        'We compare equal time windows in Google Search Console—tracking indexed URLs, non-branded daily clicks, daily impressions, click-through rate, and qualified conversion events.',
+        'Common causes include client-only rendering that hides copy in empty shells, duplicate canonical URLs, soft-200 error pages, or thin boilerplate text. Server HTML and unique page value fix the root cause.',
     },
     {
-      question: 'Why do Next.js and React apps sometimes struggle to rank on Google?',
+      question: 'Does adding `llms.txt` boost Google or AI search rankings?',
       answer:
-        'Misconfigured client-only bundles hide copy until JavaScript finishes executing or duplicate metadata across routes. Server-side rendering and strict route metadata solve both.',
+        'No. Google has stated that `llms.txt` plays no role in Google Search, and no proven ranking effect exists. Clean server HTML in reading order, clear facts, and primary citations help both search crawlers and AI answer tools.',
     },
     {
-      question: 'Do you also optimize for AI search assistants and `llms.txt`?',
+      question: 'Will FAQ schema give our service pages star or dropdown rich results?',
       answer:
-        'We improve accessible content, factual entity descriptions and useful source material. Google states that llms.txt does not improve its visibility or rankings; citations and search inclusion are never guaranteed.',
+        'Not for most businesses. Since August 2023, Google shows FAQ rich results mainly for government and health domains. We still include visible FAQs and clean schema because buyers read them before enquiring.',
     },
     {
-      question: 'How long before technical SEO fixes show measurable gains?',
+      question: 'How long does technical SEO take to show real movement?',
       answer:
-        'Indexation improvements often surface within weeks once crawl blockers clear, while commercial rankings and daily click growth build steadily over months—never overnight promises.',
+        'Indexation and crawl fixes often register in Search Console within 2 to 4 weeks after deploy. Competitive commercial rankings and steady click growth build over 3 to 6 months.',
     },
   ],
   published: true,

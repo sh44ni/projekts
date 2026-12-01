@@ -16,15 +16,15 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     title: 'Glitz & Glamour Studio: custom salon booking platform with Apple & Google Wallet loyalty',
     seoTitle: 'Glitz & Glamour: Booking, Wallet Loyalty and SEO',
     metaDescription:
-      'Glitz & Glamour Studio replaced third-party loyalty SaaS with a custom Next.js salon app, Apple & Google Wallet passes, and 2.4x daily organic clicks.',
+      'Glitz & Glamour Studio replaced loyalty SaaS with a custom Next.js 16 salon app, Apple & Google Wallet passes, and 11,851 organic impressions in 90 days.',
     headline:
-      'Replaced monthly third-party loyalty subscriptions and fragmented PDF tools with a unified Next.js platform—delivering automated Apple & Google Wallet completion stamps, a 10-phase bilingual contract wizard, Kitty 2.0 vision booking concierge, and verified organic growth.',
+      'Replaced monthly loyalty SaaS and static PDFs with one owned Next.js 16 platform—automated Apple & Google Wallet stamps, a 7-stage (29-step) bilingual contract wizard, Kitty 2.0 vision booking concierge, and verified local search growth.',
     cardHeadline:
       'Owned booking platform, automated Wallet loyalty & local search — replacing paid SaaS.',
     cardSummary:
-      'Custom Next.js 16 storefront with automatic Apple & Google Wallet completion stamps, Kitty 2.0 vision booking concierge, and a 10-phase bilingual (EN/ES) contract wizard.',
+      'Custom Next.js 16 storefront in San Marcos, CA with automatic Apple & Google Wallet stamps, Kitty 2.0 vision AI concierge, and a 7-stage (29-step) EN/ES contract wizard.',
     industry: 'Beauty & Salon Studio',
-    location: 'San Marcos & Vista, CA',
+    location: 'San Marcos, CA',
     // CONFIRM: Add exact engagement start date, delivery duration, team credits, and approved client quote from Glitz & Glamour Studio leadership once confirmed.
     client: 'Glitz & Glamour Studio',
     clientLogoFile: 'glitzandglamour.svg',
@@ -51,11 +51,11 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     approach:
       'We unified booking, loyalty, contracts, and local SEO inside one owned [web application platform](/services/web-application-development) powered by Next.js 16, PostgreSQL, MinIO file storage, and a companion [mobile app](/services/mobile-app-development) built with Expo React Native. Appointments automatically stamp customer Apple & Google Wallet cards when marked completed, [AI workflow automation](/services/ai-automation) inspects nail/hair inspiration photos to suggest live openings, and [custom software](/services/custom-software-development) powers interactive EN/ES event agreements.',
     result:
-      'Across equal daily comparisons in Google Search Console, Glitz grew from 1.15 organic clicks/day (53 clicks over 46 days, Mar 20 – May 4) and 37.6 impressions/day (1,730 impressions) to 2.82 clicks/day (259 clicks, 2.4x daily lift) and 101.7 impressions/day (9,358 impressions, 2.7x daily lift) over the 92-day Aug 11 – Nov 10 window. Indexed sitemap URLs expanded from 7 to 75, 80/80 HTML pages pass single-H1 checks, and third-party loyalty vendor subscriptions were eliminated completely.',
+      'In Google Search Console (as of Dec 1, 2026), Glitz reached 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, +77.7% impressions vs prior 90 days; 612 clicks and 21,755 impressions Mar 20 – Nov 29), up from the May 7 baseline of 53 clicks and 1,730 impressions. Today 64 of 69 submitted sitemap URLs are indexed (up from 7 of 45), 80/80 HTML pages pass single-H1 checks, and third-party loyalty fees are gone.',
     beforeDayCopy: {
       title: 'Before Projekts: a day at the front desk',
       paragraphs: [
-        'At the front desk in San Marcos and Vista, greeting walk-ins and confirming chairs competed constantly with scattered admin chores. Returning clients asked why their loyalty points had not updated because a busy cashier forgot to scan a separate QR app before taking payment. Whenever a bride or quinceanera client requested pricing in Spanish, staff emailed flat PDF forms, explained 50% deposit rules over text messages, and waited days for scanned signatures.',
+        'At the San Marcos studio (935 W San Marcos Blvd, Suite 101), checking in scheduled appointments competed constantly with scattered admin chores. Returning clients asked why their loyalty points had not updated because a busy cashier forgot to scan a separate QR app before taking payment. Whenever a bride or quinceanera client requested pricing in Spanish, staff emailed flat PDF forms, explained 50% deposit rules over text messages, and waited days for scanned signatures.',
         'At the same time, potential local customers searching for nail art, balayage, or event styling across North County San Diego rarely saw dedicated service or city pages—most of the website URLs were missing from Google’s index altogether. By moving scheduling, agreements, Wallet cards, and [technical SEO architecture](/services/search-engine-optimization) onto one system the studio owns directly, front-desk work now happens in one place.',
       ],
     },
@@ -72,7 +72,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         [
           'Bilingual contracts',
           'Static English PDFs chased by email and messaging threads',
-          '10-phase EN/ES [product-designed](/services/product-design) wizard calculating 50% retainers & archiving PDFs',
+          '7-stage (29-step) EN/ES [product-designed](/services/product-design) wizard calculating 50% retainers & archiving PDFs',
         ],
         [
           'After-hours booking',
@@ -82,36 +82,37 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         [
           'Local search visibility',
           '7/45 sitemap URLs indexed; missing/duplicate H1 headings',
-          '75 indexed URLs, 80/80 clean H1s, 8 North County hubs & 10 event landing pages',
+          '64 of 69 submitted sitemap URLs indexed (Dec 1, 2026), 80/80 clean H1s, 7 city hubs & 5 event pages',
         ],
       ],
     },
     // CONFIRM: Add verified operational counts (total Wallet passes issued, completed auto-stamps, signed contracts, Spanish share, AI-booked appointments) once database audit export is approved.
     metrics: [
       {
-        value: 75,
-        shortLabel: 'Indexed Search URLs',
-        delta: 'up from 7 (May 7)',
-        label: 'Indexed URLs in Search Console (Nov 9, up from 7/45 sitemap URLs May 7)',
+        value: 64,
+        suffix: '/69',
+        shortLabel: 'Indexed Sitemap URLs',
+        delta: 'up from 7/45 (May 7)',
+        label: 'Submitted sitemap URLs indexed as of Dec 1, 2026 (up from 7 of 45 on May 7, 2026)',
       },
       {
-        value: 259,
-        shortLabel: 'Organic Clicks (92d)',
-        delta: '2.4× daily clicks',
-        label: 'Organic clicks in 92 days (2.82/day, Aug–Nov vs 1.15/day over 46d Mar–May)',
+        value: 266,
+        shortLabel: 'Clicks (90d GSC)',
+        delta: '+6.8% vs prior 90d',
+        label: 'Organic clicks over 90 days (Sep 1 – Nov 29, 2026, as of Dec 1, 2026)',
       },
       {
-        value: 9358,
-        shortLabel: 'Search Impressions (92d)',
-        delta: '2.7× daily impr.',
-        label: 'Search impressions in 92 days (101.7/day, Aug–Nov vs 37.6/day over 46d Mar–May)',
+        value: 11851,
+        shortLabel: 'Impressions (90d)',
+        delta: '+77.7% vs prior 90d',
+        label: 'Search impressions over 90 days (Sep 1 – Nov 29, 2026, as of Dec 1, 2026)',
       },
       {
         value: 80,
         suffix: '/80',
         shortLabel: 'Single-H1 Audit',
         delta: '100% clean',
-        label: 'HTML pages passing single-H1 audit (Nov 12 Screaming Frog)',
+        label: 'Indexable HTML pages passing single-H1 crawl (Nov 12, 2026 Screaming Frog)',
       },
     ],
     stack: [
@@ -126,16 +127,16 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     ],
     heroVisual: {
       src: '/case-studies/glitz/storefront-hero.webp',
-      alt: 'Glitz & Glamour Studio Dark Glam 2.0 Next.js storefront in San Marcos & Vista, CA',
+      alt: 'Glitz & Glamour Studio Dark Glam 2.0 Next.js storefront in San Marcos, CA',
       width: 1440,
       height: 900,
       captionTitle: 'glitzandglamours.com',
       status: 'Production',
       nodes: [
-        { code: 'SEO', title: 'Technical & Local SEO', meta: '75 indexed URLs · 80/80 clean H1' },
+        { code: 'SEO', title: 'Technical & Local SEO', meta: '64/69 indexed URLs · 80/80 clean H1' },
         { code: 'WAL', title: 'Apple & Google Wallet', meta: 'Auto stampAwarded on COMPLETE' },
         { code: 'AI', title: 'Kitty 2.0 Vision & CRM', meta: '4-photo inspo · 10 tools · isTakenOver' },
-        { code: 'SIG', title: '10-Phase Contract Wizard', meta: 'EN/ES · 23 initials · PDF S3' },
+        { code: 'SIG', title: '7-Stage (29-Step) Wizard', meta: 'EN/ES · 31 clauses · 23 initials' },
       ],
     },
     showcaseScreens: [
@@ -144,8 +145,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         label: 'Storefront',
         route: 'glitzandglamours.com',
         src: '/case-studies/glitz/storefront-hero.webp',
-        alt: 'Glitz & Glamour Studio Dark Glam 2.0 Next.js storefront in San Marcos & Vista, CA',
-        caption: 'Bilingual English/Spanish salon storefront anchoring 8 North County San Diego SEO city hubs.',
+        alt: 'Glitz & Glamour Studio Dark Glam 2.0 Next.js storefront in San Marcos, CA',
+        caption: 'Bilingual English/Spanish salon storefront anchoring 7 North County San Diego service-area city hubs and the /service-areas hub.',
         width: 1440,
         height: 900,
       },
@@ -172,10 +173,10 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         id: 'contracts',
         label: 'Contracts',
-        route: 'EN/ES Wizard · /contracts/[token]',
+        route: 'EN/ES Wizard · /sign/[token]',
         src: '/case-studies/glitz/contract-signing-wizard.webp',
-        alt: '10-phase bilingual Special Event Service Agreement signing wizard computing 50% retainer',
-        caption: 'Guided 10-phase mobile contract flow splitting deposits automatically and archiving signed PDFs.',
+        alt: '7-Stage (29-Step) Bilingual Contract Signing Wizard (EN / ES) computing 50% retainer across 31 clauses',
+        caption: 'Guided 7-stage (29-step) bilingual contract flow across 31 clauses and 23 tap-to-initial checkpoints, splitting deposits and archiving PDFs.',
         width: 1440,
         height: 900,
       },
@@ -201,10 +202,10 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         summary:
           'Resolved crawling and heading hierarchy gaps discovered in May 2026 while launching localized North County San Diego landing hubs.',
         highlights: [
-          'Indexed URLs rose from 7/45 sitemap URLs (May 7) to 75 indexed URLs (Nov 9, 2026) — detailed further in our [programmatic local SEO checklist](/blog/programmatic-local-seo-nextjs-technical-checklist).',
-          'Matched daily run-rates climbed from 1.15 clicks and 37.6 impressions/day (46d Mar–May) to 2.82 clicks and 101.7 impressions/day (92d Aug–Nov) — 2.4x daily clicks and 2.7x daily impressions at 2.77% CTR.',
+          'Sitemap indexation rose from 7 of 45 URLs (May 7) to 64 of 69 submitted sitemap URLs indexed (as of Dec 1, 2026) — detailed in our [programmatic local SEO checklist](/blog/programmatic-local-seo-nextjs-technical-checklist).',
+          'Search Console reached 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, as of Dec 1, 2026) — +77.7% impressions vs prior 90d, and 612 clicks / 21,755 impressions since Mar 20.',
           'Eliminated 2 missing H1 and 8 duplicate-H1 template defects so 80/80 HTML routes pass Screaming Frog single-H1 checks.',
-          'Built 8 `/service-areas/[city]` pages, 10 `/special-events/[slug]` pages, 5 category hubs, structured service catalog routes, and `llms.txt`.',
+          'Consolidated local routes to `/service-areas`, 7 `/service-areas/[city]` pages and 5 `/special-events/[slug]` pages, 5 category hubs, 28 service pages, and `llms.txt`.',
         ],
         guardrailNote:
           'Performance transparency: an Aug 17 PageSpeed Insights crawl recorded 7.0s mobile LCP before SSR refactor; runtime metadata is now emitted server-side while image weight tuning continues.',
@@ -212,14 +213,14 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         id: 'contract-wizard',
         kicker: 'Pillar 03 · Bilingual Legal Operations',
-        title: '10-Phase Bilingual Contract Signing Wizard (EN / ES)',
+        title: '7-Stage (29-Step) Bilingual Contract Signing Wizard (EN / ES)',
         summary:
           'Moved bridal and quinceanera group agreements from static offline attachments into a mobile signing experience in English and Spanish.',
         highlights: [
-          'Four localized templates (`GGS-SVC-001`, `002`, `001ES`, `002ES`) render exact event package rules from one clean wizard.',
+          'Four active templates (`GGS-SVC-001`, `002`, `001ES`, `002ES`) render exact event package rules from one clean wizard.',
           'Server-verified totals calculate the 50% booking retainer, balance remaining, and due dates prior to client signature.',
-          'Clients review 7 digestible agreement sections and confirm 23 tap-to-initial checkpoints on phone before canvas/6-font signing.',
-          'Finalized agreements render archival PDFs into private MinIO storage with recoverable `/void` state handling.',
+          'Clients complete a 7-stage (29-step) mobile review across 31 clauses and 23 tap-to-initial checkpoints before canvas or 6-font signing.',
+          'Finalized agreements render archival PDFs into private MinIO S3 storage with audit logs and void/archive recovery.',
         ],
       },
       {
@@ -257,8 +258,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         id: 'seo-service-areas',
         src: '/case-studies/glitz/seo-service-areas.webp',
-        alt: 'Local North County San Diego SEO landing hub for San Marcos, CA',
-        caption: 'Programmatic North County San Diego local landing template (`/service-areas/san-marcos-ca`) with breadcrumb schema.',
+        alt: 'North County San Diego local SEO service-areas hub for Glitz & Glamour Studio',
+        caption: 'Programmatic North County San Diego local landing hub (`/service-areas` and `/service-areas/escondido-ca`) with breadcrumb schema.',
         width: 1440,
         height: 900,
       },
@@ -307,7 +308,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         question: 'How do the Search Console click and impression lifts compare fairly across time periods?',
         answer:
-          'Because the May baseline exported a 46-day window (53 clicks, 1,730 impressions = 1.15 clicks and 37.6 impressions/day) and the Aug–Nov export spanned 92 days (259 clicks, 9,358 impressions = 2.82 clicks and 101.7 impressions/day), we report normalized per-day averages (2.4x daily clicks, 2.7x daily impressions) rather than unadjusted raw totals.',
+          'Over equal 90-day windows (as of Dec 1, 2026), Glitz recorded 266 clicks and 11,851 impressions (Sep 1 – Nov 29, 2026) vs 249 clicks and 6,670 impressions in the prior 90 days (+77.7% impressions, +6.8% clicks), up from 1.15 clicks and 37.6 impressions/day in the May baseline.',
       },
       {
         question: 'What happens if Kitty 2.0 gets confused during a customer booking conversation?',
@@ -315,9 +316,9 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
           'Staff coordinators watch live threads in `/admin/chats` and toggle manual takeover (`isTakenOver`) anytime—immediately muting automated replies while keeping full context in the same drawer.',
       },
       {
-        question: 'Why replace PDFs with a 10-phase interactive contract wizard?',
+        question: 'Why replace PDFs with a 7-stage (29-step) bilingual contract wizard?',
         answer:
-          'Static attachments break on phones and hide bilingual pricing splits. Interactive stages walk brides cleanly through English or Spanish terms, calculate exact 50% retainers, record 23 tap-to-initial marks, and store locked PDFs in MinIO object storage.',
+          'Static PDFs break on phones and hide bilingual pricing splits. Our 7-stage (29-step) EN/ES wizard walks brides through 31 clauses, records 23 tap-to-initial checkpoints, computes exact 50% retainers, and archives signed PDFs in MinIO S3.',
       },
       {
         question: 'How much does a custom booking, loyalty, or SEO platform cost to build?',
@@ -326,12 +327,12 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     verificationNotes: [
-      'All search figures reflect exported Google Search Console & Screaming Frog logs (baseline May 7, 2026 vs Nov 9–12, 2026 audit window).',
-      'Wallet push, booking completion idempotency (stampAwarded), and 10-phase contract routes reflect verified repository source code in glitzandglamourmvp.',
+      'Search and indexation figures reflect Google Search Console exports as of Dec 1, 2026 (Sep 1 – Nov 29 90d window and URL Inspection audit) plus the May 7 baseline and Nov 12 Screaming Frog crawl.',
+      'Wallet push, booking completion idempotency (stampAwarded), and 7-stage (29-step) contract routes reflect verified repository source code in glitzandglamourmvp.',
       'Unused/deferred helpers (standalone bulk email broadcast and native mobile Google OAuth UI) are explicitly excluded from claimed live automation.',
     ],
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-01',
     editorId: 'zeeshan-khan',
     featured: true,
     sample: false,
@@ -341,27 +342,27 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'rise-up-construction',
     kind: 'snapshot',
-    title: 'Rise Up Roofing & Construction: inspection-to-estimate CRM & California local SEO',
+    title: 'Rise Up Roofing & Construction: 5-macro / 15-Kanban CRM, Proposal Studio & local SEO',
     seoTitle: 'Rise Up Construction Case Study | Projekts Vision',
     metaDescription:
-      'Production construction CRM, inspection-to-estimate dispatch pipeline, and regional search architecture engineered for Rise Up Roofing & Construction.',
+      '5-macro / 15-Kanban stage FastAPI & React roofing CRM, AI Proposal Studio PDFs, and 81-URL local SEO engineered for Rise Up Roofing & Construction.',
     headline:
-      'Inspection-to-estimate construction CRM, dispatch workflows & regional search architecture.',
+      '5-macro / 15-Kanban pipeline + Proposal Studio, digital contracts & 81-URL California local SEO.',
     industry: 'Construction & Roofing',
     location: 'California, USA',
     client: 'Rise Up Roofing & Construction',
     clientLogoFile: 'logo.svg',
     domain: 'riseuprac.com',
-    services: ['custom-software-development', 'search-engine-optimization'],
-    tags: ['Custom CRM', 'Technical SEO', 'Estimate Pipeline'],
+    services: ['custom-software-development', 'ai-automation', 'search-engine-optimization'],
+    tags: ['15-Stage Kanban CRM', 'Proposal Studio', 'Technical SEO'],
     problem:
-      'Roofing inspections, estimate revisions, and office dispatch across California jobs needed a structured pipeline paired with regional search discovery.',
+      'Roofing inspections, multi-option proposals, and crew dispatch across California needed SLA-tracked pipeline gates paired with regional search discovery.',
     approach:
-      'Delivered an owned custom CRM workflow uniting field inspection records with estimating queues, alongside clean server-rendered regional SEO templates on riseuprac.com.',
+      'Built a 5-macro / 15-Kanban stage FastAPI + React CRM with 24h–168h SLA timers, OpenAI + Playwright Proposal Studio Letter PDFs, 7-page digital contracts, and an 81-URL Next.js 16 site on riseuprac.com.',
     result:
-      'Live in production in California. Verified inspection counts, timeline dates, Search Console exports, and client quote remain pending owner sign-off.',
+      'Live in California: Search Console recorded 68 clicks and 24,081 impressions across Sep 5 – Oct 8, 2026 (as of Oct 11, 2026). Internal CRM counts and client quote remain pending owner sign-off.',
     metrics: [],
-    stack: ['Next.js', 'PostgreSQL', 'Custom CRM', 'Technical SEO'],
+    stack: ['Next.js 16.3', 'React 19 CRM', 'Python FastAPI', 'PostgreSQL 16 & Redis 7', 'Proposal Studio PDF', 'Technical SEO'],
     featured: false,
     sample: false,
     published: false,
@@ -369,25 +370,25 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'telal-al-bidaya',
     kind: 'snapshot',
-    title: 'Telal Al-Bidaya: multi-unit property ERP & lease billing CRM in Oman',
+    title: 'Telal Al-Bidaya: bilingual EN/AR property ERP, 5% VAT billing & PDF contracts in Oman',
     seoTitle: 'Telal Al-Bidaya Property ERP Snapshot | Projekts Vision',
     metaDescription:
-      'Multi-unit property management software, tenant ledger, lease billing workflows, and maintenance CRM engineered for Telal Al-Bidaya in the Sultanate of Oman.',
-    headline: 'Multi-unit property management software, lease billing ledger & maintenance CRM.',
-    industry: 'Property Management Software',
+      'Internal bilingual EN/AR RTL property ERP on FastAPI and SQLite WAL with 3-decimal OMR ledgers, 5% VAT tax invoices, and Puppeteer PDF contracts in Oman.',
+    headline: 'Bilingual EN/AR RTL property ERP, 3-decimal OMR rent ledger, 5% VAT invoices & PDF contracts.',
+    industry: 'Property Management ERP',
     location: 'Sultanate of Oman',
     client: 'Telal Al-Bidaya',
     clientLogoFile: 'telalalbidaya.svg',
     services: ['custom-software-development'],
-    tags: ['Property ERP', 'Tenant & Lease CRM', 'PostgreSQL'],
+    tags: ['EN/AR RTL ERP', 'SQLite WAL & FastAPI', '5% VAT TaxInvoice'],
     problem:
-      'Multi-building lease schedules, rent billing logs, and tenant maintenance requests outgrew disconnected spreadsheet trackers.',
+      'Multi-building apartment registries, OMR rent schedules, bilingual rental/sale contracts, and owner commission settlements outgrew spreadsheet trackers.',
     approach:
-      'Built a centralized property ERP and tenant CRM on PostgreSQL unifying lease billing ledgers with maintenance coordination.',
+      'Rebuilt the v2 internal property ERP on Next.js 16, Python FastAPI, and SQLite WAL with EN/AR RTL views, bulk building registration, 14-day overdue state tracking, Puppeteer PDF contracts, and 5% Oman VAT tax invoices.',
     result:
-      'Live in production in the Sultanate of Oman. Naming permission and anonymized property portal screenshots remain pending owner approval.',
+      'Live as an internal staff ERP in Muscat, Sultanate of Oman. Public release permission, operational counts, and anonymized screenshots remain pending owner approval.',
     metrics: [],
-    stack: ['Property ERP', 'PostgreSQL', 'Lease Ledger', 'Maintenance CRM'],
+    stack: ['Next.js 16.3', 'Python FastAPI', 'SQLite WAL', 'EN/AR RTL', '5% VAT TaxInvoice', 'Puppeteer PDF'],
     featured: false,
     sample: false,
     published: false,

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Apple and Google Wallet Loyalty Architecture</title>
+  <desc id="desc">Architecture diagram showing an idempotent booking completion event updating a PostgreSQL member ledger and syncing Apple PassKit APNs and Google Wallet RS256 REST passes.</desc>
+  <defs>
+    <linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080e" />
+      <stop offset="50%" stop-color="#101223" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="wgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#wbg)" />
+  <rect width="1200" height="675" fill="url(#wgrid)" />
+
+  <!-- Top Header Bar (safe zone x: 100..1100, y: 44..490) -->
+  <rect x="104" y="46" width="992" height="54" rx="12" fill="#131528" stroke="#313763" stroke-width="1.5" />
+  <circle cx="132" cy="73" r="6" fill="#a78bfa" />
+  <text x="150" y="79" fill="#f4f4f8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Idempotent Booking / POS Event to Native Wallet Pass Architecture</text>
+  <text x="1072" y="78" text-anchor="end" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">PassKit · RS256</text>
+
+  <!-- Node 1: Event Source -->
+  <rect x="104" y="136" width="270" height="176" rx="14" fill="#111322" stroke="#6366f1" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="124" y="168" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · EVENT SOURCE</text>
+  <text x="124" y="198" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Booking or POS Event</text>
+  <text x="124" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Visit marked COMPLETED</text>
+  <text x="124" y="248" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Checks !stampAwarded guard</text>
+  <text x="124" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Blocks duplicate webhook retries</text>
+  <text x="124" y="295" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Idempotent event key</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 378 224 L 410 224" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="408,218 418,224 408,230" fill="#818cf8" />
+
+  <!-- Node 2: Authoritative Server Ledger -->
+  <rect x="420" y="136" width="286" height="176" rx="14" fill="#111827" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="440" y="168" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · SERVER LEDGER</text>
+  <text x="440" y="198" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Owned Member Ledger</text>
+  <text x="440" y="226" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">PostgreSQL member balance</text>
+  <text x="440" y="248" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Updates currentStamps (% 10)</text>
+  <text x="440" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Logs redemptions &amp; referrals</text>
+  <text x="440" y="295" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">stampAwarded = true</text>
+
+  <!-- Split Arrows to Apple & Google -->
+  <path d="M 710 186 L 752 186" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="750,180 760,186 750,192" fill="#c084fc" />
+  <path d="M 710 268 L 752 268" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+  <polygon points="750,262 760,268 750,274" fill="#34d399" />
+
+  <!-- Node 3A: Apple PassKit -->
+  <rect x="762" y="122" width="334" height="104" rx="14" fill="#161329" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="782" y="150" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03A · APPLE WALLET (iOS)</text>
+  <text x="782" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Signed .pkpass &amp; Silent APNs</text>
+  <text x="782" y="200" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">HTTP/2 APNs push -&gt; iPhone fetches updated pass</text>
+
+  <!-- Node 3B: Google Wallet -->
+  <rect x="762" y="240" width="334" height="104" rx="14" fill="#0f201d" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="782" y="268" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03B · GOOGLE WALLET (ANDROID)</text>
+  <text x="782" y="294" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">LoyaltyClass &amp; LoyaltyObject</text>
+  <text x="782" y="318" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">RS256 JWT save link + REST PATCH balance sync</text>
+
+  <!-- Bottom Bar: Staff Redemption & Ownership -->
+  <rect x="104" y="366" width="992" height="110" rx="14" fill="#121526" stroke="#475569" stroke-opacity="0.65" stroke-width="1.5" />
+  <text x="128" y="398" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · REDEMPTION VERIFICATION &amp; ACCOUNT OWNERSHIP</text>
+  <text x="128" y="426" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Staff verify rewards against the live server ledger — never a static screenshot alone</text>
+  <text x="128" y="452" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Client owns Apple Developer Pass Type ID, Google Issuer account, database, and annual cert renewal plan</text>
+</svg>

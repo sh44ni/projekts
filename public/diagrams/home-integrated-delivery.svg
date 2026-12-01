@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Custom software development and AI automation system architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#0f0f17"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B9A6FF"/>
+      <stop offset="100%" stop-color="#EFE6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="64" y="78" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">PROJEKTS VISION · INTEGRATED PRODUCT, AI &amp; SEARCH ARCHITECTURE</text>
+  <text x="64" y="114" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700">One Owned Stack: Web, Mobile, Wallet Passes, Guarded AI &amp; Technical SEO</text>
+
+  <!-- Row 1: 3 Client Touchpoints -->
+  <rect x="64" y="152" width="336" height="148" rx="16" fill="#13131f" stroke="#34304d" stroke-width="1.5"/>
+  <text x="88" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">01 · WEB &amp; PORTALS</text>
+  <text x="88" y="212" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Next.js &amp; React Web Apps</text>
+  <text x="88" y="242" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Booking flows, bilingual EN/AR &amp; EN/ES</text>
+  <text x="88" y="264" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">contracts, and role-based staff portals</text>
+
+  <rect x="432" y="152" width="336" height="148" rx="16" fill="#13131f" stroke="#34304d" stroke-width="1.5"/>
+  <text x="456" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">02 · MOBILE &amp; WALLETS</text>
+  <text x="456" y="212" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Expo Apps &amp; Wallet Passes</text>
+  <text x="456" y="242" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">iOS &amp; Android apps plus Apple PassKit</text>
+  <text x="456" y="264" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">&amp; Google Wallet auto-stamped cards</text>
+
+  <rect x="800" y="152" width="336" height="148" rx="16" fill="#13131f" stroke="#34304d" stroke-width="1.5"/>
+  <text x="824" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">03 · ACQUISITION LAYER</text>
+  <text x="824" y="212" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Technical SEO &amp; Paid Ads</text>
+  <text x="824" y="242" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">SSR HTML, JSON-LD schema, Search</text>
+  <text x="824" y="264" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Console audits, Google Ads &amp; Meta CAPI</text>
+
+  <!-- Connectors down -->
+  <line x1="232" y1="300" x2="232" y2="352" stroke="#B9A6FF" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="600" y1="300" x2="600" y2="352" stroke="#B9A6FF" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="968" y1="300" x2="968" y2="352" stroke="#B9A6FF" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- Row 2: Shared Core Backend + AI Guardrails -->
+  <rect x="64" y="352" width="520" height="156" rx="16" fill="#161426" stroke="#6d5cae" stroke-width="1.8"/>
+  <text x="88" y="386" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">04 · CORE API, CRM &amp; ERP DATA LAYER</text>
+  <text x="88" y="415" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">TypeScript, Python FastAPI, Node.js &amp; SQL</text>
+  <text x="88" y="445" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• PostgreSQL &amp; SQLite WAL ledgers with strict role permissions</text>
+  <text x="88" y="469" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Idempotent webhooks, PDF contract generation &amp; SLA timers</text>
+
+  <rect x="616" y="352" width="520" height="156" rx="16" fill="#161426" stroke="#6d5cae" stroke-width="1.8"/>
+  <text x="640" y="386" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">05 · GUARDED AI AUTOMATION</text>
+  <text x="640" y="415" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Schema-Validated Tools &amp; Staff Takeover</text>
+  <text x="640" y="445" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Vision intake, live slot checks &amp; AI proposal drafting</text>
+  <text x="640" y="469" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• One-click human takeover and audit logs on external writes</text>
+
+  <line x1="584" y1="430" x2="616" y2="430" stroke="url(#accent)" stroke-width="3"/>
+
+  <!-- Bottom Ownership Bar -->
+  <rect x="64" y="538" width="1072" height="74" rx="14" fill="#11111a" stroke="#2e2e44" stroke-width="1.5"/>
+  <text x="92" y="570" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">100% Client Custody &amp; Fixed Commercial Terms</text>
+  <text x="92" y="594" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Fixed milestone quotes for new builds · Flat monthly plans for SEO, ads &amp; care · Zero hourly timesheets · You own all repos, keys &amp; ad accounts</text>
+</svg>

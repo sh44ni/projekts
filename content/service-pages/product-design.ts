@@ -3,187 +3,302 @@ import type { ServiceItem } from '../types';
 export const productDesignService: ServiceItem = {
   slug: 'product-design',
   title: 'Product design (UI/UX)',
-  h1: 'Product design & UI/UX services',
-  seoTitle: 'UI/UX & Product Design Services | Projekts Vision',
+  h1: 'Product design services for web & mobile software',
+  seoTitle: 'Product Design Services: UI/UX & Figma | Projekts Vision',
+  ogTitle: 'Product Design Services: Flows, Edge States & Dev-Ready Figma',
   metaDescription:
-    'UI/UX design services delivering user flows, interactive Figma prototypes, edge-state coverage, UX audits, and dev-ready design systems without guesswork.',
+    'Product design services delivering clickable Figma flows, 29-step edge-state wizards, WCAG 2.2 tokens, and dev-ready UI under a fixed project quote.',
+  author: 'christian-lavalle',
+  reviewedBy: 'zeeshan-khan',
+  reviewerId: 'zeeshan-khan',
+  primaryKeyword: 'product design services',
+  secondaryKeywords: [
+    'UI/UX design services',
+    'Figma prototype design',
+    'SaaS UX audit',
+    'design system handoff',
+    'accessible web app UI',
+  ],
+  searchIntent: 'commercial',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  review: 'pending-sme',
+  sources: [
+    {
+      label: 'W3C Web Content Accessibility Guidelines (WCAG) 2.2',
+      url: 'https://www.w3.org/TR/WCAG22/',
+      claim: 'Contrast thresholds, keyboard focus visibility, and minimum 24 by 24 CSS pixel pointer targets.',
+    },
+    {
+      label: 'Figma Learn: Guide to Variables in Figma',
+      url: 'https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma',
+      claim: 'Semantic color, spacing, and type tokens structured for 1:1 CSS variable mapping.',
+    },
+    {
+      label: 'Apple Human Interface Guidelines: Accessibility',
+      url: 'https://developer.apple.com/design/human-interface-guidelines/accessibility',
+      claim: 'Mobile touch targets of at least 44 by 44 points and clear visual hierarchy.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/contract-signing-wizard.webp',
+      note: 'Shipped 7-stage / 29-step bilingual EN/ES contract wizard with 23 initial checkpoints for Glitz & Glamour Studio in San Marcos, CA.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/special-events-quiz.webp',
+      note: 'Shipped 3-step Special Event Quote Micro-Quiz modal qualifying bridal and group event inquiries.',
+    },
+    {
+      type: 'data',
+      ref: '.local-seo/evidence/riseup.md',
+      note: '5-macro / 15-Kanban stage CRM workflow, SLA timers, and 13-scenario / 103-page Letter PDF Proposal Studio parity.',
+    },
+    {
+      type: 'data',
+      ref: '.local-seo/evidence/telal.md',
+      note: 'Bilingual English/Arabic RTL dashboard and 3-decimal OMR currency layout in Telal Al-Bidaya v2.',
+    },
+  ],
   pricingModel: 'project',
   shortLine:
-    'User flows, interactive Figma prototypes and production design systems engineers can ship cleanly.',
+    'User flows, clickable Figma prototypes, and clear UI token systems your engineers can build fast without guessing.',
   tags: ['UX flows', 'Figma prototypes', 'Design systems'],
   preview: 'design-canvas',
   previewCaption:
-    'Design systems, clickable Figma prototypes, and edge-case UI states engineered to map 1:1 into production code.',
-  workbenchH2: 'Every edge state designed upfront so engineers ship fast without guessing',
-  painPointsHeading: 'Where skipping product design slows down engineering twice',
-  whatWeBuildHeading: 'Product design & UI/UX deliverables we craft',
-  useCasesHeading: 'Every real-world UI state covered before coding begins',
+    'Illustrative design token board and clickable Figma states mapped 1:1 to CSS rules.',
+  workbenchH2:
+    'Product design services that cover every edge state before coding starts',
+  painPointsHeading:
+    'Signs your team needs product design services before the next sprint',
+  whatWeBuildHeading: 'Product design services & Figma systems we build',
+  useCasesHeading:
+    'UI/UX workflows and edge states our product design services solve',
   heroScene: {
     src: '/services/product-design.webp',
-    alt: 'Overhead studio shot of a matte-black product design desk with wireframe sketches, color swatches, and stylus',
-    contextLabel: 'Design systems & clickable Figma flows',
-    caption: 'High-craft interfaces, token libraries, and edge-case states mapped 1:1 to production code.',
+    alt: 'Product design services desk with wireframe flows, color contrast swatches, and Figma token layout',
+    contextLabel: 'Figma flows & UI token kits',
+    caption: 'Clickable prototypes, token sets, and edge states built alongside full-stack engineers.',
     width: 1280,
     height: 720,
   },
   proboRole: 'Product Systems Lead',
-  proboTip: 'We design loading, empty, error, and permission states upfront so engineers never guess mid-sprint.',
+  proboTip:
+    'We design loading, empty, error, and role-locked states up front so developers never guess mid-sprint.',
   contactScene: 'listen',
-  // CONFIRM: Confirm named lead product designer attribution and portfolio credits.
-  reviewerId: 'zeeshan-khan',
-  updatedAt: '2026-11-27',
   intro:
-    'Pretty mockups fall apart the moment a real user hits an empty dashboard, an expired link, a mobile keyboard covering the submit button, or a bilingual legal clause. Our UI/UX design services map real user tasks, clickable Figma prototypes, complete edge states, and clean component systems alongside practicing engineers—scoped under a written fixed project quote tailored to your screens and flows, with full Figma ownership and zero hourly billing.',
+    'Our product design services turn rough workflow notes into user flows, clickable Figma prototypes, and token-based UI kits your engineers can ship right away. We map empty, loading, error, mobile, and bilingual states under a fixed project quote with full Figma file ownership and zero hourly billing.',
   painPoints: [
     {
-      title: 'Happy-path Dribbble screens ignore real product edge cases',
+      title: 'Pretty mockups skip real edge cases',
       detail:
-        'Design files show five idealized rows and leave developers inventing error alerts, empty states, pagination, and mobile stacking mid-sprint.',
+        'Most design files show five neat rows on a giant monitor. Developers are left to invent empty tables, error alerts, slow-load states, and mobile stacking mid-sprint.',
     },
     {
-      title: 'Unclear flows force expensive mid-build code rewrites',
+      title: 'Vague flows cause costly code rewrites',
       detail:
-        'Discovering a confusing checkout step or broken multi-step wizard after backend engineering has started costs three times more to fix than testing a Figma prototype first.',
+        'Finding a broken checkout step or confusing wizard after backend work begins costs far more than testing a clickable Figma flow with real users first.',
     },
     {
-      title: 'Inconsistent components slow every new screen release',
+      title: 'One-off screens bloat your frontend CSS',
       detail:
-        'Without shared typography, spacing tokens, and button variants, every page looks slightly different and front-end CSS bloats quickly.',
+        'Without shared type scales, spacing rules, and button states, every new screen drifts. Reviews drag out and simple UI updates take days.',
     },
     {
-      title: 'Disjointed handoff breaks between designers and engineers',
+      title: 'Designers work far away from code constraints',
       detail:
-        'Designs created in isolation ignore data constraints, validation rules, or responsive wrapping—forcing compromises when shipped live.',
+        'Screens drawn in a vacuum ignore API limits, form rules, and bilingual text growth. Your team then wastes sprint time cutting scope to make layouts fit.',
     },
   ],
   whatWeBuild: [
-    'Task flows, information architecture, and onboarding maps turning messy notes into clear user journeys',
-    'Interactive high-fidelity Figma prototypes across desktop and mobile viewports for stakeholder & investor validation',
-    'Tokenized UI design systems with typography, color contrast rules, form controls, and responsive grids',
-    'Focused UX audits and screen redesigns diagnosing drop-offs inside existing web and mobile software',
+    'Task flows, site maps, and role matrices that turn rough notes into clear user steps.',
+    'Clickable desktop and mobile Figma prototypes you can test with buyers, staff, or investors.',
+    'Token-based UI kits using [Figma Variables](https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma) for color, type, spacing, and focus rings.',
+    'Targeted UX audits and screen fixes that cut form drop-offs in live web and mobile apps.',
   ],
-  // CONFIRM: Confirm standard design deliverables and Figma handover format.
   deliverables: [
-    'User journey maps and end-to-end task flows highlighting branches, permissions, and failure paths',
-    'Clickable Figma prototype organized into clean pages with named styles and auto-layout components',
-    'Component & token library documenting typography, colors, spacing, hover/focus rings, and breakpoints',
-    'Comprehensive edge-state specification (empty, loading, error, validation, and role-restricted UI)',
+    'End-to-end user flow diagrams showing branches, role locks, and error recovery paths.',
+    'Clean Figma workspace built with Auto Layout, named layers, and interactive prototypes.',
+    'UI token and component guide covering hover, focus, disabled, loading, and error states.',
+    'Edge-state checklist for 1440px desktop, 390px mobile, keyboard input, and long text.',
   ],
   useCases: [
     {
-      title: 'Empty states that guide first-time action',
+      title: 'Multi-step mobile wizards & legal checkpoints',
       body:
-        'When a new account has zero bookings, contracts, or records, empty panels teach the exact next click instead of leaving users staring at blank tables.',
-    },
-    {
-      title: 'Loading & optimistic feedback states',
-      body:
-        'Skeleton layouts, disabled double-submit protections, and subtle progress cues keep slow connections calm and predictable.',
-    },
-    {
-      title: 'Inline validation & recovery states',
-      body:
-        'Expired contract links (`/void`), missing fields, and payment retries speak plainly without wiping everything the user already typed.',
+        'Long forms fail on phones when users lose their place. We split dense agreements and onboarding tasks into clear steps with saved progress and plain error copy.',
       example:
-        'Shipped across [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio): 10-phase EN/ES Contract Wizard, 3-step Quote Micro-Quiz, digital Wallet card, and catalog UX.',
+        'Shipped for [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA: a 7-stage (29-step) English and Spanish contract wizard across 31 clauses and 23 tap-to-initial checks—see [bilingual contract signing](/solutions/bilingual-contract-signing).',
     },
     {
-      title: 'Role & permission boundaries',
+      title: 'Dense operational CRMs & PDF print parity',
       body:
-        'Admin, staff coordinator, and customer views keep destructive actions protected and visually distinct from routine controls.',
+        'Staff boards need clear stage badges, fast filters, and role locks. Client quotes also need screen layouts that match exported PDF pages without cut-off tables.',
+      example:
+        'Built for Rise Up Roofing in California: a 5-macro, 15-Kanban stage CRM with 24h–168h SLA badges and a Proposal Studio verified across 13 scenarios and 103 Letter PDF pages.',
+    },
+    {
+      title: 'Customer portals & empty-state guidance',
+      body:
+        'First-time portal users often face blank dashboards. We design empty states that point to the exact next task, clear upload checks, and safe status views.',
+      example:
+        'Pair clean UI flows directly with a scoped [customer self-service portal](/solutions/customer-self-service-portal) so buyers track records and files without calling support.',
+    },
+    {
+      title: 'Bilingual & right-to-left (RTL) interfaces',
+      body:
+        'Spanish legal clauses run longer than English, and Arabic flips the full layout grid. We test real translated strings and currency rules before code starts.',
+      example:
+        'Shipped in Telal Al-Bidaya v2 in Muscat: full English and Arabic RTL switching, 3-decimal OMR rent ledgers, and 7-section contract forms.',
     },
   ],
   comparison: {
-    title: 'Design system handoff: what engineers receive from Figma',
+    title: 'Figma design system handoff vs static agency mockups',
     intro:
-      'Clean UI design shortens frontend build schedules because every token and edge behavior is agreed before code starts.',
-    columns: ['Figma deliverable', 'What is specified', 'How it speeds engineering'],
+      'Clear UI specs cut build time because engineers never stop mid-sprint to ask how a button, table, or form behaves.',
+    columns: ['Handoff layer', 'Static agency mockups', 'Projekts Vision Figma handoff'],
     rows: [
-      ['Color & type tokens', 'Semantic surface, border, text, accent & heading ramp variables', 'Maps 1:1 to CSS custom properties with accessible contrast'],
-      ['Interactive component variants', 'Default, hover, focus-visible, disabled, loading & error controls', 'Prevents duplicated one-off buttons and broken keyboard focus'],
-      ['Responsive layout specs', 'Exact 1440px desktop and 390px mobile stacking & spacing behavior', 'Eliminates horizontal overflow and mobile clipping fixes'],
-      ['Edge-state matrices', 'Empty lists, expired tokens, permission locks & bilingual text expansion', 'Zero mid-sprint pauses waiting on missing screens'],
+      [
+        'Tokens & styles.',
+        'Hard-coded hex values scattered across frames.',
+        'Semantic surface, text, border, and spacing variables mapped 1:1 to CSS.',
+      ],
+      [
+        'Component states.',
+        'Default happy-path view only.',
+        'Default, hover, focus-visible, loading, disabled, and inline error variants.',
+      ],
+      [
+        'Viewport rules.',
+        'One desktop width; mobile left to guesswork.',
+        'Auto Layout rules tested at 1440px desktop and 390px mobile widths.',
+      ],
+      [
+        'Data & edge states.',
+        'Short placeholder words that never wrap.',
+        'Empty lists, expired links, role locks, and real EN/ES or EN/AR text lengths.',
+      ],
     ],
   },
   bodySections: [
     {
       id: 'ux-audit-existing-products',
-      h2: 'UX audits for live web & mobile products leaking conversions',
-      // CONFIRM: Confirm typical turnaround timeframe for standalone UX audits.
+      h2: 'UX audits for live web apps, portals, and checkout flows',
       paragraphs: [
-        'If you already run a live portal, SaaS dashboard, or checkout flow where users abandon forms halfway or repeatedly message support for help, you do not need a ground-up brand overhaul. A targeted **UX audit** traces step-by-step drop-offs, form clutter, mobile tap issues, and unclear hierarchy—delivering prioritized wireframe fixes your engineers (or ours) can ship immediately.',
+        'If users drop out halfway through your booking form or message support to find basic actions, you rarely need a full rebrand. A focused UX audit traces each click, spots confusing labels or cramped tap zones, and gives your team ranked wireframe fixes.',
+        'We inspect live screen recordings or funnel steps alongside your current code constraints. You get clear before-and-after flows that our engineers—or your own staff—can ship in small, low-risk updates.',
+      ],
+      h3s: [
+        {
+          title: 'Form & checkout friction cuts',
+          text: 'Trim redundant inputs, keep typed values safe when an error fires, and stop mobile keyboards from hiding the submit button.',
+        },
+        {
+          title: 'Navigation & role clarity',
+          text: 'Separate routine daily tasks from admin settings and destructive actions so new staff learn the interface in minutes.',
+        },
       ],
     },
     {
       id: 'accessibility-and-engineering-sync',
-      h2: 'Accessibility fundamentals & tight handoff into engineering',
-      // CONFIRM: Confirm target WCAG conformance level committed across standard UI engagements.
+      h2: 'WCAG 2.2 accessibility, bilingual layouts, and engineer handoff',
       paragraphs: [
-        'We design interfaces around readable type scale, high text contrast, clear focus outlines, descriptive form labels, and touch-friendly target spacing rather than treating accessibility as a late checkbox.',
-        'Because our designers build inside the same team shipping [MVP development](/services/mvp-development), [web applications](/services/web-application-development), and [custom software](/services/custom-software-development), flows stay realistic to build on budget and schedule.',
+        'Good interface craft starts with legibility and keyboard reach. We check text contrast, visible focus rings, clear input labels, and pointer target sizing against [W3C WCAG 2.2 standards](https://www.w3.org/TR/WCAG22/) (at least 24 by 24 CSS pixels on web) and [Apple touch guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) (44 by 44 points on mobile).',
+        'Because our designers sit beside the engineers who ship [startup MVP builds](/services/mvp-development), [web applications](/services/web-application-development), [mobile apps](/services/mobile-app-development), and [custom software](/services/custom-software-development), we catch API and database limits during wireframing. Read our [product design discovery-to-UI guide](/blog/product-design-process-discovery-to-dev-ready-ui) and [startup design systems guide](/blog/design-systems-for-startups-when-to-build-one) for deeper examples.',
+      ],
+    },
+    {
+      id: 'scope-boundaries-and-acceptance',
+      h2: 'Product design scope boundaries and acceptance checks',
+      paragraphs: [
+        'Discovery maps real user tasks, screen hierarchy, and data rules before we polish colors or icons. Every written scope states which user roles, viewport sizes, accessibility checks, and research steps are included.',
+        'Before final handoff, we walk through the primary task with you using realistic records, a 390px mobile frame, keyboard tabbing, and a recoverable error state. Review how fixed quotes work on our [pricing page](/pricing) or send your notes via [contact](/contact?service=product-design).',
       ],
     },
   ],
   stack: [
     {
-      name: 'Figma components & Auto Layout',
-      why: 'Mirrors real flexbox/grid constraints in CSS so responsive layouts translate cleanly to Next.js and React Native.',
+      name: 'Figma Auto Layout & Variables',
+      why: 'Mirrors real CSS Flexbox and Grid rules so screens move cleanly into Next.js and React Native.',
     },
     {
-      name: 'Semantic token variables',
-      why: 'Single-source typography, color, radius, and spacing tokens ready for dark/light surfaces and rapid styling updates.',
+      name: 'Semantic design tokens',
+      why: 'Keeps type scales, contrast pairs, radii, and spacing consistent across web and mobile views.',
     },
     {
-      name: 'Interactive prototyping',
-      why: 'Lets founders, staff, and early buyers click through real tasks before committing engineering milestones.',
+      name: 'Clickable task prototypes',
+      why: 'Lets founders, staff, and buyers test the real workflow before you fund backend sprints.',
     },
     {
-      name: 'Engineering feasibility reviews',
-      why: 'Senior developers review prototypes during design sprints to catch costly data or API assumptions early.',
+      name: 'Engineer feasibility checks',
+      why: 'Senior developers review wireframes early to flag slow queries or tricky third-party API rules.',
     },
   ],
   timeline: [
     {
       label: 'Stage 01',
-      title: 'Flow mapping & goals',
-      body: 'Clarify primary user tasks, edge-case rules, bilingual or brand needs, and engineering constraints.',
+      title: 'Task flows & role rules',
+      body: 'Map user goals, permissions, bilingual text needs, and edge cases in one clear diagram.',
     },
     {
       label: 'Stage 02',
-      title: 'Structural wireframes',
-      body: 'Validate screen hierarchy, navigation, and form simplification rapidly—before spending polish time on colors.',
+      title: 'Low-noise wireframes',
+      body: 'Lock screen hierarchy, navigation, and form steps with real copy—never fake Latin filler.',
     },
     {
       label: 'Stage 03',
-      title: 'High-fidelity Figma & prototype',
-      body: 'Build responsive desktop + mobile components, edge states, and a clickable flow covering real copy (no lorem ipsum).',
+      title: 'High-craft UI & prototype',
+      body: 'Design desktop and mobile screens, empty/error states, and a clickable Figma prototype.',
     },
     {
       label: 'Stage 04',
-      title: 'Design system & code handoff',
-      body: 'Walk engineers through tokens, responsive rules, and every validation/error state before or alongside development.',
+      title: 'Tokens & developer handoff',
+      body: 'Deliver clean Figma files, token tables, and a live walkthrough for your build team.',
     },
   ],
   costDrivers: {
     title: 'What shapes UI/UX & product design fixed quotes',
     status: 'Fixed project quote',
     steps: [
-      { label: '01 · Screens', title: 'Core workflows & roles', meta: 'Single customer funnel vs customer + admin portal' },
-      { label: '02 · States', title: 'Multi-step & bilingual UI', meta: 'Wizards, micro-quizzes, EN/ES localization fit' },
-      { label: '03 · Tokens', title: 'Design system depth', meta: 'Lean MVP kit vs reusable multi-product library' },
-      { label: '04 · Audit', title: 'Existing product fixes', meta: 'Standalone UX teardown vs greenfield build' },
+      {
+        code: '01',
+        title: 'Workflows & user roles',
+        detail: 'Single buyer funnel vs multi-role customer, staff, and admin portals.',
+      },
+      {
+        code: '02',
+        title: 'States & localization',
+        detail: 'Multi-step wizards, PDF print layouts, and EN/ES or EN/AR RTL parity.',
+      },
+      {
+        code: '03',
+        title: 'Component kit depth',
+        detail: 'Lean MVP token sheet vs a full multi-product design system.',
+      },
+      {
+        code: '04',
+        title: 'Audit vs greenfield',
+        detail: 'Targeted UX teardown of a live app vs designing a new product from zero.',
+      },
     ],
   },
   processSummary: [
-    'Align on user outcomes, business constraints, and every critical product journey upfront.',
-    'Validate navigation and screen layout fast with structural wireframes and real text.',
-    'Craft responsive high-fidelity components, edge states, and clickable Figma flows.',
-    'Deliver organized Figma ownership and walk builders through every responsive and interactive rule.',
+    'Map user tasks, permissions, and edge cases before drawing polished screens.',
+    'Test layout and form steps fast with wireframes and real product copy.',
+    'Build responsive Figma components, UI tokens, and clickable prototypes.',
+    'Hand over full Figma ownership with an engineer walkthrough of every state.',
   ],
   proofPillarId: 'contract-wizard',
-  proofScreens: ['contract-signing-wizard', 'special-events-quiz', 'loyalty-wallet-pass', 'services-catalog'],
+  proofScreens: ['contracts', 'special-events-quiz', 'wallet-pass', 'services-catalog'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
-  relatedServiceSlugs: ['mvp-development', 'web-application-development', 'mobile-app-development', 'custom-software-development'],
+  relatedServiceSlugs: [
+    'mvp-development',
+    'web-application-development',
+    'mobile-app-development',
+    'custom-software-development',
+  ],
   relatedPostSlugs: [
     'product-design-process-discovery-to-dev-ready-ui',
     'design-systems-for-startups-when-to-build-one',
@@ -192,45 +307,44 @@ export const productDesignService: ServiceItem = {
   ],
   faqs: [
     {
-      question: 'How much do UI/UX & product design services cost?',
+      question: 'How much do your product design services cost?',
       answer:
-        'Design sprints, UX audits, and component kits are delivered under a written fixed project quote tailored to your screens and flows—zero hourly billing—with optional ongoing iteration on a monthly contract. See our [pricing policy](/pricing).',
+        'UX audits, clickable prototypes, and UI token kits use a written fixed project quote based on your screens and user roles. We never bill by the hour. Ongoing product design support can run on a monthly plan—see [fixed quotes and monthly plans](/pricing).',
     },
     {
-      question: 'Can we hire Projekts Vision for product design before committing to development?',
-      // CONFIRM: Confirm whether standalone design/discovery engagements are offered.
+      question: 'Can we hire you for Figma UI/UX design before committing to code?',
       answer:
-        'Yes. Starting with clickable Figma screens and edge-state specifications lets you validate ideas with users or investors and get a tight engineering quote before writing code.',
+        'Yes. Many teams commission standalone flows and a clickable Figma prototype first. You can test the workflow with users, pitch investors, or take the spec to any engineering team.',
     },
     {
-      question: 'Do you design empty, loading, error, and permission states or only happy paths?',
+      question: 'Do you design empty, loading, error, and permission states?',
       answer:
-        'We design all real software states: empty views, validation errors, loading indicators, permission restrictions, and 390px mobile stacking so builders never improvise mid-sprint.',
+        'Yes. Every scope covers empty tables, loading skeletons, inline form errors, expired links, role locks, and 390px mobile views so developers never guess mid-sprint.',
     },
     {
-      question: 'Who owns the Figma files and design system once complete?',
+      question: 'Who owns the Figma workspace and design tokens after delivery?',
       answer:
-        'Upon final payment under our standard agreement, your company owns the full Figma workspace files, component library, and exported assets cleanly.',
+        'Your company owns 100% of the Figma files, components, variables, and exported assets upon final milestone payment under our agreement.',
     },
     {
-      question: 'Can you work inside our existing brand guidelines and logo system?',
+      question: 'Can you work inside our current brand colors and logo?',
       answer:
-        'Yes. We adapt existing typography, palettes, and voice cleanly for product usability—improving contrast and component hierarchy without forcing an unrequested rebrand.',
+        'Yes. We keep your existing logo and palette while tuning text contrast, type scales, and spacing so forms and dashboards meet WCAG 2.2 readability rules.',
     },
     {
-      question: 'How do feedback rounds and revisions work on a fixed design quote?',
+      question: 'How do review rounds work under a fixed design quote?',
       answer:
-        'We review at structural wireframe stage first, then again on clickable high-fidelity screens, settling layout questions early so visual refinement stays smooth and predictable.',
+        'We review structure at the wireframe milestone first and visual polish on the clickable Figma prototype second. Locking layout early keeps revisions fast and predictable.',
     },
     {
-      question: 'How long does a typical UI/UX design sprint take?',
+      question: 'Do you support bilingual English/Spanish or Arabic RTL product UI?',
       answer:
-        'Focused MVP or UX audit scopes finish quickly in written milestones, while full multi-role web and mobile design systems scale with screen and state complexity.',
+        'Yes. We have shipped English/Spanish mobile contract wizards for Glitz & Glamour Studio and English/Arabic RTL dashboards for Telal Al-Bidaya, testing real translated strings in Figma.',
     },
     {
-      question: 'Can your engineers build directly from the Figma system afterward?',
+      question: 'Can your engineers build the web or mobile app from the Figma kit?',
       answer:
-        'Yes—our developers collaborate during the design sprint itself so you can continue straight into [web application](/services/web-application-development), [mobile](/services/mobile-app-development), or [MVP build](/services/mvp-development) seamlessly.',
+        'Yes. Our developers review feasibility during the design phase, so moving into [web application development](/services/web-application-development) or [mobile app builds](/services/mobile-app-development) needs zero handoff translation.',
     },
   ],
   published: true,

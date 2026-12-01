@@ -9,7 +9,6 @@ import { getPublishedServices } from '../../content/services';
 import { getPageMeta } from '../../content/page-meta';
 import { FAQ_ITEMS } from '../../content/faq';
 import {
-  PRICING_CANONICAL_LONG,
   PRICING_MODEL_COPY,
   PRICING_MODELS,
   SERVICE_PRICING,
@@ -24,7 +23,7 @@ import {
 export const metadata = buildMetadata({
   title: 'Software Development Services | Projekts Vision',
   description:
-    'Custom software, web and mobile apps, startup MVPs, AI automation, UI/UX design, technical SEO, and Google & Meta Ads with full source code ownership.',
+    'Explore 10 software development services, AI automation, Wallet passes, Next.js SEO audits, and paid ads—shipped with fixed quotes and code ownership.',
   path: '/services',
   published: true,
 });
@@ -33,44 +32,97 @@ const SERVICE_GROUPS = [
   {
     id: 'build',
     kicker: '01 · Build',
-    title: 'Product design, software & mobile platforms',
+    title: 'Product design, custom software, mobile & Wallet pass builds',
     summary:
-      'For startups and growing businesses shipping [custom software platforms](/services/custom-software-development), [customer web portals](/services/web-application-development), [iOS and Android apps](/services/mobile-app-development), [six-week MVPs](/services/mvp-development), or [dev-ready Figma UX systems](/services/product-design) on codebases your company owns outright.',
+      'You get owned [custom software platforms](/services/custom-software-development), [Next.js web portals](/services/web-application-development), [Expo iOS and Android apps](/services/mobile-app-development), [six-week startup MVPs](/services/mvp-development), [clickable Figma UI systems](/services/product-design), and [Apple & Google Wallet loyalty passes](/services/apple-google-wallet-development) under written fixed project quotes.',
     slugs: [
       'custom-software-development',
       'web-application-development',
       'mobile-app-development',
       'mvp-development',
       'product-design',
+      'apple-google-wallet-development',
     ],
   },
   {
     id: 'automate',
     kicker: '02 · Automate',
-    title: 'AI workflow automation with human guardrails',
+    title: 'AI workflow automation with schema checks & staff takeover',
     summary:
-      'For operations teams replacing repetitive document intake, support triage, and multi-system entry with [schema-validated AI workflows](/services/ai-automation) featuring one-click staff takeover—modeled directly after production patterns proven in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio).',
+      'Replace manual intake, booking chats, and proposal drafting with [guarded AI automation](/services/ai-automation). Every tool call checks strict schemas and gives your staff one-click human takeover—proven in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio).',
     slugs: ['ai-automation'],
   },
   {
     id: 'grow',
     kicker: '03 · Grow',
-    title: 'Technical SEO & conversion-tracked paid ads',
+    title: 'Technical SEO, Next.js audits & conversion-tracked paid ads',
     summary:
-      'For companies pairing fast server-rendered architecture with [engineering-led technical SEO](/services/search-engine-optimization) and [Google Ads & Meta Ads management](/services/paid-advertising) backed by verified server-side Conversions API tracking.',
-    slugs: ['search-engine-optimization', 'paid-advertising'],
+      'Pair clean server-rendered HTML with ongoing [technical SEO](/services/search-engine-optimization), code-level [Next.js SEO audits & fixes](/services/nextjs-seo-audit), and [Google Ads & Meta Ads management](/services/paid-advertising) wired to GA4 and Conversions API.',
+    slugs: ['search-engine-optimization', 'nextjs-seo-audit', 'paid-advertising'],
   },
 ];
 
 const COMPARISON_ROWS = [
-  ['[Custom software development](/services/custom-software-development)', 'Replacing spreadsheets, legacy tools, or multi-system ERP/CRM gaps', 'Fixed project quote', 'Source repo, schemas, APIs & tests'],
-  ['[Web application development](/services/web-application-development)', 'Customer portals, booking flows, and real-time dashboards', 'Fixed project quote', 'Next.js/React web app, RBAC API & DB'],
-  ['[Mobile app development](/services/mobile-app-development)', 'iOS & Android customer apps or Apple & Google Wallet passes', 'Fixed project quote', 'Signed store builds & shared API'],
-  ['[MVP development for startups](/services/mvp-development)', 'Validating a core workflow in ~6 weeks without throwaway code', 'Fixed project quote', 'Live web/mobile MVP & clean repo'],
-  ['[Product design (UI/UX)](/services/product-design)', 'Aligning user flows and every UI state before engineering', 'Fixed project quote', 'Clickable Figma prototype & tokens'],
-  ['[AI automation](/services/ai-automation)', 'Document extraction, grounded support & guarded CRM workflows', 'Fixed build + monthly care', 'Validated pipeline & audit controls'],
-  ['[Technical SEO](/services/search-engine-optimization)', 'Fixing crawlability, schema, Core Web Vitals & local search intent', 'Monthly contract', 'Audit fixes, schema & Search Console'],
-  ['[Google Ads & Meta Ads](/services/paid-advertising)', 'Capturing search intent & paid social demand with CAPI tracking', 'Monthly contract', 'Campaigns, landing UX & attribution'],
+  [
+    '[Custom software development](/services/custom-software-development).',
+    'Replacing fragile sheets, manual quotes, or split CRMs and ERPs.',
+    'Fixed project quote.',
+    'Source repo, SQL schemas, APIs & tests.',
+  ],
+  [
+    '[Web application development](/services/web-application-development).',
+    'Booking portals, contract wizards, and role-gated web dashboards.',
+    'Fixed project quote.',
+    'Next.js app, RBAC API & database.',
+  ],
+  [
+    '[Mobile app development](/services/mobile-app-development).',
+    'iOS and Android member apps sharing one backend API.',
+    'Fixed project quote.',
+    'Signed App Store & Play builds + repo.',
+  ],
+  [
+    '[MVP development for startups](/services/mvp-development).',
+    'Testing a core product loop in ~6 weeks on clean owned code.',
+    'Fixed project quote.',
+    'Live web or mobile MVP & clean repo.',
+  ],
+  [
+    '[Product design (UI/UX)](/services/product-design).',
+    'Mapping user flows, edge states, and Figma kits before code.',
+    'Fixed project quote.',
+    'Clickable Figma prototype & UI tokens.',
+  ],
+  [
+    '[Apple & Google Wallet development](/services/apple-google-wallet-development).',
+    'Issuing auto-stamped lock-screen loyalty cards tied to bookings.',
+    'Fixed build + optional care.',
+    'PassKit & Google Wallet issuer code.',
+  ],
+  [
+    '[AI automation](/services/ai-automation).',
+    'Vision intake, live slot concierges, and AI proposal tools.',
+    'Fixed build + optional care.',
+    'Schema-checked pipeline & takeover UI.',
+  ],
+  [
+    '[Search Engine Optimization (SEO)](/services/search-engine-optimization).',
+    'Growing search clicks across service, city, and guide pages.',
+    'Flat monthly contract.',
+    'SSR fixes, schema & Search Console reports.',
+  ],
+  [
+    '[Next.js SEO audit & implementation](/services/nextjs-seo-audit).',
+    'Fixing streamed hidden divs, canonical bugs, sitemaps, and CWV.',
+    'Fixed project quote.',
+    'Code audit report & merged PR fixes.',
+  ],
+  [
+    '[Paid Advertising — Google & Meta Ads](/services/paid-advertising).',
+    'Capturing search and social leads with server-side CAPI.',
+    'Flat monthly contract.',
+    'Owned ad accounts, landing UX & tracking.',
+  ],
 ];
 
 export default function ServicesHubPage() {
@@ -95,7 +147,7 @@ export default function ServicesHubPage() {
 
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const itemListSchema = buildItemListSchema({
-    name: 'Projekts Vision Software & Growth Services',
+    name: 'Projekts Vision Software Development, AI & Growth Services',
     url: '/services',
     items: services.map((s) => ({ name: s.title, url: `/services/${s.slug}` })),
   });
@@ -119,25 +171,25 @@ export default function ServicesHubPage() {
       <Container>
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
-            <span className="pv-eyebrow">Eight integrated capabilities · Est. 2021</span>
+            <span className="pv-eyebrow">Ten integrated capabilities · Est. 2021</span>
             <h1 className="pv-subpage-h1">
-              Software development, AI automation &amp; digital growth services
+              Software development services, AI automation &amp; search growth
             </h1>
             <p className="pv-subpage-lead">
-              One senior engineering and growth team covering custom software, web and mobile products, startup MVPs, UI/UX design, AI workflow automation, technical SEO, and Google &amp; Meta Ads.
+              Projekts Vision delivers 10 integrated software development services, AI workflow automations, and search growth tracks from one senior team. New software builds ship on written fixed project quotes, ongoing SEO and ads run on flat monthly plans, and you own 100% of your code.
             </p>
             <p className="pv-subpage-intro">
-              {PRICING_CANONICAL_LONG} Every new build uses a fixed project quote, ongoing growth and support run on a monthly contract, and your company owns 100% of custom code, designs, and ad accounts.
+              <InlineText text="Looking for vertical blueprints by industry? Browse our [industry & workflow solutions](/solutions) or estimate 24-month budgets inside the [custom software TCO calculator](/tools/custom-software-tco-calculator)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
-                Start a project
+                Scope your project
               </Link>
               <Link className="btn-secondary" href="/pricing">
-                See pricing policy
+                Fixed quotes &amp; monthly plans
               </Link>
               <Link className="btn-secondary" href="/case-studies">
-                View case studies
+                Inspect case studies
               </Link>
             </div>
           </div>
@@ -148,7 +200,7 @@ export default function ServicesHubPage() {
               sceneKey="create"
               width={250}
               height={200}
-              caption="Build, automate, and compound search & paid acquisition under one roof"
+              caption="Design, code, Wallet loyalty, AI & search under one roof"
               priority
               mobileStatic
             />
@@ -170,7 +222,7 @@ export default function ServicesHubPage() {
               <h2 id={`svc-group-${group.id}`} className="pv-subpage-h2">
                 {group.title}
               </h2>
-              <p style={{ margin: '0 0 20px', maxWidth: '68ch', color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p--subwide">
                 <InlineText text={group.summary} />
               </p>
 
@@ -180,7 +232,7 @@ export default function ServicesHubPage() {
                   const modelCopy = PRICING_MODEL_COPY[modelId];
                   return (
                     <article key={svc.slug} className="pv-surface-box pv-stack-md pv-stack-start">
-                      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px' }}>
+                      <div className="pv-banner-row">
                         <span className="pv-work-bp-kicker">{modelCopy.label}</span>
                         <div className="pv-work-tags">
                           {svc.tags.slice(0, 2).map((tag) => (
@@ -212,26 +264,26 @@ export default function ServicesHubPage() {
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-compare-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Scope comparison
+            Scope &amp; handover matrix
           </span>
           <h2 id="svc-compare-heading" className="pv-subpage-h2">
-            Which service fits your project?
+            Compare our 10 software development services and growth tracks
           </h2>
           <div className="pv-prose-table-wrap">
             <table className="pv-comparison-table">
               <thead>
                 <tr>
-                  <th>Service</th>
+                  <th>Service track</th>
                   <th>Best fit when</th>
                   <th>Pricing model</th>
-                  <th>Core handover</th>
+                  <th>Core client handover</th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row[0]}>
                     <td>
-                      <strong style={{ color: 'var(--text)' }}>
+                      <strong className="pv-text-link">
                         <InlineText text={row[0]} />
                       </strong>
                     </td>
@@ -249,23 +301,65 @@ export default function ServicesHubPage() {
           <div className="pv-surface-box pv-stack-lg">
             <span className="pv-work-bp-kicker">Verified production footprint</span>
             <h2 id="svc-proof-heading" className="pv-subpage-h2 pv-m-0">
-              How our services connect in real client platforms
+              How software, AI &amp; search services connect in live client builds
             </h2>
-            <p style={{ margin: 0, maxWidth: '72ch', color: 'var(--muted)', lineHeight: 1.64 }}>
-              <InlineText text="Most teams engage us when fragmented software and disconnected marketing slow revenue down. Inside [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), one unified Next.js & PostgreSQL architecture replaced paid loyalty scanning apps with automated Apple & Google Wallet completion stamps, shipped a 10-phase EN/ES contract signing wizard, added Kitty 2.0 vision AI concierge with staff takeover, and grew Search Console visibility from 7 to 75 indexed URLs (2.4x daily clicks across matched windows)." />
+            <p className="pv-card-p pv-card-p--wide">
+              Most buyers call us when rented apps and split agencies slow daily work down. For{' '}
+              <Link href="/case-studies/glitz-and-glamour-studio" className="pv-inline-link">
+                Glitz &amp; Glamour Studio
+              </Link>{' '}
+              in San Marcos, CA (Suite 101), we built one Next.js 16 and PostgreSQL system. It replaced paid loyalty SaaS tools with auto-stamped Apple PassKit and{' '}
+              <a
+                href="https://developers.google.com/wallet"
+                target="_blank"
+                rel="noopener"
+                className="pv-inline-link"
+              >
+                Google Wallet API
+              </a>{' '}
+              cards. It also shipped a 7-stage (29-step) EN/ES contract wizard with 23 initial checks and Kitty 2.0 vision AI with staff takeover. As of Dec 1, 2026, Search Console reached 266 clicks and 11,851 impressions over 90 days, with 64 of 69 sitemap URLs indexed.
             </p>
-            <p style={{ margin: 0, maxWidth: '72ch', color: 'var(--muted)', lineHeight: 1.64 }}>
-              <InlineText text="Alongside Glitz, six additional production systems operate across California, the Sultanate of Oman, and Pakistan—covering Rise Up Roofing & Construction (`riseuprac.com`), Telal Al-Bidaya, Al Ghawali Manpower (`alghawalimanpower.com`), Himalaya Security (`himalayasecurity.com`), Think On Trip (`thinkontrip.com`), and Opulique Oman (`opuliqueoman.com`). Explore the full deployment record in [case studies](/case-studies)." />
+            <p className="pv-card-p pv-card-p--wide">
+              Six more systems run live across California, Oman, and Pakistan. Rise Up Roofing (`riseuprac.com`) pairs a 5-macro / 15-Kanban stage CRM and AI Proposal Studio with 81 pages built to{' '}
+              <a
+                href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+                target="_blank"
+                rel="noopener"
+                className="pv-inline-link"
+              >
+                Google JS SEO rules
+              </a>{' '}
+              (68 clicks and 24,081 impressions as of Oct 11, 2026). Telal Al-Bidaya v2 runs an EN/AR RTL property ERP on SQLite WAL with 3-decimal OMR ledgers, 5% Oman VAT tax invoices, and Puppeteer PDF contracts. We also built Al Ghawali Manpower (`alghawalimanpower.com`), Himalaya Security (`himalayasecurity.com`), Think On Trip (`thinkontrip.com`), and Opulique Oman (`opuliqueoman.com`). Browse{' '}
+              <Link href="/case-studies" className="pv-inline-link">
+                all case studies
+              </Link>{' '}
+              or explore <Link href="/solutions/salon-loyalty-software" className="pv-inline-link">salon loyalty</Link>,{' '}
+              <Link href="/solutions/roofing-construction-crm" className="pv-inline-link">roofing CRMs</Link>, and{' '}
+              <Link href="/solutions/property-management-erp" className="pv-inline-link">property ERPs</Link>.
             </p>
+
+            <figure className="pv-prose-figure pv-mt-12">
+              <img
+                src="/case-studies/glitz/loyalty-wallet-pass.webp"
+                alt="Glitz & Glamour digital loyalty card built with our software development services and Wallet APIs"
+                width={1440}
+                height={900}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Live Glitz &amp; Glamour Studio member loyalty card (`glitzandglamours.com/card`) synced with Apple Wallet, Google Wallet, and booking completion events.
+              </figcaption>
+            </figure>
           </div>
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-pricing-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Transparent engagement models
+            Written commercial models
           </span>
           <h2 id="svc-pricing-heading" className="pv-subpage-h2">
-            Fixed project quotes &amp; monthly contracts—never hourly
+            Fixed project quotes &amp; monthly plans across every service
           </h2>
           <div className="pv-two-col-cards">
             {PRICING_MODELS.map((model) => (
@@ -274,7 +368,7 @@ export default function ServicesHubPage() {
                 <h3 className="pv-card-h pv-card-h--lg">{model.title}</h3>
                 <p className="pv-card-p">{model.usedFor}</p>
                 <Link className="pv-work-bp-link" href="/pricing">
-                  <span>Read pricing policy</span>
+                  <span>Compare {model.id === 'project' ? 'fixed project quotes' : 'flat monthly plans'}</span>
                   <ArrowRightIcon />
                 </Link>
               </article>
@@ -307,19 +401,19 @@ export default function ServicesHubPage() {
 
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="svc-hub-cta-heading">
           <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
-            <div style={{ display: 'grid', gap: '10px', maxWidth: '60ch' }}>
+            <div className="pv-stack-md pv-max-60">
               <h2 id="svc-hub-cta-heading" className="pv-subpage-h2 pv-m-0">
-                Not sure which service to start with?
+                Scope the right software or growth service for your team
               </h2>
               <p className="pv-card-p">
-                Share what your team is trying to ship or automate and we will recommend the leanest Phase 1 scope within 1 business day.
+                Share what you want to launch or fix and a senior lead will reply within 1 business day with a clear Phase 1 recommendation.
               </p>
               <div className="pv-subpage-actions">
                 <Link className="btn-primary" href="/contact">
                   Scope your project
                 </Link>
-                <Link className="btn-secondary" href="/pricing">
-                  Pricing policy
+                <Link className="btn-secondary" href="/solutions">
+                  Browse industry solutions
                 </Link>
               </div>
             </div>
@@ -329,7 +423,7 @@ export default function ServicesHubPage() {
               width={180}
               height={164}
               caption="Senior scope review"
-              style={{ flex: '0 0 auto', marginInline: 'auto' }}
+              className="pv-cameo-auto"
               mobileStatic
             />
           </div>

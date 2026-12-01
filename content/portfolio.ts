@@ -9,17 +9,17 @@ export const OPERATING_HUBS: OperatingHub[] = [
   {
     region: 'Americas',
     summary:
-      'Commercial strategy, custom platforms, construction & service CRMs, and local search growth across all of America.',
+      'Client strategy, custom web and mobile builds, field CRMs, and local SEO across the Americas.',
   },
   {
     region: 'Sultanate of Oman',
     summary:
-      'Property management ERPs, luxury e-commerce, manpower staffing software, and travel/visa platforms with full SEO & CRM since 2021.',
+      'Bilingual property ERPs, retail stores, staffing portals, and visa workflows built in Oman since 2021.',
   },
   {
     region: 'Pakistan',
     summary:
-      'Core full-stack Python/Node.js/PostgreSQL engineering hub and enterprise security & operations platforms with national SEO.',
+      'Core Python, Node.js, Next.js, and PostgreSQL engineering hub plus national search and AI labs.',
   },
 ];
 
@@ -44,7 +44,7 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     role: 'Founder & Head of Operations',
     specialty: 'Full-Stack Architecture · Python, Next.js & PostgreSQL',
     stack: ['Python', 'Next.js', 'PostgreSQL', 'System Architecture'],
-    bio: 'Leads global delivery operations, full-stack Python and Next.js architecture, and PostgreSQL data models from initial scope through production handover.',
+    bio: 'Leads global delivery, Python and Next.js architecture, and SQL data models from scope to handover.',
     glyph: 'ops',
   },
   {
@@ -53,9 +53,9 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     hub: 'Americas',
     name: 'Christian Lavalle',
     role: 'CEO USA',
-    specialty: 'Client Strategy & Operations Across All of America',
-    stack: ['Americas Operations', 'Commercial Scoping', 'Client Strategy', 'Delivery Governance'],
-    bio: 'Directs client partnerships, commercial scoping, and executive delivery alignment for organizations across all of America.',
+    specialty: 'Client Strategy & Scoping Across the Americas',
+    stack: ['Americas Strategy', 'Fixed Scoping', 'Client Partnerships', 'Milestone Reviews'],
+    bio: 'Directs client partnerships, fixed-quote scoping, and milestone reviews for teams across the Americas.',
     glyph: 'americas',
   },
   {
@@ -64,9 +64,9 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     hub: 'Pakistan Engineering Hub',
     name: 'Umar Farooq',
     role: 'Co-Founder & CEO Pakistan',
-    specialty: 'Full-Stack Systems · Node.js, PostgreSQL & Custom CRMs',
-    stack: ['Node.js', 'PostgreSQL', 'Distributed APIs', 'CRM Engines'],
-    bio: 'Heads Pakistan operations and full-stack Node.js + PostgreSQL backend engineering for multi-role CRMs, portals, and third-party integrations.',
+    specialty: 'Backend Systems · Node.js, PostgreSQL & Custom CRMs',
+    stack: ['Node.js', 'PostgreSQL', 'REST APIs', 'CRM Engines'],
+    bio: 'Runs our Pakistan hub and builds Node.js and PostgreSQL backends for portals, CRMs, and API sync.',
     glyph: 'systems',
   },
   {
@@ -75,9 +75,9 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     hub: 'Search, Paid & AI Lab',
     name: 'Bilal Ahmed',
     role: 'SEO, Digital Marketing & AI Automations',
-    specialty: 'Technical SEO, Paid Acquisition & AI Workflow Systems',
-    stack: ['Technical SEO', 'Google & Meta Ads', 'AI Automations', 'CRM Attribution'],
-    bio: 'Leads search-intent architecture, technical SEO audits, conversion-tracked Google & Meta campaigns, and human-in-the-loop AI workflow automations.',
+    specialty: 'Technical SEO, Google & Meta Ads & Guarded AI',
+    stack: ['Technical SEO', 'Google & Meta Ads', 'AI Workflows', 'CRM Attribution'],
+    bio: 'Leads technical SEO audits, server-tracked Google and Meta Ads, and AI workflows with staff review.',
     glyph: 'growth',
   },
 ];
@@ -130,17 +130,17 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     featuredOnHome: true,
     serviceParam: 'custom-software-development',
     mockupKind: 'construction',
-    routeLabel: 'riseuprac.com · Field Inspection CRM + Local SEO',
-    headline: 'Inspection-to-estimate construction CRM, dispatch workflows & regional search architecture.',
+    routeLabel: 'riseuprac.com · 15-Stage CRM + Proposal Studio + Local SEO',
+    headline: '5-macro / 15-Kanban stage roofing CRM, AI Proposal Studio & 81-URL local SEO.',
     summary:
-      'Custom roofing and general construction platform unifying site inspection intake, itemized estimate pipelines, crew scheduling CRM, and high-intent local SEO.',
-    deliveredStack: ['Custom CRM', 'Technical SEO', 'Estimate Pipeline', 'Next.js & PostgreSQL'],
+      'Roofing platform uniting a 5-macro / 15-Kanban stage FastAPI CRM, AI Proposal Studio PDFs, crew dispatch, and local SEO (68 clicks and 24,081 impressions as of Oct 11, 2026).',
+    deliveredStack: ['15-Stage CRM', 'Proposal Studio', 'FastAPI & Next.js', 'Technical SEO'],
     telemetryKpis: [
-      { label: 'Estimate Pipeline', value: '4-Stage CRM' },
-      { label: 'Field Intake', value: 'Photo + Scope' },
-      { label: 'Acquisition', value: 'Full Local SEO' },
+      { label: 'CRM Pipeline', value: '5 Macro / 15 Stages' },
+      { label: 'Proposals', value: 'AI + Letter PDF' },
+      { label: 'GSC (Oct 11, 2026)', value: '68 Clicks / 24K Impr' },
     ],
-    pipelineStages: ['Site Lead Intake', 'Roof Scope & Estimate', 'Crew Dispatch', 'GSC Attribution'],
+    pipelineStages: ['Lead Gen & Call', 'Site Visit & Scope', 'Proposal Studio', 'Contract & Dispatch'],
   },
   {
     id: 'telal-al-bidaya',
@@ -148,23 +148,23 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     domain: undefined,
     region: 'Oman',
     locationLabel: 'Sultanate of Oman',
-    sector: 'Property Management Software',
+    sector: 'Property Management ERP',
     clientLogoFile: 'telalalbidaya.svg',
     monogram: 'TB',
     featuredOnHome: true,
     serviceParam: 'custom-software-development',
     mockupKind: 'property-erp',
-    routeLabel: 'Telal Al-Bidaya · Property ERP & Tenant CRM · Oman',
-    headline: 'Multi-unit property management software, lease billing ledger & maintenance CRM.',
+    routeLabel: 'Telal Al-Bidaya · Bilingual EN/AR Property ERP · Oman',
+    headline: 'Bilingual EN/AR RTL property ERP, 5% VAT tax invoices & Puppeteer PDF contracts.',
     summary:
-      'Bespoke real-estate operations platform built for Oman property management—tracking unit occupancy, automated lease renewals, maintenance tickets, tenant CRM, and search visibility.',
-    deliveredStack: ['Property ERP', 'Tenant & Lease CRM', 'PostgreSQL', 'Technical SEO'],
+      'Internal Muscat property ERP on FastAPI and SQLite WAL. It runs EN/AR RTL views, 3-decimal OMR rent ledgers, 5% Oman VAT tax invoices, and Puppeteer PDF contracts.',
+    deliveredStack: ['EN/AR RTL ERP', 'SQLite WAL & FastAPI', '5% VAT TaxInvoice', 'Puppeteer PDF'],
     telemetryKpis: [
-      { label: 'Unit Ledger', value: 'Live Occupancy' },
-      { label: 'Lease Cycles', value: 'Automated Alerts' },
-      { label: 'Operations', value: 'CRM + Tickets' },
+      { label: 'Database', value: 'SQLite WAL' },
+      { label: 'Currency & Tax', value: '3-Dec OMR · 5% VAT' },
+      { label: 'Contracts', value: 'EN/AR Puppeteer PDF' },
     ],
-    pipelineStages: ['Unit Inventory', 'Lease & Billing', 'Maintenance Queue', 'Owner Reporting'],
+    pipelineStages: ['Building Registry', 'Lease & Rent State', 'EN/AR PDF Contracts', '5% VAT & Payouts'],
   },
   {
     id: 'al-ghawali-manpower',
@@ -179,9 +179,9 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     serviceParam: 'web-application-development',
     mockupKind: 'manpower-crm',
     routeLabel: 'alghawalimanpower.com · Placement CRM + Search SEO',
-    headline: 'Recruitment portal, candidate placement CRM & bilingual search acquisition in Muscat.',
+    headline: 'Recruitment portal, candidate placement CRM & bilingual search visibility in Muscat.',
     summary:
-      'Custom staffing and domestic workforce platform pairing searchable candidate profiles, sponsor contract & visa stage tracking CRM, and full Oman technical SEO.',
+      'Staffing web portal pairing candidate vetting, sponsor selection, document and visa stage CRM workflows, and bilingual technical SEO in Muscat.',
     deliveredStack: ['Placement CRM', 'Candidate Portal', 'Technical SEO', 'Workflow Tracking'],
     telemetryKpis: [
       { label: 'Candidate Roster', value: 'Filtered Matching' },
@@ -203,9 +203,9 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     serviceParam: 'search-engine-optimization',
     mockupKind: 'security-ops',
     routeLabel: 'himalayasecurity.com · Corporate Inquiry CRM + National SEO',
-    headline: 'Corporate security platform, guard deployment inquiry CRM & multi-city search engine optimization.',
+    headline: 'Corporate security web platform, guard deployment CRM & multi-city technical SEO.',
     summary:
-      'Digital operations presence and lead routing CRM for private and executive security services across major cities in Pakistan, engineered with full technical and commercial SEO.',
+      'Corporate security platform and SLA inquiry CRM routing guard deployment briefs across major cities in Pakistan, paired with multi-city commercial SEO.',
     deliveredStack: ['Lead & Dispatch CRM', 'Technical SEO', 'City Landing Hubs', 'Web Platform'],
     telemetryKpis: [
       { label: 'Coverage', value: 'Multi-City Hubs' },
@@ -227,9 +227,9 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     serviceParam: 'web-application-development',
     mockupKind: 'travel-visa',
     routeLabel: 'thinkontrip.com · Visa & Booking Pipeline CRM + SEO',
-    headline: 'Travel booking & multi-entry visa assistance platform with document workflow CRM and full SEO.',
+    headline: 'Travel booking & multi-entry visa portal with embassy stage CRM and destination SEO.',
     summary:
-      'Custom travel agency platform managing tourist and family visit visa documentation, itinerary inquiries, automated applicant status CRM, and destination search SEO.',
+      'Travel and visa portal managing tourist and family visit visa documents, embassy stage CRM status, and destination search pages in Oman.',
     deliveredStack: ['Visa Pipeline CRM', 'Travel Portal', 'Technical SEO', 'Document Intake'],
     telemetryKpis: [
       { label: 'Visa Workflows', value: 'Doc Verification' },
@@ -251,9 +251,9 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     serviceParam: 'web-application-development',
     mockupKind: 'ecommerce-crm',
     routeLabel: 'opuliqueoman.com · Storefront, Order CRM & Product SEO',
-    headline: 'High-speed e-commerce storefront integrated with order fulfillment CRM and catalog SEO.',
+    headline: 'Mobile-first e-commerce storefront with order fulfillment CRM and Product schema SEO.',
     summary:
-      'Bespoke Oman e-commerce experience combining mobile-first checkout, inventory and repeat-buyer CRM workflows, structured Product schema, and full technical SEO.',
+      'Oman retail storefront pairing fast mobile checkout, order fulfillment and repeat-buyer CRM workflows, Product schema, and catalog technical SEO.',
     deliveredStack: ['E-Commerce Store', 'Order & Buyer CRM', 'Product Schema SEO', 'Catalog Sync'],
     telemetryKpis: [
       { label: 'Catalog', value: 'Schema Indexed' },

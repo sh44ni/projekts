@@ -24,31 +24,31 @@ export function buildSitemapEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     {
       url: `${SITE.url}/`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${SITE.url}/about`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${SITE.url}/services`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${SITE.url}/pricing`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE.url}/contact`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.7,
     },

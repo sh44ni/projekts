@@ -81,7 +81,7 @@ const PROBO_SERVICE_INSIGHTS = {
   },
 };
 
-export default function ServicesInteractive({ services = [] }) {
+export default function ServicesInteractive({ services = [], showTags = true }) {
   const safeServices = Array.isArray(services) ? services : [];
 
   const layoutRef = useRef(null);
@@ -375,20 +375,13 @@ export default function ServicesInteractive({ services = [] }) {
                   <div className="pv-service-row-main">
                     <div className="pv-service-row-head">
                       <h3 className="pv-service-h3">{service.title}</h3>
-                      <span className="pv-service-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                          <use href="#pv-arrow-right" />
-                        </svg>
-                      </span>
+                      <span className="pv-service-arrow" aria-hidden="true">→</span>
                     </div>
 
                     <p className="pv-service-line">{service.shortLine}</p>
 
-                    {Array.isArray(service.tags) && service.tags.length > 0 ? (
-                      <ul
-                        className="pv-service-tags"
-                        aria-label={`${service.title} capabilities`}
-                      >
+                    {showTags && Array.isArray(service.tags) && service.tags.length > 0 ? (
+                      <ul className="pv-service-tags">
                         {service.tags.map(tag => (
                           <li key={tag} className="pv-service-tag">
                             {tag}
@@ -411,42 +404,42 @@ export default function ServicesInteractive({ services = [] }) {
                   </button>
                 </div>
 
-                <div
-                  id={mobilePanelId}
-                  className={`pv-service-mobile-preview${isMobileOpen ? ' is-open' : ''}`}
-                  aria-hidden={!isMobileOpen}
-                >
-                  <div className="pv-service-mobile-preview-inner">
-                    {shouldMountMobile ? (
-                      <div className="pv-service-mobile-showcase">
-                        <ProboCameo
-                          variant="service"
-                          sceneKey={service.slug}
-                          width={296}
-                          height={222}
-                          mobileStatic
-                          caption={null}
-                          className="pv-service-mobile-probo"
-                        />
-                        <div className="pv-service-mobile-card-wrap" data-preview-kind={service.preview}>
-                          <Suspense fallback={<div className="pv-service-card-placeholder" aria-hidden="true" />}>
-                            <ServiceVisualPreview
-                            previewKind={service.preview}
-                            paused={globalPaused || !isMobileOpen}
+                {isMobileOpen || mountedMobileIndices.has(idx) ? (
+                  <div
+                    id={mobilePanelId}
+                    className={`pv-service-mobile-preview${isMobileOpen ? ' is-open' : ''}`}
+                    aria-hidden={!isMobileOpen}
+                  >
+                    <div className="pv-service-mobile-preview-inner">
+                      {shouldMountMobile ? (
+                        <div className="pv-service-mobile-showcase">
+                          <ProboCameo
+                            variant="service"
+                            sceneKey={service.slug}
+                            width={296}
+                            height={222}
+                            mobileStatic
+                            caption={null}
+                            className="pv-service-mobile-probo"
                           />
-                          </Suspense>
+                          <div className="pv-service-mobile-card-wrap" data-preview-kind={service.preview}>
+                            <Suspense fallback={<div className="pv-service-card-placeholder" aria-hidden="true" />}>
+                              <ServiceVisualPreview
+                                previewKind={service.preview}
+                                paused={globalPaused || !isMobileOpen}
+                              />
+                            </Suspense>
+                          </div>
                         </div>
-                      </div>
-                    ) : isMobileOpen ? (
-                      // Reserve the initial architecture preview's final layout
-                      // while its interactive card module loads.
-                      <div className="pv-service-mobile-showcase" aria-hidden="true">
-                        <div className="pv-service-mobile-probo pv-service-probo-placeholder" />
-                        <div className="pv-service-card-placeholder" />
-                      </div>
-                    ) : null}
+                      ) : isMobileOpen ? (
+                        <div className="pv-service-mobile-showcase" aria-hidden="true">
+                          <div className="pv-service-mobile-probo pv-service-probo-placeholder" />
+                          <div className="pv-service-card-placeholder" />
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
+                ) : null}
               </div>
             );
           })}
