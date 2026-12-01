@@ -15,6 +15,11 @@ import { walletLoyaltyPost } from './posts/apple-google-wallet-loyalty-cards-for
 import { aiChatbotPost } from './posts/ai-chatbot-for-bookings-lead-qualification-build-vs-buy';
 import { googleVsMetaAdsPost } from './posts/google-ads-vs-meta-ads-for-service-businesses';
 import { chooseSoftwareCompanyPost } from './posts/how-to-choose-a-software-development-company-checklist';
+import { appleWalletVsGoogleWalletLoyaltyImplementationPost } from './posts/apple-wallet-vs-google-wallet-loyalty-implementation';
+import { automaticLoyaltyStampsAfterAppointmentCompletionPost } from './posts/automatic-loyalty-stamps-after-appointment-completion';
+import { walletPassesVsLoyaltyAppPost } from './posts/wallet-passes-vs-loyalty-app';
+import { checkNextjsPageIndexabilityPost } from './posts/check-nextjs-page-indexability';
+import { websiteMigrationUrlPreservationChecklistPost } from './posts/website-migration-url-preservation-checklist';
 import { walletGuides } from './expanded-guides-wallet';
 import { aiGuides } from './expanded-guides-ai';
 import { seoGuides } from './expanded-guides-seo';
@@ -23,7 +28,18 @@ import { planningGuides } from './expanded-guides-planning';
 import { enrichPost } from './post-enrichment';
 
 export const POSTS: BlogPost[] = [
-  ...walletGuides, ...aiGuides, ...seoGuides, ...operationsGuides, ...planningGuides,
+  appleWalletVsGoogleWalletLoyaltyImplementationPost,
+  walletGuides[0],
+  automaticLoyaltyStampsAfterAppointmentCompletionPost,
+  walletPassesVsLoyaltyAppPost,
+  ...walletGuides.slice(1),
+  ...aiGuides,
+  checkNextjsPageIndexabilityPost,
+  seoGuides[0],
+  websiteMigrationUrlPreservationChecklistPost,
+  ...seoGuides.slice(1),
+  ...operationsGuides,
+  ...planningGuides,
   costPost,
   mvpPost,
   capiPost,
