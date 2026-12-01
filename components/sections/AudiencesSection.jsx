@@ -1,4 +1,3 @@
-import './AudiencesSection.css';
 import Section from '../shared/Section';
 import Reveal from '../shared/Reveal';
 import AudiencesTabs from './AudiencesTabs';

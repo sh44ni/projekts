@@ -1,5 +1,4 @@
 import './home.css';
-import '../components/cards/pv-hero-cards.css';
 import GrowthDiscovery from '../components/sections/GrowthDiscovery';
 import PrimaryLinks from '../components/shared/PrimaryLinks';
 import Link from 'next/link';

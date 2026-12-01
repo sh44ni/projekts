@@ -1,4 +1,3 @@
-import './ClientsStrip.css';
 import Link from 'next/link';
 import Container from '../shared/Container';
 import { CLIENTS } from '../../content/clients';

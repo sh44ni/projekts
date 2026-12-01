@@ -1,4 +1,3 @@
-import './FaqSection.css';
 import Container from '../shared/Container';
 import Reveal from '../shared/Reveal';
 import { FAQ_ITEMS } from '../../content/faq';

@@ -1,4 +1,3 @@
-import './InsightsSection.css';
 import Link from 'next/link';
 import Section from '../shared/Section';
 import Reveal from '../shared/Reveal';

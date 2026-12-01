@@ -1,4 +1,3 @@
-import './ProcessSection.css';
 import Section from '../shared/Section';
 import ProcessWorkbench from './ProcessWorkbench';
 import { PROCESS_STEPS } from '../../content/process';

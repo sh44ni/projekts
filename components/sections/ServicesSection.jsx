@@ -1,4 +1,3 @@
-import './ServicesSection.css';
 import Section from '../shared/Section';
 import ServicesInteractive from './ServicesInteractive';
 import { SERVICES_SUMMARY as SERVICES } from '../../content/services-summary';

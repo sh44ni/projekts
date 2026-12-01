@@ -3,7 +3,6 @@
 /* Illustrative sample data — fictional architecture nodes, roadmap milestones and canvas screens, not a client result */
 
 import './pv-mini-cards.css';
-import './pv-hero-cards.css';
 
 export function ArchitecturePreviewCard({ paused = false }) {
   return (

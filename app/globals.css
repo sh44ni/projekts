@@ -3397,6 +3397,94 @@ section[id] {
 
 
 
+/* --- components/sections/ClientsStrip.jsx --- */
+:where(.pv-clients-section) {
+  position: relative;
+  border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  background: var(--bg, #050507);
+  padding: clamp(24px, 3.2vw, 34px) 0;
+}
+:where(.pv-clients-inner) {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+:where(.pv-clients-grid) {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 16px 24px;
+}
+:where(.pv-client-item) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  opacity: 0.8;
+  transition: opacity 180ms var(--ease-out, ease);
+}
+:where(.pv-client-item--link) {
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+:where(.pv-client-item--link:hover),
+:where(.pv-client-item--link:focus-visible),
+:where(.pv-client-item:hover) {
+  opacity: 1;
+}
+:where(.pv-client-logo) {
+  max-width: min(100%, var(--logo-w, 130px));
+  height: var(--logo-h, 28px);
+  max-height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: var(--logo-rest-filter, brightness(0) invert(1));
+  transition: filter 180ms var(--ease-out, ease);
+}
+:where(.pv-client-item--link:hover .pv-client-logo),
+:where(.pv-client-item--link:focus-visible .pv-client-logo),
+:where(.pv-client-item:hover .pv-client-logo) {
+  filter: var(--logo-hover-filter, var(--logo-rest-filter, brightness(0) invert(1)));
+}
+@media (max-width: 1080px) {
+  :where(.pv-clients-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 20px;
+  }
+}
+@media (max-width: 540px) {
+  :where(.pv-clients-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.pv-client-item),
+  :where(.pv-client-logo) {
+    transition: none !important;
+  }
+}
+
+
+
+.pv-clients-label {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #9D9DAF);
+  text-align: center;
+}
+
+
 /* Shared surface card layout utilities (PricingBand, ContactPage) */
 .pv-surface-stack {
   display: grid;

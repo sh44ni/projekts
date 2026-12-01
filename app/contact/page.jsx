@@ -1,4 +1,3 @@
-import './contact.css';
 import Link from 'next/link';
 import Container from '../../components/shared/Container';
 import Reveal from '../../components/shared/Reveal';
