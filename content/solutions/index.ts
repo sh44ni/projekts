@@ -1,6 +1,9 @@
+export type SolutionGroup = 'industry' | 'workflow';
+
 export interface Solution {
   slug: string;
   title: string;
+  group: SolutionGroup;
   intro: string;
   service: string;
   study: string;

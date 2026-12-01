@@ -9,6 +9,7 @@ export const googleVsMetaAdsPost: BlogPost = {
   excerpt:
     'A practical comparison of Google Search Ads and Meta Ads for service businesses: buyer intent vs social discovery, landing page alignment, tracking hygiene, and monthly management.',
   category: 'SEO & Ads',
+  cluster: 'SEO & Ads',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

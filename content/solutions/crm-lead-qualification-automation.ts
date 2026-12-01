@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const crmLeadQualificationAutomationSolution: Solution = {
   "slug": "crm-lead-qualification-automation",
   "title": "CRM lead qualification and routing automation",
+  "group": "workflow",
   "intro": "Turn incomplete inquiries into a structured review queue. Use explicit rules for assignment and follow-up, with AI reserved for extraction and suggested summaries rather than unverified business decisions.",
   "service": "ai-automation",
   "study": "glitz-and-glamour-studio",

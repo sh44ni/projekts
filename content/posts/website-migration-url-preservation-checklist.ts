@@ -7,6 +7,7 @@ export const websiteMigrationUrlPreservationChecklistPost: BlogPost = {
   "metaDescription": "Inventory useful old URLs, map them to equivalent destinations, and verify redirects, canonicals, content and internal links on the exact release…",
   "excerpt": "Inventory useful old URLs, map them to equivalent destinations, and verify redirects, canonicals, content and internal links on the exact release candidate. Preserve stable slugs when possible. A redesign should not send every old page to Home or discard working customer and campaign paths.",
   "category": "SEO & Ads",
+  "cluster": "SEO & Ads",
   "readingTime": "4 min read",
   "publishedAt": "2026-11-30",
   "updatedAt": "2026-11-30",

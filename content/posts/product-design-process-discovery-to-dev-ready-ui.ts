@@ -9,6 +9,7 @@ export const productDesignProcessPost: BlogPost = {
   excerpt:
     'Why pretty happy-path mockups stall engineering sprints—and how structured discovery, task flows, edge-state matrices, and tokenized Figma systems keep builds on budget.',
   category: 'Software & MVP',
+  cluster: 'Product design',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',

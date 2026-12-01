@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const bilingualContractSigningSolution: Solution = {
   "slug": "bilingual-contract-signing",
   "title": "Bilingual contract review and signing workflows",
+  "group": "workflow",
   "intro": "Make pricing terms, language versions and signing state part of one controlled process. Build for mobile review and an auditable document archive, with legal wording supplied and approved by the business.",
   "service": "custom-software-development",
   "study": "glitz-and-glamour-studio",

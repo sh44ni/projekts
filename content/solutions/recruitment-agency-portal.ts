@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const recruitmentAgencyPortalSolution: Solution = {
   "slug": "recruitment-agency-portal",
   "title": "Recruitment agency portals and placement CRM",
+  "group": "industry",
   "intro": "Coordinate candidate intake, employer requests and placement decisions in one permissioned workflow. Make document status and staff responsibility visible without exposing candidate records to every user.",
   "service": "web-application-development",
   "study": "al-ghawali-manpower",

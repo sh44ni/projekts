@@ -9,6 +9,7 @@ export const chooseSoftwareCompanyPost: BlogPost = {
   excerpt:
     'Fifteen concrete questions across pricing contracts, repository ownership, technical architecture, and verified case studies to vet any custom software partner before signing.',
   category: 'Software & MVP',
+  cluster: 'Custom software planning',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

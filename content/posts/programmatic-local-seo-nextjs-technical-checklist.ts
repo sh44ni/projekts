@@ -9,6 +9,7 @@ export const programmaticSeoPost: BlogPost = {
   excerpt:
     'How to architect multi-city and specialty landing hubs in Next.js without doorway-page penalties—combining single-H1 HTML templates, linked JSON-LD, and Search Console QA.',
   category: 'SEO & Ads',
+  cluster: 'SEO & Ads',
   readingTime: '10 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

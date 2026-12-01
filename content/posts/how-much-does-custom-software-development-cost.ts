@@ -9,6 +9,7 @@ export const costPost: BlogPost = {
   excerpt:
     'What actually drives software build pricing: workflow state complexity, external integrations, compliance rules, fixed quotes vs monthly contracts, and how to phase releases safely.',
   category: 'Software & MVP',
+  cluster: 'Custom software planning',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

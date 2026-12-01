@@ -7,6 +7,7 @@ export const automaticLoyaltyStampsAfterAppointmentCompletionPost: BlogPost = {
   "metaDescription": "Award a stamp from an authoritative appointment-completion event, not a button animation or an unverified client request. Record the qualifying event…",
   "excerpt": "Award a stamp from an authoritative appointment-completion event, not a button animation or an unverified client request. Record the qualifying event once in a ledger, then update the Wallet display from the committed result. Duplicate callbacks must not produce duplicate rewards.",
   "category": "Mobile & AI",
+  "cluster": "Wallet loyalty",
   "readingTime": "4 min read",
   "publishedAt": "2026-11-30",
   "updatedAt": "2026-11-30",

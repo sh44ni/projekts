@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const propertyManagementErpSolution: Solution = {
   "slug": "property-management-erp",
   "title": "Property management ERP and lease billing",
+  "group": "industry",
   "intro": "Model properties, units, tenants and leases separately so billing history and maintenance requests stay understandable as occupancy changes. Build the operational ledger around the way the portfolio is managed.",
   "service": "custom-software-development",
   "study": "telal-al-bidaya",

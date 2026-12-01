@@ -9,6 +9,7 @@ export const aiChatbotPost: BlogPost = {
   excerpt:
     'Why generic SaaS chat widgets stall on real booking rules—and when a custom AI concierge with live calendar tools, photo intake, and instant staff takeover (`isTakenOver`) wins.',
   category: 'Mobile & AI',
+  cluster: 'Booking & AI',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

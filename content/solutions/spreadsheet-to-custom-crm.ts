@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const spreadsheetToCustomCrmSolution: Solution = {
   "slug": "spreadsheet-to-custom-crm",
   "title": "Move spreadsheet workflows into a custom CRM",
+  "group": "workflow",
   "intro": "Replace a specific fragile process rather than recreating every worksheet as a screen. Establish stable records, validation and accountable handoffs, then reconcile the migration against the original data.",
   "service": "custom-software-development",
   "study": "rise-up-construction",

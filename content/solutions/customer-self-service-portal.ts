@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const customerSelfServicePortalSolution: Solution = {
   "slug": "customer-self-service-portal",
   "title": "Customer portals for records documents and tasks",
+  "group": "workflow",
   "intro": "Give customers a clear place to find their own information and complete the next useful action. Scope access to actual records, keep staff controls separate and make failure states understandable.",
   "service": "web-application-development",
   "study": "glitz-and-glamour-studio",

@@ -9,6 +9,7 @@ export const customVsSaasTcoPost: BlogPost = {
   excerpt:
     'Month-one subscription stickers hide the real cost of off-the-shelf tools. How to evaluate 24-month Total Cost of Ownership across per-seat growth, manual workarounds, and owned IP.',
   category: 'Software & MVP',
+  cluster: 'Custom software planning',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',

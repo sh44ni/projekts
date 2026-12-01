@@ -7,6 +7,7 @@ export const walletPassesVsLoyaltyAppPost: BlogPost = {
   "metaDescription": "Choose Wallet passes when the main customer task is presenting membership or checking a reward balance. Choose an app when customers need a richer…",
   "excerpt": "Choose Wallet passes when the main customer task is presenting membership or checking a reward balance. Choose an app when customers need a richer interactive workflow such as managing bookings, uploading files or completing forms. Both can use the same backend, and an app is not automatically necessary for loyalty.",
   "category": "Mobile & AI",
+  "cluster": "Wallet loyalty",
   "readingTime": "4 min read",
   "publishedAt": "2026-11-30",
   "updatedAt": "2026-11-30",

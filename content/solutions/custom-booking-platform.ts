@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const customBookingPlatformSolution: Solution = {
   "slug": "custom-booking-platform",
   "title": "Custom booking platforms for real operating rules",
+  "group": "workflow",
   "intro": "Own the workflow from service discovery to deposits, appointment changes and staff schedules. Build around your resource constraints instead of making staff reconcile multiple calendars by hand.",
   "service": "web-application-development",
   "study": "glitz-and-glamour-studio",

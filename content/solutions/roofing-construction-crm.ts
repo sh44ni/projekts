@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const roofingConstructionCrmSolution: Solution = {
   "slug": "roofing-construction-crm",
   "title": "Roofing and construction CRM workflows",
+  "group": "industry",
   "intro": "Connect site inspection records, estimating work and office dispatch. Keep each job traceable from inquiry through field evidence and estimate revision without turning every team member into a spreadsheet coordinator.",
   "service": "custom-software-development",
   "study": "rise-up-construction",

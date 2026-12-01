@@ -9,6 +9,7 @@ export const flutterVsRnPost: BlogPost = {
   excerpt:
     'How to decide between Flutter and React Native with Expo—comparing TypeScript & Zod schema sharing with Next.js, custom canvas rendering, and honest production proof.',
   category: 'Mobile & AI',
+  cluster: 'Mobile',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

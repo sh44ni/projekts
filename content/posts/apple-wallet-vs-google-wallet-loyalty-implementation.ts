@@ -7,6 +7,7 @@ export const appleWalletVsGoogleWalletLoyaltyImplementationPost: BlogPost = {
   "metaDescription": "Use one business ledger with two platform-specific pass projections. Apple signs pass packages and lets registered devices fetch updates; Google…",
   "excerpt": "Use one business ledger with two platform-specific pass projections. Apple signs pass packages and lets registered devices fetch updates; Google separates shared programme classes from member objects that your backend updates through its API. Neither platform decides whether a visit should earn a reward.",
   "category": "Mobile & AI",
+  "cluster": "Wallet loyalty",
   "readingTime": "4 min read",
   "publishedAt": "2026-11-30",
   "updatedAt": "2026-11-30",

@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const ecommerceOrderManagementSolution: Solution = {
   "slug": "ecommerce-order-management",
   "title": "Ecommerce order and fulfilment workflows",
+  "group": "industry",
   "intro": "Connect customer orders to the team doing the fulfilment. Keep payment, order and shipment states distinct, with reconciliation for duplicates and delayed provider callbacks.",
   "service": "web-application-development",
   "study": "opulique-oman",

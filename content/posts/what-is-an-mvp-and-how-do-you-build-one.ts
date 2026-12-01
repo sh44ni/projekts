@@ -9,6 +9,7 @@ export const mvpPost: BlogPost = {
   excerpt:
     'Cutting feature bloat without cutting engineering quality: how startups validate real demand in focused sprints while keeping clean schema foundations for Version 2.',
   category: 'Software & MVP',
+  cluster: 'Custom software planning',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

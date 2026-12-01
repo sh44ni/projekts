@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const securityWorkforceDispatchSolution: Solution = {
   "slug": "security-workforce-dispatch",
   "title": "Security workforce inquiry and dispatch systems",
+  "group": "industry",
   "intro": "Bring enterprise service inquiries, staff assignment and deployment records into an accountable operational queue. Keep the disclosed scope precise rather than implying unverified live tracking or monitoring capabilities.",
   "service": "custom-software-development",
   "study": "himalaya-security",

@@ -249,6 +249,13 @@ export interface AudienceTab {
 }
 
 export type BlogCategory = 'Software & MVP' | 'Mobile & AI' | 'SEO & Ads';
+export type BlogCluster =
+  | 'Wallet loyalty'
+  | 'Booking & AI'
+  | 'Custom software planning'
+  | 'Mobile'
+  | 'SEO & Ads'
+  | 'Product design';
 
 export interface BlogDiagramStep {
   code: string;
@@ -275,6 +282,7 @@ export interface BlogPost {
   metaDescription?: string;
   excerpt: string;
   category?: BlogCategory;
+  cluster?: BlogCluster;
   readingTime: string;
   publishedAt?: string;
   updatedAt?: string;

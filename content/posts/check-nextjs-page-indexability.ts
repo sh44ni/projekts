@@ -7,6 +7,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   "metaDescription": "Check the actual response, index directives, canonical, primary content and discovery path before interpreting Search Console. An HTTP 200 and sitemap…",
   "excerpt": "Check the actual response, index directives, canonical, primary content and discovery path before interpreting Search Console. An HTTP 200 and sitemap entry do not prove indexing. A route must serve a useful public page with consistent signals, and Google still decides whether to include it.",
   "category": "SEO & Ads",
+  "cluster": "SEO & Ads",
   "readingTime": "4 min read",
   "publishedAt": "2026-11-30",
   "updatedAt": "2026-11-30",

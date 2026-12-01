@@ -9,6 +9,7 @@ export const mobileAppCostPost: BlogPost = {
   excerpt:
     'Why arbitrary app price brackets mislead buyers—and how shared backends, React Native / Expo parity, native Wallet passes, fixed project quotes, and monthly maintenance actually shape mobile budgets.',
   category: 'Mobile & AI',
+  cluster: 'Mobile',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',

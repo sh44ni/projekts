@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const webMobileSharedBackendSolution: Solution = {
   "slug": "web-mobile-shared-backend",
   "title": "One backend for web and mobile products",
+  "group": "workflow",
   "intro": "Keep business rules and customer records consistent across a browser platform and companion app. Shared APIs reduce duplicate business logic, but each client still needs platform-specific testing and recovery behaviour.",
   "service": "mobile-app-development",
   "study": "glitz-and-glamour-studio",

@@ -9,6 +9,7 @@ export const walletLoyaltyPost: BlogPost = {
   excerpt:
     'Why recurring third-party loyalty apps create checkout friction—and how owning native Apple Wallet (.pkpass + APNs) and Google Wallet (RS256) passes tied to completed bookings removes subscription fees.',
   category: 'Mobile & AI',
+  cluster: 'Wallet loyalty',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

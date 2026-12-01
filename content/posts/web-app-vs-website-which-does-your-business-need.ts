@@ -9,6 +9,7 @@ export const webAppVsWebsitePost: BlogPost = {
   excerpt:
     'Choosing between a fast marketing website and an authenticated web application determines your data model, search visibility, maintenance load, and launch budget.',
   category: 'Software & MVP',
+  cluster: 'Custom software planning',
   readingTime: '8 min read',
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',

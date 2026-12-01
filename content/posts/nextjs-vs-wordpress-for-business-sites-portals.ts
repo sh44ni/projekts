@@ -9,6 +9,7 @@ export const nextjsVsWordpressPost: BlogPost = {
   excerpt:
     'An honest engineering comparison between Next.js and WordPress—covering editorial publishing, technical SEO hygiene, plugin debt, custom portals, and long-term ownership.',
   category: 'Software & MVP',
+  cluster: 'SEO & Ads',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',

@@ -9,6 +9,7 @@ export const designSystemsStartupsPost: BlogPost = {
   excerpt:
     'Why early-stage teams stall either by over-engineering massive Figma libraries too soon or by shipping inconsistent UI without shared tokens—and how to hit the practical middle ground.',
   category: 'Software & MVP',
+  cluster: 'Product design',
   readingTime: '8 min read',
   publishedAt: '2026-11-27',
   updatedAt: '2026-11-27',

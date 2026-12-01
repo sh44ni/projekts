@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const travelDocumentWorkflowSolution: Solution = {
   "slug": "travel-document-workflow",
   "title": "Travel agency document intake and review",
+  "group": "industry",
   "intro": "Track document requests, missing items and staff review in one customer-facing workflow. Separate assistance and administrative progress from decisions made by external authorities.",
   "service": "web-application-development",
   "study": "think-on-trip",

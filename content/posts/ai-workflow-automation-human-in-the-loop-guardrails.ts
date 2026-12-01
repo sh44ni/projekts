@@ -9,6 +9,7 @@ export const aiGuardrailsPost: BlogPost = {
   excerpt:
     'Where LLMs actually accelerate operations—intake triage, document extraction, booking concierges—and the schema, idempotency, and human-takeover guardrails that stop silent mistakes.',
   category: 'Mobile & AI',
+  cluster: 'Booking & AI',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

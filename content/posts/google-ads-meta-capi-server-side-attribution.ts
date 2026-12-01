@@ -9,6 +9,7 @@ export const capiPost: BlogPost = {
   excerpt:
     'Why browser-only pixels underreport leads on slow pages—and how deduplicated Meta CAPI, Google Enhanced Conversions, Consent Mode v2, and CRM click IDs restore signal quality.',
   category: 'SEO & Ads',
+  cluster: 'SEO & Ads',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
   updatedAt: '2026-11-27',

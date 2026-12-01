@@ -3,6 +3,7 @@ import type { Solution } from './index';
 export const salonLoyaltySoftwareSolution: Solution = {
   "slug": "salon-loyalty-software",
   "title": "Salon loyalty software with Wallet cards",
+  "group": "industry",
   "intro": "Connect completed visits to an auditable rewards ledger, with customer cards in Apple Wallet and Google Wallet. A pass shows the balance; your server decides whether a visit earns or redeems a reward.",
   "service": "apple-google-wallet-development",
   "study": "glitz-and-glamour-studio",
