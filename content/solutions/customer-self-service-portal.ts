@@ -122,7 +122,7 @@ export const customerSelfServicePortalSolution: Solution = {
       type: 'ul',
       items: [
         '**Glitz & Glamour Studio (`glitzandglamours.com`, 935 W San Marcos Blvd, Suite 101, San Marcos, CA):** Members sign in with NextAuth, email OTP, or iOS Apple Sign-In. They manage `/profile`, `/profile/health` (`HealthFormLog`), `/my-bookings`, and `/card` (a 10-stamp VIP card synced to Apple Wallet and Google Wallet). For group events, `/sign/[token]` links guide brides through a **7-stage section review (29 mobile steps) across 31 clauses and 23 tap-to-initial checkpoints**. Signed PDFs save to private **MinIO S3** with `ContractAuditLog` rows. Built on Next.js 16 SSR, the site earned **266 clicks and 11,851 impressions** in Google Search Console over 90 days (as of Dec 1, 2026), with **64 of 69** sitemap URLs indexed.',
-        '**Rise Up Roofing & Construction (`riseuprac.com`, California):** Homeowners open token portals at `/inspection/[id]`, `/proposal/[id]`, and `/warranty/[id]`. FastAPI enforces principal separation, HttpOnly `SameSite=Lax` cookies, and HMAC-SHA256 CSRF checks. Clients inspect 103-page-tested Proposal Studio scopes, sign 7-page contracts, and save 30/10-year warranties—while `30%` margin math and crew notes stay hidden in the staff CRM.',
+        '**[Rise Up Roofing & Construction](/case-studies/rise-up-construction) (`riseuprac.com`, California):** Homeowners open token portals at `/inspection/[id]`, `/proposal/[id]`, and `/warranty/[id]`. FastAPI enforces principal separation, HttpOnly `SameSite=Lax` cookies, and HMAC-SHA256 CSRF checks. Clients inspect 103-page-tested Proposal Studio scopes, sign 7-page contracts, and save 30/10-year warranties—while `30%` margin math and crew notes stay hidden in the staff CRM.',
       ],
     },
     {
@@ -196,7 +196,7 @@ export const customerSelfServicePortalSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Uploads follow the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). In our private **MinIO S3** and `/api/v1/storage` vaults, every file faces a **25 MB** cap and a strict MIME and extension allowlist. We block `.svg`, `.html`, and `.js` scripts, send `X-Content-Type-Options: nosniff`, and check `record.clientId == actor` on both preview and download.',
+      text: 'Uploads follow the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). In our private **MinIO S3** and `/api/v1/storage` vaults—such as the 25 MB document vault in our [Telal Al-Bidaya ERP case study](/case-studies/telal-al-bidaya)—every file faces a **25 MB** cap and a strict MIME and extension allowlist. We block `.svg`, `.html`, and `.js` scripts, send `X-Content-Type-Options: nosniff`, and check `record.clientId == actor` on both preview and download.',
     },
     {
       type: 'callout',

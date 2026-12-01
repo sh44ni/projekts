@@ -96,7 +96,7 @@ export default async function CaseStudyDetailPage({ params }) {
         (post.relatedServiceSlug && study.services.includes(post.relatedServiceSlug))
     )
     .sort((a, b) => postRank(a) - postRank(b))
-    .slice(0, 6);
+    .slice(0, 4);
   const otherStudies = getPublishedCaseStudies().filter((item) => item.slug !== study.slug);
   const contactHref = `/contact?service=${study.services[0] || 'custom-software-development'}`;
   const showExplorer = study.slug === 'glitz-and-glamour-studio';

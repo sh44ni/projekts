@@ -156,7 +156,7 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
 
                 {project.published && project.slug ? (
                   <Link className="pv-work-bp-link" href={`/case-studies/${project.slug}`}>
-                    <span>Read snapshot →</span>
+                    <span>{`Read ${project.client} case study →`}</span>
                   </Link>
                 ) : null}
               </div>

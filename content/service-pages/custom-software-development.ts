@@ -133,14 +133,14 @@ export const customSoftwareDevelopmentService: ServiceItem = {
       body:
         'Inspectors and office staff share one job board. Built-in 24h to 168h SLA timers flag late leads, and Proposal Studio builds clean Letter PDFs.',
       example:
-        'Shipped proof: Rise Up Roofing (riseuprac.com) runs a FastAPI, PostgreSQL 16, and React 19 [roofing and construction CRM](/solutions/roofing-construction-crm) with 53 granular RBAC permissions, Proposal Studio passing 13 PDF QA checks (103 pages), and 68 clicks across 24,081 Search Console impressions (as of Oct 11, 2026).',
+        'Shipped proof: [Rise Up Roofing & Construction](/case-studies/rise-up-construction) (riseuprac.com) runs a FastAPI, PostgreSQL 16, and React 19 [roofing and construction CRM](/solutions/roofing-construction-crm) with 53 granular RBAC permissions, Proposal Studio passing 13 PDF QA checks (103 pages), and 68 clicks across 24,081 Search Console impressions (as of Oct 11, 2026).',
     },
     {
       title: 'Property ERP & 5% VAT ledger',
       body:
         'Managers add whole apartment blocks at once and track 14-day late rent states. They issue 5% VAT tax bills, split owner fees, and print signed contracts.',
       example:
-        'Shipped proof: Telal Al-Bidaya in Muscat runs a v2 [property management ERP](/solutions/property-management-erp) on Python FastAPI and SQLite WAL with English and Arabic RTL views, 3-decimal OMR baisa math, and Puppeteer PDF contracts.',
+        'Shipped proof: [Telal Al-Bidaya](/case-studies/telal-al-bidaya) in Muscat runs a v2 [property management ERP](/solutions/property-management-erp) on Python FastAPI and SQLite WAL with English and Arabic RTL views, 3-decimal OMR baisa math, and Puppeteer PDF contracts.',
     },
     {
       title: 'Guided EN/ES contract wizard',

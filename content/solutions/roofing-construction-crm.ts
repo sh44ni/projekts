@@ -116,7 +116,7 @@ export const roofingConstructionCrmSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'For **Rise Up Roofing & Construction** (`riseuprac.com`) in California, we built a connected platform. It pairs an **81-URL Next.js 16** site with a **React 19** staff CRM and a **Python FastAPI + PostgreSQL 16** backend. You can review the stack in our [shipped software portfolio](/case-studies). Instead of cramming re-roofs, solar detach-and-reset work, and coatings into four vague columns, the CRM runs **5 macro stages** and **15 granular Kanban stages**.',
+      text: 'For [Rise Up Roofing & Construction](/case-studies/rise-up-construction) (`riseuprac.com`) in California, we built a connected platform. It pairs an **81-URL Next.js 16** site with a **React 19** staff CRM and a **Python FastAPI + PostgreSQL 16** backend. You can also browse peer builds in our [shipped software portfolio](/case-studies). Instead of cramming re-roofs, solar detach-and-reset work, and coatings into four vague columns, the CRM runs **5 macro stages** and **15 granular Kanban stages**.',
     },
     {
       type: 'ul',

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Telal Al-Bidaya Bulk Building Registry, 14-Day Lease Status Machine, and Hardened Storage Vault</title>
+  <desc id="desc">Operational workflow diagram showing POST /properties/bulk unit creation, 14-day lease overdue state evaluation, and /api/v1/storage security allowlisting .heic/.heif uploads with 25 MB cap, path confinement, nosniff, and SVG/HTML/JS blocking.</desc>
+  <defs>
+    <linearGradient id="tlBg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080910" />
+      <stop offset="55%" stop-color="#101828" />
+      <stop offset="100%" stop-color="#06080d" />
+    </linearGradient>
+    <pattern id="tlGrid4" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tlBg4)" />
+  <rect width="1200" height="675" fill="url(#tlGrid4)" />
+
+  <!-- Header -->
+  <rect x="60" y="38" width="1080" height="54" rx="12" fill="#12182b" stroke="#313d6b" stroke-width="1.5" />
+  <circle cx="88" cy="65" r="6" fill="#38bdf8" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bulk Building Registry, 14-Day Rent State Machine &amp; Hardened /api/v1/storage</text>
+  <text x="1116" y="70" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">properties.py · rentals.py · storage.py</text>
+
+  <!-- Left: Bulk Building & Lease State -->
+  <rect x="60" y="116" width="520" height="258" rx="14" fill="#101628" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="84" y="146" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · PORTFOLIO &amp; LEASE STATE ENGINE</text>
+  <text x="84" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bulk Register Building &amp; Rent Status</text>
+  <text x="84" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• POST /properties/bulk creates entire multi-floor buildings</text>
+  <text x="84" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">  (district, floors, lane, block, street) &amp; individual unit records.</text>
+  <text x="84" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• _calculate_rental_status() evaluates active leases daily:</text>
+  <text x="84" y="280" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">  paid (paid_until &gt;= today) · pending (&lt;= 14d late)</text>
+  <text x="84" y="302" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">  overdue (&gt; 14d late) · terminated</text>
+  <text x="84" y="348" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Auto-sets Property.status = "Rented" + Resend EN/AR notices</text>
+
+  <!-- Right: Hardened /api/v1/storage -->
+  <rect x="620" y="116" width="520" height="258" rx="14" fill="#0e1e1d" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="644" y="146" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · HARDENED DOCUMENT VAULT (/API/V1/STORAGE)</text>
+  <text x="644" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Path-Confined Upload &amp; Delivery</text>
+  <text x="644" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Allowlists .heic / .heif iPhone scans directly (stored as-is,</text>
+  <text x="644" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">  zero server-side HEIC-to-JPEG transcoding) + PDF/Office/images.</text>
+  <text x="644" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Blocks .svg, .html, .js, php, &amp; executable MIME substrings.</text>
+  <text x="644" y="280" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Streams in 1 MB chunks with strict 25 MB cap + atomic os.replace.</text>
+  <text x="644" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Enforces Path.is_relative_to(upload_root) confinement.</text>
+  <text x="644" y="348" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">X-Content-Type-Options: nosniff + CurrentUser JWT gate</text>
+
+  <!-- Bottom Strip: Auth & Security -->
+  <rect x="60" y="398" width="1080" height="138" rx="14" fill="#141528" stroke="#facc15" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="84" y="428" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · SESSION HARDENING &amp; STAKEHOLDER DOCUMENT CUSTODY</text>
+  <text x="84" y="458" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="700">Authenticated Civil ID, Passport, Commercial Registration &amp; Deed Storage</text>
+  <text x="84" y="486" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Every file download requires a valid CurrentUser HS256 JWT session (15-min access + 7-day refresh HttpOnly SameSite=Lax cookies).</text>
+  <text x="84" y="510" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Non-inline document formats force Content-Disposition: attachment so uploaded files never execute in the browser origin.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="558" width="1080" height="78" rx="12" fill="#0c101d" stroke="#262f4d" stroke-width="1.5" />
+  <text x="84" y="588" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SECURITY BOUNDARY · ROUTES/STORAGE.PY#L26-L234 &amp; ROUTES/AUTH.PY#L37-L83</text>
+  <text x="84" y="614" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Protects landlord deeds, tenant Civil IDs, and signed bilingual contract PDFs inside Telal Al-Bidaya's Muscat ERP.</text>
+</svg>

@@ -137,8 +137,8 @@ export const spreadsheetToCustomCrmSolution: Solution = {
     {
       type: 'ul',
       items: [
-        '**Rise Up Roofing & Construction (California):** Replaced loose lead tabs, photo folders, and quote sheets with **PostgreSQL 16** across **15 Alembic migrations**. The app runs a **5-macro / 15-Kanban stage** pipeline (`24h` to `168h` SLA clocks), **53 RBAC permissions**, and an employee audit log (`activity.view`). See our [roofing CRM software](/solutions/roofing-construction-crm) page.',
-        '**Telal Al-Bidaya v2 (Muscat, Oman):** Replaced flat unit and rent sheets with **FastAPI + SQLite WAL** and sequential IDs (`PRP-YYXXXX` for units to `INV-YYXXXX` for 5% VAT tax invoices). Voided rows require a typed `cancel_reason`, and **SheetJS (`.xlsx`)** exports hand clean period files to finance. See our [property management ERP](/solutions/property-management-erp) page.',
+        '**[Rise Up Roofing & Construction](/case-studies/rise-up-construction) (California):** Replaced loose lead tabs, photo folders, and quote sheets with **PostgreSQL 16** across **15 Alembic migrations**. The app runs a **5-macro / 15-Kanban stage** pipeline (`24h` to `168h` SLA clocks), **53 RBAC permissions**, and an employee audit log (`activity.view`). See our [roofing CRM software](/solutions/roofing-construction-crm) page.',
+        '**[Telal Al-Bidaya v2](/case-studies/telal-al-bidaya) (Muscat, Oman):** Replaced flat unit and rent sheets with **FastAPI + SQLite WAL** and sequential IDs (`PRP-YYXXXX` for units to `INV-YYXXXX` for 5% VAT tax invoices). Voided rows require a typed `cancel_reason`, and **SheetJS (`.xlsx`)** exports hand clean period files to finance. See our [property management ERP](/solutions/property-management-erp) page.',
       ],
     },
     {

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Telal Al-Bidaya v2 Bilingual Property Management ERP Architecture on FastAPI and SQLite WAL</title>
+  <desc id="desc">System architecture diagram of Telal Al-Bidaya v2 internal ERP running Next.js 16.3.3, Python FastAPI across 12 API router groups, and SQLite in Write-Ahead Logging mode with bilingual English and Arabic RTL support.</desc>
+  <defs>
+    <linearGradient id="tlBg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080e" />
+      <stop offset="55%" stop-color="#111425" />
+      <stop offset="100%" stop-color="#07080c" />
+    </linearGradient>
+    <pattern id="tlGrid1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tlBg1)" />
+  <rect width="1200" height="675" fill="url(#tlGrid1)" />
+
+  <!-- Header -->
+  <rect x="60" y="38" width="1080" height="54" rx="12" fill="#14172b" stroke="#363e70" stroke-width="1.5" />
+  <circle cx="88" cy="65" r="6" fill="#facc15" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Telal Al-Bidaya v2 — Bilingual EN/AR Property Management ERP Architecture</text>
+  <text x="1116" y="70" text-anchor="end" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Next.js 16.3.3 · FastAPI · SQLite WAL</text>
+
+  <!-- Layer 1: Next.js 16.3.3 Frontend -->
+  <rect x="60" y="118" width="336" height="226" rx="14" fill="#111528" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="82" y="148" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · BILINGUAL STAFF UI</text>
+  <text x="82" y="178" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Next.js 16.3.3 &amp; React 19.2.8</text>
+  <text x="82" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Native English (en.ts) &amp; Arabic (ar.ts)</text>
+  <text x="82" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Instant dir="rtl" / dir="ltr" layout flip</text>
+  <text x="82" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Recharts 6-month OMR cash-flow views</text>
+  <text x="82" y="272" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">SheetJS (.xlsx) &amp; Puppeteer PDF routes</text>
+  <text x="82" y="318" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">middleware.ts auth-gated internal ERP</text>
+
+  <path d="M 402 231 L 428 231" stroke="#818cf8" stroke-width="2.5" />
+  <polygon points="426,225 436,231 426,237" fill="#818cf8" />
+
+  <!-- Layer 2: FastAPI 12 Routers -->
+  <rect x="438" y="118" width="336" height="226" rx="14" fill="#101829" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="460" y="148" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · PYTHON FASTAPI BACKEND</text>
+  <text x="460" y="178" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">12 /api/v1/ Router Groups</text>
+  <text x="460" y="206" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">auth · dashboard · projects · owners</text>
+  <text x="460" y="228" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">properties · customers · rentals</text>
+  <text x="460" y="250" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">transactions · contracts · reports</text>
+  <text x="460" y="272" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">documents · storage (25 MB vault)</text>
+  <text x="460" y="318" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">HS256 JWT (15m/7d) · 10 req/60s limit</text>
+
+  <path d="M 780 231 L 806 231" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="804,225 814,231 804,237" fill="#34d399" />
+
+  <!-- Layer 3: SQLite WAL -->
+  <rect x="816" y="118" width="324" height="226" rx="14" fill="#0d1f1c" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="838" y="148" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · SQLITE WAL PERSISTENCE</text>
+  <text x="838" y="178" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">SQLAlchemy 2.0 + Alembic</text>
+  <text x="838" y="206" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">PRAGMA journal_mode=WAL;</text>
+  <text x="838" y="228" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">PRAGMA synchronous=NORMAL;</text>
+  <text x="838" y="250" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">PRAGMA foreign_keys=ON;</text>
+  <text x="838" y="276" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">30s lock timeout + BASE_DIR path pin</text>
+  <text x="838" y="318" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">commit_with_code_retry sequences</text>
+
+  <!-- Bottom Strip: Sequential Codes & Reporting -->
+  <rect x="60" y="370" width="1080" height="164" rx="14" fill="#131629" stroke="#facc15" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="84" y="402" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SEQUENTIAL RECORD CODES &amp; 4-IN-1 EXECUTIVE REPORTING</text>
+  <text x="84" y="432" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Deterministic Prefixed IDs Across Muscat Real Estate Operations</text>
+  <text x="84" y="460" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">PRP-YYXXXX (Property) · RNT-YYXXXX (Rental) · TRX-YYXXXX (Ledger) · INV-YYXXXX (5% VAT)</text>
+  <text x="84" y="484" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">RNT-YYYY-XXXX (Rental Contract) · SLE-YYYY-XXXX (Sale Contract)</text>
+  <text x="84" y="512" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">4 report modes (/api/v1/reports): occupancy, financial, units availability, &amp; expiring leases (30/60/90-day lookahead).</text>
+
+  <!-- Footer -->
+  <rect x="60" y="558" width="1080" height="78" rx="12" fill="#0c101d" stroke="#262f4d" stroke-width="1.5" />
+  <text x="84" y="588" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">V2 REBUILD · MUSCAT, SULTANATE OF OMAN</text>
+  <text x="84" y="614" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Rebuilt from v1 onto FastAPI and SQLite WAL as an internal staff ERP with zero per-unit SaaS fees.</text>
+</svg>

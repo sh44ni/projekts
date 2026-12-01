@@ -4,13 +4,13 @@
   "deploymentMode": "Build and verify entire release on isolated staging; deploy once",
   "excludedProject": "projekts-seo-intellegence",
   "expected": {
-    "indexablePages": 60,
+    "indexablePages": 62,
     "publicNoindexPages": 2,
-    "totalPublicPages": 62,
+    "totalPublicPages": 64,
     "existingIndexableToImprove": 32,
-    "newIndexableToCreateOrComplete": 28,
+    "newIndexableToCreateOrComplete": 30,
     "compilationEntries": 6,
-    "excludedStandaloneCases": 6
+    "excludedStandaloneCases": 4
   },
   "scopeRule": "Build all 86 indexable routes and two legal pages for one launch. Six client projects remain stack/overview compilation entries. No deployment is authorized.",
   "pages": [
@@ -989,36 +989,36 @@
     {
       "path": "/case-studies/rise-up-construction",
       "type": "case-study",
-      "work": "retain-compilation",
-      "indexable": false,
-      "intent": "Roofing inspection to estimate CRM",
-      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "work": "create",
+      "indexable": true,
+      "intent": "Roofing inspection to estimate CRM, Proposal Studio PDFs, and local SEO",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots and diagrams; verified Search Console and QA results; limitations; relevant next step",
       "linksTo": [
         "/case-studies",
         "/services/custom-software-development",
-        "/contact"
+        "/solutions/roofing-construction-crm",
+        "/contact?service=custom-software-development"
       ],
-      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
-      "release": "excluded-standalone",
-      "state": "compilation-only",
-      "compiledAt": "/case-studies"
+      "evidenceGate": "Verified repo code, Phase 10 QA report, and Oct 11, 2026 GSC export; client quote marked BLOCKED-OWNER",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
     },
     {
       "path": "/case-studies/telal-al-bidaya",
       "type": "case-study",
-      "work": "retain-compilation",
-      "indexable": false,
-      "intent": "Property ERP and lease operations",
-      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "work": "create",
+      "indexable": true,
+      "intent": "Bilingual EN/AR property management ERP, 3-decimal OMR & 5% VAT ledger, and PDF contracts",
+      "requiredContent": "Business problem; starting state; shipped v2 FastAPI + SQLite WAL scope; 4 architecture SVG diagrams; verified financial, contract, and storage rules; limitations; relevant next step",
       "linksTo": [
         "/case-studies",
         "/services/custom-software-development",
-        "/contact"
+        "/solutions/property-management-erp",
+        "/contact?service=custom-software-development"
       ],
-      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
-      "release": "excluded-standalone",
-      "state": "compilation-only",
-      "compiledAt": "/case-studies"
+      "evidenceGate": "Verified propertymanagement-v2 source code; SVG diagrams only; domain and client quote marked BLOCKED-OWNER",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
     },
     {
       "path": "/case-studies/al-ghawali-manpower",

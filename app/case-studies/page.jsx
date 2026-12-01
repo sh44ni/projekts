@@ -25,14 +25,24 @@ const CASE_STUDY_FAQS = [
       'Comparing a 90-day total against a 45-day baseline inflates growth just because one period has twice as many days. We report matched 90-day windows and daily clicks or impressions so search progress stays fair and easy to verify.',
   },
   {
-    question: 'Why do six live client builds appear here as compact overviews instead of full articles?',
+    question: 'Why do four live client builds appear here as compact overviews alongside three full articles?',
     answer:
-      'We never invent launch dates, client quotes, or unverified conversion counts. Those six live systems show their real domains or verified stacks today, while standalone case studies publish only after written client sign-off.',
+      'We never invent launch dates, client quotes, or unverified conversion counts. Three systems carry full source-verified breakdowns today, while the other four show their live domains or verified stacks until written client release sign-off is complete.',
   },
   {
     question: 'Can our team review a similar database or workflow architecture before signing?',
     answer:
       'Yes. Send a short brief on our contact page, and a senior engineer will walk you through relevant SQL schemas, staff queues, or Next.js SEO setups—under a mutual NDA whenever needed.',
+  },
+  {
+    question: 'How do you handle screenshots when a client system is an internal staff ERP?',
+    answer:
+      'Public storefronts like Glitz & Glamour Studio and Rise Up Roofing use live public interface captures verified to contain zero customer data. Internal systems like Telal Al-Bidaya use code-verified SVG architecture diagrams instead of staff screens so private tenant IDs, contracts, and ledgers never appear online.',
+  },
+  {
+    question: 'What is included when you hand over a custom software or SEO build?',
+    answer:
+      'At final sign-off, your company receives 100% custody of the Git repository, SQL migrations, infrastructure scripts, Wallet signing keys, and ad or Search Console accounts. New builds run on fixed milestone quotes, while optional monthly SEO or care plans carry zero hourly billing.',
   },
 ];
 
@@ -57,12 +67,12 @@ export default function CaseStudiesIndexPage() {
     title: s.title,
   }));
 
-  const snapshotBySlug = new Map(
-    CASE_STUDIES.filter((cs) => cs.kind === 'snapshot').map((cs) => [cs.slug, cs])
+  const caseStudyBySlug = new Map(
+    CASE_STUDIES.filter((cs) => !cs.sample).map((cs) => [cs.slug, cs])
   );
 
   const catalogProjects = UPCOMING_PORTFOLIO_PROJECTS.map((project) => {
-    const snap = snapshotBySlug.get(project.id);
+    const snap = caseStudyBySlug.get(project.id);
     return {
       id: project.id,
       slug: snap?.slug,
@@ -180,17 +190,17 @@ export default function CaseStudiesIndexPage() {
               and Google Wallet specs.
             </p>
             <p className="pv-card-p--wide">
-              <InlineText text="In San Marcos, CA, our [Glitz & Glamour Studio build](/case-studies/glitz-and-glamour-studio) reached 266 clicks and 11,851 impressions over 90 days (as of Dec 1, 2026), with 64 of 69 sitemap URLs indexed, auto-stamped Wallet passes, a 7-stage (29-step) EN/ES contract wizard in [custom software](/services/custom-software-development), and one-click human takeover in [AI automation](/services/ai-automation). In California roofing, Rise Up runs a 5-macro / 15-Kanban stage CRM plus Proposal Studio with 68 clicks and 24,081 impressions (as of Oct 11, 2026). In Oman, Telal Al-Bidaya runs a v2 internal ERP on SQLite WAL with EN/AR RTL views, 3-decimal OMR math, 5% VAT tax invoices, and Puppeteer PDF contracts." />
+              <InlineText text="In San Marcos, CA, our [Glitz & Glamour Studio build](/case-studies/glitz-and-glamour-studio) reached 266 clicks and 11,851 impressions over 90 days (as of Dec 1, 2026), with 64 of 69 sitemap URLs indexed, auto-stamped Wallet passes, a 7-stage (29-step) EN/ES contract wizard in [custom software](/services/custom-software-development), and one-click human takeover in [AI automation](/services/ai-automation). In California roofing, [Rise Up Roofing & Construction](/case-studies/rise-up-construction) runs a 5-macro / 15-Kanban stage CRM plus Proposal Studio with 68 clicks and 24,081 impressions (as of Oct 11, 2026). In Oman, [Telal Al-Bidaya](/case-studies/telal-al-bidaya) runs a v2 internal ERP on SQLite WAL with EN/AR RTL views, 3-decimal OMR math, 5% VAT tax invoices, and Puppeteer PDF contracts." />
             </p>
           </div>
         </section>
 
         <section className="pv-subpage-band" aria-labelledby="cs-featured-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Featured full case study.
+            Published full case studies.
           </span>
           <h2 id="cs-featured-heading" className="pv-subpage-h2">
-            Glitz &amp; Glamour Studio: booking platform, Wallet passes &amp; local SEO.
+            Glitz &amp; Glamour, Rise Up Roofing &amp; Telal Al-Bidaya: full software breakdowns.
           </h2>
 
           <CaseStudiesDirectory

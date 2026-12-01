@@ -116,7 +116,7 @@ export const propertyManagementErpSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'For **Telal Al-Bidaya** in Muscat, Sultanate of Oman (listed in our [shipped software portfolio](/case-studies)), we rebuilt their v2 internal **property management ERP**. It runs on **Next.js 16.3**, **Python FastAPI**, SQLAlchemy 2.0, and **SQLite in Write-Ahead Logging mode** (`PRAGMA journal_mode=WAL`). Per the [SQLite WAL docs](https://www.sqlite.org/wal.html), WAL lets staff pull multi-month reports at the same moment cashiers post rent on a single VPS.',
+      text: 'For [Telal Al-Bidaya](/case-studies/telal-al-bidaya) in Muscat, Sultanate of Oman (featured alongside peer builds in our [shipped software portfolio](/case-studies)), we rebuilt their v2 internal **property management ERP**. It runs on **Next.js 16.3**, **Python FastAPI**, SQLAlchemy 2.0, and **SQLite in Write-Ahead Logging mode** (`PRAGMA journal_mode=WAL`). Per the [SQLite WAL docs](https://www.sqlite.org/wal.html), WAL lets staff pull multi-month reports at the same moment cashiers post rent on a single VPS.',
     },
     {
       type: 'p',

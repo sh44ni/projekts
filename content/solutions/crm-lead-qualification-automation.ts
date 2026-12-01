@@ -149,7 +149,7 @@ export const crmLeadQualificationAutomationSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'For **Rise Up Roofing & Construction** (`riseuprac.com`), we built a Python FastAPI `0.115.6`, PostgreSQL 16, Redis 7, and React 19 CRM. It links an 81-URL Next.js `16.3.3` site (**68 clicks** and **24,081 impressions** across 56 ranking pages as of Oct 11, 2026) into a **5-macro / 15-Kanban stage pipeline** and **Proposal Studio**. Leads pass Turnstile checks and move from `cold_lead` and `initial_call` to `inspection_scheduled`, `estimate_building`, `contract_sent`, `active_jobs`, and `closed_won` under **53 RBAC permissions** (`rbac_seed.py`).',
+      text: 'In our [Rise Up Roofing & Construction case study](/case-studies/rise-up-construction) (`riseuprac.com`), we built a Python FastAPI `0.115.6`, PostgreSQL 16, Redis 7, and React 19 CRM. It links an 81-URL Next.js `16.3.3` site (**68 clicks** and **24,081 impressions** across 56 ranking pages as of Oct 11, 2026) into a **5-macro / 15-Kanban stage pipeline** and **Proposal Studio**. Leads pass Turnstile checks and move from `cold_lead` and `initial_call` to `inspection_scheduled`, `estimate_building`, `contract_sent`, `active_jobs`, and `closed_won` under **53 RBAC permissions** (`rbac_seed.py`).',
     },
     {
       type: 'h2',

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Telal Al-Bidaya 3-Decimal OMR Ledger, Owner Commission Settlement, and 5% Oman VAT TaxInvoice Flow</title>
+  <desc id="desc">Financial ledger diagram showing 3-decimal OMR baisa precision (0.001 OMR), income/expense/owner_payout categories, 5% Oman VAT TaxInvoice calculation, and mandatory cancel_reason soft-cancellation.</desc>
+  <defs>
+    <linearGradient id="tlBg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07090e" />
+      <stop offset="55%" stop-color="#0e1b1e" />
+      <stop offset="100%" stop-color="#06080c" />
+    </linearGradient>
+    <pattern id="tlGrid2" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tlBg2)" />
+  <rect width="1200" height="675" fill="url(#tlGrid2)" />
+
+  <!-- Header -->
+  <rect x="60" y="38" width="1080" height="54" rx="12" fill="#101d22" stroke="#2b5450" stroke-width="1.5" />
+  <circle cx="88" cy="65" r="6" fill="#34d399" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">3-Decimal OMR Baisa Accounting, Owner Payouts &amp; 5% Oman VAT TaxInvoice</text>
+  <text x="1116" y="70" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">models/transaction.py · 0.001 OMR</text>
+
+  <!-- Card 1: 3-Decimal OMR Ledger -->
+  <rect x="60" y="118" width="336" height="222" rx="14" fill="#0f1b24" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="82" y="148" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · BAISA PRECISION LEDGER</text>
+  <text x="82" y="178" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">0.001 OMR Currency Math</text>
+  <text x="82" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">1.000 OMR = 1,000 baisa exact formatting</text>
+  <text x="82" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Categories: income, expense, owner_payout</text>
+  <text x="82" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Methods: cash, card, bank_transfer, cheque</text>
+  <text x="82" y="272" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">JSON misc_items for multi-line expenses</text>
+  <text x="82" y="314" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Sequence: TRX-YYXXXX</text>
+
+  <path d="M 402 229 L 428 229" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="426,223 436,229 426,235" fill="#34d399" />
+
+  <!-- Card 2: 5% VAT TaxInvoice -->
+  <rect x="438" y="118" width="336" height="222" rx="14" fill="#0d211d" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="460" y="148" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · 5% OMAN VAT ENGINE</text>
+  <text x="460" y="178" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Automated TaxInvoice</text>
+  <text x="460" y="206" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">tax_rate = 5.0% (default)</text>
+  <text x="460" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Computes net_before_tax &amp; vat_amount</text>
+  <text x="460" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Stores net_after_tax, owner_tax_no,</text>
+  <text x="460" y="272" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">and tenant_tax_no per VAT receipt</text>
+  <text x="460" y="314" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Sequence: INV-YYXXXX</text>
+
+  <path d="M 780 229 L 806 229" stroke="#facc15" stroke-width="2.5" />
+  <polygon points="804,223 814,229 804,235" fill="#facc15" />
+
+  <!-- Card 3: Owner Settlement -->
+  <rect x="816" y="118" width="324" height="222" rx="14" fill="#171626" stroke="#facc15" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="838" y="148" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · OWNER SETTLEMENTS</text>
+  <text x="838" y="178" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Commission &amp; Statements</text>
+  <text x="838" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Applies landlord commission_rate</text>
+  <text x="838" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Records commission_amount &amp; net_amount</text>
+  <text x="838" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Multi-period SheetJS (.xlsx) &amp; PDF</text>
+  <text x="838" y="272" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">filters (Month, Quarter, Year, Custom)</text>
+  <text x="838" y="314" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Linked to owner_id &amp; property_id</text>
+
+  <!-- Bottom Card: Audit-Safe Soft Cancellation -->
+  <rect x="60" y="366" width="1080" height="168" rx="14" fill="#131628" stroke="#c084fc" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="84" y="398" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · IMMUTABLE AUDIT TRAIL &amp; SOFT-CANCELLATION CONTROLS</text>
+  <text x="84" y="428" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Zero Hard Deletes on Financial Rows</text>
+  <text x="84" y="456" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Voiding an entry sets status = "cancelled", stamps cancelled_at, and requires a non-empty cancel_reason.</text>
+  <text x="84" y="482" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Cancelled rows stay visible in the audit ledger while dashboard cash-flow and owner totals exclude them automatically.</text>
+  <text x="84" y="508" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Expense categories include "maintenance" cost rows on units without claiming a separate maintenance ticket queue.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="558" width="1080" height="78" rx="12" fill="#0c101d" stroke="#262f4d" stroke-width="1.5" />
+  <text x="84" y="588" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OMAN FINANCIAL COMPLIANCE · VERIFIED IN PROPERTYMANAGEMENT-V2</text>
+  <text x="84" y="614" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Prevents 2-decimal rounding drift across 12-month Omani Rial rent schedules, landlord payouts, and 5% VAT filings.</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Rise Up Roofing Proposal Studio, Pricing Calculator, and 7-Page Digital Contract Flow</title>
+  <desc id="desc">Diagram showing Rise Up Roofing calculator math with 30% default margin clamped 5% to 60%, OpenAI and manual Proposal Studio validated across 13 scenarios and 103 Letter PDF pages, and 7-page digital contract and warranty portals.</desc>
+  <defs>
+    <linearGradient id="ruBg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070910" />
+      <stop offset="55%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#06080d" />
+    </linearGradient>
+    <pattern id="ruGrid2" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#ruBg2)" />
+  <rect width="1200" height="675" fill="url(#ruGrid2)" />
+
+  <!-- Header -->
+  <rect x="56" y="38" width="1088" height="54" rx="12" fill="#12162b" stroke="#313b6a" stroke-width="1.5" />
+  <circle cx="84" cy="65" r="6" fill="#c084fc" />
+  <text x="102" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Proposal Studio, Locked Margin Calculator &amp; Token Homeowner Portals</text>
+  <text x="1120" y="70" text-anchor="end" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">calculator.py · phase-10-report.md</text>
+
+  <!-- Step 01: Calculator -->
+  <rect x="56" y="120" width="336" height="214" rx="14" fill="#101426" stroke="#facc15" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="78" y="150" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · PRICING &amp; MARGIN ENGINE</text>
+  <text x="78" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Protected Roof Calculator</text>
+  <text x="78" y="208" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Inputs: roof_squares, pitch (4:12–10:12+),</text>
+  <text x="78" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">stories (1–3), tearoff_layers, JSONB addons</text>
+  <text x="78" y="256" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Default margin_pct = 30.00% (5%–60%)</text>
+  <text x="78" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">60-month promo monthly_payment math</text>
+  <text x="78" y="312" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">RBAC: estimator_settings.edit · finances.view</text>
+
+  <path d="M 398 227 L 424 227" stroke="#c084fc" stroke-width="2.5" />
+  <polygon points="422,221 432,227 422,233" fill="#c084fc" />
+
+  <!-- Step 02: Proposal Studio -->
+  <rect x="434" y="120" width="336" height="214" rx="14" fill="#16132a" stroke="#c084fc" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="456" y="150" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · AI + MANUAL PROPOSAL STUDIO</text>
+  <text x="456" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Playwright Letter PDF Parity</text>
+  <text x="456" y="208" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">OpenAI Responses API + manual page</text>
+  <text x="456" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">editor with pinned catalog versions</text>
+  <text x="456" y="256" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">13 QA scenarios · 103 Letter pages</text>
+  <text x="456" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Immutable issued snapshots &amp; history</text>
+  <text x="456" y="312" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">145 backend + 44 frontend tests PASS</text>
+
+  <path d="M 776 227 L 802 227" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="800,221 810,227 800,233" fill="#34d399" />
+
+  <!-- Step 03: Portals & Contracts -->
+  <rect x="812" y="120" width="332" height="214" rx="14" fill="#0d1f1c" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="834" y="150" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">03 · PORTALS, CONTRACTS &amp; WARRANTY</text>
+  <text x="834" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Token Client Handoff</text>
+  <text x="834" y="208" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">/inspection/[id] — drone &amp; attic findings</text>
+  <text x="834" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">/proposal/[id] — option select &amp; accept</text>
+  <text x="834" y="256" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">7-page digital roofing contract</text>
+  <text x="834" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">/warranty/[id] — 30/10-yr certificates</text>
+  <text x="834" y="312" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Client e-sign + admin countersignature</text>
+
+  <!-- Bottom Band: Field Execution -->
+  <rect x="56" y="362" width="1088" height="172" rx="14" fill="#101729" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="80" y="394" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · FIELD INSPECTIONS, CREW DISPATCH &amp; WARRANTY CONTINUITY</text>
+  <text x="80" y="424" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">From 4K Drone Inspection to Active Job Milestones</text>
+  <text x="80" y="452" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Field diagnostics pair 4K DJI drone passes, FLIR thermal scans, and Tramex moisture readings across 16 service verticals.</text>
+  <text x="80" y="478" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Active jobs track permit_status, material_status, crew_lead, crew_members, coastal weather_delays, and before/after S3 photos.</text>
+  <text x="80" y="504" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Completed jobs schedule 6-month and 1-year check-ins alongside Owens Corning &amp; Westlake Royal warranty templates.</text>
+
+  <!-- Footer -->
+  <rect x="56" y="558" width="1088" height="78" rx="12" fill="#0c101e" stroke="#252e4c" stroke-width="1.5" />
+  <text x="80" y="588" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SCOPE BOUNDARY · PHASE 10 VERIFICATION (NOV 30, 2026)</text>
+  <text x="80" y="614" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Proposal Studio passed Phase 10 for Estimates-only scope; 7-page contracts and invoices run on dedicated CRM routers.</text>
+</svg>

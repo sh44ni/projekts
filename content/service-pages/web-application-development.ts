@@ -171,7 +171,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
       id: 'security-speed-accessibility',
       h2: 'Security, speed, and clean forms on every web route',
       paragraphs: [
-        'Every API route checks session ownership before sending bookings or short-lived S3 file links, and inputs pass Zod or Pydantic checks on the server. Forms follow [W3C WCAG 2.2 rules](https://www.w3.org/TR/WCAG22/) for labels and keyboard focus, while public routes target [Google Core Web Vitals](https://web.dev/articles/vitals) (LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1).',
+        'Every API route checks session ownership before sending bookings or short-lived S3 file links, and inputs pass Zod or Pydantic checks on the server—matching the token portals in our [Rise Up Roofing case study](/case-studies/rise-up-construction) and the bilingual Next.js 16.3.3 staff views in our [Telal Al-Bidaya ERP case study](/case-studies/telal-al-bidaya). Forms follow [W3C WCAG 2.2 rules](https://www.w3.org/TR/WCAG22/) for labels and keyboard focus, while public routes target [Google Core Web Vitals](https://web.dev/articles/vitals) (LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1).',
       ],
     },
     {

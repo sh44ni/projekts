@@ -153,7 +153,7 @@ export const bilingualContractSigningSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'In Muscat, Oman, we built **Telal Al-Bidaya Real Estate Development & Property Management LLC**’s active v2 platform on Next.js `16.3.3`, Python FastAPI, and **SQLite WAL (`telal.db`)** for [property management ERP lease and sale workflows](/solutions/property-management-erp). It builds bilingual English/Arabic `RentalContract` (`RNT-YYYY-XXXX`) and `SaleContract` (`SLE-YYYY-XXXX`) files with Civil ID, CR, Passport, Labour Card, and Sponsor fields. Totals run in **3-decimal Omani Rials (`OMR` / baisa)**, convert into Arabic legal text via `numberToArabicWords()`, link to **5% Oman VAT `TaxInvoice`** rows, capture `SignaturePad` strokes, and export clean PDFs through **Puppeteer HTML-to-PDF**.',
+      text: 'In Muscat, Oman, our [Telal Al-Bidaya case study](/case-studies/telal-al-bidaya) covers the active v2 platform on Next.js `16.3.3`, Python FastAPI, and **SQLite WAL (`telal.db`)** for [property management ERP lease and sale workflows](/solutions/property-management-erp). It pairs a 5-section `RentalContractDialog` (`RNT-YYYY-XXXX`) with a 7-section `SaleContractDialog` (`SLE-YYYY-XXXX`) storing Civil ID, CR, Passport, Labour Card, Sponsor, signatory names, and attestation details. Totals run in **3-decimal Omani Rials (`OMR` / baisa)**, convert into Arabic legal text via `numberToArabicWords()`, link to **5% Oman VAT `TaxInvoice`** rows, and export clean PDFs through **Puppeteer HTML-to-PDF**.',
     },
     {
       type: 'h2',

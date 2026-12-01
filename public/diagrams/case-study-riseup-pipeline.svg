@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Rise Up Roofing 5-Macro and 15-Kanban Stage Pipeline with SLA Timers and 53 RBAC Permissions</title>
+  <desc id="desc">Architecture diagram of Rise Up Roofing CRM mapping 15 granular Kanban stages across 5 macro stages with 24h to 168h SLA timers and 53 granular RBAC permissions across 17 resource keys.</desc>
+  <defs>
+    <linearGradient id="ruBg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070910" />
+      <stop offset="55%" stop-color="#0e1324" />
+      <stop offset="100%" stop-color="#06080e" />
+    </linearGradient>
+    <pattern id="ruGrid1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#ruBg1)" />
+  <rect width="1200" height="675" fill="url(#ruGrid1)" />
+
+  <!-- Header -->
+  <rect x="56" y="38" width="1088" height="54" rx="12" fill="#11162a" stroke="#303a68" stroke-width="1.5" />
+  <circle cx="84" cy="65" r="6" fill="#38bdf8" />
+  <text x="102" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Rise Up CRM — 5-Macro / 15-Kanban Stage Pipeline &amp; 53-Permission RBAC</text>
+  <text x="1120" y="70" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">pipeline.py · sla.py · rbac_seed.py</text>
+
+  <!-- Macro 01 -->
+  <rect x="56" y="116" width="198" height="222" rx="14" fill="#101426" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="72" y="144" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">MACRO 01 · 24H SLA</text>
+  <text x="72" y="170" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Lead Gen</text>
+  <text x="72" y="196" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">stage_1_lead_gen</text>
+  <rect x="72" y="212" width="166" height="28" rx="6" fill="#191f3a" />
+  <text x="82" y="230" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">01 · cold_lead</text>
+  <rect x="72" y="246" width="166" height="28" rx="6" fill="#191f3a" />
+  <text x="82" y="264" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">15 · closed_lost</text>
+  <text x="72" y="318" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">leads.claim · reassign</text>
+
+  <path d="M 258 226 L 274 226" stroke="#818cf8" stroke-width="2" />
+  <polygon points="272,221 280,226 272,231" fill="#818cf8" />
+
+  <!-- Macro 02 -->
+  <rect x="282" y="116" width="186" height="222" rx="14" fill="#101426" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="298" y="144" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">MACRO 02 · 48H SLA</text>
+  <text x="298" y="170" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Initial Contact</text>
+  <text x="298" y="196" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">stage_2_initial_contact</text>
+  <rect x="298" y="212" width="154" height="28" rx="6" fill="#191f3a" />
+  <text x="308" y="230" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">02 · initial_call</text>
+  <text x="298" y="268" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">12h warning badge</text>
+  <text x="298" y="288" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">48h breach alert</text>
+  <text x="298" y="318" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">calendar.create_event</text>
+
+  <path d="M 472 226 L 488 226" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="486,221 494,226 486,231" fill="#38bdf8" />
+
+  <!-- Macro 03 -->
+  <rect x="496" y="116" width="228" height="222" rx="14" fill="#0f1829" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="512" y="144" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">MACRO 03 · 72H SLA</text>
+  <text x="512" y="170" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Site Visit &amp; Estimate</text>
+  <text x="512" y="192" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">03 · inspection_scheduled</text>
+  <text x="512" y="213" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">04 · estimate_scheduled</text>
+  <text x="512" y="234" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">05 · inspection_completed</text>
+  <text x="512" y="255" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">06 · estimate_building</text>
+  <text x="512" y="276" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">07 · estimate_sent</text>
+  <text x="512" y="318" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">inspections · estimates</text>
+
+  <path d="M 728 226 L 744 226" stroke="#c084fc" stroke-width="2" />
+  <polygon points="742,221 750,226 742,231" fill="#c084fc" />
+
+  <!-- Macro 04 -->
+  <rect x="752" y="116" width="198" height="222" rx="14" fill="#161329" stroke="#c084fc" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="768" y="144" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">MACRO 04 · 48H SLA</text>
+  <text x="768" y="170" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Closing</text>
+  <text x="768" y="196" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">08 · follow_up</text>
+  <text x="768" y="218" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">09 · future_followup</text>
+  <text x="768" y="240" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">10 · contract_sent</text>
+  <text x="768" y="262" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">11 · contract_signed</text>
+  <text x="768" y="318" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">contracts.edit · void</text>
+
+  <path d="M 954 226 L 970 226" stroke="#34d399" stroke-width="2" />
+  <polygon points="968,221 976,226 968,231" fill="#34d399" />
+
+  <!-- Macro 05 -->
+  <rect x="978" y="116" width="166" height="222" rx="14" fill="#0d1f1c" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.5" />
+  <text x="994" y="144" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">MACRO 05 · 168H</text>
+  <text x="994" y="170" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Completion</text>
+  <text x="994" y="198" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">12 · active_jobs</text>
+  <text x="994" y="222" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">13 · closed_won</text>
+  <text x="994" y="246" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">14 · completed</text>
+  <text x="994" y="318" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">warranties.issue</text>
+
+  <!-- Bottom Left: RBAC Matrix -->
+  <rect x="56" y="362" width="530" height="178" rx="14" fill="#121428" stroke="#facc15" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="80" y="392" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">RBAC MATRIX · 53 PERMISSIONS ACROSS 17 RESOURCE KEYS</text>
+  <text x="80" y="420" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">3 Seeded Default Roles + Scoped Custom Roles</text>
+  <text x="80" y="446" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Default roles: Owner, Administrator, &amp; Warranty Issuer (signature_access)</text>
+  <text x="80" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">17 resources: leads, clients, pipeline, estimates, contracts, jobs, calendar,</text>
+  <text x="80" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">tasks, inspections, finances, reports, warranties, estimator_settings, roles, users, settings, activity</text>
+  <text x="80" y="520" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Principal split: kind="user" (HttpOnly + CSRF) vs kind="api_key"</text>
+
+  <!-- Bottom Right: SLA & Search Attribution -->
+  <rect x="614" y="362" width="530" height="178" rx="14" fill="#0f1829" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5" />
+  <text x="638" y="392" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">81-URL NEXT.JS 16 LOCAL SEARCH TO CRM INTAKE</text>
+  <text x="638" y="420" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Verified Search Console &amp; Canonical Sitemap</text>
+  <text x="638" y="446" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">81 canonical URLs: 13 static, 16 services, 32 city hubs, 9 guides, 11 projects</text>
+  <text x="638" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">68 clicks &amp; 24,081 impressions across Sep 5 – Oct 8, 2026 (as of Oct 11, 2026)</text>
+  <text x="638" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Cloudflare Turnstile anti-spam feeds qualified leads straight into Macro 01</text>
+  <text x="638" y="520" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">FastAPI 0.115.6 · PostgreSQL 16 · Redis 7 · React 19 CRM</text>
+
+  <!-- Footer -->
+  <rect x="56" y="562" width="1088" height="74" rx="12" fill="#0c101e" stroke="#252e4c" stroke-width="1.5" />
+  <text x="80" y="591" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">VERIFIED CODEBASE · RISE UP ROOFING &amp; CONSTRUCTION INC. (riseuprac.com)</text>
+  <text x="80" y="616" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Stage progression gates enforce inspection &amp; estimate checks while evaluate_lead_sla() flags ok, warning, and breached deals.</text>
+</svg>

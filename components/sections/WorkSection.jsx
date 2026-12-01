@@ -84,7 +84,7 @@ export function CaseStudiesDirectory({
   mode = 'home',
 }) {
   const publishedStudies = Array.isArray(caseStudies)
-    ? caseStudies.filter((c) => c && c.published && !c.sample)
+    ? caseStudies.filter((c) => c && c.published && !c.sample && (mode !== 'home' || c.featured))
     : [];
   const allUpcoming = Array.isArray(upcomingProjects) ? upcomingProjects : [];
   const visibleUpcoming = mode === 'all' ? allUpcoming : [];
@@ -168,9 +168,11 @@ export function CaseStudiesDirectory({
                     {Array.isArray(displayMetrics) && displayMetrics.length > 0 ? (
                       mode === 'home' ? (
                         <ul className="pv-work-tags" aria-label="Verified metrics">
-                          <li className="pv-work-tag">64/69 Indexed Sitemap URLs.</li>
-                          <li className="pv-work-tag">266 Clicks (90d GSC).</li>
-                          <li className="pv-work-tag">11,851 Impressions (as of Dec 1, 2026).</li>
+                          {displayMetrics.slice(0, 3).map((m) => (
+                            <li key={m.label} className="pv-work-tag">
+                              {`${m.prefix || ''}${m.value.toLocaleString('en-US')}${m.suffix || ''} ${m.shortLabel || m.label}`}
+                            </li>
+                          ))}
                         </ul>
                       ) : (
                         <div className="pv-work-metrics pv-work-metrics--ledger">
