@@ -1,0 +1,800 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import zlib from 'node:zlib';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CONCURRENCY = 6;
+const JACCARD_THRESHOLD = 0.15;
+const GENERIC_ANCHORS = new Set([
+  'explore service',
+  'read article',
+  'read more',
+  'learn more',
+  'click here',
+  'explore',
+  'view',
+  'details',
+  'inspect build',
+]);
+const ARTICLE_TYPES = new Set(['Article', 'BlogPosting', 'NewsArticle', 'TechArticle']);
+const NAMED_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  mdash: '—',
+  ndash: '–',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+  hellip: '…',
+};
+
+export function decodeEntities(str) {
+  if (!str) return '';
+  return str.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, code) => {
+    const low = code.toLowerCase();
+    if (NAMED_ENTITIES[low]) return NAMED_ENTITIES[low];
+    if (low.startsWith('#x')) {
+      const cp = Number.parseInt(low.slice(2), 16);
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : m;
+    }
+    if (low.startsWith('#')) {
+      const cp = Number.parseInt(low.slice(1), 10);
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : m;
+    }
+    return m;
+  });
+}
+
+export function parseAttrs(attrString) {
+  const attrs = {};
+  const re = /([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let m;
+  while ((m = re.exec(attrString)) !== null) {
+    const key = m[1].toLowerCase();
+    const val = m[2] ?? m[3] ?? m[4] ?? '';
+    attrs[key] = decodeEntities(val);
+  }
+  return attrs;
+}
+
+function getIgnoredRanges(html) {
+  const ranges = [];
+  const re = /<!--[\s\S]*?-->|<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    ranges.push([m.index, m.index + m[0].length]);
+  }
+  return ranges;
+}
+
+function inRanges(idx, ranges) {
+  for (let i = 0; i < ranges.length; i++) {
+    if (idx >= ranges[i][0] && idx < ranges[i][1]) return true;
+    if (ranges[i][0] > idx) break;
+  }
+  return false;
+}
+
+export function stripHtmlToText(fragment) {
+  if (!fragment) return '';
+  const cleaned = fragment
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|template|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return decodeEntities(cleaned).replace(/\s+/g, ' ').trim();
+}
+
+export function extractHiddenStreamDivs(html, ignoredRanges = getIgnoredRanges(html)) {
+  const blocks = [];
+  const openRe = /<div\b([^>]*)>/gi;
+  let m;
+  while ((m = openRe.exec(html)) !== null) {
+    if (inRanges(m.index, ignoredRanges)) continue;
+    const attrs = parseAttrs(m[1]);
+    if (!('hidden' in attrs) || !attrs.id || !attrs.id.startsWith('S:')) continue;
+
+    // Balance nested <div> elements while skipping script/style/noscript/template spans.
+    const tagRe = /<\/?div\b[^>]*>/gi;
+    tagRe.lastIndex = m.index;
+    let depth = 0;
+    let endIdx = html.length;
+    let tm;
+    while ((tm = tagRe.exec(html)) !== null) {
+      if (inRanges(tm.index, ignoredRanges)) continue;
+      if (tm[0][1] === '/') {
+        depth--;
+        if (depth === 0) {
+          endIdx = tm.index + tm[0].length;
+          break;
+        }
+      } else {
+        depth++;
+      }
+    }
+    blocks.push(html.slice(m.index, endIdx));
+    openRe.lastIndex = endIdx;
+  }
+  return blocks;
+}
+
+function countSyllables(word) {
+  let w = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (!w) return 0;
+  if (w.length <= 3) return 1;
+  w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  const groups = w.match(/[aeiouy]{1,2}/g);
+  return Math.max(1, groups ? groups.length : 1);
+}
+
+export function computeReadability(text) {
+  const words = text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
+  if (!words.length) {
+    return { mainWords: 0, fleschReadingEase: null, avgWordsPerSentence: 0 };
+  }
+  const sentences = text.split(/[.!?]+(?:\s|$)/).map((s) => s.trim()).filter(Boolean);
+  const sentCount = Math.max(1, sentences.length);
+  const syllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
+  const avgWps = words.length / sentCount;
+  const flesch = 206.835 - 1.015 * avgWps - 84.6 * (syllables / words.length);
+  return {
+    mainWords: words.length,
+    fleschReadingEase: Math.round(flesch * 10) / 10,
+    avgWordsPerSentence: Math.round(avgWps * 10) / 10,
+  };
+}
+
+function normalizePath(p) {
+  if (!p) return '/';
+  return p.length > 1 ? p.replace(/\/+$/, '') : '/';
+}
+
+function normalizeInternalHref(href, pageOrigin) {
+  if (!href) return null;
+  const trimmed = href.trim();
+  if (!trimmed || trimmed.startsWith('#') || /^(mailto|tel|javascript|data):/i.test(trimmed)) {
+    return null;
+  }
+  if (trimmed.startsWith('//')) return null;
+  try {
+    const base = pageOrigin || 'https://projektsvision.com';
+    const u = new URL(trimmed, base);
+    if (!trimmed.startsWith('/')) {
+      const allowedOrigins = new Set([
+        base,
+        'https://projektsvision.com',
+        'http://projektsvision.com',
+      ]);
+      if (!allowedOrigins.has(u.origin)) return null;
+    }
+    return normalizePath(u.pathname);
+  } catch {
+    return null;
+  }
+}
+
+export function extractJsonLd(html) {
+  const types = [];
+  const typeSet = new Set();
+  const idMap = new Map();
+  const articles = [];
+
+  function walk(node) {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
+    }
+    if (typeof node['@id'] === 'string') idMap.set(node['@id'], node);
+    const rawTypes = node['@type'];
+    const nodeTypes = Array.isArray(rawTypes) ? rawTypes : rawTypes ? [rawTypes] : [];
+    for (const t of nodeTypes) {
+      if (typeof t === 'string' && !typeSet.has(t)) {
+        typeSet.add(t);
+        types.push(t);
+      }
+    }
+    if (nodeTypes.some((t) => ARTICLE_TYPES.has(t))) articles.push(node);
+    if (Array.isArray(node['@graph'])) walk(node['@graph']);
+  }
+
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = parseAttrs(m[1]);
+    if ((attrs.type || '').toLowerCase() !== 'application/ld+json') continue;
+    try {
+      walk(JSON.parse(m[2]));
+    } catch {
+      // Ignore malformed JSON-LD blocks rather than aborting crawl.
+    }
+  }
+
+  const authorTypeSet = new Set();
+  let datePublished = null;
+  let dateModified = null;
+
+  for (const art of articles) {
+    if (!datePublished && typeof art.datePublished === 'string') datePublished = art.datePublished;
+    if (!dateModified && typeof art.dateModified === 'string') dateModified = art.dateModified;
+    const authors = Array.isArray(art.author) ? art.author : art.author ? [art.author] : [];
+    for (const rawAuthor of authors) {
+      const resolved =
+        rawAuthor && typeof rawAuthor === 'object' && !rawAuthor['@type'] && typeof rawAuthor['@id'] === 'string'
+          ? idMap.get(rawAuthor['@id']) || rawAuthor
+          : typeof rawAuthor === 'string'
+            ? idMap.get(rawAuthor)
+            : rawAuthor;
+      const aTypes = resolved?.['@type'];
+      const list = Array.isArray(aTypes) ? aTypes : aTypes ? [aTypes] : [];
+      for (const t of list) authorTypeSet.add(t);
+    }
+  }
+
+  return {
+    jsonLdTypes: types,
+    articleAuthorTypes: [...authorTypeSet],
+    datePublished,
+    dateModified,
+  };
+}
+
+function round1(n) {
+  return Math.round(n * 10) / 10;
+}
+
+export function analyzePage({
+  url,
+  path: pagePath,
+  sitemapLoc = url,
+  sitemapLastmod = null,
+  status = 200,
+  ms = 0,
+  html,
+}) {
+  const htmlBytes = Buffer.byteLength(html, 'utf8');
+  const gzipBytes = zlib.gzipSync(Buffer.from(html, 'utf8')).length;
+  const ignoredRanges = getIgnoredRanges(html);
+  const pageOrigin = (() => {
+    try {
+      return new URL(url).origin;
+    } catch {
+      return 'https://projektsvision.com';
+    }
+  })();
+
+  // Title & meta
+  const titleMatch = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? decodeEntities(titleMatch[1]).replace(/\s+/g, ' ').trim() : '';
+
+  let description = '';
+  const robotsParts = [];
+  let ogImage = '';
+  let ogType = '';
+  for (const m of html.matchAll(/<meta\b([^>]*)>/gi)) {
+    const attrs = parseAttrs(m[1]);
+    const name = (attrs.name || '').toLowerCase();
+    const prop = (attrs.property || '').toLowerCase();
+    const content = (attrs.content || '').trim();
+    if (name === 'description' && !description) description = content;
+    if (name === 'robots' && content) robotsParts.push(content);
+    if ((prop === 'og:image' || name === 'og:image') && !ogImage) ogImage = content;
+    if ((prop === 'og:type' || name === 'og:type') && !ogType) ogType = content;
+  }
+
+  let canonical = '';
+  for (const m of html.matchAll(/<link\b([^>]*)>/gi)) {
+    const attrs = parseAttrs(m[1]);
+    const rels = (attrs.rel || '').toLowerCase().split(/\s+/);
+    if (rels.includes('canonical') && attrs.href) {
+      canonical = attrs.href.trim();
+      break;
+    }
+  }
+  const canonicalMatchesSelf = Boolean(canonical && (canonical === sitemapLoc || canonical === url));
+
+  // Headings in document order (excluding ignored script/style/noscript/template blocks)
+  const h1 = [];
+  const h2 = [];
+  let prevHeadingLevel = 0;
+  let headingSkipCount = 0;
+  for (const m of html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)) {
+    if (inRanges(m.index, ignoredRanges)) continue;
+    const level = Number(m[1]);
+    const text = stripHtmlToText(m[2]);
+    if (level === 1) h1.push(text);
+    if (level === 2) h2.push(text);
+    if (prevHeadingLevel > 0 && level > prevHeadingLevel + 1) headingSkipCount++;
+    prevHeadingLevel = level;
+  }
+
+  // RSC flight payload bytes
+  let rscBytes = 0;
+  for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    if (/self\.__next_f/.test(m[1])) {
+      rscBytes += Buffer.byteLength(m[0], 'utf8');
+    }
+  }
+
+  // Visible text bytes & readability
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  const totalText = stripHtmlToText(bodyMatch ? bodyMatch[1] : html);
+  const totalTextBytes = Buffer.byteLength(totalText, 'utf8');
+
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  const mainHtml = mainMatch ? mainMatch[1] : '';
+  const mainText = stripHtmlToText(mainHtml);
+  const mainTextBytes = Buffer.byteLength(mainText, 'utf8');
+  const readability = computeReadability(mainText);
+
+  const nonRscBytes = Math.max(1, htmlBytes - rscBytes);
+  const textToHtmlPct = htmlBytes ? round1((totalTextBytes / htmlBytes) * 100) : 0;
+  const textToHtmlExclRscPct = round1((totalTextBytes / nonRscBytes) * 100);
+  const rscPct = htmlBytes ? round1((rscBytes / htmlBytes) * 100) : 0;
+
+  // Streamed hidden divs (<div hidden id="S:...">)
+  const hiddenDivs = extractHiddenStreamDivs(html, ignoredRanges);
+  const hiddenStreamChars = hiddenDivs.reduce((sum, block) => sum + stripHtmlToText(block).length, 0);
+  const hiddenStreamPct = totalText.length ? round1((hiddenStreamChars / totalText.length) * 100) : 0;
+
+  // Inline styles (<style> outside <noscript> and inline style="" attributes)
+  const noscriptRanges = [];
+  for (const m of html.matchAll(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi)) {
+    noscriptRanges.push([m.index, m.index + m[0].length]);
+  }
+  let inlineStyleTagsCount = 0;
+  let inlineStyleTagBytes = 0;
+  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    if (inRanges(m.index, noscriptRanges)) continue;
+    inlineStyleTagsCount++;
+    inlineStyleTagBytes += Buffer.byteLength(m[1], 'utf8');
+  }
+  let inlineStyleAttrCount = 0;
+  for (const m of html.matchAll(/<[a-zA-Z][\w:-]*\b([^>]*)>/g)) {
+    if (inRanges(m.index, ignoredRanges)) continue;
+    const attrs = parseAttrs(m[1]);
+    if ('style' in attrs) inlineStyleAttrCount++;
+  }
+
+  // Links inside <main>
+  const internalLinksSet = new Set();
+  const genericMatches = [];
+  for (const m of mainHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = parseAttrs(m[1]);
+    const normPath = normalizeInternalHref(attrs.href, pageOrigin);
+    if (normPath) internalLinksSet.add(normPath);
+    const anchorText = stripHtmlToText(m[2])
+      .replace(/[→↗›».:…]+$/g, '')
+      .trim()
+      .toLowerCase();
+    if (GENERIC_ANCHORS.has(anchorText)) {
+      genericMatches.push({ text: anchorText, href: attrs.href || '' });
+    }
+  }
+
+  // Images in visible HTML
+  let imgCount = 0;
+  let imgsMissingAlt = 0;
+  let imgsMissingDims = 0;
+  const formats = {};
+  for (const m of html.matchAll(/<img\b([^>]*)>/gi)) {
+    if (inRanges(m.index, ignoredRanges)) continue;
+    imgCount++;
+    const attrs = parseAttrs(m[1]);
+    if (!('alt' in attrs)) imgsMissingAlt++;
+    const w = Number.parseFloat(attrs.width || '');
+    const h = Number.parseFloat(attrs.height || '');
+    if (!(w > 0 && h > 0)) imgsMissingDims++;
+    const src = (attrs.src || '').split(/[?#]/)[0];
+    const ext = src.startsWith('data:')
+      ? 'data'
+      : (path.posix.extname(src).replace(/^\./, '').toLowerCase() || 'unknown');
+    formats[ext] = (formats[ext] || 0) + 1;
+  }
+
+  const jld = extractJsonLd(html);
+
+  return {
+    url,
+    path: normalizePath(pagePath),
+    status,
+    ms,
+    htmlBytes,
+    gzipBytes,
+    title,
+    titleLength: title.length,
+    description,
+    descriptionLength: description.length,
+    canonical,
+    canonicalMatchesSelf,
+    robots: robotsParts.join(', '),
+    ogImage,
+    ogType,
+    h1,
+    h1Count: h1.length,
+    h2,
+    h2Count: h2.length,
+    headingSkipCount,
+    mainTextBytes,
+    mainWords: readability.mainWords,
+    totalTextBytes,
+    textToHtmlPct,
+    textToHtmlExclRscPct,
+    rscBytes,
+    rscPct,
+    hiddenStreamDivCount: hiddenDivs.length,
+    hiddenStreamChars,
+    hiddenStreamPct,
+    inlineStyleTagsCount,
+    inlineStyleTagBytes,
+    inlineStyleAttrCount,
+    internalLinksInMain: [...internalLinksSet],
+    inboundInMainCount: 0,
+    genericAnchorsInMain: {
+      count: genericMatches.length,
+      matches: genericMatches,
+    },
+    images: {
+      count: imgCount,
+      imgsMissingAlt,
+      imgsMissingDims,
+      formats,
+    },
+    jsonLdTypes: jld.jsonLdTypes,
+    articleAuthorTypes: jld.articleAuthorTypes,
+    datePublished: jld.datePublished,
+    dateModified: jld.dateModified,
+    fleschReadingEase: readability.fleschReadingEase,
+    avgWordsPerSentence: readability.avgWordsPerSentence,
+    sitemapLastmod,
+    _mainShinglesText: mainText,
+  };
+}
+
+export function computeInboundLinks(pages) {
+  const inbound = new Map(pages.map((p) => [p.path, 0]));
+  for (const page of pages) {
+    for (const target of page.internalLinksInMain) {
+      if (target !== page.path && inbound.has(target)) {
+        inbound.set(target, inbound.get(target) + 1);
+      }
+    }
+  }
+  for (const page of pages) {
+    page.inboundInMainCount = inbound.get(page.path) || 0;
+  }
+}
+
+function buildShingles(text, n = 5) {
+  const words = (text || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+  const set = new Set();
+  for (let i = 0; i <= words.length - n; i++) {
+    set.add(words.slice(i, i + n).join(' '));
+  }
+  return set;
+}
+
+export function computeNearDuplicatePairs(pages, threshold = JACCARD_THRESHOLD) {
+  const shingles = pages.map((p) => buildShingles(p._mainShinglesText ?? p.mainText ?? '', 5));
+  const pairs = [];
+  for (let i = 0; i < pages.length; i++) {
+    const a = shingles[i];
+    if (!a.size) continue;
+    for (let j = i + 1; j < pages.length; j++) {
+      const b = shingles[j];
+      if (!b.size) continue;
+      const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+      let shared = 0;
+      for (const s of small) {
+        if (large.has(s)) shared++;
+      }
+      if (!shared) continue;
+      const jaccard = shared / (a.size + b.size - shared);
+      if (jaccard > threshold) {
+        pairs.push({
+          a: pages[i].path,
+          b: pages[j].path,
+          jaccard: Math.round(jaccard * 1000) / 1000,
+          sharedShingles: shared,
+        });
+      }
+    }
+  }
+  pairs.sort((x, y) => y.jaccard - x.jaccard);
+  return pairs;
+}
+
+function stats(values) {
+  const nums = values.filter((v) => typeof v === 'number' && Number.isFinite(v)).sort((a, b) => a - b);
+  if (!nums.length) return { avg: null, median: null };
+  const avg = round1(nums.reduce((s, v) => s + v, 0) / nums.length);
+  const mid = Math.floor(nums.length / 2);
+  const median = nums.length % 2 ? nums[mid] : round1((nums[mid - 1] + nums[mid]) / 2);
+  return { avg, median };
+}
+
+export function buildSummary(pages, nearDuplicatePairs, origin) {
+  const titleGroups = new Map();
+  const descGroups = new Map();
+  const lastmods = new Set();
+  const ogImages = new Set();
+  const statusCounts = {};
+
+  for (const p of pages) {
+    statusCounts[p.status] = (statusCounts[p.status] || 0) + 1;
+    if (p.title) {
+      if (!titleGroups.has(p.title)) titleGroups.set(p.title, []);
+      titleGroups.get(p.title).push(p.path);
+    }
+    if (p.description) {
+      if (!descGroups.has(p.description)) descGroups.set(p.description, []);
+      descGroups.get(p.description).push(p.path);
+    }
+    if (p.sitemapLastmod) lastmods.add(p.sitemapLastmod);
+    if (p.ogImage) ogImages.add(p.ogImage);
+  }
+
+  const duplicateTitles = [...titleGroups.entries()]
+    .filter(([, paths]) => paths.length > 1)
+    .map(([title, paths]) => ({ title, paths }));
+  const duplicateDescs = [...descGroups.entries()]
+    .filter(([, paths]) => paths.length > 1)
+    .map(([description, paths]) => ({ description, paths }));
+  const hiddenStreamPages = pages
+    .filter((p) => p.hiddenStreamDivCount > 0)
+    .map((p) => ({
+      path: p.path,
+      hiddenStreamDivCount: p.hiddenStreamDivCount,
+      hiddenStreamPct: p.hiddenStreamPct,
+    }));
+
+  const metricKeys = [
+    'ms',
+    'htmlBytes',
+    'gzipBytes',
+    'mainWords',
+    'textToHtmlPct',
+    'textToHtmlExclRscPct',
+    'rscPct',
+    'fleschReadingEase',
+    'avgWordsPerSentence',
+    'inboundInMainCount',
+    'inlineStyleAttrCount',
+  ];
+  const avg = {};
+  const median = {};
+  for (const k of metricKeys) {
+    const s = stats(pages.map((p) => p[k]));
+    avg[k] = s.avg;
+    median[k] = s.median;
+  }
+
+  return {
+    origin,
+    crawledAt: new Date().toISOString(),
+    totalUrls: pages.length,
+    statusCounts,
+    uniqueLastmodCount: lastmods.size,
+    uniqueLastmods: [...lastmods].sort(),
+    duplicateTitleCount: duplicateTitles.length,
+    duplicateTitles,
+    duplicateDescCount: duplicateDescs.length,
+    duplicateDescs,
+    titlesOver60Count: pages.filter((p) => p.titleLength > 60).length,
+    descsOutside110To160Count: pages.filter(
+      (p) => p.descriptionLength < 110 || p.descriptionLength > 160
+    ).length,
+    hiddenStreamPagesCount: hiddenStreamPages.length,
+    hiddenStreamPages,
+    nearDuplicatePairCount: nearDuplicatePairs.length,
+    pairsOver20PctCount: nearDuplicatePairs.filter((x) => x.jaccard > 0.2).length,
+    totalGenericAnchorsInMain: pages.reduce((s, p) => s + p.genericAnchorsInMain.count, 0),
+    personAuthorPagesCount: pages.filter((p) => p.articleAuthorTypes.includes('Person')).length,
+    orgAuthorPagesCount: pages.filter((p) => p.articleAuthorTypes.includes('Organization')).length,
+    uniqueOgImageCount: ogImages.size,
+    avg,
+    median,
+  };
+}
+
+export function parseSitemap(xml) {
+  const entries = [];
+  for (const m of xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)) {
+    const block = m[1];
+    const loc = block.match(/<loc>\s*([\s\S]*?)\s*<\/loc>/i)?.[1]?.trim();
+    if (!loc) continue;
+    const lastmod = block.match(/<lastmod>\s*([\s\S]*?)\s*<\/lastmod>/i)?.[1]?.trim() || null;
+    entries.push({ loc: decodeEntities(loc), lastmod });
+  }
+  return entries;
+}
+
+async function runPool(items, limit, worker) {
+  const results = new Array(items.length);
+  let next = 0;
+  async function runner() {
+    while (next < items.length) {
+      const idx = next++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, runner));
+  return results;
+}
+
+export async function auditOrigin(originInput) {
+  const origin = originInput.replace(/\/+$/, '');
+  const smRes = await fetch(`${origin}/sitemap.xml`, { signal: AbortSignal.timeout(30000) });
+  if (!smRes.ok) throw new Error(`Failed to fetch ${origin}/sitemap.xml: ${smRes.status}`);
+  const entries = parseSitemap(await smRes.text());
+  if (!entries.length) throw new Error(`No <url> entries found in ${origin}/sitemap.xml`);
+
+  const pages = await runPool(entries, CONCURRENCY, async ({ loc, lastmod }) => {
+    const u = new URL(loc);
+    const reqPath = normalizePath(u.pathname);
+    const fetchUrl = `${origin}${reqPath === '/' ? '/' : reqPath}${u.search}`;
+    const t0 = performance.now();
+    const res = await fetch(fetchUrl, { signal: AbortSignal.timeout(30000), redirect: 'manual' });
+    const html = await res.text();
+    const ms = Math.round(performance.now() - t0);
+    return analyzePage({
+      url: fetchUrl,
+      path: reqPath,
+      sitemapLoc: loc,
+      sitemapLastmod: lastmod,
+      status: res.status,
+      ms,
+      html,
+    });
+  });
+
+  computeInboundLinks(pages);
+  const nearDuplicatePairs = computeNearDuplicatePairs(pages);
+  for (const p of pages) delete p._mainShinglesText;
+
+  return {
+    summary: buildSummary(pages, nearDuplicatePairs, origin),
+    nearDuplicatePairs,
+    pages,
+  };
+}
+
+function defaultOutPath(origin) {
+  const host = new URL(origin).host.replace(/[^a-zA-Z0-9.-]+/g, '-');
+  const date = new Date().toISOString().slice(0, 10);
+  return path.join(process.cwd(), '.local-seo', `crawl-${host}-${date}.json`);
+}
+
+function runSelfTest() {
+  const fixtureDir = path.join(__dirname, 'fixtures', 'seo-audit');
+  const readFix = (name) => fs.readFileSync(path.join(fixtureDir, name), 'utf8');
+
+  const good = analyzePage({
+    url: 'https://projektsvision.com/blog/wallet-guide',
+    path: '/blog/wallet-guide',
+    sitemapLastmod: '2026-11-28',
+    html: readFix('good-article.html'),
+  });
+  assert.equal(good.title, 'Apple Wallet Loyalty Guide | Projekts Vision');
+  assert.equal(good.titleLength, 44);
+  assert.equal(good.canonicalMatchesSelf, true);
+  assert.equal(good.robots, 'index, follow');
+  assert.equal(good.ogType, 'article');
+  assert.equal(good.h1Count, 1);
+  assert.equal(good.h2Count, 1);
+  assert.equal(good.headingSkipCount, 0);
+  // Noscript CSS `div[hidden][id^="S:"]` must NOT be counted as a hidden stream div or inline style tag.
+  assert.equal(good.hiddenStreamDivCount, 0);
+  assert.equal(good.hiddenStreamChars, 0);
+  assert.equal(good.inlineStyleTagsCount, 0);
+  assert.ok(good.rscBytes > 0, 'RSC payload bytes should be measured');
+  assert.ok(good.textToHtmlExclRscPct > good.textToHtmlPct, 'Excluding RSC should raise text/HTML pct');
+  assert.deepEqual(good.articleAuthorTypes, ['Person']);
+  assert.equal(good.datePublished, '2026-11-15');
+  assert.equal(good.dateModified, '2026-11-28');
+  assert.equal(good.genericAnchorsInMain.count, 0);
+  assert.equal(good.images.count, 1);
+  assert.equal(good.images.imgsMissingAlt, 0);
+  assert.equal(good.images.imgsMissingDims, 0);
+  assert.equal(good.images.formats.webp, 1);
+  assert.ok(good.fleschReadingEase > 70, `Expected easy Flesch score on simple prose, got ${good.fleschReadingEase}`);
+
+  const bad = analyzePage({
+    url: 'https://projektsvision.com/services/apple-google-wallet-development',
+    path: '/services/apple-google-wallet-development',
+    sitemapLastmod: '2026-11-28',
+    html: readFix('streaming-issues.html'),
+  });
+  assert.equal(bad.title, 'Custom Software & Automation Systems');
+  assert.equal(bad.canonicalMatchesSelf, false);
+  assert.equal(bad.headingSkipCount, 1);
+  assert.equal(bad.hiddenStreamDivCount, 2);
+  assert.ok(bad.hiddenStreamChars >= 60);
+  assert.ok(bad.hiddenStreamPct > 0);
+  assert.equal(bad.inlineStyleTagsCount, 1);
+  assert.ok(bad.inlineStyleTagBytes > 0);
+  assert.equal(bad.inlineStyleAttrCount, 2);
+  assert.equal(bad.genericAnchorsInMain.count, 3);
+  assert.deepEqual(
+    bad.genericAnchorsInMain.matches.map((m) => m.text),
+    ['explore service', 'read article', 'learn more']
+  );
+  assert.equal(bad.images.count, 2);
+  assert.equal(bad.images.imgsMissingAlt, 1);
+  assert.equal(bad.images.imgsMissingDims, 2);
+  assert.deepEqual(bad.articleAuthorTypes, ['Organization']);
+
+  const dup = analyzePage({
+    url: 'https://projektsvision.com/near-duplicate',
+    path: '/near-duplicate',
+    sitemapLastmod: '2026-11-29',
+    html: readFix('near-duplicate.html'),
+  });
+
+  const pages = [good, bad, dup];
+  computeInboundLinks(pages);
+  assert.equal(good.inboundInMainCount, 2);
+  assert.equal(bad.inboundInMainCount, 1);
+  assert.equal(dup.inboundInMainCount, 0);
+
+  const pairs = computeNearDuplicatePairs(pages);
+  assert.equal(pairs.length, 1);
+  assert.equal(pairs[0].a, '/services/apple-google-wallet-development');
+  assert.equal(pairs[0].b, '/near-duplicate');
+  assert.ok(pairs[0].jaccard > 0.15, `Expected Jaccard > 0.15, got ${pairs[0].jaccard}`);
+
+  const summary = buildSummary(pages, pairs, 'fixture://seo-audit');
+  assert.equal(summary.totalUrls, 3);
+  assert.equal(summary.uniqueLastmodCount, 2);
+  assert.equal(summary.hiddenStreamPagesCount, 1);
+  assert.equal(summary.personAuthorPagesCount, 1);
+  assert.equal(summary.orgAuthorPagesCount, 1);
+  assert.equal(summary.totalGenericAnchorsInMain, 3);
+
+  console.log('self-test OK (3 fixtures, all assertions passed)');
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--self-test')) {
+    runSelfTest();
+    return;
+  }
+
+  let origin = null;
+  let outPath = null;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--out') {
+      outPath = args[++i];
+      if (!outPath) throw new Error('--out requires a file path');
+    } else if (!args[i].startsWith('-')) {
+      origin = args[i];
+    } else {
+      throw new Error(`Unknown flag: ${args[i]}`);
+    }
+  }
+
+  if (!origin) {
+    console.error('Usage: node scripts/audit-live-seo.mjs <origin> [--out <path>] | --self-test');
+    process.exitCode = 1;
+    return;
+  }
+
+  const report = await auditOrigin(origin);
+  const targetPath = outPath || defaultOutPath(origin);
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  fs.writeFileSync(targetPath, JSON.stringify(report, null, 2));
+  console.log(JSON.stringify({ out: targetPath, summary: report.summary }, null, 2));
+}
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
