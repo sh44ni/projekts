@@ -6,6 +6,7 @@ import SubpageLayout from '../../components/shared/SubpageLayout';
 import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import InlineText from '../../lib/inline-text';
 import { getPublishedServices } from '../../content/services';
+import { getPageMeta } from '../../content/page-meta';
 import { FAQ_ITEMS } from '../../content/faq';
 import {
   PRICING_CANONICAL_LONG,
@@ -101,7 +102,7 @@ export default function ServicesHubPage() {
   const faqSchema = buildFaqSchema(hubFaqs);
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/services')?.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

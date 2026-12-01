@@ -18,6 +18,7 @@ import DeferredScrollSpy from '../components/shared/DeferredScrollSpy';
 import { getClients } from '../content/clients';
 import { getPublishedPosts } from '../content/posts';
 import { FOUNDED_YEAR } from '../content/portfolio';
+import { getPageMeta } from '../content/page-meta';
 import { SITE } from '../content/site';
 import { buildMetadata } from '../lib/seo';
 
@@ -87,6 +88,7 @@ const HOME_TECH_STACK = [
 
 export default function HomePage() {
   const clients = getClients();
+  const homeEvidenceCount = getPageMeta('/')?.evidence?.length;
   const publishedPosts = [...getPublishedPosts()].sort((a, b) =>
     (b.updatedAt || b.publishedAt || '').localeCompare(a.updatedAt || a.publishedAt || '')
   );
@@ -162,7 +164,12 @@ export default function HomePage() {
       </div>
 
       {/* Main Hero Surface */}
-      <main id="main">
+      <main
+        id="main"
+        {...(typeof homeEvidenceCount === 'number'
+          ? { 'data-evidence-count': homeEvidenceCount }
+          : {})}
+      >
         <svg className="pv-svg-sprite" aria-hidden="true">
           <defs>
             <symbol id="pv-arrow-right" viewBox="0 0 16 16">

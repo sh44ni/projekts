@@ -4,6 +4,7 @@ import Reveal from '../../components/shared/Reveal';
 import SubpageLayout from '../../components/shared/SubpageLayout';
 import ContactSection from '../../components/sections/ContactSection';
 import { PRICING_CANONICAL_LONG } from '../../content/pricing';
+import { getPageMeta } from '../../content/page-meta';
 import { SITE } from '../../content/site';
 import InlineText from '../../lib/inline-text';
 import {
@@ -84,7 +85,7 @@ export default async function ContactPage({ searchParams }) {
   const faqSchema = buildFaqSchema(CONTACT_FAQS);
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/contact')?.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}

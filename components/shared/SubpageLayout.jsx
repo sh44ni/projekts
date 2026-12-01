@@ -5,7 +5,7 @@ import Container from './Container';
 import SiteFooter from '../sections/SiteFooter';
 import ScrollSpyAndMotion from './ScrollSpyAndMotion';
 
-export default function SubpageLayout({ children, breadcrumbs = [] }) {
+export default function SubpageLayout({ children, breadcrumbs = [], evidenceCount }) {
   return (
     <>
       <a className="skip-link" href="#main">
@@ -65,7 +65,11 @@ export default function SubpageLayout({ children, breadcrumbs = [] }) {
         </Link>
       </div>
 
-      <main id="main" className="pv-subpage-main">
+      <main
+        id="main"
+        className="pv-subpage-main"
+        {...(typeof evidenceCount === 'number' ? { 'data-evidence-count': evidenceCount } : {})}
+      >
         {breadcrumbs.length > 0 ? (
           <Container>
             <nav aria-label="Breadcrumb" className="pv-breadcrumbs">

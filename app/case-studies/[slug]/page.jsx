@@ -106,7 +106,7 @@ export default async function CaseStudyDetailPage({ params }) {
 
   if (study.kind === 'snapshot') {
     return (
-      <SubpageLayout breadcrumbs={breadcrumbs}>
+      <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={study.evidence?.length}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -191,7 +191,7 @@ export default async function CaseStudyDetailPage({ params }) {
   }
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={study.evidence?.length}>
       <div className="pv-reading-progress" aria-hidden="true" />
       <script
         type="application/ld+json"

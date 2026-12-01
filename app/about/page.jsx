@@ -10,6 +10,7 @@ import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import { CLIENTS } from '../../content/clients';
 import { FOUNDED_YEAR } from '../../content/portfolio';
 import { getPublishedCaseStudies } from '../../content/case-studies';
+import { getPageMeta } from '../../content/page-meta';
 import { SITE } from '../../content/site';
 import {
   buildMetadata,
@@ -107,7 +108,7 @@ export default function AboutPage() {
   });
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/about')?.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

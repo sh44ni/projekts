@@ -152,7 +152,7 @@ export default async function ServiceDetailPage({ params }) {
   const afterContactSteps = PROCESS_STEPS.slice(0, 3);
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={service.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}

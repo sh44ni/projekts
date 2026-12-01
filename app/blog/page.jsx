@@ -7,6 +7,7 @@ import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import { getPublishedPosts, getPostReadingTime } from '../../content/posts';
 import { LEADERSHIP_TEAM } from '../../content/portfolio';
 import { getPublishedServices } from '../../content/services';
+import { getPageMeta } from '../../content/page-meta';
 import InlineText from '../../lib/inline-text';
 import {
   buildBlogSchema,
@@ -203,7 +204,7 @@ export default function BlogIndexPage() {
   });
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/blog')?.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

@@ -1,8 +1,14 @@
+import type { BlogBlock, SeoFields, ServiceFaq, Source } from '../types';
+import { LEADER_IDS } from '../portfolio';
+import { assertSeoFields } from '../validate';
+
 export type SolutionGroup = 'industry' | 'workflow';
 
-export interface Solution {
+export interface Solution extends SeoFields {
   slug: string;
   title: string;
+  seoTitle?: string;
+  metaDescription?: string;
   group: SolutionGroup;
   intro: string;
   service: string;
@@ -12,7 +18,9 @@ export interface Solution {
   risks: string[][];
   example: string;
   guides: string[];
-  sources: { label: string; url: string }[];
+  sources: Source[];
+  body?: BlogBlock[];
+  faqs?: ServiceFaq[];
   updatedAt: string;
   published: boolean;
 }
@@ -47,5 +55,9 @@ export const SOLUTIONS: Solution[] = [
   webMobileSharedBackendSolution,
 ];
 
-export const getPublishedSolutions = () => SOLUTIONS.filter((s) => s.published);
+export const getPublishedSolutions = () => {
+  const published = SOLUTIONS.filter((s) => s.published);
+  for (const s of published) assertSeoFields('solution', s, LEADER_IDS);
+  return published;
+};
 export const getSolution = (slug: string) => getPublishedSolutions().find((s) => s.slug === slug);

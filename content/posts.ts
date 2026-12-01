@@ -21,6 +21,8 @@ import { walletPassesVsLoyaltyAppPost } from './posts/wallet-passes-vs-loyalty-a
 import { checkNextjsPageIndexabilityPost } from './posts/check-nextjs-page-indexability';
 import { websiteMigrationUrlPreservationChecklistPost } from './posts/website-migration-url-preservation-checklist';
 import { enrichPost } from './post-enrichment';
+import { LEADER_IDS } from './portfolio';
+import { assertSeoFields } from './validate';
 
 export const POSTS: BlogPost[] = [
   appleWalletVsGoogleWalletLoyaltyImplementationPost,
@@ -79,9 +81,17 @@ export function getPostReadingTime(post: BlogPost): string {
 }
 
 export function getPublishedPosts(): BlogPost[] {
-  return POSTS.filter((post) => post.published);
+  const published = POSTS.filter((post) => post.published);
+  for (const post of published) {
+    assertSeoFields(post.isPillar ? 'pillar' : 'guide', post, LEADER_IDS);
+  }
+  return published;
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-  return POSTS.find((post) => post.slug === slug);
+  const post = POSTS.find((item) => item.slug === slug);
+  if (post?.published) {
+    assertSeoFields(post.isPillar ? 'pillar' : 'guide', post, LEADER_IDS);
+  }
+  return post;
 }

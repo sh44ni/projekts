@@ -14,6 +14,7 @@ import {
   SERVICE_PRICING,
 } from '../../content/pricing';
 import { getPublishedServices } from '../../content/services';
+import { getPageMeta } from '../../content/page-meta';
 import { SITE } from '../../content/site';
 import {
   buildBreadcrumbSchema,
@@ -84,7 +85,7 @@ export default function PricingPage() {
   };
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/pricing')?.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}

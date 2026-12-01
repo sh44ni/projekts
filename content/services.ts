@@ -10,6 +10,8 @@ import { paidAdvertisingService } from './service-pages/paid-advertising';
 import { walletDevelopmentService } from './service-pages/apple-google-wallet-development';
 import { nextjsSeoService } from './service-pages/nextjs-seo-audit';
 import { enrichService } from './service-enrichment';
+import { LEADER_IDS } from './portfolio';
+import { assertSeoFields } from './validate';
 
 // CONFIRM: Review all service deliverables, process summaries, and FAQ operational answers against Projekts Vision's standard client agreements and delivery practices.
 export const SERVICES: ServiceItem[] = [
@@ -26,9 +28,11 @@ export const SERVICES: ServiceItem[] = [
 ].map(enrichService);
 
 export function getPublishedServices(): ServiceItem[] {
-  return SERVICES.filter((service) => service.published);
+  const published = SERVICES.filter((service) => service.published);
+  for (const service of published) assertSeoFields('service', service, LEADER_IDS);
+  return published;
 }
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return SERVICES.find((service) => service.slug === slug && service.published);
+  return getPublishedServices().find((service) => service.slug === slug);
 }

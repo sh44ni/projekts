@@ -1,4 +1,6 @@
 import type { CaseStudy } from './types';
+import { LEADER_IDS } from './portfolio';
+import { assertSeoFields } from './validate';
 
 export type CaseStudyWithMeta = CaseStudy & {
   publishedAt?: string;
@@ -522,7 +524,9 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
 ];
 
 export function getPublishedCaseStudies(): CaseStudyWithMeta[] {
-  return CASE_STUDIES.filter((item) => item.published && !item.sample);
+  const published = CASE_STUDIES.filter((item) => item.published && !item.sample);
+  for (const item of published) assertSeoFields('case-study', item, LEADER_IDS);
+  return published;
 }
 
 export function getVisibleCaseStudies(): CaseStudyWithMeta[] {
@@ -530,5 +534,9 @@ export function getVisibleCaseStudies(): CaseStudyWithMeta[] {
 }
 
 export function getCaseStudyBySlug(slug: string): CaseStudyWithMeta | undefined {
-  return CASE_STUDIES.find((item) => item.slug === slug);
+  const item = CASE_STUDIES.find((entry) => entry.slug === slug);
+  if (item && item.published && !item.sample) {
+    assertSeoFields('case-study', item, LEADER_IDS);
+  }
+  return item;
 }

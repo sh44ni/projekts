@@ -72,7 +72,32 @@ export interface ServiceTimelineStep {
   body: string;
 }
 
-export interface ServiceItem {
+export interface Evidence {
+  type: 'screenshot' | 'metric' | 'code' | 'quote' | 'diagram' | 'data';
+  ref: string;
+  note: string;
+}
+
+export interface Source {
+  label: string;
+  url: string;
+  claim?: string;
+}
+
+export interface SeoFields {
+  author?: string;
+  reviewedBy?: string;
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  searchIntent?: 'informational' | 'commercial' | 'transactional';
+  lastReviewedAt?: string;
+  sources?: Source[];
+  evidence?: Evidence[];
+  ogTitle?: string;
+  review?: 'pending-sme' | 'approved';
+}
+
+export interface ServiceItem extends SeoFields {
   slug: string;
   title: string;
   h1?: string;
@@ -179,7 +204,7 @@ export interface CaseStudyGalleryShot {
   height: number;
 }
 
-export interface CaseStudy {
+export interface CaseStudy extends SeoFields {
   slug: string;
   kind?: 'full' | 'snapshot';
   title: string;
@@ -275,7 +300,7 @@ export type BlogBlock =
   | { type: 'faq'; items: ServiceFaq[] }
   | { type: 'cta'; title: string; text: string; ctaLabel: string; href: string };
 
-export interface BlogPost {
+export interface BlogPost extends SeoFields {
   slug: string;
   title: string;
   seoTitle?: string;
@@ -283,11 +308,10 @@ export interface BlogPost {
   excerpt: string;
   category?: BlogCategory;
   cluster?: BlogCluster;
+  isPillar?: boolean;
   readingTime: string;
   publishedAt?: string;
   updatedAt?: string;
-  author?: string;
-  reviewedBy?: string;
   editorId?: string;
   relatedSolutionSlug?: string;
   image?: string;

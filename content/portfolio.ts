@@ -82,6 +82,8 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
   },
 ];
 
+export const LEADER_IDS = LEADERSHIP_TEAM.map((l) => l.id);
+
 export type PortfolioMockupKind =
   | 'construction'
   | 'property-erp'

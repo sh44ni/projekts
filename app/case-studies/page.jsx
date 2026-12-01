@@ -9,6 +9,7 @@ import CaseStudiesCatalog from '../../components/case-studies/CaseStudiesCatalog
 import { CASE_STUDIES, getPublishedCaseStudies } from '../../content/case-studies';
 import { getPublishedServices } from '../../content/services';
 import { UPCOMING_PORTFOLIO_PROJECTS } from '../../content/portfolio';
+import { getPageMeta } from '../../content/page-meta';
 import { CLIENTS } from '../../content/clients';
 import InlineText from '../../lib/inline-text';
 import {
@@ -99,7 +100,7 @@ export default function CaseStudiesIndexPage() {
   });
 
   return (
-    <SubpageLayout breadcrumbs={breadcrumbs}>
+    <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/case-studies')?.evidence?.length}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
