@@ -4,10 +4,10 @@ export const walletDevelopmentService: ServiceItem = {
   slug: 'apple-google-wallet-development',
   title: 'Apple & Google Wallet development',
   h1: 'Apple & Google Wallet development for loyalty passes',
-  seoTitle: 'Apple & Google Wallet Development | Projekts Vision',
+  seoTitle: 'Apple & Google Wallet Development — PassKit & Ledgers',
   ogTitle: 'Apple & Google Wallet Development — PassKit, RS256 & Ledgers',
   metaDescription:
-    'Apple & Google Wallet development connecting booking or POS events to signed .pkpass APNs and RS256 loyalty cards with owned ledgers. Scope a build.',
+    'Apple & Google Wallet development linking bookings or POS to 10-stamp .pkpass APNs and RS256 cards on owned SQL ledgers. Scope your pass build today.',
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   reviewerId: 'umar-farooq',

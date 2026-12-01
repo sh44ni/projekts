@@ -5,8 +5,8 @@ export const spreadsheetToCustomCrmSolution: Solution = {
   title: 'Spreadsheet to custom CRM migration with rehearsed cutover and audit trails',
   seoTitle: 'Spreadsheet to Custom CRM Migration | Zero Data Loss',
   metaDescription:
-    'Move from a fragile spreadsheet to custom CRM software with staging dry-runs, row reconciliation, role permissions, and audit trails. Get a fixed quote.',
-  ogTitle: 'Spreadsheet to Custom CRM Migration — Rehearsed Cutover & Audit Logs',
+    'Move from a fragile spreadsheet to custom CRM software with staging dry-runs, row reconciliation, 53 RBAC rules, and audit trails. Get a fixed quote.',
+  ogTitle: 'Spreadsheet to Custom CRM — Dry-Run Cutover & Audit Trails',
   group: 'workflow',
   intro:
     'A spreadsheet to custom CRM migration replaces fragile Excel and Google Sheets tabs with relational records, role permissions, and an audit trail. We map your live process, rehearse imports in staging, and reconcile row counts and money totals before cutover. Your team keeps every record without broken formulas.',

@@ -27,6 +27,7 @@ export async function generateMetadata({ params }) {
   return s
     ? buildMetadata({
         title: s.seoTitle ?? s.title,
+        ogTitle: s.ogTitle,
         description: s.metaDescription ?? s.intro,
         path: `/solutions/${s.slug}`,
       })

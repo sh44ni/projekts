@@ -3,10 +3,10 @@ import type { BlogPost } from '../types';
 export const chooseSoftwareCompanyPost: BlogPost = {
   slug: 'how-to-choose-a-software-development-company-checklist',
   title: 'How to Choose a Software Development Company: 15-Point Checklist',
-  seoTitle: 'How to Choose a Software Development Company (15 Checks)',
+  seoTitle: 'How to Choose a Software Development Company: 15 Checks',
   metaDescription:
     'Learn how to choose a software development company using 15 checks on fixed quotes, Git ownership, case study math, and server security. Vet vendors now.',
-  ogTitle: 'How to Choose a Software Development Company: 15-Point Buyer Checklist',
+  ogTitle: 'How to Choose a Software Development Company: 15 Buyer Checks',
   excerpt:
     'Knowing how to choose a software development company comes down to verifying four baselines before you sign. Require written fixed-milestone quotes, Day-1 Git and cloud ownership, server-side security rules, and shipped case studies backed by real measurement dates, normalized daily rates, and clear denominators.',
   category: 'Software & MVP',

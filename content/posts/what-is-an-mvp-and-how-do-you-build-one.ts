@@ -3,7 +3,7 @@ import type { BlogPost } from '../types';
 export const mvpPost: BlogPost = {
   slug: 'what-is-an-mvp-and-how-do-you-build-one',
   title: 'What Is an MVP—and How Do You Build One Without a Rewrite?',
-  seoTitle: 'What Is an MVP & How to Build One Without Rewriting',
+  seoTitle: 'What Is an MVP: How to Ship V1 on Keepable Code',
   metaDescription:
     'Learn what is an MVP, how it differs from a prototype, what to cut in Version 1, and how to ship a keepable codebase in 6 weeks. Scope your V1 build.',
   ogTitle: 'What Is an MVP & How to Ship One on Keepable Code',

@@ -3,9 +3,9 @@ import type { BlogPost } from '../types';
 export const aiGuardrailsPost: BlogPost = {
   slug: 'ai-workflow-automation-human-in-the-loop-guardrails',
   title: 'AI Workflow Automation With Human-in-the-Loop Guardrails',
-  seoTitle: 'Human-in-the-Loop Guardrails for AI Workflow Automation',
+  seoTitle: 'Human-in-the-Loop Guardrails: Safe AI Workflow Design',
   metaDescription:
-    'Ship reliable AI workflow automation with human-in-the-loop guardrails: Zod schemas, interrupt queues, idempotency keys, and shipped Proposal Studio.',
+    'Ship reliable AI workflow automation with human-in-the-loop guardrails: Zod schemas, 10-tool queues, idempotency keys, and Proposal Studio. Scope AI.',
   ogTitle: 'AI Workflow Automation With Human-in-the-Loop Guardrails',
   excerpt:
     'How to build reliable AI workflow automation using typed Zod and Pydantic schemas, interrupt-and-resume approval queues, version checks, and shadow evaluations.',

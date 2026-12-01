@@ -23,8 +23,9 @@ import {
 
 export const metadata = buildMetadata({
   title: 'Software Development Pricing & Plans | Projekts Vision',
+  ogTitle: getPageMeta('/pricing')?.ogTitle,
   description:
-    'Clear software development pricing with written fixed project quotes for new builds, flat monthly plans for SEO and ads, and zero hourly timesheets.',
+    'Compare software development pricing across 10 services: written fixed project quotes, flat monthly SEO and ad plans, and 0 hourly billing. Scope yours.',
   path: '/pricing',
   published: true,
 });

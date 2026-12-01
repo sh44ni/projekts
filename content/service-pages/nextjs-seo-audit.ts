@@ -4,7 +4,7 @@ export const nextjsSeoService: ServiceItem = {
   slug: 'nextjs-seo-audit',
   title: 'Next.js SEO audit & implementation',
   h1: 'Next.js SEO audit and code implementation',
-  seoTitle: 'Next.js SEO Audit & Code Fixes | Projekts Vision',
+  seoTitle: 'Next.js SEO Audit — App Router, SSR & Canonical Fixes',
   ogTitle: 'Next.js SEO Audit & App Router Fixes — Raw HTML to GSC',
   metaDescription:
     'Commission a Next.js SEO audit with direct PR fixes for App Router streaming, canonicals, sitemaps, and Core Web Vitals—64/69 client URLs indexed.',

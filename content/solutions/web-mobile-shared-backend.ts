@@ -4,9 +4,9 @@ export const webMobileSharedBackendSolution: Solution = {
   slug: 'web-mobile-shared-backend',
   title: 'Shared Backend for Web and Mobile Applications',
   seoTitle: 'Shared Backend for Web and Mobile | Unified API & Auth',
-  ogTitle: 'Shared Backend for Web and Mobile — One API Authority Across Browser & App',
+  ogTitle: 'Shared Backend for Web & Mobile — One API for Browser & Expo',
   metaDescription:
-    'Architect a shared backend for web and mobile with unified auth, versioned APIs, and idempotent webhooks. Proven on Next.js, Expo, and PostgreSQL.',
+    'Architect a shared backend for web and mobile with 1 SQL source of truth, unified auth, and idempotent webhooks on Next.js and Expo. Scope your API.',
   group: 'workflow',
   primaryKeyword: 'shared backend for web and mobile',
   secondaryKeywords: [

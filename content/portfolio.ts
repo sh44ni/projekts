@@ -52,7 +52,7 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     seoTitle: 'Zeeshan Khan — Founder & Architect | Projekts Vision',
     ogTitle: 'Zeeshan Khan — Founder & Head of Operations at Projekts Vision',
     metaDescription:
-      'Meet Zeeshan Khan, Founder & Head of Operations at Projekts Vision since 2021, leading Python, Next.js, PostgreSQL, and Wallet loyalty builds.',
+      'Meet Zeeshan Khan, Founder & Head of Operations at Projekts Vision since 2021: Python, Next.js, and PostgreSQL architect. View shipped builds & guides.',
     primaryKeyword: 'Zeeshan Khan',
     secondaryKeywords: [
       'Projekts Vision founder',
@@ -129,9 +129,9 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
       'Audits final client custody of Git repositories, Figma design files, Apple and Google Wallet credentials, and ad billing profiles.',
     ],
     seoTitle: 'Christian Lavalle — CEO USA | Projekts Vision',
-    ogTitle: 'Christian Lavalle — CEO USA & Americas Strategy at Projekts Vision',
+    ogTitle: 'Christian Lavalle — CEO USA & Americas Lead at Projekts Vision',
     metaDescription:
-      'Meet Christian Lavalle, CEO USA at Projekts Vision, leading Americas client strategy, fixed-quote scoping, milestone sign-off, and IP handover.',
+      'Meet Christian Lavalle, CEO USA at Projekts Vision: Americas client strategy, 1-day fixed-quote scoping, and 100% IP handover. See shipped builds.',
     primaryKeyword: 'Christian Lavalle',
     secondaryKeywords: [
       'Projekts Vision CEO USA',
@@ -210,7 +210,7 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     seoTitle: 'Umar Farooq — Co-Founder & Backend Lead | Projekts Vision',
     ogTitle: 'Umar Farooq — Co-Founder & CEO Pakistan at Projekts Vision',
     metaDescription:
-      'Meet Umar Farooq, Co-Founder & CEO Pakistan at Projekts Vision since 2021, building Node.js, PostgreSQL, REST API, and custom CRM backends.',
+      'Meet Umar Farooq, Co-Founder & CEO Pakistan at Projekts Vision since 2021: Node.js, PostgreSQL, and 53-rule RBAC CRM backends. View builds & reviews.',
     primaryKeyword: 'Umar Farooq',
     secondaryKeywords: [
       'Projekts Vision Co-Founder',
@@ -287,9 +287,9 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
       'Designs human-in-the-loop AI guardrails, typed tool definitions, and staff takeover controls such as Kitty 2.0 (4-photo vision + 10 tools + isTakenOver).',
     ],
     seoTitle: 'Bilal Ahmed — Technical SEO & AI Lead | Projekts Vision',
-    ogTitle: 'Bilal Ahmed — Technical SEO, Ads & AI Automations at Projekts Vision',
+    ogTitle: 'Bilal Ahmed — Technical SEO, Ads & AI Lead at Projekts Vision',
     metaDescription:
-      'Meet Bilal Ahmed, Technical SEO, Ads & AI Lead at Projekts Vision, shipping Next.js SEO audits, Google & Meta CAPI tracking, and safe AI tools.',
+      'Meet Bilal Ahmed, Technical SEO, Ads & AI Lead at Projekts Vision: 64/69 URLs indexed, Meta CAPI tracking, and guarded AI tools. Read his guides.',
     primaryKeyword: 'Bilal Ahmed',
     secondaryKeywords: [
       'Projekts Vision technical SEO lead',

@@ -18,8 +18,9 @@ import {
 
 export const metadata = buildMetadata({
   title: `About Us | Software Company Since 2021 | ${SITE.name}`,
+  ogTitle: getPageMeta('/about')?.ogTitle,
   description:
-    'Meet Projekts Vision, a software company since 2021 shipping 7 live client platforms across the Americas, Oman, and Pakistan with 100% code ownership.',
+    'Meet Projekts Vision, a software company since 2021 with 7 live builds across the Americas, Oman, and Pakistan—see our senior leads and editorial rules.',
   path: '/about',
   published: true,
 });

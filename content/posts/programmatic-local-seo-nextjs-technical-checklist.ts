@@ -6,7 +6,7 @@ export const programmaticSeoPost: BlogPost = {
   seoTitle: 'Programmatic Local SEO in Next.js: Indexing Checklist',
   metaDescription:
     'Build programmatic local SEO in Next.js without doorway clones: App Router metadata, Service schema, 64/69 Glitz indexation proof, and a 16-step QA list.',
-  ogTitle: 'Programmatic Local SEO in Next.js: Architecture & Indexing Checklist',
+  ogTitle: 'Programmatic Local SEO in Next.js: Schema & 16-Step QA List',
   excerpt:
     'Shipping programmatic local SEO in Next.js works only when each city or service route adds real buyer value. Skip word-swapped clones and write distinct local logistics, pricing context, and FAQs. Lock routes with typed static params, early 404 guards, honest Service areaServed schema, real lastmod dates, and Search Console pruning.',
   category: 'SEO & Ads',

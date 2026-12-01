@@ -41,6 +41,7 @@ export async function generateMetadata({ params }) {
 
   return buildMetadata({
     title: leader.seoTitle || `${leader.name} — ${leader.role}`,
+    ogTitle: leader.ogTitle,
     description: leader.metaDescription || leader.bio,
     path: `/about/team/${leader.id}`,
     published: true,

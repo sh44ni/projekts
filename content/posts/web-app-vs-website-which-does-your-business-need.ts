@@ -5,8 +5,8 @@ export const webAppVsWebsitePost: BlogPost = {
   title: 'Web App vs Website: Which Architecture Does Your Business Need?',
   seoTitle: 'Web App vs Website: Which Architecture Do You Need?',
   metaDescription:
-    'Weighing a web app vs website? Compare login roles, database state, hybrid Next.js SEO routes, and shipped portal proof from real builds. Plan scope.',
-  ogTitle: 'Web App vs Website: Architecture & Scoping Guide for Growing Teams',
+    'Weighing a web app vs website? Compare login roles, SQL state, hybrid Next.js SEO routes, and 3 shipped client builds before scoping. Plan your stack.',
+  ogTitle: 'Web App vs Website: Architecture & Scoping Guide for Teams',
   excerpt:
     'Deciding on a web app vs website follows what users do after landing. Build a website when visitors read pages and submit an inquiry form; build a web application when customers or staff log in, lock live slots, sign contracts, or update shared database records.',
   category: 'Software & MVP',

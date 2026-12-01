@@ -5,7 +5,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   title: 'How to Check Next.js Page Indexability in App Router',
   seoTitle: 'Check Next.js Page Indexability: SSR, Canonicals & 404s',
   metaDescription:
-    'Verify Next.js page indexability with curl checks for App Router streaming, S: hidden divs, soft-200 404s, canonicals, and sitemaps—backed by GSC data.',
+    'Verify Next.js page indexability with curl checks for App Router streaming, S: hidden divs, soft-200 404s, and 64/69 indexed GSC proof. Run the audit.',
   ogTitle: 'How to Check Next.js Page Indexability: CLI, Streaming & GSC',
   excerpt:
     'To check Next.js page indexability, inspect the live production response across five layers: HTTP status on valid and missing slugs, robots headers and meta tags, raw SSR HTML outside Suspense S: hidden divs, self-canonicals and sitemap parity, and Search Console URL Inspection.',
@@ -115,7 +115,17 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Debug from the wire inward. Teams often rewrite titles or tweak sitemaps while missing a proxy `X-Robots-Tag: noindex` header, a two-hop redirect, or a client hook hiding primary copy.',
+      text: 'Debug from the wire inward across five ordered checks. Teams often rewrite titles or tweak sitemaps while missing a proxy `X-Robots-Tag: noindex` header, a two-hop redirect, or a client hook hiding primary copy.',
+    },
+    {
+      type: 'ol',
+      items: [
+        '**Test HTTP status & fake slugs:** Confirm live URLs return 200 in one hop and unknown slugs return a real 404.',
+        '**Inspect robots headers & meta tags:** Check both `X-Robots-Tag` headers and HTML `<meta name="robots">` rules.',
+        '**Audit raw SSR HTML:** Verify the H1 and direct answer sit inside `<main>` with zero `<div hidden id="S:...">` blocks.',
+        '**Reconcile canonicals & sitemaps:** Align self-canonicals, internal links, and 200-only `/sitemap.xml` URLs.',
+        '**Verify in Search Console:** Run URL Inspection to match user-declared and Google-selected canonicals.',
+      ],
     },
     {
       type: 'image',

@@ -3,9 +3,9 @@ import type { BlogPost } from '../types';
 export const automaticLoyaltyStampsAfterAppointmentCompletionPost: BlogPost = {
   slug: 'automatic-loyalty-stamps-after-appointment-completion',
   title: 'Automatic Loyalty Stamps After Appointment Completion',
-  seoTitle: 'Automatic Loyalty Stamps After Completed Appointments',
+  seoTitle: 'Automatic Loyalty Stamps: SQL Locks & Webhook Flow',
   metaDescription:
-    'Build automatic loyalty stamps triggered on completed appointments with idempotent SQL keys, retry queues, redemption locks, and refund reversals.',
+    'Build automatic loyalty stamps on completed appointments with idempotent SQL keys, retry queues, and 10-stamp Wallet proof. Scope your loyalty build.',
   ogTitle: 'Automatic Loyalty Stamps: Idempotent Webhooks & Redemptions',
   excerpt:
     'Automatic loyalty stamps must fire only from a committed appointment-completion database write, never from a browser click or loose webhook. Lock each visit with a unique SQL key, push Apple and Google Wallet updates from a retry queue, and guard counter redemptions with row locks.',

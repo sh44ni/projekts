@@ -8,6 +8,7 @@ import { buildMetadata, buildCollectionPageSchema, buildBreadcrumbSchema } from 
 
 export const metadata = buildMetadata({
   title: 'Business Workflow Software Solutions | Projekts Vision',
+  ogTitle: getPageMeta('/solutions')?.ogTitle,
   description:
     'Explore 13 business workflow software solutions for booking, Wallet loyalty, roofing CRM, property ERP, bilingual contracts, and customer portals.',
   path: '/solutions',

@@ -3,9 +3,9 @@ import type { Solution } from './index';
 export const recruitmentAgencyPortalSolution: Solution = {
   slug: 'recruitment-agency-portal',
   title: 'Custom recruitment agency portal and candidate placement CRM',
-  seoTitle: 'Recruitment Agency Portal & Placement CRM Software',
+  seoTitle: 'Recruitment Agency Portal | Candidate & Visa Placement',
   metaDescription:
-    'Build a custom recruitment agency portal and placement CRM with candidate vetting, staged visa tracking, and scoped sponsor views. Get a fixed quote.',
+    'Build a custom recruitment agency portal with 5-state file vetting, staged visa tracking, and scoped sponsor views—proven in Muscat. Scope yours.',
   ogTitle: 'Custom Recruitment Agency Portal & Candidate Placement CRM',
   group: 'industry',
   intro:
@@ -119,7 +119,7 @@ export const recruitmentAgencyPortalSolution: Solution = {
       text: 'For **Al Ghawali Manpower Services** (**alghawalimanpower.com**) in Muscat, Oman, we built a staffing web portal and placement CRM paired with bilingual technical SEO. You can check the shipped stack in our [project portfolio compilation](/case-studies). Rather than treating housemaid and worker placements like corporate job-board clicks, the app tracks four clear stages.',
     },
     {
-      type: 'ul',
+      type: 'ol',
       items: [
         '**Stage 01 — Candidate Vetting:** Staff log worker skills, languages, past jobs, source channel, and five-state file checks inside a clean candidate dossier.',
         '**Stage 02 — Sponsor Selection:** Families and firms browse filtered cards and request holds. A shortlist match never counts as a final placement until staff sign off.',

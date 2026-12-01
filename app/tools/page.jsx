@@ -8,6 +8,7 @@ import { buildMetadata, buildCollectionPageSchema, buildBreadcrumbSchema } from 
 
 export const metadata = buildMetadata({
   title: 'Software Cost Calculators & TCO Tools | Projekts Vision',
+  ogTitle: getPageMeta('/tools')?.ogTitle,
   description:
     'Use our free software cost calculators to compare 24-to-36-month custom software TCO and Apple or Google Wallet loyalty costs with zero email gate.',
   path: '/tools',

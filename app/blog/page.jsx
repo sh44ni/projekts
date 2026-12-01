@@ -19,6 +19,7 @@ export function generateMetadata() {
   const published = getPublishedPosts();
   return buildMetadata({
     title: 'Software Development and SEO Guides | Projekts Vision',
+    ogTitle: getPageMeta('/blog')?.ogTitle,
     description:
       'Read 21 software development and SEO guides on custom software cost, Wallet loyalty passes, AI guardrails, Next.js indexing, and paid attribution.',
     path: '/blog',

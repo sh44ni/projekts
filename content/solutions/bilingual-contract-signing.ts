@@ -4,9 +4,9 @@ export const bilingualContractSigningSolution: Solution = {
   slug: 'bilingual-contract-signing',
   title: 'Bilingual Contract Signing Workflows with Versioned PDF Archives',
   seoTitle: 'Bilingual Contract Signing Software | Mobile & PDF Audit',
-  ogTitle: 'Bilingual Contract Signing — Mobile Clause Checkpoints & RTL PDF Archives',
+  ogTitle: 'Bilingual Contract Signing — Mobile Clauses & RTL PDF Audit',
   metaDescription:
-    'Build bilingual contract signing workflows with EN/ES or EN/AR RTL parity, tap-to-initial mobile steps, server math, and private PDF audit logs.',
+    'Build bilingual contract signing workflows with 29-step EN/ES or EN/AR RTL parity, mobile initials, server math, and PDF audit logs. Scope your build.',
   group: 'workflow',
   primaryKeyword: 'bilingual contract signing',
   secondaryKeywords: [

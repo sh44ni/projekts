@@ -4,10 +4,10 @@ export const productDesignService: ServiceItem = {
   slug: 'product-design',
   title: 'Product design (UI/UX)',
   h1: 'Product design services for web & mobile software',
-  seoTitle: 'Product Design Services: UI/UX & Figma | Projekts Vision',
+  seoTitle: 'Product Design Services — Dev-Ready Figma & UX Flows',
   ogTitle: 'Product Design Services: Flows, Edge States & Dev-Ready Figma',
   metaDescription:
-    'Product design services delivering clickable Figma flows, 29-step edge-state wizards, WCAG 2.2 tokens, and dev-ready UI under a fixed project quote.',
+    'Product design services delivering clickable Figma flows, 29-step edge-state wizards, and WCAG 2.2 UI tokens on a fixed quote. Request a design scope.',
   author: 'christian-lavalle',
   reviewedBy: 'zeeshan-khan',
   reviewerId: 'zeeshan-khan',

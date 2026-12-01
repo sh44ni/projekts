@@ -4,10 +4,10 @@ export const searchEngineOptimizationService: ServiceItem = {
   slug: 'search-engine-optimization',
   title: 'Search Engine Optimization (SEO)',
   h1: 'Technical SEO services shipped in your codebase',
-  seoTitle: 'Technical SEO Services & Code Fixes | Projekts Vision',
+  seoTitle: 'Technical SEO Services — Code Fixes, Schema & GSC',
   ogTitle: 'Technical SEO Services: Codebase Fixes, Schema & Local Search',
   metaDescription:
-    'Technical SEO services shipped directly in code: crawl fixes, JSON-LD schema, and local hubs backed by 11,851 GSC impressions on a monthly plan.',
+    'Technical SEO services shipped in code: crawl fixes, JSON-LD schema, and local hubs backed by 11,851 GSC impressions on a monthly plan. Book an audit.',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
   reviewerId: 'zeeshan-khan',

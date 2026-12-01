@@ -3,9 +3,9 @@ import type { Solution } from './index';
 export const salonLoyaltySoftwareSolution: Solution = {
   slug: 'salon-loyalty-software',
   title: 'Salon Loyalty Software With Apple & Google Wallet Cards',
-  seoTitle: 'Salon Loyalty Software With Wallet Cards | Projekts Vision',
+  seoTitle: 'Salon Loyalty Software | Auto-Stamped Wallet Passes',
   metaDescription:
-    'Salon loyalty software that awards Apple and Google Wallet stamps automatically on completed visits. Built for Glitz & Glamour Studio. Scope yours.',
+    'Salon loyalty software that auto-awards 10-stamp Apple and Google Wallet passes on completed visits—proven at Glitz & Glamour Studio. Scope your build.',
   ogTitle: 'Salon Loyalty Software With Owned Apple & Google Wallet Cards',
   group: 'industry',
   author: 'zeeshan-khan',

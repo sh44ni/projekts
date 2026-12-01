@@ -5,8 +5,8 @@ export const flutterVsRnPost: BlogPost = {
   title: 'Flutter vs React Native / Expo: Practical Trade-Offs for Product Teams',
   seoTitle: 'Flutter vs React Native: Expo, Dart & Shared APIs',
   metaDescription:
-    'Compare Flutter vs React Native with Expo: shared TypeScript APIs, Impeller vs Fabric UI, store builds, and our live Glitz mobile app. Read the guide.',
-  ogTitle: 'Flutter vs React Native / Expo: Shared APIs, Cost & Shipped Proof',
+    'Compare Flutter vs React Native with Expo: 1 shared TypeScript API, Impeller vs Fabric UI, store builds, and our live Glitz mobile app. Read the guide.',
+  ogTitle: 'Flutter vs React Native / Expo: Shared APIs & Shipped Proof',
   excerpt:
     'In Flutter vs React Native decisions, pick React Native with Expo if your web stack uses Next.js and TypeScript so one team shares schemas across web and mobile. Pick Flutter when custom 2D canvas graphics or Dart skills lead your product.',
   category: 'Mobile & AI',

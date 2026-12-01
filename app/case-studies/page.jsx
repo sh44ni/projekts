@@ -50,8 +50,9 @@ export function generateMetadata() {
   const published = getPublishedCaseStudies();
   return buildMetadata({
     title: 'Case Studies: Software, Apps & SEO | Projekts Vision',
+    ogTitle: getPageMeta('/case-studies')?.ogTitle,
     description:
-      'Explore verified software development case studies covering custom web apps, Apple & Google Wallet passes, AI workflows, and Search Console growth.',
+      'Explore software development case studies across 7 client builds: custom CRMs, Wallet passes, AI tools, and dated Search Console proof. Inspect results.',
     path: '/case-studies',
     published: published.length > 0,
   });

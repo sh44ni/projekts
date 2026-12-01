@@ -22,6 +22,7 @@ import {
 
 export const metadata = buildMetadata({
   title: 'Software Development Services | Projekts Vision',
+  ogTitle: getPageMeta('/services')?.ogTitle,
   description:
     'Explore 10 software development services, AI automation, Wallet passes, Next.js SEO audits, and paid ads—shipped with fixed quotes and code ownership.',
   path: '/services',

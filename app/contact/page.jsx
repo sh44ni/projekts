@@ -15,6 +15,7 @@ import {
 
 export const metadata = buildMetadata({
   title: 'Custom Software Quote & Project Scope | Projekts Vision',
+  ogTitle: getPageMeta('/contact')?.ogTitle,
   description:
     'Request a custom software quote or technical audit from Projekts Vision. Senior leads reply in 1 business day with written fixed scopes and zero lock-in.',
   path: '/contact',

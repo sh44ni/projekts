@@ -3,9 +3,9 @@ import type { Solution } from './index';
 export const travelDocumentWorkflowSolution: Solution = {
   slug: 'travel-document-workflow',
   title: 'Custom travel document workflow and visa intake portal',
-  seoTitle: 'Travel Document Workflow & Visa Portal Software',
+  seoTitle: 'Travel Document Workflow Software | Visa & Status CRM',
   metaDescription:
-    'Deploy a custom travel document workflow and visa portal with checklist slots, passport review states, and embassy stage tracking. Get a fixed quote.',
+    'Deploy a custom travel document workflow and visa portal with 4-state slot checks, passport uploads, and embassy stage tracking. Get a fixed quote.',
   ogTitle: 'Custom Travel Document Workflow & Visa Intake Portal',
   group: 'industry',
   intro:
@@ -119,7 +119,7 @@ export const travelDocumentWorkflowSolution: Solution = {
       text: 'For **Think On Trip** (**thinkontrip.com**) in the Sultanate of Oman, we built a travel booking and multi-entry visa web portal paired with destination SEO. You can review the shipped stack in our [project portfolio compilation](/case-studies). Rather than mixing tourist trips and family visit files inside chat threads, the app guides every case through four clear steps.',
     },
     {
-      type: 'ul',
+      type: 'ol',
       items: [
         '**Step 01 — Package & Visa Select:** Guests pick a tourist trip or multi-entry family visit pack, loading the exact versioned checklist for that route.',
         '**Step 02 — Passport & File Intake:** Travelers upload passport bio-pages, portraits, and bank proofs from their phones into named checklist slots.',
@@ -270,6 +270,10 @@ export const travelDocumentWorkflowSolution: Solution = {
       type: 'h2',
       id: 'rollout-phases-seo-pricing',
       text: 'How do rollout phases, destination SEO, and fixed quotes work?',
+    },
+    {
+      type: 'p',
+      text: 'Shipping a visa portal in three clear phases cuts WhatsApp chaos without slowing daily bookings. Phase 1 locks down upload slots and file checks, while Phase 2 adds family packs and alerts. Phase 3 layers in search pages and optional OCR—all scoped on written fixed quotes.',
     },
     {
       type: 'ol',

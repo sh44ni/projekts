@@ -3,10 +3,10 @@ import type { Solution } from './index';
 export const roofingConstructionCrmSolution: Solution = {
   slug: 'roofing-construction-crm',
   title: 'Custom roofing CRM software from roof inspection to crew dispatch',
-  seoTitle: 'Roofing CRM Software: Inspection to Crew Dispatch',
+  seoTitle: 'Roofing CRM Software | Inspection to Crew Dispatch',
   metaDescription:
     'Custom roofing CRM software with a 5-macro, 15-stage Kanban pipeline, SLA timers, 53 RBAC permissions, and Proposal Studio PDFs. Request a fixed quote.',
-  ogTitle: 'Custom Roofing CRM Software — 15-Stage Pipeline & Proposal Studio',
+  ogTitle: 'Custom Roofing CRM Software — 15-Stage Pipeline & PDF Studio',
   group: 'industry',
   intro:
     'Custom roofing CRM software links your roof inspections, photo checklists, versioned estimates, and crew dispatch on one owned database. You track each job across clear pipeline stages with response timers and role locks. Your team stops paying per-seat SaaS fees and stops losing field photos in text threads.',

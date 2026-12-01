@@ -17,7 +17,8 @@ export async function generateMetadata({ params }) {
   const t = getTool((await params).slug);
   return t
     ? buildMetadata({
-        title: t.title,
+        title: t.seoTitle ?? t.title,
+        ogTitle: t.ogTitle,
         description: t.metaDescription ?? t.description,
         path: `/tools/${t.slug}`,
       })

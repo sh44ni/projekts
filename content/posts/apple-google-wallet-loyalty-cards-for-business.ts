@@ -5,7 +5,7 @@ export const walletLoyaltyPost: BlogPost = {
   title: 'Apple & Google Wallet Loyalty Cards for Business: Build vs SaaS',
   seoTitle: 'Wallet Loyalty Cards for Business: Build vs SaaS Guide',
   metaDescription:
-    'Compare custom vs SaaS Wallet loyalty cards for business across Apple PassKit, Google Wallet REST, cohort metrics, and Glitz & Glamour Studio proof.',
+    'Compare custom vs SaaS Wallet loyalty cards for business across Apple PassKit, Google Wallet REST, 10-stamp Glitz proof, and TCO math. Plan your launch.',
   ogTitle: 'Apple & Google Wallet Loyalty Cards for Business: Build vs SaaS',
   excerpt:
     'Wallet loyalty cards for business put live stamp, point, or membership balances inside Apple Wallet and Google Wallet with zero app download. Rent a SaaS pass tool for simple counter scans, or build an owned ledger when rewards must sync from completed bookings and POS orders.',

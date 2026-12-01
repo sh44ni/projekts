@@ -57,6 +57,7 @@ export async function generateMetadata({ params }) {
 
   return buildMetadata({
     title: service.seoTitle || service.title,
+    ogTitle: service.ogTitle,
     description: service.metaDescription || service.shortLine,
     path: `/services/${service.slug}`,
     published: service.published,

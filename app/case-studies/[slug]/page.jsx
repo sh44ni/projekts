@@ -48,6 +48,7 @@ export async function generateMetadata({ params }) {
 
   return buildMetadata({
     title: study.seoTitle || `${study.client} Case Study`,
+    ogTitle: study.ogTitle,
     description: study.metaDescription || study.headline,
     path: `/case-studies/${study.slug}`,
     published: Boolean(study.published && !study.sample),

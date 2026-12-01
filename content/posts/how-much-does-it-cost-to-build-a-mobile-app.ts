@@ -5,7 +5,7 @@ export const mobileAppCostPost: BlogPost = {
   title: 'How Much Does It Cost to Build a Mobile App? Scope & Pricing Guide',
   seoTitle: 'Cost to Build a Mobile App: Scope, API & Store Guide',
   metaDescription:
-    'Understand the real cost to build a mobile app across shared REST APIs, React Native Expo builds, Wallet passes, and store fees. Request a fixed quote.',
+    'Understand the real cost to build a mobile app across shared REST APIs, Expo builds, $99/yr Wallet passes, and store fees. Request a fixed project quote.',
   ogTitle: 'Cost to Build a Mobile App: Backend, Expo & Store Reality',
   excerpt:
     'The real cost to build a mobile app depends on backend API readiness, native SDK needs, offline sync, and App Store or Google Play compliance—plus whether Apple and Google Wallet passes can handle Phase 1 faster.',

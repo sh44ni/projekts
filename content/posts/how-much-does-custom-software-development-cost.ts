@@ -5,7 +5,7 @@ export const costPost: BlogPost = {
   title: 'How Much Does Custom Software Development Cost? Practical Scoping Guide',
   seoTitle: 'Custom Software Development Cost: Scoping & Quote Guide',
   metaDescription:
-    'Break down custom software development cost across state rules, RBAC, API retries, and data cleanup. See real shipped scopes and request a fixed quote.',
+    'Break down custom software development cost across roles, 53-rule RBAC, API retries, and data cleanup—see 3 real scopes and request a fixed quote.',
   ogTitle: 'Custom Software Development Cost: Real Drivers & Fixed Quotes',
   excerpt:
     'Your custom software development cost comes from state rules, role access checks, API failure handling, data cleanup, and post-launch hosting—never raw screen count. Learn how senior engineers scope milestones under a written fixed project quote.',

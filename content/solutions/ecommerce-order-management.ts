@@ -3,9 +3,9 @@ import type { Solution } from './index';
 export const ecommerceOrderManagementSolution: Solution = {
   slug: 'ecommerce-order-management',
   title: 'Custom ecommerce order management and fulfillment workflows',
-  seoTitle: 'Custom Ecommerce Order Management & Fulfillment CRM',
+  seoTitle: 'Ecommerce Order Management Software | Fulfillment CRM',
   metaDescription:
-    'Ship custom ecommerce order management software with idempotent payment webhooks, split fulfillment states, and repeat-buyer CRM. Get a fixed quote.',
+    'Ship custom ecommerce order management software with idempotent webhooks, 4-state split fulfillment, and repeat-buyer CRM records. Get a fixed quote.',
   ogTitle: 'Custom Ecommerce Order Management & Buyer Fulfillment CRM',
   group: 'industry',
   intro:
@@ -119,7 +119,7 @@ export const ecommerceOrderManagementSolution: Solution = {
       text: 'For **Opulique Oman** (**opuliqueoman.com**) in the Sultanate of Oman, we built a mobile-first retail storefront wired straight into order fulfillment and repeat-buyer CRM queues, Product schema, and catalog SEO. You can review the shipped stack in our [project portfolio compilation](/case-studies). Instead of gluing brittle sync apps onto a theme, one database runs four linked stages.',
     },
     {
-      type: 'ul',
+      type: 'ol',
       items: [
         '**Stage 01 — Search Landing & Catalog Sync:** Fast category and item pages output Google Product schema tied straight to live stock counts.',
         '**Stage 02 — Fast Cart & Order Lock:** Mobile buyers check out against frozen SKU prices, tax rules, and timed stock holds.',
@@ -270,6 +270,10 @@ export const ecommerceOrderManagementSolution: Solution = {
       type: 'h2',
       id: 'phased-oms-rollout-pricing',
       text: 'How do OMS rollout phases, courier APIs, and fixed quotes work?',
+    },
+    {
+      type: 'p',
+      text: 'Rolling out custom order software in three stages protects live checkout cash while your warehouse shifts off spreadsheets. Phase 1 locks down payment webhooks and cart snapshots, while Phase 2 connects courier labels and split boxes. Phase 3 adds RMA returns and search pages on written fixed quotes.',
     },
     {
       type: 'ol',

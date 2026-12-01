@@ -3,9 +3,9 @@ import type { Solution } from './index';
 export const securityWorkforceDispatchSolution: Solution = {
   slug: 'security-workforce-dispatch',
   title: 'Custom security workforce dispatch and guard roster CRM',
-  seoTitle: 'Security Workforce Dispatch & Guard Roster CRM',
+  seoTitle: 'Security Workforce Dispatch Software | Guard & SLA CRM',
   metaDescription:
-    'Build custom security workforce dispatch software for corporate site quotes, SLA inquiry queues, guard shift checks, and audit logs. Get a fixed quote.',
+    'Build custom security workforce dispatch software for multi-city site quotes, 4-stage guard shift checks, and RBAC audit logs. Get a fixed quote.',
   ogTitle: 'Custom Security Workforce Dispatch & Corporate Guard CRM',
   group: 'industry',
   intro:
@@ -119,7 +119,7 @@ export const securityWorkforceDispatchSolution: Solution = {
       text: 'For **Himalaya Security Services** (**himalayasecurity.com**) in Pakistan, we built a corporate security web platform and SLA inquiry and guard roster CRM paired with multi-city commercial SEO. You can check the shipped overview in our [project portfolio compilation](/case-studies). Rather than dropping B2B guard leads into a plain inbox, the platform links search intake to supervisor review.',
     },
     {
-      type: 'ul',
+      type: 'ol',
       items: [
         '**Stage 01 — Corporate Quote (SLA Intake):** City landing hubs send bank, plant, and office guard inquiries into an SLA queue with site address, shift hours, and named buyer contact.',
         '**Stage 02 — Site Risk Brief:** Desk coordinators log post count, armed or unarmed clearance rules, and site notes before pricing.',

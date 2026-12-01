@@ -19,7 +19,35 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CONCURRENCY = 6;
 
-const PROFILE_RANK = { G1: 1, G2: 2, G3: 3, G4: 4, G5: 5, GF: 6 };
+const PROFILE_RANK = { G1: 1, G2: 2, G3: 3, G4: 4, G5: 5, G6: 6, GF: 7 };
+
+// Explicit 20px Google desktop SERP Arial per-character width lookup table (in px).
+const TITLE_CHAR_PX_20 = {
+  // Narrow glyphs (~5–6px)
+  i: 5, j: 5, l: 5, I: 6, '1': 6, '|': 5, '.': 5, ',': 5, ':': 6, ';': 6, '!': 6, "'": 5, '’': 5, '‘': 5,
+  // Narrow-mid glyphs (~6–7px)
+  f: 6, r: 7, t: 6, '(': 7, ')': 7, '[': 7, ']': 7, '-': 7, ' ': 6, '/': 6,
+  // Standard lowercase (~10–11px)
+  a: 11, b: 11, c: 10, d: 11, e: 11, g: 11, h: 11, k: 10, n: 11, o: 11, p: 11, q: 11, s: 10, u: 11, v: 10, x: 10, y: 10, z: 10,
+  // Digits 0, 2–9 (~11px)
+  '0': 11, '2': 11, '3': 11, '4': 11, '5': 11, '6': 11, '7': 11, '8': 11, '9': 11,
+  // Wide lowercase (~15–16px)
+  w: 15, m: 16,
+  // Standard uppercase (~13–14px)
+  A: 13, B: 13, C: 14, D: 14, E: 13, F: 13, G: 14, H: 14, J: 13, K: 13, L: 13, N: 14, O: 14, P: 13, Q: 14, R: 14, S: 13, T: 13, U: 14, V: 13, X: 13, Y: 13, Z: 13,
+  // Wide uppercase (~17–19px)
+  M: 17, W: 19,
+  // Common punctuation & symbols
+  '&': 15, '@': 18, '%': 17, '—': 18, '–': 11, '?': 11, '+': 12, '$': 11, '×': 12, '"': 8, '“': 9, '”': 9,
+};
+
+export function estimateTitlePixelWidth(title = '') {
+  let px = 0;
+  for (const ch of String(title || '')) {
+    px += TITLE_CHAR_PX_20[ch] ?? 11;
+  }
+  return Math.round(px);
+}
 
 const BLOCKED_H2_PHRASES = [
   'continue reading',
@@ -141,6 +169,7 @@ export function evaluateQuality({
 
   const g2Plus = rank >= PROFILE_RANK.G2;
   const g3Plus = rank >= PROFILE_RANK.G3;
+  const g5Plus = rank >= PROFILE_RANK.G5;
   const errors = [];
   const warnings = [];
 
@@ -347,7 +376,35 @@ export function evaluateQuality({
         !page.title ? 'Missing <title>' : `Title length ${page.titleLength} > 60 chars`
       );
     }
-    if (page.descriptionLength < 110 || page.descriptionLength > 160) {
+    if (g5Plus && page.title) {
+      const px = estimateTitlePixelWidth(page.title);
+      if (px > 580) {
+        pushFinding(
+          'error',
+          page.path,
+          'title-pixel-width',
+          `Title estimated width ${px}px > 580px`
+        );
+      }
+    }
+    if (g5Plus) {
+      if (page.descriptionLength < 140 || page.descriptionLength > 155) {
+        pushFinding(
+          'error',
+          page.path,
+          'description-length',
+          `Description length ${page.descriptionLength} outside 140–155 chars (G5+)`
+        );
+      }
+      if (!String(page.ogTitle || '').trim()) {
+        pushFinding(
+          'error',
+          page.path,
+          'og-title',
+          'Missing non-empty og:title meta tag'
+        );
+      }
+    } else if (page.descriptionLength < 110 || page.descriptionLength > 160) {
       pushFinding(
         g3Severity,
         page.path,
@@ -634,8 +691,9 @@ function buildSyntheticLinkerHtml(targetPath, idx) {
 <head>
   <meta charset="utf-8" />
   <title>Helper Page ${idx} For Link Graph Testing</title>
-  <meta name="description" content="Unique helper description number ${idx} covering custom software delivery workflows, release verification, and direct navigation links." />
+  <meta name="description" content="Unique helper description number ${idx} covering custom software delivery workflows, release verification, and contextual navigation links today." />
   <link rel="canonical" href="https://projektsvision.com/helper-${idx}" />
+  <meta property="og:title" content="Helper Page ${idx} — Custom Software Link Graph Fixture" />
   <meta property="og:image" content="https://projektsvision.com/og/helper-${idx}.png" />
 </head>
 <body>
@@ -704,16 +762,39 @@ function runSelfTest() {
   const g2Pass = evaluateQuality({ ...g1Set, profile: 'G2', onlyPath: '/blog/wallet-guide', todayUtc });
   assert.equal(g2Pass.passed, true, `Expected G2 pass with identical valid lastmods, got: ${JSON.stringify(g2Pass.errors)}`);
 
-  // 2. Passing fixture padded with >= 1500 distinct readable words passes G3 & GF cleanly.
+  // 2. Passing fixture padded with >= 1500 distinct readable words passes G3, G5, G6 & GF cleanly.
   const extraSentences = Array.from({ length: 120 }, (_, i) => {
     const n = i + 1;
     return `Section note ${n} explains how pass token ${n * 7} validates checkout event ${n * 11} in queue ${n * 13}.`;
   }).join(' ');
   const longPassHtml = passHtml.replace('</article>', `<p>${extraSentences}</p></article>`);
   const g3Set = makePassSet('2026-11-30', longPassHtml);
+  const g5Pass = evaluateQuality({ ...g3Set, profile: 'G5', onlyPath: '/blog/wallet-guide', todayUtc });
+  assert.equal(g5Pass.passed, true, `Expected G5 pass, got errors: ${JSON.stringify(g5Pass.errors)}`);
+  const g6Pass = evaluateQuality({ ...g3Set, profile: 'G6', onlyPath: '/blog/wallet-guide', todayUtc });
+  assert.equal(g6Pass.passed, true, `Expected G6 pass, got errors: ${JSON.stringify(g6Pass.errors)}`);
   const gfPass = evaluateQuality({ ...g3Set, profile: 'GF', onlyPath: '/blog/wallet-guide', todayUtc });
   assert.equal(gfPass.passed, true, `Expected GF pass, got errors: ${JSON.stringify(gfPass.errors)}`);
   assert.equal(gfPass.counts.warnings, 0, `Expected 0 warnings on GF pass fixture, got: ${JSON.stringify(gfPass.warnings)}`);
+
+  // 2b. G5+ pixel-width (> 580px even when <= 60 chars), 140–155 description, and og:title rules.
+  const wideShortTitle = 'W'.repeat(35); // 35 chars <= 60, 665px > 580px
+  assert.ok(estimateTitlePixelWidth(wideShortTitle) > 580);
+  assert.ok(estimateTitlePixelWidth('Apple Wallet Loyalty Cards: Costs and Setup') <= 580);
+  const desc125 = 'Short valid G4 description covering Apple and Google Wallet loyalty ledger architecture and instant checkout stamp syncs now.'; // 125 chars
+  assert.equal(desc125.length, 125);
+  const g5FailHtml = longPassHtml
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${wideShortTitle}</title>`)
+    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${desc125}" />`)
+    .replace(/<meta property="og:title"[^>]*>\s*/, '');
+  const g5FailSet = makePassSet('2026-11-30', g5FailHtml);
+  const g4Allows = evaluateQuality({ ...g5FailSet, profile: 'G4', onlyPath: '/blog/wallet-guide', todayUtc });
+  assert.equal(g4Allows.passed, true, `G4 should allow <=60ch wide title, 125ch desc, and missing og:title, got: ${JSON.stringify(g4Allows.errors)}`);
+  const g5Catches = evaluateQuality({ ...g5FailSet, profile: 'G5', onlyPath: '/blog/wallet-guide', todayUtc });
+  assert.equal(g5Catches.passed, false);
+  assert.equal(g5Catches.counts.errorsByRule['title-pixel-width'], 1, 'Expected G5 title-pixel-width error');
+  assert.equal(g5Catches.counts.errorsByRule['description-length'], 1, 'Expected G5 description-length (< 140) error');
+  assert.equal(g5Catches.counts.errorsByRule['og-title'], 1, 'Expected G5 og-title error');
 
   // 3. Probo fallback alone cannot satisfy G3 content-image requirement.
   const proboOnlyHtml = longPassHtml.replace(/<figure>[\s\S]*?<\/figure>/i, '');

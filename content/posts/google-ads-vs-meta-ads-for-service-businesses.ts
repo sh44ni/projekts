@@ -5,8 +5,8 @@ export const googleVsMetaAdsPost: BlogPost = {
   title: 'Google Ads vs Meta Ads for Service Businesses: Strategy & Tracking',
   seoTitle: 'Google Ads vs Meta Ads for Service Businesses: Lead Guide',
   metaDescription:
-    'Compare Google Ads vs Meta Ads for service businesses across buyer intent, landing page UX, qualified CRM lead tracking, and owned monthly ad plans.',
-  ogTitle: 'Google Ads vs Meta Ads for Service Businesses: Strategy & CRM Tracking',
+    'Compare Google Ads vs Meta Ads for service businesses: search intent, fast landers, CAPI event_id deduplication, and 100% owned accounts. Plan ads now.',
+  ogTitle: 'Google Ads vs Meta Ads for Service Businesses: Lead & CRM Guide',
   excerpt:
     'How service businesses choose between Google Search Ads and Meta Ads, tailor mobile landing pages, filter bot leads, and judge channels by CRM pipeline stages.',
   category: 'SEO & Ads',

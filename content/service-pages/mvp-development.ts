@@ -4,8 +4,8 @@ export const mvpDevelopmentService: ServiceItem = {
   slug: 'mvp-development',
   title: 'MVP development for startups',
   h1: 'MVP development for startups',
-  seoTitle: 'MVP Development for Startups in 6 Weeks | Projekts Vision',
-  ogTitle: 'MVP Development for Startups — 6-Week Fixed-Quote Production Builds',
+  seoTitle: 'MVP Development for Startups — 6-Week Fixed Quotes',
+  ogTitle: 'MVP Development for Startups — 6-Week Fixed-Quote V1 Builds',
   metaDescription:
     'MVP development for startups: isolate one revenue workflow and launch a clean Next.js or Expo V1 in 6 weeks. Fixed milestone quotes and 100% IP owned.',
   primaryKeyword: 'MVP development for startups',

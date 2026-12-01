@@ -24,8 +24,9 @@ import { buildMetadata } from '../lib/seo';
 
 export const metadata = buildMetadata({
   title: 'Custom Software Development & AI Automation Company',
+  ogTitle: getPageMeta('/')?.ogTitle,
   description:
-    'Custom software development and AI automation company shipping web apps, mobile apps, and SEO—7 live builds since 2021 with 100% code ownership.',
+    'Custom software development and AI automation company with 7 live builds since 2021: web apps, mobile, SEO, and 100% owned code. Get a fixed quote.',
   path: '/',
 });
 

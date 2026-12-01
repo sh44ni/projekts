@@ -4,9 +4,9 @@ export const crmLeadQualificationAutomationSolution: Solution = {
   slug: 'crm-lead-qualification-automation',
   title: 'CRM Lead Qualification Automation and Deterministic Routing',
   seoTitle: 'CRM Lead Qualification Automation | Rules & Staff Queue',
-  ogTitle: 'CRM Lead Qualification Automation — Typed Intake, Routing & SLA Queues',
+  ogTitle: 'CRM Lead Qualification Automation — Typed Intake & SLA Queues',
   metaDescription:
-    'Deploy CRM lead qualification automation with typed AI extraction, deduplication, SLA timers, and human review queues. Scope your workflow with us.',
+    'Deploy CRM lead qualification automation with 10-tool AI intake, deduplication, 24h SLA timers, and human review queues. Scope your workflow today.',
   group: 'workflow',
   primaryKeyword: 'CRM lead qualification automation',
   secondaryKeywords: [

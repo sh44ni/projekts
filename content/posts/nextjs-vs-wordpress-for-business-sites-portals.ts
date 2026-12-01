@@ -5,8 +5,8 @@ export const nextjsVsWordpressPost: BlogPost = {
   title: 'Next.js vs WordPress for Business Sites, Local SEO & Portals',
   seoTitle: 'Next.js vs WordPress: Business Sites, SEO & Portals',
   metaDescription:
-    'Compare Next.js vs WordPress across editorial speed, plugin CVE risk, PostgreSQL portals, single-H1 local SEO, and safe 301 migrations. Pick your stack.',
-  ogTitle: 'Next.js vs WordPress for Business Sites, Local SEO Hubs & Portals',
+    'Compare Next.js vs WordPress across editorial speed, plugin CVE risk, PostgreSQL portals, 80/80 single-H1 SEO, and safe 301 migrations. Pick your stack.',
+  ogTitle: 'Next.js vs WordPress: Business Sites, Local SEO & Portals',
   excerpt:
     'Weighing Next.js vs WordPress depends on what your team ships over the next 24 months. WordPress fits pure editorial blogs and simple brochure sites. Next.js with PostgreSQL wins once your business combines local SEO hubs, custom booking or contract rules, role-based portals, and strict speed budgets.',
   category: 'Software & MVP',

@@ -4,10 +4,10 @@ export const mobileAppDevelopmentService: ServiceItem = {
   slug: 'mobile-app-development',
   title: 'Mobile app development',
   h1: 'Mobile app development services',
-  seoTitle: 'Mobile App Development Services | Projekts Vision',
-  ogTitle: 'Mobile App Development Services — iOS, Android & Native Wallet Passes',
+  seoTitle: 'Mobile App Development Services — iOS, Android & Expo',
+  ogTitle: 'Mobile App Development — iOS, Android, Expo & Wallet Passes',
   metaDescription:
-    'Mobile app development services for iOS, Android, and Apple/Google Wallet passes. Shared React Native backends, fixed quotes, and owned store keys.',
+    'Mobile app development services for iOS, Android, and Wallet passes on 1 shared backend—fixed project quotes and owned store keys. Scope your app.',
   primaryKeyword: 'mobile app development services',
   secondaryKeywords: [
     'iOS and Android app development',

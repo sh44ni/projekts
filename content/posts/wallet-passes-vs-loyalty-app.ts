@@ -5,7 +5,7 @@ export const walletPassesVsLoyaltyAppPost: BlogPost = {
   title: 'Wallet Passes vs Loyalty App: Choosing Your Mobile Surface',
   seoTitle: 'Wallet Passes vs Loyalty App: Retention & Cost Guide',
   metaDescription:
-    'Compare Wallet passes vs loyalty app builds across install drop-off, store review overhead, shared APIs, and staged Expo rollouts. Plan your launch.',
+    'Compare Wallet passes vs loyalty app builds across zero-install QR onboarding, $99/yr cert ops, shared APIs, and staged Expo launches. Plan your stack.',
   ogTitle: 'Wallet Passes vs Dedicated Loyalty App: Staged Launch Guide',
   excerpt:
     'Comparing Wallet passes vs a loyalty app comes down to buyer friction. Apple and Google Wallet passes win on instant checkout sign-up and lock-screen stamp views, while a native app earns its cost only when members repeat rich tasks like multi-photo uploads, chat, or offline forms.',

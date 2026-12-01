@@ -4,10 +4,10 @@ export const paidAdvertisingService: ServiceItem = {
   slug: 'paid-advertising',
   title: 'Paid Advertising — Google Ads & Meta Ads',
   h1: 'Paid advertising services for Google Ads & Meta Ads',
-  seoTitle: 'Paid Advertising Services: Google & Meta | Projekts Vision',
+  seoTitle: 'Paid Advertising Services — Google, Meta & Server CAPI',
   ogTitle: 'Paid Advertising Services: Google Ads, Meta Ads & Server CAPI',
   metaDescription:
-    'Paid advertising services for Google Search and Meta Ads with fast Next.js landing pages, server-side CAPI deduplication, and owned ad accounts.',
+    'Paid advertising services for Google and Meta Ads with fast Next.js landers, server-side CAPI deduplication, and 100% owned ad accounts. Plan campaigns.',
   author: 'bilal-ahmed',
   reviewedBy: 'christian-lavalle',
   reviewerId: 'christian-lavalle',

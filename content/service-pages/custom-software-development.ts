@@ -7,7 +7,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   seoTitle: 'Custom Software Development Company | Projekts Vision',
   ogTitle: 'Custom Software Development — Fixed Quotes & Full Code Ownership',
   metaDescription:
-    'Custom software development for CRMs, ERPs, and 2-way API integrations. Fixed project quotes, shipped client proof, and 100% source code ownership.',
+    'Custom software development for CRMs, ERPs, and 2-way APIs—backed by 7 live builds, fixed milestone quotes, and 100% Git code ownership. Scope yours.',
   primaryKeyword: 'custom software development',
   secondaryKeywords: [
     'custom software development company',

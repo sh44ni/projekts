@@ -5,8 +5,8 @@ export const customerSelfServicePortalSolution: Solution = {
   title: 'Custom customer self-service portal for records, documents, and status',
   seoTitle: 'Custom Customer Self-Service Portal | Scoped Access',
   metaDescription:
-    'Build a custom customer self-service portal with object-level permissions, safe file uploads, e-signing, and live status tracking. Get a fixed quote.',
-  ogTitle: 'Custom Customer Self-Service Portal — Scoped Records & Safe Uploads',
+    'Build a custom customer self-service portal with row-level permissions, safe uploads, 29-step e-signing, and live status tracking. Get a fixed quote.',
+  ogTitle: 'Customer Self-Service Portal — Scoped Records & Safe Uploads',
   group: 'workflow',
   intro:
     'A custom customer self-service portal gives signed-in clients one safe place to view live status, upload documents, sign agreements, and track rewards. Every page and file request checks record ownership on the server so internal staff notes stay private. You cut status emails without paying per-client SaaS fees.',

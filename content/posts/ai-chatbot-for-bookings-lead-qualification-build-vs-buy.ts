@@ -3,9 +3,9 @@ import type { BlogPost } from '../types';
 export const aiChatbotPost: BlogPost = {
   slug: 'ai-chatbot-for-bookings-lead-qualification-build-vs-buy',
   title: 'AI Chatbot for Bookings & Lead Qualification: Build vs Buy Guide',
-  seoTitle: 'AI Chatbot for Bookings: Build vs Buy | Projekts Vision',
+  seoTitle: 'AI Chatbot for Bookings: Build vs Buy & Guardrails',
   metaDescription:
-    'Compare SaaS widgets vs a custom AI chatbot for bookings and lead qualification: live calendar tools, staff takeover, privacy bounds, and salon proof.',
+    'Compare SaaS widgets vs a custom AI chatbot for bookings and lead qualification: 10-tool calendars, staff takeover, and live salon proof. Plan yours.',
   ogTitle: 'AI Chatbot for Bookings & Lead Qualification: Build vs Buy',
   excerpt:
     'An AI chatbot for bookings and lead qualification answers late-night questions, checks real calendar openings, and routes high-ticket inquiries to staff. Learn when a rented SaaS widget is enough and when an owned database concierge wins.',

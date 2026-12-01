@@ -5,6 +5,7 @@ import { assertSeoFields } from './validate';
 export interface Tool extends SeoFields {
   slug: string;
   title: string;
+  seoTitle?: string;
   mode: 'tco' | 'wallet';
   updatedAt?: string;
   metaDescription?: string;
@@ -22,7 +23,7 @@ export const TOOLS: Tool[] = [
     title: 'Wallet Loyalty Cost Calculator (Free) — Pass vs SaaS',
     ogTitle: 'Wallet Loyalty Cost Calculator: Pass SaaS vs Custom Build',
     metaDescription:
-      'Use this free wallet loyalty cost calculator to compare managed pass SaaS vs custom Apple & Google Wallet setup, monthly fees, and break-even month.',
+      'Use this free wallet loyalty cost calculator to compare 24-month pass SaaS vs custom Apple & Google Wallet setup, $99/yr certs, and break-even.',
     description:
       'This free wallet loyalty cost calculator compares a managed pass SaaS plan against a custom Apple Wallet and Google Wallet build over 1 to 120 months. Enter setup fees, monthly tiers or hosting, and front-desk hours to see total spend and your break-even month.',
     mode: 'wallet',

@@ -5,7 +5,7 @@ export const appleWalletVsGoogleWalletLoyaltyImplementationPost: BlogPost = {
   title: 'Apple Wallet vs Google Wallet Loyalty Implementation Guide',
   seoTitle: 'Apple Wallet vs Google Wallet Loyalty: PassKit & REST',
   metaDescription:
-    'Compare Apple Wallet vs Google Wallet loyalty engineering: PKPass signing, APNs device callbacks, RS256 JWT links, LoyaltyObject PATCH, and cert ops.',
+    'Compare Apple Wallet vs Google Wallet loyalty engineering: PKPass signing, APNs callbacks, RS256 JWT links, and Glitz 10-stamp proof. Read the guide.',
   ogTitle: 'Apple Wallet vs Google Wallet Loyalty: Engineering Deep-Dive',
   excerpt:
     'Apple Wallet vs Google Wallet loyalty builds split right below the card UI. Apple signs downloadable .pkpass ZIP files that iPhones pull after silent APNs alerts, while Google hosts cloud LoyaltyClass and LoyaltyObject records updated over REST. Keep one server ledger as the sole source of truth.',

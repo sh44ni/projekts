@@ -4,9 +4,9 @@ export const customBookingPlatformSolution: Solution = {
   slug: 'custom-booking-platform',
   title: 'Custom Booking Platform for Multi-Resource Schedules and Deposits',
   seoTitle: 'Custom Booking Platform | Slot Holds & Deposit Rules',
-  ogTitle: 'Custom Booking Platform — Atomic Holds, Deposits & Staff Takeover',
+  ogTitle: 'Custom Booking Platform — Atomic Holds, Deposits & Queues',
   metaDescription:
-    'Build a custom booking platform with atomic slot holds, deposit rules, and staff queues. Backed by live Next.js + PostgreSQL proof. Scope your build.',
+    'Build a custom booking platform with atomic slot holds, 50% deposit rules, and staff queues—backed by live Next.js + PostgreSQL proof. Scope your build.',
   group: 'workflow',
   primaryKeyword: 'custom booking platform',
   secondaryKeywords: [

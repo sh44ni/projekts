@@ -415,6 +415,7 @@ export function analyzePage({
 
   let description = '';
   const robotsParts = [];
+  let ogTitle = '';
   let ogImage = '';
   let ogType = '';
   let evidenceMeta = null;
@@ -425,6 +426,7 @@ export function analyzePage({
     const content = (attrs.content || '').trim();
     if (name === 'description' && !description) description = content;
     if (name === 'robots' && content) robotsParts.push(content);
+    if ((prop === 'og:title' || name === 'og:title') && !ogTitle) ogTitle = content;
     if ((prop === 'og:image' || name === 'og:image') && !ogImage) ogImage = content;
     if ((prop === 'og:type' || name === 'og:type') && !ogType) ogType = content;
     if (name === 'pv-evidence-count' && content !== '') {
@@ -551,6 +553,7 @@ export function analyzePage({
     canonical,
     canonicalMatchesSelf,
     robots: robotsParts.join(', '),
+    ogTitle,
     ogImage,
     ogType,
     h1,
@@ -821,6 +824,7 @@ function runSelfTest() {
   assert.equal(good.titleLength, 44);
   assert.equal(good.canonicalMatchesSelf, true);
   assert.equal(good.robots, 'index, follow');
+  assert.equal(good.ogTitle, 'Apple Wallet Loyalty Guide — Shared Pass Ledger');
   assert.equal(good.ogType, 'article');
   assert.equal(good.h1Count, 1);
   assert.equal(good.h2Count, 1);
@@ -848,6 +852,7 @@ function runSelfTest() {
     html: readFix('streaming-issues.html'),
   });
   assert.equal(bad.title, 'Custom Software & Automation Systems');
+  assert.equal(bad.ogTitle, '');
   assert.equal(bad.canonicalMatchesSelf, false);
   assert.equal(bad.headingSkipCount, 1);
   assert.equal(bad.hiddenStreamDivCount, 2);

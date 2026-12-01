@@ -207,7 +207,7 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     searchIntent: 'commercial',
     updatedAt: '2026-12-01',
     lastReviewedAt: '2026-12-01',
-    ogTitle: '10 Software Development, AI Automation & SEO Services | Projekts Vision',
+    ogTitle: '10 Software Development, AI & SEO Services — Fixed Quotes',
     review: 'pending-sme',
     sources: [
       {
@@ -258,7 +258,7 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     searchIntent: 'informational',
     updatedAt: '2026-12-01',
     lastReviewedAt: '2026-12-01',
-    ogTitle: '21 Software Development, AI & Technical SEO Guides | Projekts Vision',
+    ogTitle: '21 Software Development, Wallet, AI & Technical SEO Guides',
     review: 'pending-sme',
     sources: [
       {
@@ -308,7 +308,7 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     searchIntent: 'commercial',
     updatedAt: '2026-12-01',
     lastReviewedAt: '2026-12-01',
-    ogTitle: '13 Business Workflow & Industry Software Solutions | Projekts Vision',
+    ogTitle: '13 Business Workflow & Industry Software Solutions — Owned SQL',
     review: 'pending-sme',
     sources: [
       {

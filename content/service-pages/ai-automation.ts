@@ -4,10 +4,10 @@ export const aiAutomationService: ServiceItem = {
   slug: 'ai-automation',
   title: 'AI automation',
   h1: 'AI workflow automation services',
-  seoTitle: 'AI Workflow Automation Services | Projekts Vision',
-  ogTitle: 'AI Workflow Automation Services — Guarded Agents & Human Takeover',
+  seoTitle: 'AI Workflow Automation Services — Human Guardrails',
+  ogTitle: 'AI Workflow Automation — Guarded Agents & One-Click Takeover',
   metaDescription:
-    'AI workflow automation services for booking concierges, document extraction, and CRM routing. Typed schemas, human takeover, and fixed project quotes.',
+    'AI workflow automation services for 10-tool booking chats, PDF extraction, and CRM queues—typed schemas, staff takeover, and fixed quotes. Scope yours.',
   primaryKeyword: 'AI workflow automation services',
   secondaryKeywords: [
     'human-in-the-loop AI automation',

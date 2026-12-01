@@ -4,10 +4,10 @@ export const webApplicationDevelopmentService: ServiceItem = {
   slug: 'web-application-development',
   title: 'Web application development',
   h1: 'Web application development services',
-  seoTitle: 'Web Application Development Services | Projekts Vision',
-  ogTitle: 'Web Application Development Services — Next.js Portals & Booking Apps',
+  seoTitle: 'Web Application Development Services — Next.js & SQL',
+  ogTitle: 'Web Application Development — Next.js Portals & Owned SQL Code',
   metaDescription:
-    'Web application development services for Next.js customer portals, booking platforms, and admin consoles. Fixed quotes, RBAC security, and owned code.',
+    'Web application development services for Next.js portals, booking platforms, and 53-rule RBAC consoles—fixed quotes and owned code. Scope your build.',
   primaryKeyword: 'web application development services',
   secondaryKeywords: [
     'custom web application development',
