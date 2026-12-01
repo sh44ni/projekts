@@ -2169,7 +2169,7 @@ details.pv-faq-details .pv-faq-details-inner p {
 }
 
 details.pv-faq-details[open] .pv-faq-details-inner {
-  animation: pvSubpagePanelEnter 240ms var(--ease-out-expo) both;
+  animation: pvFaqPanelEnter 240ms var(--ease-out-expo) both;
 }
 
 .pv-work-shot-wrap {
@@ -2310,6 +2310,15 @@ details.pv-faq-details[open] .pv-faq-details-inner {
   animation-duration: 320ms;
   animation-timing-function: var(--ease-spring-pill);
   animation-fill-mode: both;
+}
+
+@keyframes pvFaqPanelEnter {
+  from {
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes pvSubpagePanelEnter {
