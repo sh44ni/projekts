@@ -1,6 +1,13 @@
 import type { CaseStudy } from './types';
 
-export const CASE_STUDIES: CaseStudy[] = [
+export type CaseStudyWithMeta = CaseStudy & {
+  publishedAt?: string;
+  updatedAt?: string;
+  author?: string;
+  editorId?: string;
+};
+
+export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'glitz-and-glamour-studio',
     kind: 'full',
@@ -321,6 +328,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Wallet push, booking completion idempotency (stampAwarded), and 10-phase contract routes reflect verified repository source code in glitzandglamourmvp.',
       'Unused/deferred helpers (standalone bulk email broadcast and native mobile Google OAuth UI) are explicitly excluded from claimed live automation.',
     ],
+    publishedAt: '2026-11-14',
+    updatedAt: '2026-11-30',
+    editorId: 'zeeshan-khan',
     featured: true,
     sample: false,
     published: true,
@@ -511,14 +521,14 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export function getPublishedCaseStudies(): CaseStudy[] {
+export function getPublishedCaseStudies(): CaseStudyWithMeta[] {
   return CASE_STUDIES.filter((item) => item.published && !item.sample);
 }
 
-export function getVisibleCaseStudies(): CaseStudy[] {
+export function getVisibleCaseStudies(): CaseStudyWithMeta[] {
   return getPublishedCaseStudies();
 }
 
-export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
+export function getCaseStudyBySlug(slug: string): CaseStudyWithMeta | undefined {
   return CASE_STUDIES.find((item) => item.slug === slug);
 }

@@ -45,7 +45,8 @@ export async function generateMetadata({ params }) {
     published: Boolean(post.published),
     type: 'article',
     publishedTime: post.publishedAt,
-    image: post.image || undefined,
+    modifiedTime: post.updatedAt || post.publishedAt,
+    author: post.author || post.editorId,
   });
 }
 

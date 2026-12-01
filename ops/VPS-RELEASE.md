@@ -61,3 +61,39 @@ The remote rollback and provider-delivery checks have **not** been executed. Rea
 `node scripts/check-release-restart.cjs` passed an isolated Windows drill: the same build runs first from the workspace, then from a separate copied application directory, against one disposable shared database. An accepted enquiry and its retry receipt survive the switch without a duplicate; the new service, sitemap and runtime client logo still return 200. This verifies storage independence from the application directory. It does not test compatibility with the old production version, Linux, PM2 or Nginx rollback.
 
 The reverse-proxy boundary follows [Next.js self-hosting guidance](https://nextjs.org/docs/app/guides/self-hosting). The live-backup procedure uses the [SQLite Online Backup API](https://www.sqlite.org/backup.html).
+
+## Pending ops task: Enable Brotli compression in Nginx
+
+> Status: **pending authorized VPS maintenance window** (not yet applied to live Nginx).
+
+Enable `ngx_brotli` alongside the existing gzip fallback so HTML, JavaScript, CSS, SVG, and JSON responses are served with `content-encoding: br`:
+
+```nginx
+# Requires ngx_brotli loaded in nginx.conf
+brotli on;
+brotli_comp_level 5;
+brotli_min_length 256;
+brotli_types
+  text/plain
+  text/css
+  text/xml
+  text/javascript
+  application/javascript
+  application/x-javascript
+  application/json
+  application/xml
+  application/rss+xml
+  application/manifest+json
+  image/svg+xml;
+```
+
+After editing the Nginx site configuration on the VPS:
+
+1. Validate syntax before reloading: `sudo nginx -t`
+2. Reload gracefully: `sudo systemctl reload nginx`
+3. Verify `content-encoding: br` on HTML, JS, and CSS responses:
+
+```bash
+curl -sI -H "Accept-Encoding: br, gzip" https://projektsvision.com/ | grep -i content-encoding
+```
+

@@ -59,7 +59,6 @@ export async function generateMetadata({ params }) {
     description: service.metaDescription || service.shortLine,
     path: `/services/${service.slug}`,
     published: service.published,
-    image: service.heroScene?.src || undefined,
   });
 }
 

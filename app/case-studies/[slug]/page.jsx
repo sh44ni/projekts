@@ -51,7 +51,9 @@ export async function generateMetadata({ params }) {
     path: `/case-studies/${study.slug}`,
     published: Boolean(study.published && !study.sample),
     type: 'article',
-    image: study.heroVisual?.src || undefined,
+    publishedTime: study.publishedAt,
+    modifiedTime: study.updatedAt || study.publishedAt,
+    author: study.author || study.editorId,
   });
 }
 
@@ -76,6 +78,10 @@ export default async function CaseStudyDetailPage({ params }) {
     metaDescription: study.metaDescription,
     path: `/case-studies/${study.slug}`,
     image: study.heroVisual?.src || undefined,
+    publishedAt: study.publishedAt,
+    updatedAt: study.updatedAt,
+    author: study.author,
+    editorId: study.editorId,
   });
   const faqSchema = Array.isArray(study.faqs) && study.faqs.length ? buildFaqSchema(study.faqs) : null;
 
