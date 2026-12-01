@@ -86,7 +86,7 @@ export default function BlogDirectory({ posts = [] }) {
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px' }}>
                 <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
-                  <span>Read article</span>
+                  <span>Read guide: {post.title}</span>
                   <ArrowRightIcon />
                 </Link>
                 {post.authorName ? (

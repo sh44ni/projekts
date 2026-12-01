@@ -170,12 +170,12 @@ export default async function CaseStudyDetailPage({ params }) {
             </div>
           </Reveal>
 
-          <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-label="Next step">
+          <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-label="Next step">
             <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
               <div style={{ display: 'grid', gap: '6px' }}>
-                <h2 className="pv-subpage-h2" style={{ margin: 0 }}>
+                <p className="pv-subpage-h2" style={{ margin: 0 }}>
                   {study.ctaTitle || 'Planning a similar platform?'}
-                </h2>
+                </p>
                 <p style={{ margin: 0, color: 'var(--muted)' }}>
                   {study.ctaDescription || 'Request an architecture walkthrough and fixed milestone quote within 1 business day.'}
                 </p>
@@ -571,10 +571,10 @@ export default async function CaseStudyDetailPage({ params }) {
         ) : null}
 
         {(relatedPosts.length || otherStudies.length) ? (
-          <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-next-heading">
-            <h2 id="cs-next-heading" className="pv-subpage-h2">
+          <Reveal as="aside" className="pv-subpage-band" aria-labelledby="cs-next-heading">
+            <p id="cs-next-heading" className="pv-subpage-h2">
               Related guides &amp; client work
-            </h2>
+            </p>
             <div
               style={{
                 display: 'grid',
@@ -590,7 +590,7 @@ export default async function CaseStudyDetailPage({ params }) {
                     {other.headline}
                   </p>
                   <Link className="pv-work-bp-link" href={`/case-studies/${other.slug}`}>
-                    <span>Read case study</span>
+                    <span>Read {other.client} case study</span>
                     <ArrowRightIcon />
                   </Link>
                 </article>
@@ -603,7 +603,7 @@ export default async function CaseStudyDetailPage({ params }) {
                     {post.excerpt}
                   </p>
                   <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
-                    <span>Read engineering guide</span>
+                    <span>Read: {post.title}</span>
                     <ArrowRightIcon />
                   </Link>
                 </article>
@@ -612,12 +612,12 @@ export default async function CaseStudyDetailPage({ params }) {
           </Reveal>
         ) : null}
 
-        <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="cs-cta-heading">
+        <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="cs-cta-heading">
           <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
             <div style={{ display: 'grid', gap: '12px', maxWidth: '58ch' }}>
-              <h2 id="cs-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <p id="cs-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
                 {study.ctaTitle || 'Ready to own your custom platform & search growth?'}
-              </h2>
+              </p>
               <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
                 {study.ctaDescription ||
                   'Whether replacing fragmented SaaS tools, shipping web and mobile products, or scaling organic and paid search, talk directly with our senior engineers.'}

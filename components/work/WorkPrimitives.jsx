@@ -187,7 +187,7 @@ export function WorkPreviewVisual({
                 >
                   {screenLayers}
                   <span className="pv-work-stage-open" aria-hidden="true">
-                    <span>Inspect build</span>
+                    <span>Inspect {entry?.client || 'project'} build</span>
                     <ArrowRightIcon className="pv-work-stage-open-icon" />
                   </span>
                 </Link>

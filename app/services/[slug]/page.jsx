@@ -581,7 +581,7 @@ export default async function ServiceDetailPage({ params }) {
 
                   <div className="pv-work-card-footer">
                     <Link href={`/case-studies/${relatedCaseStudy.slug}`} className="pv-work-cta">
-                      <span>Explore case study</span>
+                      <span>Explore {relatedCaseStudy.client} case study</span>
                       <ArrowRightIcon />
                     </Link>
                     <Link className="pv-work-bp-link" href="/case-studies">
@@ -636,7 +636,7 @@ export default async function ServiceDetailPage({ params }) {
                             <a
                               href={`https://${project.domain}`}
                               target="_blank"
-                              rel="noopener"
+                              rel="noopener noreferrer"
                               className="pv-slim-project-domain"
                             >
                               <span>{project.domain}</span>
@@ -687,12 +687,12 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </Reveal>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="related-capabilities-heading">
-          <h2 id="related-capabilities-heading" className="pv-subpage-h2">
+        <Reveal as="aside" className="pv-subpage-band" aria-labelledby="related-capabilities-heading">
+          <p id="related-capabilities-heading" className="pv-subpage-h2">
             {relatedPosts.length
               ? `Complementary capabilities & guides for ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()}`
               : `Complementary capabilities for ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()}`}
-          </h2>
+          </p>
           {relatedPosts.length ? (
             <div
               className="pv-two-col-cards"
@@ -709,7 +709,7 @@ export default async function ServiceDetailPage({ params }) {
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                     <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
-                      <span>Read guide</span>
+                      <span>Read guide: {post.title}</span>
                       <ArrowRightIcon />
                     </Link>
                     <span className="pv-service-guide-meta">{getPostReadingTime(post)}</span>
@@ -731,7 +731,7 @@ export default async function ServiceDetailPage({ params }) {
                   {other.shortLine}
                 </p>
                 <Link className="pv-work-bp-link" href={`/services/${other.slug}`}>
-                  <span>Explore service</span>
+                  <span>Explore {other.title}</span>
                   <ArrowRightIcon />
                 </Link>
               </article>
@@ -739,28 +739,28 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </Reveal>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-pricing-heading">
+        <Reveal as="aside" className="pv-subpage-band" aria-labelledby="service-pricing-heading">
           <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px 24px' }}>
             <div style={{ display: 'grid', gap: '6px', maxWidth: '62ch' }}>
               <span className="pv-work-bp-kicker">How this is priced · {pricingCopy.label}</span>
-              <h2 id="service-pricing-heading" className="pv-subpage-h2" style={{ margin: 0, fontSize: '1.25rem' }}>
+              <p id="service-pricing-heading" className="pv-subpage-h2" style={{ margin: 0, fontSize: '1.25rem' }}>
                 {`Transparent pricing for ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} — no hourly billing`}
-              </h2>
+              </p>
               <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>
                 {pricingCopy.summary} {PRICING_CANONICAL_SHORT} — exact pricing is confirmed in writing before work starts.
               </p>
             </div>
             <Link className="btn-secondary" href="/pricing">
-              <span>View pricing policy</span>
+              <span>Compare fixed quotes &amp; monthly plans</span>
               <ArrowRightIcon />
             </Link>
           </div>
         </Reveal>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-after-contact-heading">
-          <h2 id="service-after-contact-heading" className="pv-subpage-h2">
+        <Reveal as="aside" className="pv-subpage-band" aria-labelledby="service-after-contact-heading">
+          <p id="service-after-contact-heading" className="pv-subpage-h2">
             {`What happens after you request ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()}`}
-          </h2>
+          </p>
           <div className="pv-three-col-cards">
             {afterContactSteps.map((step, idx) => (
               <article key={step.id} className="pv-surface-box" style={{ display: 'grid', gap: '6px' }}>
@@ -773,12 +773,12 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </Reveal>
 
-        <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="service-cta-heading">
+        <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="service-cta-heading">
           <div className="pv-surface-box pv-service-closing-cta">
             <div className="pv-service-closing-copy">
-              <h2 id="service-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <p id="service-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
                 {`Scope your ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} roadmap`}
-              </h2>
+              </p>
               <p style={{ margin: 0, maxWidth: '58ch', color: 'var(--muted)', lineHeight: 1.6 }}>
                 Share a short note about your workflow, timeline or product idea and we will reply within 1 business day with practical next steps and a written scope.
               </p>

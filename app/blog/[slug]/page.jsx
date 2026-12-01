@@ -90,6 +90,10 @@ function selectRelatedPosts(post) {
     .map((entry) => entry.candidate);
 }
 
+function getGuideH2Text(block) {
+  return block?.id === 'primary-reference-notes' ? 'Sources' : block?.text;
+}
+
 function renderBodyBlock(block, index) {
   if (typeof block === 'string') {
     return (
@@ -109,7 +113,7 @@ function renderBodyBlock(block, index) {
     case 'h2':
       return (
         <h2 key={index} id={block.id} className="pv-prose-h2">
-          {block.text}
+          {getGuideH2Text(block)}
         </h2>
       );
     case 'h3':
@@ -280,9 +284,9 @@ export default async function BlogPostPage({ params }) {
   const contactHref = `/contact?service=${post.relatedServiceSlug || 'custom-software-development'}`;
   const ctaLabel = post.ctaLabel || 'Scope a similar build';
 
-  const tocItems = (post.body || []).filter(
-    (b) => b && typeof b === 'object' && b.type === 'h2' && b.id && b.text
-  );
+  const tocItems = (post.body || [])
+    .filter((b) => b && typeof b === 'object' && b.type === 'h2' && b.id && b.text)
+    .map((b) => ({ ...b, text: getGuideH2Text(b) }));
 
   return (
     <SubpageLayout breadcrumbs={breadcrumbs}>
@@ -391,13 +395,13 @@ export default async function BlogPostPage({ params }) {
         </Reveal>
 
         {(relatedService || (relatedStudy && relatedStudy.published && !relatedStudy.sample)) ? (
-          <Reveal as="section" className="pv-subpage-band" aria-labelledby="blog-related-proof-heading">
+          <Reveal as="aside" className="pv-subpage-band" aria-labelledby="blog-related-proof-heading">
             <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
               Apply this architecture
             </span>
-            <h2 id="blog-related-proof-heading" className="pv-subpage-h2">
+            <p id="blog-related-proof-heading" className="pv-subpage-h2">
               Related capability &amp; shipped proof
-            </h2>
+            </p>
             <div className="pv-two-col-cards">
               {relatedService ? (
                 <article className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
@@ -409,7 +413,7 @@ export default async function BlogPostPage({ params }) {
                     {relatedService.shortLine}
                   </p>
                   <Link className="pv-work-bp-link" href={`/services/${relatedService.slug}`}>
-                    <span>Explore service</span>
+                    <span>Explore {relatedService.title}</span>
                     <ArrowRightIcon />
                   </Link>
                 </article>
@@ -425,7 +429,7 @@ export default async function BlogPostPage({ params }) {
                     {relatedStudy.headline}
                   </p>
                   <Link className="pv-work-bp-link" href={`/case-studies/${relatedStudy.slug}`}>
-                    <span>Read case study</span>
+                    <span>Read {relatedStudy.client} case study</span>
                     <ArrowRightIcon />
                   </Link>
                 </article>
@@ -435,10 +439,10 @@ export default async function BlogPostPage({ params }) {
         ) : null}
 
         {otherPosts.length ? (
-          <Reveal as="section" className="pv-subpage-band" aria-labelledby="blog-more-heading">
-            <h2 id="blog-more-heading" className="pv-subpage-h2">
+          <Reveal as="aside" className="pv-subpage-band" aria-labelledby="blog-more-heading">
+            <p id="blog-more-heading" className="pv-subpage-h2">
               Continue reading
-            </h2>
+            </p>
             <div className="pv-two-col-cards">
               {otherPosts.map((other) => (
                 <article key={other.slug} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
@@ -446,13 +450,15 @@ export default async function BlogPostPage({ params }) {
                     {other.category || 'Guide'} · {getPostReadingTime(other)}
                   </span>
                   <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>
-                    {other.title}
+                    <Link href={`/blog/${other.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {other.title}
+                    </Link>
                   </h3>
                   <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
                     {other.excerpt}
                   </p>
                   <Link className="pv-work-bp-link" href={`/blog/${other.slug}`}>
-                    <span>Read article</span>
+                    <span>Read: {other.title}</span>
                     <ArrowRightIcon />
                   </Link>
                 </article>
@@ -461,13 +467,13 @@ export default async function BlogPostPage({ params }) {
           </Reveal>
         ) : null}
 
-        <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-closing-cta">
+        <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-closing-cta">
           <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
             <div style={{ display: 'grid', gap: '10px', maxWidth: '60ch' }}>
               <span className="pv-work-bp-kicker">Written scope in 1 business day</span>
-              <h2 id="blog-closing-cta" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <p id="blog-closing-cta" className="pv-subpage-h2" style={{ margin: 0 }}>
                 Ready to put this into production?
-              </h2>
+              </p>
               <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
                 Fixed project quotes for new builds, monthly contracts for ongoing SEO and ads, zero hourly billing, and 100% source code ownership.
               </p>
@@ -477,7 +483,7 @@ export default async function BlogPostPage({ params }) {
                 {ctaLabel}
               </Link>
               <Link className="btn-secondary" href="/pricing">
-                Pricing policy
+                Fixed quotes &amp; monthly plans
               </Link>
             </div>
           </div>
