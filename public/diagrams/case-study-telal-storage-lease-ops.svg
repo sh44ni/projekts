@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
   <title id="title">Telal Al-Bidaya Bulk Building Registry, 14-Day Lease Status Machine, and Hardened Storage Vault</title>
-  <desc id="desc">Operational workflow diagram showing POST /properties/bulk unit creation, 14-day lease overdue state evaluation, and /api/v1/storage security allowlisting .heic/.heif uploads with 25 MB cap, path confinement, nosniff, and SVG/HTML/JS blocking.</desc>
+  <desc id="desc">Operational workflow diagram showing POST /api/v1/properties/register-building unit creation, 14-day lease overdue state evaluation, and /api/v1/storage security allowlisting .heic/.heif uploads with 25 MB cap, path confinement, nosniff, and SVG/HTML/JS blocking.</desc>
   <defs>
     <linearGradient id="tlBg4" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#080910" />
@@ -25,7 +25,7 @@
   <rect x="60" y="116" width="520" height="258" rx="14" fill="#101628" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.5" />
   <text x="84" y="146" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · PORTFOLIO &amp; LEASE STATE ENGINE</text>
   <text x="84" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bulk Register Building &amp; Rent Status</text>
-  <text x="84" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• POST /properties/bulk creates entire multi-floor buildings</text>
+  <text x="84" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• POST /api/v1/properties/register-building creates multi-floor buildings</text>
   <text x="84" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">  (district, floors, lane, block, street) &amp; individual unit records.</text>
   <text x="84" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• _calculate_rental_status() evaluates active leases daily:</text>
   <text x="84" y="280" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">  paid (paid_until &gt;= today) · pending (&lt;= 14d late)</text>

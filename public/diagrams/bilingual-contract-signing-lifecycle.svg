@@ -82,7 +82,7 @@
   <text x="634" y="414" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PROOF B · TELAL AL-BIDAYA V2 ERP (ENGLISH / ARABIC RTL, MUSCAT)</text>
   <text x="634" y="442" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" font-weight="700">FastAPI + SQLite WAL · RentalContract &amp; SaleContract PDFs</text>
   <text x="634" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">3-decimal OMR (baisa) math, numberToArabicWords(), 5% Oman VAT TaxInvoice,</text>
-  <text x="634" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Civil ID / CR / Sponsor metadata, SignaturePad, and Puppeteer PDF output.</text>
+  <text x="634" y="490" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Civil ID / CR / Sponsor metadata, signatory attestation, and Puppeteer PDF.</text>
 
   <!-- Revision & Legal Boundary Strip -->
   <rect x="72" y="542" width="1056" height="88" rx="14" fill="#0d111f" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />

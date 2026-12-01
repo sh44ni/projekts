@@ -25,8 +25,8 @@
   <rect x="76" y="124" width="322" height="184" rx="14" fill="#111425" stroke="#6366f1" stroke-opacity="0.65" stroke-width="1.5" />
   <text x="98" y="154" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · BUILDING &amp; UNIT REGISTRY</text>
   <text x="98" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Bulk Register Building</text>
-  <text x="98" y="212" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">POST /properties/bulk generates</text>
-  <text x="98" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">multi-floor apartments in one pass</text>
+  <text x="98" y="212" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">POST /api/v1/properties/register-building</text>
+  <text x="98" y="234" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">generates multi-floor units in one pass</text>
   <text x="98" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Villa, Apartment, Shop, Office, Land</text>
   <text x="98" y="286" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Prefixed IDs: PRP-YYXXXX</text>
 

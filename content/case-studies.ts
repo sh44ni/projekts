@@ -982,7 +982,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
           'database.py#L28-L37 pins relative SQLite paths to BASE_DIR with a 30-second busy timeout and enforces PRAGMA journal_mode=WAL, PRAGMA synchronous=NORMAL, and PRAGMA foreign_keys=ON on every connection.',
           'Twelve /api/v1/ router groups power auth, dashboard, projects, owners, storage, documents, properties, customers, rentals, transactions, contracts, and reports.',
           'Sequential helpers (commit_with_code_retry) issue collision-safe codes: PRP-YYXXXX, RNT-YYXXXX, TRX-YYXXXX, INV-YYXXXX, RNT-YYYY-XXXX, and SLE-YYYY-XXXX.',
-          'POST /properties/bulk (Register Building) creates an entire multi-floor building and auto-generates individual unit records across Villa, Apartment, Shop, Office, and Land types.',
+          'POST /api/v1/properties/register-building (Register Building) creates an entire multi-floor building and auto-generates individual unit records across Villa, Apartment, Shop, Office, and Land types.',
         ],
         guardrailNote:
           'Architecture honesty: active v2 runs SQLite WAL as an auth-gated internal ERP (middleware.ts redirects unauthenticated traffic to /login). It has no public SEO site and no maintenance-ticket queue—only a Property.maintenance text field and a "maintenance" expense category.',
@@ -1062,7 +1062,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     nextStepsBacklog: [
-      'Add Granular role scopes if Telal expands beyond a unified internal admin team to external accountants or building supervisors.',
+      'Add granular role scopes if Telal expands beyond a unified internal admin team to external accountants or building supervisors.',
       'Introduce optional scoped owner or tenant read-only portals—built on our [customer self-service portal](/solutions/customer-self-service-portal) pattern—once external access is requested.',
       'Add automated off-site encrypted backups of telal.db WAL snapshots alongside document vault archives.',
     ],

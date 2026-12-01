@@ -23,6 +23,27 @@ assert.deepEqual(tokens, [
   { type: 'text', text: '.' },
 ]);
 
+// Link nested inside bold
+const nestedBoldLink = parseInlineTokens(
+  '**See [Rise Up](/case-studies/rise-up-construction) details**'
+);
+assert.deepEqual(nestedBoldLink, [
+  {
+    type: 'bold',
+    text: 'See Rise Up details',
+    children: [
+      { type: 'text', text: 'See ' },
+      {
+        type: 'link',
+        text: 'Rise Up',
+        href: '/case-studies/rise-up-construction',
+        external: false,
+      },
+      { type: 'text', text: ' details' },
+    ],
+  },
+]);
+
 // Unsafe scheme falls back to plain text
 const unsafe = parseInlineTokens('Click [here](javascript:alert(1)) now.');
 assert.deepEqual(unsafe, [

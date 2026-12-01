@@ -125,7 +125,7 @@ export const propertyManagementErpSolution: Solution = {
     {
       type: 'ul',
       items: [
-        '**Bulk Register Building:** `POST /properties/bulk` adds a whole multi-floor building at once. Staff enter district, floors, lane, and block, and the API creates every unit across `Villa`, `Apartment`, `Shop`, `Office`, and `Land` types.',
+        '**Bulk Register Building:** `POST /api/v1/properties/register-building` adds a whole multi-floor building at once. Staff enter district, floors, lane, and block, and the API creates every unit across `Villa`, `Apartment`, `Shop`, `Office`, and `Land` types.',
         '**Prefixed Record Codes:** Auto-retried helpers stamp sequential IDs: `PRP-YYXXXX` (property), `RNT-YYXXXX` (rental), `TRX-YYXXXX` (transaction), `INV-YYXXXX` (tax invoice), `RNT-YYYY-XXXX` (rental contract), and `SLE-YYYY-XXXX` (sale contract).',
         '**14-Day Overdue Engine:** Active leases sort into `paid` (`paid_until >= today`), `pending` (`<= 14 days` late), `overdue` (`> 14 days` late), or `terminated`. Staff send bilingual EN/AR Resend email notices in one click.',
         '**4-in-1 Portfolio Reports:** Staff run `occupancy`, `financial`, `units` availability, and `expiring` lease checks (30, 60, and 90-day views). Every table exports to **SheetJS (`.xlsx`)** or vector PDF.',

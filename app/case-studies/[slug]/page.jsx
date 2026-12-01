@@ -519,7 +519,9 @@ export default async function CaseStudyDetailPage({ params }) {
                   </h2>
                   <ul className="pv-check-list pv-list-md">
                     {study.nextStepsBacklog.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>
+                        <InlineText text={item} />
+                      </li>
                     ))}
                   </ul>
                 </article>

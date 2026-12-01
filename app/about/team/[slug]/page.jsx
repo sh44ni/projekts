@@ -74,16 +74,16 @@ const LEADER_PAGE_COPY = {
         title: 'Rise Up Roofing & Construction.',
         summary:
           'Shaped the Python FastAPI 0.115.6, PostgreSQL 16, and Redis 7 backend running a 5-macro, 15-stage CRM, SLA timers, and Playwright Letter PDF proposals.',
-        linkHref: '/case-studies',
-        linkLabel: 'See Rise Up Roofing in client case studies.',
+        linkHref: '/case-studies/rise-up-construction',
+        linkLabel: 'Read the Rise Up Roofing case study.',
       },
       {
         kicker: 'Muscat, Oman · FastAPI & SQLite WAL.',
         title: 'Telal Al-Bidaya Property ERP.',
         summary:
           'Led the v2 internal property ERP in Oman with English and Arabic RTL views, 3-decimal OMR rent ledgers, 5% VAT tax invoices, and Puppeteer PDF contracts.',
-        linkHref: '/case-studies',
-        linkLabel: 'Browse Oman ERP builds on case studies.',
+        linkHref: '/case-studies/telal-al-bidaya',
+        linkLabel: 'Read the Telal Al-Bidaya case study.',
       },
     ],
   },
@@ -113,8 +113,8 @@ const LEADER_PAGE_COPY = {
         title: 'Rise Up Roofing & Construction.',
         summary:
           'Aligned field sales and office milestones for a 5-macro, 15-stage roofing CRM, AI Proposal Studio PDFs, and an 81-URL local search site in California.',
-        linkHref: '/case-studies',
-        linkLabel: 'Explore Americas builds on case studies.',
+        linkHref: '/case-studies/rise-up-construction',
+        linkLabel: 'Read the Rise Up Roofing case study.',
       },
       {
         kicker: 'Fixed Quotes & Flat Monthly Plans.',
@@ -152,8 +152,8 @@ const LEADER_PAGE_COPY = {
         title: 'Rise Up Roofing & Construction.',
         summary:
           'Backed multi-role CRM routes checking 53 role rules across 17 keys, split API-key vs user auth, and 24-hour to 168-hour stage timers.',
-        linkHref: '/case-studies',
-        linkLabel: 'See CRM builds on case studies.',
+        linkHref: '/case-studies/rise-up-construction',
+        linkLabel: 'Read the Rise Up Roofing case study.',
       },
       {
         kicker: 'Oman & Pakistan · Portals & Dispatch CRMs.',
@@ -191,8 +191,8 @@ const LEADER_PAGE_COPY = {
         title: 'Rise Up Roofing & Construction.',
         summary:
           'Structured 81 canonical Next.js URLs across 16 roofing services and 32 city hubs, reaching 68 clicks and 24,081 impressions across 34 days as of Oct 11, 2026.',
-        linkHref: '/case-studies',
-        linkLabel: 'See search-ready builds on case studies.',
+        linkHref: '/case-studies/rise-up-construction',
+        linkLabel: 'Read the Rise Up Roofing case study.',
       },
       {
         kicker: 'Oman & Pakistan · Search & Schema Rollouts.',

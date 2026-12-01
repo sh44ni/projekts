@@ -47,7 +47,7 @@
   <!-- Bottom Band: Arabic Words & Delivery -->
   <rect x="60" y="408" width="1080" height="128" rx="14" fill="#101c22" stroke="#facc15" stroke-opacity="0.6" stroke-width="1.5" />
   <text x="84" y="438" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">ARABIC LEGAL NUMERALS &amp; DUAL-LANGUAGE DISPATCH</text>
-  <text x="84" y="468" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="700">numberToArabicWords() + SignaturePad + Resend Contract Delivery</text>
+  <text x="84" y="468" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="700">numberToArabicWords() + Signatory Attestation + Resend Delivery</text>
   <text x="84" y="496" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Converts OMR integers and 0–999 baisa decimals into formal Arabic legal text across total price, deposit, balance, and every installment row.</text>
   <text x="84" y="518" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Outputs print-ready bilingual English / Arabic RTL PDFs and dispatches copies via /api/send-contract-email (Resend).</text>
 
