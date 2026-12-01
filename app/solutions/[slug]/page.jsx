@@ -8,7 +8,13 @@ import { getPublishedSolutions, getSolution } from '../../../content/solutions';
 import { getServiceBySlug } from '../../../content/services';
 import { getPublishedCaseStudies } from '../../../content/case-studies';
 import { getPublishedPosts } from '../../../content/posts';
-import { buildMetadata, buildServiceSchema, buildBreadcrumbSchema, buildFaqSchema } from '../../../lib/seo';
+import {
+  buildMetadata,
+  buildServiceSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from '../../../lib/seo';
 
 export const dynamicParams = false;
 
@@ -43,6 +49,17 @@ export default async function SolutionPage({ params }) {
     : s.title.charAt(0).toLowerCase() + s.title.slice(1);
   const hasRichBody = Array.isArray(s.body) && s.body.length > 0;
   const faqSchema = Array.isArray(s.faqs) && s.faqs.length > 0 ? buildFaqSchema(s.faqs) : null;
+  const webPageSchema =
+    s.author || s.reviewedBy
+      ? buildWebPageSchema({
+          title: s.seoTitle ?? s.title,
+          description: s.metaDescription ?? s.intro,
+          path: `/solutions/${s.slug}`,
+          author: s.author,
+          reviewedBy: s.reviewedBy,
+          updatedAt: s.updatedAt,
+        })
+      : null;
 
   return (
     <>
@@ -258,6 +275,12 @@ export default async function SolutionPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    ) : null}
+    {webPageSchema ? (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
     ) : null}
     </>

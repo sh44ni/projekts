@@ -32,6 +32,7 @@ import {
   buildServiceSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildWebPageSchema,
 } from '../../../lib/seo';
 
 export function generateStaticParams() {
@@ -121,6 +122,18 @@ export default async function ServiceDetailPage({ params }) {
   const serviceSchema = buildServiceSchema(service);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const faqSchema = service.faqs?.length ? buildFaqSchema(service.faqs) : null;
+  const reviewerRef = service.reviewedBy || service.reviewerId;
+  const webPageSchema =
+    service.author || reviewerRef
+      ? buildWebPageSchema({
+          title: service.seoTitle || service.title,
+          description: service.metaDescription || service.shortLine,
+          path: `/services/${service.slug}`,
+          author: service.author,
+          reviewedBy: reviewerRef,
+          updatedAt: service.updatedAt,
+        })
+      : null;
   const heroScene = service.heroScene;
   const pricingModelId = service.pricingModel || SERVICE_PRICING[service.slug] || 'project';
   const pricingCopy = PRICING_MODEL_COPY[pricingModelId];
@@ -809,6 +822,12 @@ export default async function ServiceDetailPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    ) : null}
+    {webPageSchema ? (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
     ) : null}
     </>

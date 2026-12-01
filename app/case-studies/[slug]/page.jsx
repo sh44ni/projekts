@@ -84,6 +84,13 @@ export default async function CaseStudyDetailPage({ params }) {
     author: study.author,
     reviewedBy: study.reviewedBy,
     editorId: study.editorId,
+    aboutClient: {
+      name: study.client,
+      ...(study.domain
+        ? { url: study.domain.startsWith('http') ? study.domain : `https://${study.domain}` }
+        : {}),
+    },
+    mentions: study.stack,
   });
   const faqSchema = Array.isArray(study.faqs) && study.faqs.length ? buildFaqSchema(study.faqs) : null;
 

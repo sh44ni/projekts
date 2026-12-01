@@ -13,7 +13,11 @@ import { getPublishedServices } from '../../../../content/services';
 import { getPublishedSolutions } from '../../../../content/solutions';
 import { getPublishedCaseStudies } from '../../../../content/case-studies';
 import { SITE } from '../../../../content/site';
-import { buildMetadata, buildBreadcrumbSchema } from '../../../../lib/seo';
+import {
+  buildMetadata,
+  buildBreadcrumbSchema,
+  buildProfilePageSchema,
+} from '../../../../lib/seo';
 
 export const dynamicParams = false;
 
@@ -266,31 +270,8 @@ export default async function TeamMemberPage({ params }) {
     .filter((entry) => Boolean(entry.role));
 
   const bioParagraphs = leader.longBio.split(/\n\n+/).filter(Boolean);
-  const personUrl = `${SITE.url}/about/team/${leader.id}`;
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
-  const profilePageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    name: `${leader.name} — ${leader.role}`,
-    description: leader.metaDescription || leader.bio,
-    url: personUrl,
-    dateModified: leader.updatedAt || '2026-12-01',
-    isPartOf: { '@id': `${SITE.url}/#website` },
-    mainEntity: {
-      '@type': 'Person',
-      '@id': `${personUrl}#person`,
-      name: leader.name,
-      jobTitle: leader.role,
-      description: leader.bio,
-      url: personUrl,
-      worksFor: { '@id': `${SITE.url}/#organization` },
-      knowsAbout: leader.stack,
-      ...(leader.photo ? { image: `${SITE.url}${leader.photo}` } : {}),
-      ...(Array.isArray(leader.sameAs) && leader.sameAs.length > 0
-        ? { sameAs: leader.sameAs }
-        : {}),
-    },
-  };
+  const profilePageSchema = buildProfilePageSchema(leader);
 
   return (
     <>
