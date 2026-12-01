@@ -261,7 +261,7 @@ Agent A builds a single script with profiles, so content-dependent rules only be
 3. **Redirects.**
    - Create `content/redirects.json` as `[{ "source": "/blog/...", "destination": "/..." }]`.
    - `next.config.mjs` `redirects()` spreads it after the www rule, with `permanent: true`.
-   - `scripts/check-seo-release.mjs` reads the same file: every source must return 301 to its destination in one hop, and the destination must return 200.
+   - `scripts/check-seo-release.mjs` reads the same file: every source must return 301/308 permanent to its destination in one hop, and the destination must return 200.
 4. **Internal links:** grep `app/ components/ content/ lib/` for every source slug and repoint to the destination. Target: zero links to redirecting URLs.
 5. **Manifest and measurement:**
    - Update `SEO-SINGLE-LAUNCH-MANIFEST.json`: remove the sources, add `redirect` entries, set page types (pillar, deep-dive, solution, …) for `check:seo-quality` word bands.

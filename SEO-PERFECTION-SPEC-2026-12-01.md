@@ -349,7 +349,7 @@ Any generated guide not listed above follows the same rule: merge into the close
 
 ### 2.4 Implementation
 
-- **Redirects:** add the 301 map to `next.config.mjs` `redirects()` (`permanent: true`) after the www rule. Keep it forever. Each old URL must reach its final URL in **one hop**.
+- **Redirects:** add the 301/308 permanent redirect map to `next.config.mjs` `redirects()` (`permanent: true`) after the www rule. Keep it forever. Each old URL must reach its final URL in **one hop**.
 - **Code changes:**
   - Remove merged entries from `content/expanded-guides-*.ts` and `content/posts.ts`.
   - Rewrite survivors as hand-authored files in `content/posts/`.
@@ -361,7 +361,7 @@ Any generated guide not listed above follows the same rule: merge into the close
 - **`/solutions` hub:** group by industry vs workflow.
 
 **Exit criteria:**
-- Every old URL returns a 301 in one hop to a 200.
+- Every old URL returns a 301/308 permanent redirect in one hop to a 200.
 - The sitemap lists only final URLs.
 - `check:seo-release` and `check:seo-quality` report 0 errors.
 - GSC "Page with redirect" grows by the expected count.
@@ -585,7 +585,7 @@ The query "Projekts Vision" should show, on page one: the site with sitelinks, L
 - [ ] Every indexable page meets its blueprint word band and has ≥ 2 `evidence` items and ≥ 1 real image.
 - [ ] No page pair above 0.20 Jaccard.
 - [ ] Every article/case study has a Person author with a team page. Organization has `sameAs`. JSON-LD validates.
-- [ ] Every sitemap entry carries a valid `lastmod` (`<=` today's UTC date `YYYY-MM-DD` and `>=` JSON-LD `datePublished` where known; never required to differ across pages) and only final URLs. All 301s resolve in one hop.
+- [ ] Every sitemap entry carries a valid `lastmod` (`<=` today's UTC date `YYYY-MM-DD` and `>=` JSON-LD `datePublished` where known; never required to differ across pages) and only final URLs. All 301/308 permanent redirects resolve in one hop.
 - [ ] Per-page OG images. Brotli on. Inline CSS removed. Global CSS ≤ 80 KB.
 - [ ] Lighthouse gates pass on every template. Field CWV "Good".
 - [ ] 7 case studies live with client permission. 4 team pages live.
