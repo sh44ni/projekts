@@ -151,22 +151,22 @@ export default function CaseStudiesIndexPage() {
         </header>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-verify-heading">
-          <div className="pv-surface-box" style={{ display: 'grid', gap: '12px' }}>
+          <div className="pv-surface-box pv-stack-lg">
             <span className="pv-work-bp-kicker">Measurement discipline</span>
-            <h2 id="cs-verify-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+            <h2 id="cs-verify-heading" className="pv-subpage-h2 pv-m-0">
               How we verify client results
             </h2>
-            <p style={{ margin: 0, maxWidth: '72ch', color: 'var(--muted)', lineHeight: 1.64 }}>
+            <p className="pv-card-p--wide">
               <InlineText text="Software and marketing agencies routinely present cherry-picked percentage multipliers across mismatched calendar ranges or showcase speculative mockups without production telemetry. We follow a stricter standard: [technical SEO results](/services/search-engine-optimization) are normalized into equal daily run-rates directly from Google Search Console exports alongside dated Screaming Frog HTML crawls. System capabilities—including our [Glitz & Glamour Studio platform](/case-studies/glitz-and-glamour-studio), automated Wallet stamps, 10-phase EN/ES contracts in [custom software](/services/custom-software-development), and human takeover in [AI automation](/services/ai-automation)—are checked straight against live production repositories." />
             </p>
-            <p style={{ margin: 0, maxWidth: '72ch', color: 'var(--muted)', lineHeight: 1.64 }}>
+            <p className="pv-card-p--wide">
               <InlineText text="Where additional client builds are live across the Americas, Oman, and Pakistan while formal metrics or client quotes await signed release, we list their verified production domains honestly without inventing KPIs—backed by our transparent [fixed-quote & monthly pricing policy](/pricing)." />
             </p>
           </div>
         </Reveal>
 
         <section className="pv-subpage-band" aria-labelledby="cs-featured-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Featured full case study
           </span>
           <h2 id="cs-featured-heading" className="pv-subpage-h2">
@@ -181,7 +181,7 @@ export default function CaseStudiesIndexPage() {
           />
 
           {featuredStudy ? (
-            <div className="pv-cs-shot-grid" style={{ marginTop: '20px' }}>
+            <div className="pv-cs-shot-grid pv-mt-20">
               <figure className="pv-cs-figure">
                 <div className="pv-work-shot-wrap">
                   <img
@@ -219,25 +219,24 @@ export default function CaseStudiesIndexPage() {
         </section>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-production-directory-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Live deployments by industry &amp; service
           </span>
           <h2 id="cs-production-directory-heading" className="pv-subpage-h2">
             Additional live client platforms in production
           </h2>
-          <p style={{ margin: '0 0 18px', maxWidth: '68ch', color: 'var(--muted)', lineHeight: 1.6 }}>
+          <p className="pv-card-p--subwide">
             Filter our six additional production systems by industry or capability. Full single-page breakdowns publish only once each client clears metrics and permission for release.
           </p>
 
           <CaseStudiesCatalog
             projects={catalogProjects}
             services={serviceSummaries}
-            clients={CLIENTS}
           />
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="case-studies-capabilities-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Full capability stack
           </span>
           <h2 id="case-studies-capabilities-heading" className="pv-subpage-h2">
@@ -248,8 +247,7 @@ export default function CaseStudiesIndexPage() {
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="pv-filter-pill"
-                style={{ textDecoration: 'none' }}
+                className="pv-filter-pill pv-pill-link"
               >
                 {service.title}
               </Link>
@@ -285,11 +283,11 @@ export default function CaseStudiesIndexPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="case-studies-cta-heading">
-          <div className="pv-surface-box" style={{ display: 'grid', gap: '14px' }}>
-            <h2 id="case-studies-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+          <div className="pv-surface-box pv-stack-xl">
+            <h2 id="case-studies-cta-heading" className="pv-subpage-h2 pv-m-0">
               Need a custom platform, loyalty pass integration or technical SEO overhaul?
             </h2>
-            <p style={{ margin: 0, maxWidth: '64ch', color: 'var(--muted)', lineHeight: 1.6 }}>
+            <p className="pv-card-p pv-max-64">
               Share what your team is building—new software projects carry a written fixed quote tailored to scope, and ongoing SEO, ads, or care run on clear monthly contracts with zero hourly billing.
             </p>
             <div className="pv-subpage-actions">

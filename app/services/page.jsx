@@ -164,7 +164,7 @@ export default function ServicesHubPage() {
               className="pv-subpage-band"
               aria-labelledby={`svc-group-${group.id}`}
             >
-              <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+              <span className="pv-work-bp-kicker pv-kicker-mb-8">
                 {group.kicker}
               </span>
               <h2 id={`svc-group-${group.id}`} className="pv-subpage-h2">
@@ -179,7 +179,7 @@ export default function ServicesHubPage() {
                   const modelId = SERVICE_PRICING[svc.slug] || 'project';
                   const modelCopy = PRICING_MODEL_COPY[modelId];
                   return (
-                    <article key={svc.slug} className="pv-surface-box" style={{ display: 'grid', gap: '10px', alignContent: 'start' }}>
+                    <article key={svc.slug} className="pv-surface-box pv-stack-md pv-stack-start">
                       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px' }}>
                         <span className="pv-work-bp-kicker">{modelCopy.label}</span>
                         <div className="pv-work-tags">
@@ -190,12 +190,12 @@ export default function ServicesHubPage() {
                           ))}
                         </div>
                       </div>
-                      <h3 style={{ margin: 0, fontSize: '1.18rem', color: 'var(--text)' }}>
-                        <Link href={`/services/${svc.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      <h3 className="pv-card-h pv-card-h--lg">
+                        <Link href={`/services/${svc.slug}`} className="pv-inherit-link">
                           {svc.title}
                         </Link>
                       </h3>
-                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.58 }}>
+                      <p className="pv-card-p pv-card-p--md">
                         {svc.shortLine}
                       </p>
                       <Link className="pv-work-bp-link" href={`/services/${svc.slug}`}>
@@ -211,7 +211,7 @@ export default function ServicesHubPage() {
         })}
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-compare-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Scope comparison
           </span>
           <h2 id="svc-compare-heading" className="pv-subpage-h2">
@@ -246,9 +246,9 @@ export default function ServicesHubPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-proof-heading">
-          <div className="pv-surface-box" style={{ display: 'grid', gap: '12px' }}>
+          <div className="pv-surface-box pv-stack-lg">
             <span className="pv-work-bp-kicker">Verified production footprint</span>
-            <h2 id="svc-proof-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+            <h2 id="svc-proof-heading" className="pv-subpage-h2 pv-m-0">
               How our services connect in real client platforms
             </h2>
             <p style={{ margin: 0, maxWidth: '72ch', color: 'var(--muted)', lineHeight: 1.64 }}>
@@ -261,7 +261,7 @@ export default function ServicesHubPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-pricing-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Transparent engagement models
           </span>
           <h2 id="svc-pricing-heading" className="pv-subpage-h2">
@@ -269,10 +269,10 @@ export default function ServicesHubPage() {
           </h2>
           <div className="pv-two-col-cards">
             {PRICING_MODELS.map((model) => (
-              <article key={model.id} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
+              <article key={model.id} className="pv-surface-box pv-stack-sm">
                 <span className="pv-work-bp-kicker">{model.badge}</span>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>{model.title}</h3>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>{model.usedFor}</p>
+                <h3 className="pv-card-h pv-card-h--lg">{model.title}</h3>
+                <p className="pv-card-p">{model.usedFor}</p>
                 <Link className="pv-work-bp-link" href="/pricing">
                   <span>Read pricing policy</span>
                   <ArrowRightIcon />
@@ -306,12 +306,12 @@ export default function ServicesHubPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="svc-hub-cta-heading">
-          <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
+          <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
             <div style={{ display: 'grid', gap: '10px', maxWidth: '60ch' }}>
-              <h2 id="svc-hub-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <h2 id="svc-hub-cta-heading" className="pv-subpage-h2 pv-m-0">
                 Not sure which service to start with?
               </h2>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p">
                 Share what your team is trying to ship or automate and we will recommend the leanest Phase 1 scope within 1 business day.
               </p>
               <div className="pv-subpage-actions">

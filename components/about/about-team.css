@@ -96,7 +96,8 @@
   color: var(--halo, #b9a6ff);
 }
 
-.pv-about-ledger-pip {
+.pv-about-ledger-meta::before {
+  content: '';
   width: 6px;
   height: 6px;
   border-radius: 9999px;
@@ -189,7 +190,8 @@
   min-width: 0;
 }
 
-.pv-leader-index-node {
+.pv-leader-index-code::before {
+  content: '';
   width: 6px;
   height: 6px;
   border-radius: 2px;
@@ -213,7 +215,8 @@
   white-space: nowrap;
 }
 
-.pv-leader-hub-dot {
+.pv-leader-hub-pill::before {
+  content: '';
   width: 5px;
   height: 5px;
   border-radius: 9999px;
@@ -227,6 +230,16 @@
   right: 12px;
   width: 132px;
   height: 92px;
+  padding: 16px 24px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+  border-top: 1px dashed rgba(185, 166, 255, 0.16);
+  border-right: 1px dashed rgba(185, 166, 255, 0.16);
   pointer-events: none;
   user-select: none;
   z-index: 1;
@@ -271,6 +284,17 @@
   width: 30px;
   height: 30px;
   display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pv-leader-glyph-svg circle[r='1.4'],
+.pv-leader-glyph-svg circle[r='1.6'] {
+  fill: currentColor;
+  stroke: none;
 }
 
 .pv-leader-titles {
@@ -330,7 +354,7 @@
   gap: 7px;
 }
 
-.pv-leader-pill {
+.pv-leader-pills > li {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
@@ -371,6 +395,11 @@
   height: 18px;
   color: var(--halo, #b9a6ff);
   flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .pv-footprint-matrix {

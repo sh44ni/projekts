@@ -10,8 +10,7 @@ export function renderBodyBlock(block, index) {
     return (
       <p
         key={index}
-        className="pv-prose-p"
-        style={index === 0 ? { color: 'var(--text)', fontSize: '1.06rem' } : undefined}
+        className={index === 0 ? 'pv-prose-p pv-prose-p--lead' : 'pv-prose-p'}
       >
         <InlineText text={block} />
       </p>
@@ -37,15 +36,14 @@ export function renderBodyBlock(block, index) {
       return (
         <p
           key={index}
-          className="pv-prose-p"
-          style={index === 0 ? { color: 'var(--text)', fontSize: '1.06rem' } : undefined}
+          className={index === 0 ? 'pv-prose-p pv-prose-p--lead' : 'pv-prose-p'}
         >
           <InlineText text={block.text} />
         </p>
       );
     case 'ul':
       return (
-        <ul key={index} className="pv-check-list" style={{ fontSize: '0.98rem' }}>
+        <ul key={index} className="pv-check-list pv-list-lg">
           {(block.items || []).map((item, i) => (
             <li key={i}>
               <InlineText text={item} />
@@ -91,12 +89,12 @@ export function renderBodyBlock(block, index) {
       );
     case 'code':
       return (
-        <figure key={index} style={{ margin: 0, display: 'grid', gap: '6px' }}>
+        <figure key={index} className="pv-m-0 pv-stack-xs">
           <pre className="pv-prose-code">
             <code>{block.code}</code>
           </pre>
           {block.caption ? (
-            <figcaption style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>
+            <figcaption className="pv-fig-cap">
               {block.caption}
             </figcaption>
           ) : null}
@@ -106,9 +104,9 @@ export function renderBodyBlock(block, index) {
       return (
         <aside key={index} className="pv-prose-callout">
           {block.title ? (
-            <strong style={{ color: 'var(--text)', fontSize: '0.96rem' }}>{block.title}</strong>
+            <strong className="pv-callout-title">{block.title}</strong>
           ) : null}
-          <p className="pv-prose-p" style={{ fontSize: '0.94rem' }}>
+          <p className="pv-prose-p pv-prose-p--sm">
             <InlineText text={block.text} />
           </p>
         </aside>
@@ -151,9 +149,9 @@ export function renderBodyBlock(block, index) {
       );
     case 'cta':
       return (
-        <div key={index} className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
-          <strong style={{ fontSize: '1.08rem', color: 'var(--text)' }}>{block.title}</strong>
-          <p className="pv-prose-p" style={{ fontSize: '0.94rem' }}>
+        <div key={index} className="pv-surface-box pv-stack-md">
+          <strong className="pv-cta-title">{block.title}</strong>
+          <p className="pv-prose-p pv-prose-p--sm">
             <InlineText text={block.text} />
           </p>
           <div>

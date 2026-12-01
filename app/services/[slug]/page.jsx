@@ -229,7 +229,7 @@ export default async function ServiceDetailPage({ params }) {
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="interactive-workbench-heading">
           <div className="pv-service-workbench">
-            <figure style={{ margin: 0 }}>
+            <figure className="pv-m-0">
               <div className={`pv-service-workbench-stage pv-service-workbench-stage--${service.preview}`}>
                 <div className="pv-work-stage-bar">
                   <span className="pv-work-stage-route">Illustrative deliverable preview</span>
@@ -279,7 +279,7 @@ export default async function ServiceDetailPage({ params }) {
 
         {Array.isArray(service.painPoints) && service.painPoints.length > 0 ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-pain-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               When it is time
             </span>
             <h2 id="service-pain-heading" className="pv-subpage-h2">
@@ -288,9 +288,9 @@ export default async function ServiceDetailPage({ params }) {
             </h2>
             <div className="pv-two-col-cards">
               {service.painPoints.map((item) => (
-                <article key={item.title} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--text)' }}>{item.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>
+                <article key={item.title} className="pv-surface-box pv-stack-sm">
+                  <h3 className="pv-card-h">{item.title}</h3>
+                  <p className="pv-card-p">
                     <InlineText text={item.detail} />
                   </p>
                 </article>
@@ -333,7 +333,7 @@ export default async function ServiceDetailPage({ params }) {
 
         {Array.isArray(service.useCases) && service.useCases.length > 0 ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-usecases-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Core engagements
             </span>
             <h2 id="service-usecases-heading" className="pv-subpage-h2">
@@ -342,13 +342,13 @@ export default async function ServiceDetailPage({ params }) {
             </h2>
             <div className="pv-two-col-cards">
               {service.useCases.map((uc) => (
-                <article key={uc.title} className="pv-surface-box" style={{ display: 'grid', gap: '8px', alignContent: 'start' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--text)' }}>{uc.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <article key={uc.title} className="pv-surface-box pv-stack-sm pv-stack-start">
+                  <h3 className="pv-card-h pv-card-h--md">{uc.title}</h3>
+                  <p className="pv-card-p">
                     <InlineText text={uc.body} />
                   </p>
                   {uc.example ? (
-                    <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--lavender-hi, #EFE6FF)', lineHeight: 1.5 }}>
+                    <p className="pv-surface-note">
                       <InlineText text={uc.example} />
                     </p>
                   ) : null}
@@ -364,7 +364,7 @@ export default async function ServiceDetailPage({ params }) {
               {service.comparison.title}
             </h2>
             {service.comparison.intro ? (
-              <p style={{ margin: '0 0 16px', maxWidth: '68ch', color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p--intro">
                 <InlineText text={service.comparison.intro} />
               </p>
             ) : null}
@@ -405,7 +405,7 @@ export default async function ServiceDetailPage({ params }) {
                 <h2 id={`svc-body-${sIdx}`} className="pv-subpage-h2">
                   {sec.h2}
                 </h2>
-                <div style={{ display: 'grid', gap: '14px', maxWidth: '72ch' }}>
+                <div className="pv-prose-stack">
                   {sec.paragraphs.map((p, pIdx) => (
                     <p key={pIdx} className="pv-prose-p">
                       <InlineText text={p} />
@@ -413,11 +413,11 @@ export default async function ServiceDetailPage({ params }) {
                   ))}
                 </div>
                 {Array.isArray(sec.h3s) && sec.h3s.length > 0 ? (
-                  <div className="pv-two-col-cards" style={{ marginTop: '18px' }}>
+                  <div className="pv-two-col-cards pv-mt-18">
                     {sec.h3s.map((sub) => (
-                      <article key={sub.title} className="pv-surface-box" style={{ display: 'grid', gap: '6px' }}>
-                        <h3 style={{ margin: 0, fontSize: '1.06rem', color: 'var(--text)' }}>{sub.title}</h3>
-                        <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.58 }}>
+                      <article key={sub.title} className="pv-surface-box pv-stack-xs">
+                        <h3 className="pv-card-h">{sub.title}</h3>
+                        <p className="pv-card-p pv-card-p--md">
                           <InlineText text={sub.text} />
                         </p>
                       </article>
@@ -430,7 +430,7 @@ export default async function ServiceDetailPage({ params }) {
 
         {Array.isArray(service.stack) && service.stack.length > 0 ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-stack-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Technology choices
             </span>
             <h2 id="service-stack-heading" className="pv-subpage-h2">
@@ -438,9 +438,9 @@ export default async function ServiceDetailPage({ params }) {
             </h2>
             <div className="pv-two-col-cards">
               {service.stack.map((item) => (
-                <article key={item.name} className="pv-surface-box" style={{ display: 'grid', gap: '6px' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--text)' }}>{item.name}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>
+                <article key={item.name} className="pv-surface-box pv-stack-xs">
+                  <h3 className="pv-card-h">{item.name}</h3>
+                  <p className="pv-card-p">
                     <InlineText text={item.why} />
                   </p>
                 </article>
@@ -451,7 +451,7 @@ export default async function ServiceDetailPage({ params }) {
 
         {Array.isArray(service.timeline) && service.timeline.length > 0 ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-timeline-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Cadence &amp; milestones
             </span>
             <h2 id="service-timeline-heading" className="pv-subpage-h2">
@@ -459,10 +459,10 @@ export default async function ServiceDetailPage({ params }) {
             </h2>
             <div className="pv-two-col-cards">
               {service.timeline.map((step) => (
-                <article key={step.label + step.title} className="pv-surface-box" style={{ display: 'grid', gap: '6px' }}>
+                <article key={step.label + step.title} className="pv-surface-box pv-stack-xs">
                   <span className="pv-work-bp-kicker">{step.label}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--text)' }}>{step.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>
+                  <h3 className="pv-card-h">{step.title}</h3>
+                  <p className="pv-card-p">
                     <InlineText text={step.body} />
                   </p>
                 </article>
@@ -484,12 +484,11 @@ export default async function ServiceDetailPage({ params }) {
           <h2 id="process-summary-heading" className="pv-subpage-h2">
             How we deliver {SERVICE_CTA_LABELS[service.slug] || service.title}
           </h2>
-          <ol className="pv-work-bp-flow" style={{ margin: 0 }}>
+          <ol className="pv-work-bp-flow pv-m-0">
             {service.processSummary.map((step) => (
               <li key={step} className="pv-work-bp-step">
                 <div
-                  className="pv-work-bp-node"
-                  style={{ padding: '14px 16px', fontSize: '0.9rem', fontWeight: 500, lineHeight: 1.5 }}
+                  className="pv-work-bp-node pv-bp-node-lg"
                 >
                   <span>{step}</span>
                 </div>
@@ -505,15 +504,15 @@ export default async function ServiceDetailPage({ params }) {
             </h2>
 
             {matchedPillar ? (
-              <article className="pv-surface-box" style={{ display: 'grid', gap: '12px', marginBottom: '20px' }}>
+              <article className="pv-surface-box pv-stack-lg pv-mb-20">
                 <span className="pv-work-bp-kicker">{matchedPillar.kicker}</span>
-                <h3 style={{ margin: 0, fontSize: '1.22rem', color: 'var(--text)' }}>
+                <h3 className="pv-card-h pv-card-h--xl">
                   {matchedPillar.title}
                 </h3>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <p className="pv-card-p">
                   {matchedPillar.summary}
                 </p>
-                <ul className="pv-check-list" style={{ fontSize: '0.92rem' }}>
+                <ul className="pv-check-list pv-list-md">
                   {matchedPillar.highlights.map((hl) => (
                     <li key={hl}>{hl}</li>
                   ))}
@@ -528,7 +527,7 @@ export default async function ServiceDetailPage({ params }) {
             ) : null}
 
             {matchedScreens.length > 0 ? (
-              <div className="pv-cs-shot-grid" style={{ marginBottom: '20px' }}>
+              <div className="pv-cs-shot-grid pv-mb-20">
                 {matchedScreens.map((shot) => (
                   <figure key={shot.id} className="pv-cs-figure">
                     <div className="pv-work-shot-wrap">
@@ -549,9 +548,15 @@ export default async function ServiceDetailPage({ params }) {
             ) : null}
 
             {relatedCaseStudy && !matchedPillar ? (
-              <article className="pv-work-card pv-work-card--featured" style={{ marginBottom: matchedPortfolio.length ? '20px' : 0 }}>
+              <article className={matchedPortfolio.length ? 'pv-work-card pv-work-card--featured pv-mb-20' : 'pv-work-card pv-work-card--featured'}>
                 <WorkPreviewVisual
-                  entry={relatedCaseStudy}
+                  entry={{
+                    slug: relatedCaseStudy.slug,
+                    client: relatedCaseStudy.client,
+                    sample: relatedCaseStudy.sample,
+                    heroVisual: relatedCaseStudy.heroVisual,
+                    showcaseScreens: relatedCaseStudy.showcaseScreens,
+                  }}
                   variant="featured"
                   surface="card"
                   href={`/case-studies/${relatedCaseStudy.slug}`}
@@ -594,8 +599,8 @@ export default async function ServiceDetailPage({ params }) {
             ) : null}
 
             {matchedPortfolio.length > 0 ? (
-              <div style={{ display: 'grid', gap: '12px' }}>
-                <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--text)' }}>
+              <div className="pv-stack-lg">
+                <h3 className="pv-card-h">
                   Related live client systems
                 </h3>
                 <div className="pv-slim-project-grid" role="list">
@@ -628,7 +633,7 @@ export default async function ServiceDetailPage({ params }) {
                             <span className="pv-slim-project-sector">{project.sector}</span>
                           ) : null}
                         </div>
-                        <p className="pv-slim-project-title" style={{ fontSize: '0.94rem' }}>
+                        <p className="pv-slim-project-title pv-list-md">
                           {project.headline}
                         </p>
                         <div className="pv-slim-project-foot">
@@ -651,8 +656,8 @@ export default async function ServiceDetailPage({ params }) {
               </div>
             ) : null}
 
-            <div className="pv-surface-box" style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px' }}>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.55 }}>
+            <div className="pv-surface-box pv-mt-20 pv-banner-row pv-banner-row--gap14">
+              <p className="pv-card-p">
                 Want an architecture walkthrough of a system like this for your team?
               </p>
               <Link className="btn-primary" href={contactHref}>
@@ -695,19 +700,15 @@ export default async function ServiceDetailPage({ params }) {
           </p>
           {relatedPosts.length ? (
             <div
-              className="pv-two-col-cards"
-              style={{
-                marginBottom: '20px',
-                ...(relatedPosts.length === 1 ? { gridTemplateColumns: 'minmax(0, 1fr)' } : {}),
-              }}
+              className={relatedPosts.length === 1 ? 'pv-two-col-cards pv-mb-20 pv-single-col' : 'pv-two-col-cards pv-mb-20'}
             >
               {relatedPosts.map((post) => (
-                <article key={post.slug} className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>{post.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                <article key={post.slug} className="pv-surface-box pv-stack-md">
+                  <h3 className="pv-card-h pv-card-h--md">{post.title}</h3>
+                  <p className="pv-card-p pv-card-p--sm">
                     {post.excerpt}
                   </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+                  <div className="pv-banner-row pv-banner-row--gap12">
                     <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
                       <span>Read guide: {post.title}</span>
                       <ArrowRightIcon />
@@ -721,13 +722,13 @@ export default async function ServiceDetailPage({ params }) {
 
           <div className="pv-two-col-cards" aria-label="Related services">
             {siblingServices.map((other) => (
-              <article key={other.slug} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', color: 'var(--text)' }}>
-                  <Link href={`/services/${other.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <article key={other.slug} className="pv-surface-box pv-stack-sm">
+                <h3 className="pv-card-h pv-card-h--sm">
+                  <Link href={`/services/${other.slug}`} className="pv-inherit-link">
                     {other.title}
                   </Link>
                 </h3>
-                <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.52 }}>
+                <p className="pv-card-p pv-card-p--sm">
                   {other.shortLine}
                 </p>
                 <Link className="pv-work-bp-link" href={`/services/${other.slug}`}>
@@ -740,13 +741,13 @@ export default async function ServiceDetailPage({ params }) {
         </Reveal>
 
         <Reveal as="aside" className="pv-subpage-band" aria-labelledby="service-pricing-heading">
-          <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px 24px' }}>
-            <div style={{ display: 'grid', gap: '6px', maxWidth: '62ch' }}>
+          <div className="pv-surface-box pv-banner-row pv-banner-row--wide">
+            <div className="pv-stack-xs pv-max-62">
               <span className="pv-work-bp-kicker">How this is priced · {pricingCopy.label}</span>
-              <p id="service-pricing-heading" className="pv-subpage-h2" style={{ margin: 0, fontSize: '1.25rem' }}>
+              <p id="service-pricing-heading" className="pv-subpage-h2 pv-m-0 pv-card-h--2xl">
                 {`Transparent pricing for ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} — no hourly billing`}
               </p>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>
+              <p className="pv-card-p">
                 {pricingCopy.summary} {PRICING_CANONICAL_SHORT} — exact pricing is confirmed in writing before work starts.
               </p>
             </div>
@@ -763,9 +764,9 @@ export default async function ServiceDetailPage({ params }) {
           </p>
           <div className="pv-three-col-cards">
             {afterContactSteps.map((step, idx) => (
-              <article key={step.id} className="pv-surface-box" style={{ display: 'grid', gap: '6px' }}>
+              <article key={step.id} className="pv-surface-box pv-stack-xs">
                 <span className="pv-work-bp-kicker">Stage 0{idx + 1} · {step.title}</span>
-                <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                <p className="pv-card-p pv-card-p--sm">
                   {step.outcome}
                 </p>
               </article>
@@ -776,10 +777,10 @@ export default async function ServiceDetailPage({ params }) {
         <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="service-cta-heading">
           <div className="pv-surface-box pv-service-closing-cta">
             <div className="pv-service-closing-copy">
-              <p id="service-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <p id="service-cta-heading" className="pv-subpage-h2 pv-m-0">
                 {`Scope your ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} roadmap`}
               </p>
-              <p style={{ margin: 0, maxWidth: '58ch', color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p pv-max-58">
                 Share a short note about your workflow, timeline or product idea and we will reply within 1 business day with practical next steps and a written scope.
               </p>
               <div className="pv-subpage-actions">
@@ -798,7 +799,7 @@ export default async function ServiceDetailPage({ params }) {
               width={184}
               height={164}
               caption={service.proboRole || 'Senior scope review'}
-              style={{ flex: '0 0 auto', marginInline: 'auto' }}
+              className="pv-cameo-auto"
               mobileStatic
             />
           </div>

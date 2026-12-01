@@ -30,56 +30,7 @@ export const viewport = {
 const orgSchema = buildOrganizationSchema();
 const webSiteSchema = buildWebSiteSchema();
 
-const introPendingScript = `(function () {
-  var d = document.documentElement;
-  if (window.location.search.indexOf('measure=1') !== -1 && window.PerformanceObserver) {
-    try {
-      var tasks = [];
-      new PerformanceObserver(function (list) {
-        list.getEntries().forEach(function (e) { tasks.push({ start: e.startTime, duration: e.duration }); performance.mark('app:longtask:' + e.duration.toFixed(1)); });
-        d.dataset.performanceTasks = JSON.stringify(tasks.slice(-100));
-      }).observe({ type: 'longtask', buffered: true });
-      new PerformanceObserver(function (list) {
-        d.dataset.performanceInputs = JSON.stringify(list.getEntries().filter(function (e) { return e.interactionId; }).map(function (e) { return { name: e.name, duration: e.duration, delay: e.processingStart - e.startTime }; }));
-      }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
-    } catch (e) {}
-  }
-  var reduced = false;
-  var isMob = false;
-  try {
-    reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    isMob = window.innerWidth <= 768 || !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    if (window.location.pathname !== '/') {
-      d.classList.remove('js-intro-pending');
-    } else {
-      var noIntro = window.location.search.indexOf('intro=0') !== -1;
-      if (isMob || reduced || noIntro) {
-        d.classList.remove('js-intro-pending');
-      } else {
-        setTimeout(function () {
-          d.classList.remove('js-intro-pending');
-        }, 2200);
-      }
-    }
-  } catch (e) {
-    d.classList.remove('js-intro-pending');
-  }
-  try {
-    if (
-      !isMob &&
-      !reduced &&
-      !(navigator.connection && (navigator.connection.saveData || navigator.connection.effectiveType === 'slow-2g' || navigator.connection.effectiveType === '2g')) &&
-      'IntersectionObserver' in window
-    ) {
-      d.classList.add('js-reveal-ready');
-      window.addEventListener('error', function () {
-        d.classList.remove('js-reveal-ready');
-      }, { once: true });
-    }
-  } catch (e) {
-    d.classList.remove('js-reveal-ready');
-  }
-})();`;
+const introPendingScript = `(function(){var d=document.documentElement;if(location.search.indexOf('measure=1')!==-1&&window.PerformanceObserver){try{var t=[];new PerformanceObserver(function(l){l.getEntries().forEach(function(e){t.push({start:e.startTime,duration:e.duration});performance.mark('app:longtask:'+e.duration.toFixed(1))});d.dataset.performanceTasks=JSON.stringify(t.slice(-100))}).observe({type:'longtask',buffered:true});new PerformanceObserver(function(l){d.dataset.performanceInputs=JSON.stringify(l.getEntries().filter(function(e){return e.interactionId}).map(function(e){return{name:e.name,duration:e.duration,delay:e.processingStart-e.startTime}}))}).observe({type:'event',buffered:true,durationThreshold:16})}catch(e){}}var r=false,m=false;try{r=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);m=innerWidth<=768||!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);if(location.pathname!=='/'||m||r||location.search.indexOf('intro=0')!==-1){d.classList.remove('js-intro-pending')}else{setTimeout(function(){d.classList.remove('js-intro-pending')},2200)}}catch(e){d.classList.remove('js-intro-pending')}try{var c=navigator.connection;if(!m&&!r&&!(c&&(c.saveData||c.effectiveType==='slow-2g'||c.effectiveType==='2g'))&&'IntersectionObserver'in window){d.classList.add('js-reveal-ready');addEventListener('error',function(){d.classList.remove('js-reveal-ready')},{once:true})}}catch(e){d.classList.remove('js-reveal-ready')}})();`;
 
 const noScriptFallback = `html.js-intro-pending [data-eyebrow],html.js-intro-pending [data-h1-line],html.js-intro-pending [data-subhead],html.js-intro-pending [data-primary-cta],html.js-intro-pending [data-secondary-cta],html.js-intro-pending .service-chip,html.js-intro-pending .probo-button{opacity:1!important;visibility:visible!important}div[hidden][id^="S:"]{display:block!important}`;
 

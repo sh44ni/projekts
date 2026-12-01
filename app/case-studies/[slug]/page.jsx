@@ -86,11 +86,15 @@ export default async function CaseStudyDetailPage({ params }) {
   const faqSchema = Array.isArray(study.faqs) && study.faqs.length ? buildFaqSchema(study.faqs) : null;
 
   const serviceItems = SERVICES.filter((svc) => study.services.includes(svc.slug));
-  const relatedPosts = getPublishedPosts().filter(
-    (post) =>
-      post.relatedCaseStudySlug === study.slug ||
-      (post.relatedServiceSlug && study.services.includes(post.relatedServiceSlug))
-  );
+  const postRank = (p) => (p.relatedCaseStudySlug === study.slug ? 0 : p.isPillar ? 1 : 2);
+  const relatedPosts = getPublishedPosts()
+    .filter(
+      (post) =>
+        post.relatedCaseStudySlug === study.slug ||
+        (post.relatedServiceSlug && study.services.includes(post.relatedServiceSlug))
+    )
+    .sort((a, b) => postRank(a) - postRank(b))
+    .slice(0, 6);
   const otherStudies = getPublishedCaseStudies().filter((item) => item.slug !== study.slug);
   const contactHref = `/contact?service=${study.services[0] || 'custom-software-development'}`;
   const showExplorer = study.slug === 'glitz-and-glamour-studio';
@@ -146,7 +150,7 @@ export default async function CaseStudyDetailPage({ params }) {
                 {factItems.map((fact) => (
                   <div key={fact.label} className="pv-surface-box">
                     <span className="pv-work-bp-kicker">{fact.label}</span>
-                    <p style={{ margin: '6px 0 0', color: 'var(--text)', fontWeight: 500 }}>{fact.value}</p>
+                    <p className="pv-card-p--sub">{fact.value}</p>
                   </div>
                 ))}
               </div>
@@ -157,26 +161,26 @@ export default async function CaseStudyDetailPage({ params }) {
             <div className="pv-three-col-cards">
               <article className="pv-surface-box">
                 <span className="pv-work-bp-kicker">Challenge</span>
-                <p style={{ margin: '8px 0 0', color: 'var(--muted)', lineHeight: 1.6 }}>{study.problem}</p>
+                <p className="pv-card-p--top">{study.problem}</p>
               </article>
               <article className="pv-surface-box">
                 <span className="pv-work-bp-kicker">What we built</span>
-                <p style={{ margin: '8px 0 0', color: 'var(--muted)', lineHeight: 1.6 }}>{study.approach}</p>
+                <p className="pv-card-p--top">{study.approach}</p>
               </article>
               <article className="pv-surface-box">
                 <span className="pv-work-bp-kicker">Outcome</span>
-                <p style={{ margin: '8px 0 0', color: 'var(--text)', lineHeight: 1.6 }}>{study.result}</p>
+                <p className="pv-card-p--top-text">{study.result}</p>
               </article>
             </div>
           </Reveal>
 
           <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-label="Next step">
-            <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
-              <div style={{ display: 'grid', gap: '6px' }}>
-                <p className="pv-subpage-h2" style={{ margin: 0 }}>
+            <div className="pv-surface-box pv-banner-row">
+              <div className="pv-stack-xs">
+                <p className="pv-subpage-h2 pv-m-0">
                   {study.ctaTitle || 'Planning a similar platform?'}
                 </p>
-                <p style={{ margin: 0, color: 'var(--muted)' }}>
+                <p className="pv-card-p">
                   {study.ctaDescription || 'Request an architecture walkthrough and fixed milestone quote within 1 business day.'}
                 </p>
               </div>
@@ -225,7 +229,7 @@ export default async function CaseStudyDetailPage({ params }) {
             <p className="pv-subpage-lead">{study.headline}</p>
 
             {Array.isArray(study.metrics) && study.metrics.length ? (
-              <div className="pv-work-metrics pv-work-metrics--ledger" style={{ width: '100%' }}>
+              <div className="pv-work-metrics pv-work-metrics--ledger pv-w-full">
                 {study.metrics.map((metric) => (
                   <AnimatedMetric key={metric.label} metric={metric} />
                 ))}
@@ -242,8 +246,19 @@ export default async function CaseStudyDetailPage({ params }) {
             </div>
           </div>
 
-          <div style={{ minWidth: 0 }}>
-            <WorkPreviewVisual entry={study} variant="featured" surface="hero" priority />
+          <div className="pv-minw-0">
+            <WorkPreviewVisual
+              entry={{
+                slug: study.slug,
+                client: study.client,
+                sample: study.sample,
+                heroVisual: study.heroVisual,
+                showcaseScreens: study.showcaseScreens,
+              }}
+              variant="featured"
+              surface="hero"
+              priority
+            />
           </div>
         </header>
 
@@ -256,7 +271,7 @@ export default async function CaseStudyDetailPage({ params }) {
               {factItems.map((fact) => (
                 <div key={fact.label} className="pv-surface-box">
                   <span className="pv-work-bp-kicker">{fact.label}</span>
-                  <p style={{ margin: '6px 0 0', color: 'var(--text)', fontWeight: 500 }}>{fact.value}</p>
+                  <p className="pv-card-p--sub">{fact.value}</p>
                 </div>
               ))}
             </div>
@@ -264,7 +279,7 @@ export default async function CaseStudyDetailPage({ params }) {
         ) : null}
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-overview-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Engagement breakdown
           </span>
           <h2 id="cs-overview-heading" className="pv-subpage-h2">
@@ -272,35 +287,31 @@ export default async function CaseStudyDetailPage({ params }) {
           </h2>
 
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '20px',
-            }}
+            className="pv-auto-grid"
           >
             <article className="pv-surface-box">
-              <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+              <span className="pv-work-bp-kicker pv-kicker-mb-8">
                 01 · Challenge
               </span>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.62 }}>
+              <p className="pv-card-p pv-card-p--flush">
                 <InlineText text={study.problem} />
               </p>
             </article>
 
             <article className="pv-surface-box">
-              <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+              <span className="pv-work-bp-kicker pv-kicker-mb-8">
                 02 · Architecture
               </span>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.62 }}>
+              <p className="pv-card-p pv-card-p--flush">
                 <InlineText text={study.approach} />
               </p>
             </article>
 
             <article className="pv-surface-box">
-              <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+              <span className="pv-work-bp-kicker pv-kicker-mb-8">
                 03 · Outcome
               </span>
-              <p style={{ margin: 0, color: 'var(--text)', lineHeight: 1.62 }}>
+              <p className="pv-card-p pv-card-p--text">
                 <InlineText text={study.result} />
               </p>
             </article>
@@ -312,7 +323,7 @@ export default async function CaseStudyDetailPage({ params }) {
             <h2 id="cs-before-heading" className="pv-subpage-h2">
               {study.beforeDayCopy.title}
             </h2>
-            <div style={{ display: 'grid', gap: '14px', maxWidth: '72ch' }}>
+            <div className="pv-prose-stack">
               {study.beforeDayCopy.paragraphs.map((p, idx) => (
                 <p key={idx} className="pv-prose-p">
                   <InlineText text={p} />
@@ -356,7 +367,7 @@ export default async function CaseStudyDetailPage({ params }) {
 
         {showExplorer ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-interactive-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Live system walkthrough
             </span>
             <h2 id="cs-interactive-heading" className="pv-subpage-h2">
@@ -368,7 +379,7 @@ export default async function CaseStudyDetailPage({ params }) {
 
         {Array.isArray(study.pillars) && study.pillars.length ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-pillars-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Technical deep dives
             </span>
             <h2 id="cs-pillars-heading" className="pv-subpage-h2">
@@ -376,19 +387,19 @@ export default async function CaseStudyDetailPage({ params }) {
             </h2>
             <div className="pv-cs-pillars">
               {study.pillars.map((pillar) => (
-                <article key={pillar.id} id={pillar.id} className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'start' }}>
+                <article key={pillar.id} id={pillar.id} className="pv-surface-box pv-stack-lg pv-stack-start">
                   <div>
-                    <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '6px' }}>
+                    <span className="pv-work-bp-kicker pv-kicker-mb-6">
                       {pillar.kicker}
                     </span>
-                    <h3 style={{ margin: 0, fontSize: '1.18rem', color: 'var(--text)' }}>
+                    <h3 className="pv-card-h pv-card-h--lg">
                       {pillar.title}
                     </h3>
                   </div>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.58 }}>
+                  <p className="pv-card-p pv-card-p--md">
                     <InlineText text={pillar.summary} />
                   </p>
-                  <ul className="pv-check-list" style={{ fontSize: '0.9rem' }}>
+                  <ul className="pv-check-list pv-list-sm">
                     {pillar.highlights.map((item) => (
                       <li key={item}>
                         <InlineText text={item} />
@@ -396,18 +407,7 @@ export default async function CaseStudyDetailPage({ params }) {
                     ))}
                   </ul>
                   {pillar.guardrailNote ? (
-                    <p
-                      style={{
-                        margin: 0,
-                        padding: '10px 12px',
-                        borderRadius: '10px',
-                        background: 'rgba(185, 166, 255, 0.06)',
-                        border: '1px solid rgba(185, 166, 255, 0.16)',
-                        color: 'var(--lavender)',
-                        fontSize: '0.82rem',
-                        lineHeight: 1.5,
-                      }}
-                    >
+                    <p className="pv-card-note-box">
                       {pillar.guardrailNote}
                     </p>
                   ) : null}
@@ -419,29 +419,19 @@ export default async function CaseStudyDetailPage({ params }) {
 
         {Array.isArray(study.gallery) && study.gallery.length ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-gallery-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Interface captures
             </span>
             <h2 id="cs-gallery-heading" className="pv-subpage-h2">
               Shipped screens &amp; flows
             </h2>
             <div
-              className="pv-cs-shot-grid"
-              style={
-                study.gallery.length === 1
-                  ? { gridTemplateColumns: 'minmax(0, 1fr)' }
-                  : undefined
-              }
+              className={study.gallery.length === 1 ? 'pv-cs-shot-grid pv-single-col' : 'pv-cs-shot-grid'}
             >
               {study.gallery.map((shot, idx) => (
                 <figure
                   key={shot.id}
-                  className="pv-cs-figure"
-                  style={
-                    study.gallery.length === 3 && idx === 0
-                      ? { gridColumn: '1 / -1' }
-                      : undefined
-                  }
+                  className={study.gallery.length === 3 && idx === 0 ? 'pv-cs-figure pv-full-span' : 'pv-cs-figure'}
                 >
                   <div className="pv-work-shot-wrap">
                     <img
@@ -463,12 +453,12 @@ export default async function CaseStudyDetailPage({ params }) {
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-stack-heading">
           <div className="pv-two-col-cards">
-            <div className="pv-surface-box" style={{ display: 'grid', gap: '14px', alignContent: 'start' }}>
+            <div className="pv-surface-box pv-stack-xl pv-stack-start">
               <div>
-                <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '6px' }}>
+                <span className="pv-work-bp-kicker pv-kicker-mb-6">
                   Technology &amp; services
                 </span>
-                <h2 id="cs-stack-heading" className="pv-subpage-h2" style={{ marginBottom: '12px' }}>
+                <h2 id="cs-stack-heading" className="pv-subpage-h2 pv-mb-12">
                   Stack &amp; capabilities deployed
                 </h2>
               </div>
@@ -479,13 +469,12 @@ export default async function CaseStudyDetailPage({ params }) {
                   </span>
                 ))}
               </div>
-              <div className="pv-work-tags" style={{ marginTop: '4px' }}>
+              <div className="pv-work-tags pv-mt-4">
                 {serviceItems.map((svc) => (
                   <Link
                     key={svc.slug}
                     href={`/services/${svc.slug}`}
-                    className="pv-filter-pill"
-                    style={{ textDecoration: 'none' }}
+                    className="pv-filter-pill pv-pill-link"
                   >
                     {svc.title}
                   </Link>
@@ -493,12 +482,12 @@ export default async function CaseStudyDetailPage({ params }) {
               </div>
             </div>
 
-            <div className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'start' }}>
+            <div className="pv-surface-box pv-stack-lg pv-stack-start">
               <span className="pv-work-bp-kicker">Audit &amp; measurement notes</span>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+              <h3 className="pv-card-h pv-card-h--lg">
                 Verified scope boundaries
               </h3>
-              <ul className="pv-check-list" style={{ fontSize: '0.9rem' }}>
+              <ul className="pv-check-list pv-list-sm">
                 {(study.verificationNotes || []).map((note) => (
                   <li key={note}>{note}</li>
                 ))}
@@ -512,12 +501,12 @@ export default async function CaseStudyDetailPage({ params }) {
           <Reveal as="section" className="pv-subpage-band" aria-label="Roadmap and industry fit">
             <div className="pv-two-col-cards">
               {Array.isArray(study.nextStepsBacklog) && study.nextStepsBacklog.length ? (
-                <article className="pv-surface-box" style={{ display: 'grid', gap: '10px', alignContent: 'start' }}>
+                <article className="pv-surface-box pv-stack-md pv-stack-start">
                   <span className="pv-work-bp-kicker">Honest engineering backlog</span>
-                  <h2 className="pv-subpage-h2" style={{ margin: 0, fontSize: '1.22rem' }}>
+                  <h2 className="pv-subpage-h2 pv-m-0 pv-card-h--xl">
                     What we would tackle next
                   </h2>
-                  <ul className="pv-check-list" style={{ fontSize: '0.92rem' }}>
+                  <ul className="pv-check-list pv-list-md">
                     {study.nextStepsBacklog.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -525,12 +514,12 @@ export default async function CaseStudyDetailPage({ params }) {
                 </article>
               ) : null}
               {Array.isArray(study.idealFor) && study.idealFor.length ? (
-                <article className="pv-surface-box" style={{ display: 'grid', gap: '10px', alignContent: 'start' }}>
+                <article className="pv-surface-box pv-stack-md pv-stack-start">
                   <span className="pv-work-bp-kicker">Built for businesses like yours</span>
-                  <h2 className="pv-subpage-h2" style={{ margin: 0, fontSize: '1.22rem' }}>
+                  <h2 className="pv-subpage-h2 pv-m-0 pv-card-h--xl">
                     Where this architecture fits best
                   </h2>
-                  <ul className="pv-check-list" style={{ fontSize: '0.92rem' }}>
+                  <ul className="pv-check-list pv-list-md">
                     {study.idealFor.map((item) => (
                       <li key={item}>
                         <InlineText text={item} />
@@ -576,17 +565,13 @@ export default async function CaseStudyDetailPage({ params }) {
               Related guides &amp; client work
             </p>
             <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '20px',
-              }}
+              className="pv-auto-grid"
             >
               {otherStudies.map((other) => (
-                <article key={other.slug} className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
+                <article key={other.slug} className="pv-surface-box pv-stack-md">
                   <span className="pv-work-bp-kicker">Case study · {other.client}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>{other.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  <h3 className="pv-card-h pv-card-h--md">{other.title}</h3>
+                  <p className="pv-card-p pv-card-p--sm">
                     {other.headline}
                   </p>
                   <Link className="pv-work-bp-link" href={`/case-studies/${other.slug}`}>
@@ -596,10 +581,10 @@ export default async function CaseStudyDetailPage({ params }) {
                 </article>
               ))}
               {relatedPosts.map((post) => (
-                <article key={post.slug} className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
+                <article key={post.slug} className="pv-surface-box pv-stack-md">
                   <span className="pv-work-bp-kicker">Guide · {getPostReadingTime(post)}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>{post.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  <h3 className="pv-card-h pv-card-h--md">{post.title}</h3>
+                  <p className="pv-card-p pv-card-p--sm">
                     {post.excerpt}
                   </p>
                   <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
@@ -613,12 +598,12 @@ export default async function CaseStudyDetailPage({ params }) {
         ) : null}
 
         <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="cs-cta-heading">
-          <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
-            <div style={{ display: 'grid', gap: '12px', maxWidth: '58ch' }}>
-              <p id="cs-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+          <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
+            <div className="pv-stack-lg pv-max-58">
+              <p id="cs-cta-heading" className="pv-subpage-h2 pv-m-0">
                 {study.ctaTitle || 'Ready to own your custom platform & search growth?'}
               </p>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p">
                 {study.ctaDescription ||
                   'Whether replacing fragmented SaaS tools, shipping web and mobile products, or scaling organic and paid search, talk directly with our senior engineers.'}
               </p>
@@ -637,7 +622,7 @@ export default async function CaseStudyDetailPage({ params }) {
               width={180}
               height={180}
               caption="Architecture review with Probo"
-              style={{ flex: '0 0 auto', marginInline: 'auto' }}
+              className="pv-cameo-auto"
               mobileStatic
             />
           </div>

@@ -69,15 +69,15 @@ function GlitzShowcases() {
   };
 
   return (
-    <div style={{ display: 'grid', gap: '20px' }}>
+    <div className="pv-stack-2xl">
       {/* Panel 1: Apple & Google Wallet Automated Loyalty Pipeline */}
       <section className="pv-cs-showcase-panel" aria-labelledby="glitz-wallet-showcase-title">
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+        <div className="pv-banner-row pv-banner-row--gap12">
           <div>
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '4px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-4">
               Interactive system preview · PassKit + Google Wallet RS256
             </span>
-            <h3 id="glitz-wallet-showcase-title" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
+            <h3 id="glitz-wallet-showcase-title" className="pv-card-h pv-card-h--2xl">
               Automated completion stamps &amp; native wallet push
             </h3>
           </div>
@@ -110,41 +110,21 @@ function GlitzShowcases() {
 
         <div className="pv-two-col-cards">
           <div className={`pv-cs-wallet-mockup${isRewardUnlocked ? ' is-reward-unlocked' : ''}`}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: '10px',
-                    background: 'linear-gradient(135deg, rgba(185, 166, 255, 0.36), rgba(185, 166, 255, 0.08))',
-                    border: '1px solid rgba(185, 166, 255, 0.4)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '0.85rem',
-                    color: '#EFE6FF',
-                  }}
-                >
+            <div className="pv-cs-wallet-head">
+              <div className="pv-cs-wallet-brand">
+                <span aria-hidden="true" className="pv-cs-wallet-badge">
                   ★
                 </span>
                 <div>
-                  <strong style={{ display: 'block', fontSize: '0.95rem', color: 'var(--text)' }}>
+                  <strong className="pv-cs-wallet-title">
                     Glitz &amp; Glamour Studio Pass
                   </strong>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
+                  <span className="pv-cs-wallet-sub">
                     Loyalty Member · Synced across Wallet &amp; Expo App
                   </span>
                 </div>
               </div>
-              <span
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  color: isRewardUnlocked ? '#B8F7D4' : 'var(--halo)',
-                }}
-              >
+              <span className={`pv-cs-wallet-count${isRewardUnlocked ? ' is-unlocked' : ''}`}>
                 {displaySlots} / 10 stamps
               </span>
             </div>
@@ -164,13 +144,13 @@ function GlitzShowcases() {
               })}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', color: 'var(--muted)', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '10px' }}>
+            <div className="pv-cs-wallet-foot">
               <span>
                 {isRewardUnlocked
                   ? '10/10 milestone reached — reward eligible on next visit'
                   : `${10 - displaySlots} completed visit${10 - displaySlots === 1 ? '' : 's'} to 10th-visit reward`}
               </span>
-              <span style={{ color: 'var(--lavender)', fontWeight: 600 }}>% 10 cycle</span>
+              <span className="pv-cs-wallet-cycle">% 10 cycle</span>
             </div>
           </div>
 
@@ -178,16 +158,14 @@ function GlitzShowcases() {
             id="wallet-tab-panel"
             role="tabpanel"
             aria-labelledby={`wallet-tab-${walletTab}`}
-            className="pv-surface-box"
-            style={{ display: 'grid', alignContent: 'start' }}
+            className="pv-surface-box pv-stack-start"
           >
             <div
-              className="pv-cs-panel-enter"
-              style={{ display: 'grid', gap: '10px', alignContent: 'start' }}
+              className="pv-cs-panel-enter pv-stack-md pv-stack-start"
             >
-              <div hidden={walletTab !== 'pipeline'} style={walletTab === 'pipeline' ? { display: 'grid', gap: '10px' } : undefined}>
+              <div hidden={walletTab !== 'pipeline'} className={walletTab === 'pipeline' ? 'pv-stack-md' : undefined}>
                 <span className="pv-work-bp-kicker">Server-side completion trigger</span>
-                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text)', lineHeight: 1.55 }}>
+                <p className="pv-card-p pv-card-p--text pv-card-p--sm">
                   When staff mark an appointment completed (PATCH /api/admin/bookings), idempotent guard stampAwarded credits PostgreSQL and fans out silent updates across Apple Wallet, Google Wallet, web /card, and mobile.
                 </p>
                 <div className="pv-work-tags">
@@ -195,9 +173,9 @@ function GlitzShowcases() {
                   <span className="pv-work-tag">Zero counter QR scanning</span>
                 </div>
               </div>
-              <div hidden={walletTab !== 'apple'} style={walletTab === 'apple' ? { display: 'grid', gap: '10px' } : undefined}>
+              <div hidden={walletTab !== 'apple'} className={walletTab === 'apple' ? 'pv-stack-md' : undefined}>
                 <span className="pv-work-bp-kicker">Apple PassKit Web Service</span>
-                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text)', lineHeight: 1.55 }}>
+                <p className="pv-card-p pv-card-p--text pv-card-p--sm">
                   Generates cryptographically signed .pkpass packages via passkit-generator, exposes full v1/devices/.../passes registration endpoints, and pushes silent HTTP/2 APNs invalidations via @parse/node-apn.
                 </p>
                 <div className="pv-work-tags">
@@ -205,9 +183,9 @@ function GlitzShowcases() {
                   <span className="pv-work-tag">APNs lock-screen refresh</span>
                 </div>
               </div>
-              <div hidden={walletTab !== 'google'} style={walletTab === 'google' ? { display: 'grid', gap: '10px' } : undefined}>
+              <div hidden={walletTab !== 'google'} className={walletTab === 'google' ? 'pv-stack-md' : undefined}>
                 <span className="pv-work-bp-kicker">Google Wallet REST &amp; Save JWT</span>
-                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text)', lineHeight: 1.55 }}>
+                <p className="pv-card-p pv-card-p--text pv-card-p--sm">
                   Signs RS256 OAuth2 tokens using jose to call walletobjects PATCH endpoints whenever a booking completes, referral GLAM-XXXXXX activates, or staff issue manual studio adjustments.
                 </p>
                 <div className="pv-work-tags">
@@ -215,9 +193,9 @@ function GlitzShowcases() {
                   <span className="pv-work-tag">Live balance PATCH</span>
                 </div>
               </div>
-              <div hidden={walletTab !== 'before-after'} style={walletTab === 'before-after' ? { display: 'grid', gap: '10px' } : undefined}>
+              <div hidden={walletTab !== 'before-after'} className={walletTab === 'before-after' ? 'pv-stack-md' : undefined}>
                 <span className="pv-work-bp-kicker">Why we replaced the paid SaaS tool</span>
-                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text)', lineHeight: 1.55 }}>
+                <p className="pv-card-p pv-card-p--text pv-card-p--sm">
                   Before Launch: monthly fees for a third-party stamp vendor plus manual QR code scanning at checkout. After: first-party loyalty state inside the salon database—zero per-seat SaaS cost and zero missed stamps.
                 </p>
                 <div className="pv-work-tags">
@@ -232,12 +210,12 @@ function GlitzShowcases() {
 
       {/* Panel 2: 10-Phase Bilingual Contract Signing Wizard */}
       <section className="pv-cs-showcase-panel" aria-labelledby="glitz-contract-showcase-title">
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+        <div className="pv-banner-row pv-banner-row--gap12">
           <div>
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '4px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-4">
               Legal &amp; operational workflow · 4 templates · 23 tap-to-initial clauses
             </span>
-            <h3 id="glitz-contract-showcase-title" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
+            <h3 id="glitz-contract-showcase-title" className="pv-card-h pv-card-h--2xl">
               10-Phase Bilingual Contract Signing Wizard
             </h3>
           </div>
@@ -262,14 +240,14 @@ function GlitzShowcases() {
         <p
           className="pv-cs-panel-enter"
           hidden={contractLang !== 'en'}
-          style={{ margin: 0, fontSize: '0.92rem', color: 'var(--muted)', lineHeight: 1.55 }}
+          className="pv-card-p pv-card-p--sm"
         >
           Bridal, special-event, and recurring studio clients move through 10 guided checkpoints—covering automated 50% retainer calculations, 7 structured term chunks, and canvas/font signatures stored as immutable PDFs in MinIO.
         </p>
         <p
           className="pv-cs-panel-enter"
           hidden={contractLang !== 'es'}
-          style={{ margin: 0, fontSize: '0.92rem', color: 'var(--muted)', lineHeight: 1.55 }}
+          className="pv-card-p pv-card-p--sm"
         >
           Completamente localizado en español (001ES y 002ES): cálculo automático del 50% de anticipo, 7 bloques de términos y 23 cláusulas interactivas con firma digital archivada en PDF.
         </p>
@@ -301,13 +279,12 @@ function GlitzShowcases() {
             <div
               key={phase.id}
               hidden={wizardStep !== idx}
-              className="pv-cs-panel-enter"
-              style={wizardStep === idx ? { display: 'grid', gap: '8px' } : undefined}
+              className={wizardStep === idx ? 'pv-cs-panel-enter pv-stack-sm' : 'pv-cs-panel-enter'}
             >
               <span className="pv-work-bp-kicker">
                 Phase {phase.id} of 10 · {phase.title}
               </span>
-              <p style={{ margin: 0, color: 'var(--text)', fontSize: '0.95rem', lineHeight: 1.55 }}>
+              <p className="pv-card-p pv-card-p--text pv-card-p--sm">
                 {phase.detail}
               </p>
             </div>
@@ -318,17 +295,17 @@ function GlitzShowcases() {
       {/* Panel 3: Verified Google Search Visibility Growth */}
       <section className="pv-cs-showcase-panel" aria-labelledby="glitz-seo-showcase-title">
         <div>
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '4px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-4">
             Measured Google Search Console &amp; Screaming Frog audit · May 7 → Nov 12, 2026
           </span>
-          <h3 id="glitz-seo-showcase-title" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
+          <h3 id="glitz-seo-showcase-title" className="pv-card-h pv-card-h--2xl">
             Technical SEO transformation from 7 indexed sitemap pages to 75+ indexed URLs
           </h3>
         </div>
 
         <div className="pv-two-col-cards">
           <div className="pv-surface-box">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Baseline audit · May 7, 2026
             </span>
             <ul className="pv-check-list">
@@ -339,7 +316,7 @@ function GlitzShowcases() {
           </div>
 
           <div className="pv-surface-box">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Post-refactor · Nov 9–12, 2026
             </span>
             <ul className="pv-check-list">
@@ -355,10 +332,10 @@ function GlitzShowcases() {
       <section className="pv-cs-showcase-panel" aria-labelledby="glitz-ai-showcase-title">
         <div className="pv-cs-showcase-head">
           <div>
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '4px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-4">
               Interactive Architecture 04 · Multimodal AI Concierge &amp; CRM
             </span>
-            <h3 id="glitz-ai-showcase-title" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
+            <h3 id="glitz-ai-showcase-title" className="pv-card-h pv-card-h--2xl">
               Kitty 2.0 vision inspo analysis, 10 live booking tools &amp; instant human takeover
             </h3>
           </div>
@@ -389,7 +366,7 @@ function GlitzShowcases() {
         >
           {AI_CONCIERGE_MODES.map((mode) => (
             <div key={mode.id} hidden={aiMode !== mode.id} className="pv-cs-panel-enter">
-              <p style={{ margin: '0 0 10px', color: 'var(--text)', lineHeight: 1.6 }}>{mode.summary}</p>
+              <p className="pv-card-p--lead">{mode.summary}</p>
               <ul className="pv-check-list">
                 {mode.bullets.map((item) => (
                   <li key={item}>{item}</li>

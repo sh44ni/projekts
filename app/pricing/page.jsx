@@ -134,7 +134,7 @@ export default function PricingPage() {
         </header>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-models-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Two engagement models
           </span>
           <h2 id="pricing-models-heading" className="pv-subpage-h2">
@@ -142,21 +142,21 @@ export default function PricingPage() {
           </h2>
           <div className="pv-two-col-cards">
             {PRICING_MODELS.map((model) => (
-              <article key={model.id} className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'start' }}>
+              <article key={model.id} className="pv-surface-box pv-stack-lg pv-stack-start">
                 <span className="pv-work-bp-kicker">{model.badge}</span>
-                <h3 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text)' }}>
+                <h3 className="pv-card-h pv-card-h--2xl">
                   {model.title}
                 </h3>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <p className="pv-card-p">
                   <strong style={{ color: 'var(--text)' }}>Used for:</strong> {model.usedFor}
                 </p>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <p className="pv-card-p">
                   <strong style={{ color: 'var(--text)' }}>How it works:</strong> {model.howItWorks}
                 </p>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <p className="pv-card-p">
                   <strong style={{ color: 'var(--text)' }}>Billing:</strong> {model.billing}
                 </p>
-                <ul className="pv-check-list" style={{ fontSize: '0.92rem' }}>
+                <ul className="pv-check-list pv-list-md">
                   {model.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -190,7 +190,7 @@ export default function PricingPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-service-map-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Service-by-service breakdown
           </span>
           <h2 id="pricing-service-map-heading" className="pv-subpage-h2">
@@ -201,10 +201,10 @@ export default function PricingPage() {
               const modelId = SERVICE_PRICING[svc.slug] || 'project';
               const modelCopy = PRICING_MODEL_COPY[modelId];
               return (
-                <article key={svc.slug} className="pv-surface-box" style={{ display: 'grid', gap: '8px', alignContent: 'start' }}>
+                <article key={svc.slug} className="pv-surface-box pv-stack-sm pv-stack-start">
                   <span className="pv-work-bp-kicker">{modelCopy.label}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>
-                    <Link href={`/services/${svc.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  <h3 className="pv-card-h pv-card-h--md">
+                    <Link href={`/services/${svc.slug}`} className="pv-inherit-link">
                       {svc.title}
                     </Link>
                   </h3>
@@ -222,7 +222,7 @@ export default function PricingPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-quote-flow-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             From idea to fixed proposal
           </span>
           <h2 id="pricing-quote-flow-heading" className="pv-subpage-h2">
@@ -230,10 +230,10 @@ export default function PricingPage() {
           </h2>
           <div className="pv-two-col-cards">
             {QUOTE_STEPS.map((step) => (
-              <article key={step.code} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
+              <article key={step.code} className="pv-surface-box pv-stack-sm">
                 <span className="pv-work-bp-kicker">Step {step.code}</span>
-                <h3 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--text)' }}>{step.title}</h3>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>{step.detail}</p>
+                <h3 className="pv-card-h pv-card-h--md">{step.title}</h3>
+                <p className="pv-card-p">{step.detail}</p>
               </article>
             ))}
           </div>
@@ -241,9 +241,9 @@ export default function PricingPage() {
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-no-hourly-heading">
           <div className="pv-two-col-cards">
-            <article className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'start' }}>
+            <article className="pv-surface-box pv-stack-lg pv-stack-start">
               <span className="pv-work-bp-kicker">Why we work this way</span>
-              <h2 id="pricing-no-hourly-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <h2 id="pricing-no-hourly-heading" className="pv-subpage-h2 pv-m-0">
                 Why we don&rsquo;t bill by the hour
               </h2>
               <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.65 }}>
@@ -255,9 +255,9 @@ export default function PricingPage() {
             </article>
 
             <div style={{ display: 'grid', gap: '18px', alignContent: 'start' }}>
-              <article className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
+              <article className="pv-surface-box pv-stack-md">
                 <span className="pv-work-bp-kicker">Hard policy</span>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+                <h3 className="pv-card-h pv-card-h--lg">
                   What we never do
                 </h3>
                 <ul className="pv-check-list" style={{ fontSize: '0.94rem' }}>
@@ -267,12 +267,12 @@ export default function PricingPage() {
                 </ul>
               </article>
 
-              <article className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
+              <article className="pv-surface-box pv-stack-md">
                 <span className="pv-work-bp-kicker">Mid-project updates</span>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+                <h3 className="pv-card-h pv-card-h--lg">
                   Changes and new requests
                 </h3>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <p className="pv-card-p">
                   If your team requests a new integration or feature after a fixed quote is signed, we isolate the addition, agree on a separate fixed add-on quote before building it, and keep the original milestone plan intact.
                 </p>
               </article>
@@ -304,12 +304,12 @@ export default function PricingPage() {
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="pricing-cta-heading">
-          <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
+          <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
             <div style={{ display: 'grid', gap: '12px', maxWidth: '58ch' }}>
-              <h2 id="pricing-cta-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <h2 id="pricing-cta-heading" className="pv-subpage-h2 pv-m-0">
                 Ready for a written fixed quote or monthly plan?
               </h2>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p">
                 Share your goals and timeline and we will send a tailored milestone scope within 1 business day. {PRICING_CANONICAL_LONG}
               </p>
               <div className="pv-subpage-actions">

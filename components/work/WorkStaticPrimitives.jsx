@@ -2,20 +2,8 @@ import { CLIENT_DISPLAY_SPECS, CLIENT_NAME_OVERRIDES } from '../../content/clien
 
 export function ArrowRightIcon({ className = 'pv-work-cta-arrow' }) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M3.25 8h9.5" />
-      <path d="M8.75 4l4 4-4 4" />
+    <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
+      <use href="#pv-arrow-right" />
     </svg>
   );
 }
@@ -48,7 +36,8 @@ export function ClientMark({ entry, clients = [], showLocation = false }) {
           decoding="async"
           fetchPriority="low"
           className="pv-work-client-logo"
-          style={{ filter: spec.restFilter }}
+          data-logo={file && CLIENT_DISPLAY_SPECS[file] ? file : undefined}
+          style={!file || !CLIENT_DISPLAY_SPECS[file] ? { filter: spec.restFilter } : undefined}
         />
       ) : null}
       <span className="pv-work-client-name">{label}</span>

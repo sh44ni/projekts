@@ -1,14 +1,17 @@
 import Link from 'next/link';
 import Container from '../shared/Container';
-import { CLIENTS } from '../../content/clients';
+import { CLIENTS, CLIENT_DISPLAY_SPECS } from '../../content/clients';
 
 function ClientLogoItem({ client }) {
-  const styleVars = {
-    '--logo-w': `${client.width || 120}px`,
-    '--logo-h': `${client.height || 28}px`,
-    '--logo-rest-filter': client.restFilter || 'brightness(0) invert(1)',
-    '--logo-hover-filter': client.hoverFilter || client.restFilter || 'brightness(0) invert(1)',
-  };
+  const isKnown = Boolean(client.file && CLIENT_DISPLAY_SPECS[client.file]);
+  const styleVars = isKnown
+    ? undefined
+    : {
+        '--logo-w': `${client.width || 120}px`,
+        '--logo-h': `${client.height || 28}px`,
+        '--logo-rest-filter': client.restFilter || 'brightness(0) invert(1)',
+        '--logo-hover-filter': client.hoverFilter || client.restFilter || 'brightness(0) invert(1)',
+      };
 
   const imgEl = (
     <img
@@ -20,7 +23,6 @@ function ClientLogoItem({ client }) {
       decoding="async"
       fetchPriority="low"
       className="pv-client-logo"
-      style={styleVars}
     />
   );
 
@@ -30,6 +32,7 @@ function ClientLogoItem({ client }) {
         href={`/case-studies/${client.caseStudySlug}`}
         prefetch={false}
         className="pv-client-item pv-client-item--link"
+        data-client={isKnown ? client.file : undefined}
         style={styleVars}
         aria-label={`${client.name} case study`}
       >
@@ -39,7 +42,11 @@ function ClientLogoItem({ client }) {
   }
 
   return (
-    <span className="pv-client-item" style={styleVars}>
+    <span
+      className="pv-client-item"
+      data-client={isKnown ? client.file : undefined}
+      style={styleVars}
+    >
       {imgEl}
     </span>
   );

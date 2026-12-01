@@ -10,7 +10,7 @@ export default function TestimonialBlock({ testimonials = [], heading = 'Client 
 
   return (
     <section className="pv-subpage-band" aria-label={heading}>
-      <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+      <span className="pv-work-bp-kicker pv-kicker-mb-8">
         Verified client quote
       </span>
       <h2 className="pv-subpage-h2">{heading}</h2>

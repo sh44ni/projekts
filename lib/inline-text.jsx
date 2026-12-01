@@ -33,7 +33,7 @@ export default function InlineText({ text }) {
             </Link>
           );
         }
-        return <span key={idx}>{tok.text}</span>;
+        return tok.text;
       })}
     </>
   );

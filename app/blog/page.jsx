@@ -253,7 +253,7 @@ export default function BlogIndexPage() {
 
         {featuredPost ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="blog-featured-heading">
-            <article className="pv-surface-box" style={{ display: 'grid', gap: '14px' }}>
+            <article className="pv-surface-box pv-stack-xl">
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                 <span className="pv-work-bp-kicker">Featured pillar guide · {featuredPost.category}</span>
                 <span className="pv-work-tag">
@@ -261,8 +261,8 @@ export default function BlogIndexPage() {
                   {featuredPost.diagramSteps ? ` · ${featuredPost.diagramSteps}-step breakdown` : ''}
                 </span>
               </div>
-              <h2 id="blog-featured-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
-                <Link href={`/blog/${featuredPost.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <h2 id="blog-featured-heading" className="pv-subpage-h2 pv-m-0">
+                <Link href={`/blog/${featuredPost.slug}`} className="pv-inherit-link">
                   {featuredPost.title}
                 </Link>
               </h2>
@@ -280,7 +280,7 @@ export default function BlogIndexPage() {
         ) : null}
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="blog-hubs-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Core knowledge tracks
           </span>
           <h2 id="blog-hubs-heading" className="pv-subpage-h2">
@@ -289,16 +289,16 @@ export default function BlogIndexPage() {
           <div className="pv-three-col-cards">
             {TOPIC_HUB_INTROS.map((hub) => (
               <article key={hub.category} className="pv-surface-box" style={{ display: 'grid', gap: '10px', alignContent: 'space-between' }}>
-                <div style={{ display: 'grid', gap: '8px' }}>
+                <div className="pv-stack-sm">
                   <span className="pv-work-bp-kicker">{hub.category}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>{hub.title}</h3>
+                  <h3 className="pv-card-h pv-card-h--md">{hub.title}</h3>
                   <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.56 }}>
                     {hub.intro}
                   </p>
                 </div>
                 <div className="pv-work-tags">
                   {hub.links.map((l) => (
-                    <Link key={l.href} href={l.href} className="pv-filter-pill" style={{ textDecoration: 'none' }}>
+                    <Link key={l.href} href={l.href} className="pv-filter-pill pv-pill-link">
                       {l.label}
                     </Link>
                   ))}
@@ -319,7 +319,7 @@ export default function BlogIndexPage() {
 
         {clusteredSections.map((cluster) => (
           <Reveal key={cluster.key} as="section" className="pv-subpage-band" aria-labelledby={cluster.id}>
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               {cluster.key} · {cluster.posts.length} guides
             </span>
             <h2 id={cluster.id} className="pv-subpage-h2">
@@ -333,8 +333,8 @@ export default function BlogIndexPage() {
                 const displayDate = post.updatedAt || post.publishedAt;
                 const isPillar = cluster.pillarSlug === post.slug;
                 return (
-                  <article key={post.slug} className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'space-between' }}>
-                    <div style={{ display: 'grid', gap: '10px' }}>
+                  <article key={post.slug} className="pv-surface-box pv-stack-lg pv-stack-between">
+                    <div className="pv-stack-md">
                       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                         <span className="pv-work-bp-kicker">
                           {isPillar ? `${cluster.key} · Pillar guide` : post.category || cluster.key}
@@ -348,13 +348,13 @@ export default function BlogIndexPage() {
                       <h3 style={{ margin: 0, fontSize: '1.18rem', lineHeight: 1.32, color: 'var(--text)' }}>
                         <Link
                           href={`/blog/${post.slug}`}
-                          style={{ color: 'inherit', textDecoration: 'none' }}
+                          className="pv-inherit-link"
                         >
                           {post.title}
                         </Link>
                       </h3>
 
-                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.58 }}>
+                      <p className="pv-card-p pv-card-p--md">
                         {post.excerpt}
                       </p>
 
@@ -395,7 +395,7 @@ export default function BlogIndexPage() {
         ))}
 
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-services-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Explore capabilities
           </span>
           <h2 id="blog-services-heading" className="pv-subpage-h2">
@@ -406,8 +406,7 @@ export default function BlogIndexPage() {
               <Link
                 key={svc.slug}
                 href={`/services/${svc.slug}`}
-                className="pv-filter-pill"
-                style={{ textDecoration: 'none' }}
+                className="pv-filter-pill pv-pill-link"
               >
                 {svc.title}
               </Link>

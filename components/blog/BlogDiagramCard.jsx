@@ -18,20 +18,12 @@ export default function BlogDiagramCard({ diagram }) {
         <span className="pv-work-diagram-status">{diagram.status}</span>
       </div>
 
-      <ol className="pv-work-bp-flow" style={{ margin: 0 }}>
+      <ol className="pv-work-bp-flow pv-m-0">
         {diagram.steps.map((step) => (
           <li key={step.code + step.title} className="pv-work-bp-step">
-            <div
-              className="pv-work-bp-node"
-              style={{
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '4px',
-                padding: '12px 14px',
-              }}
-            >
-              <strong style={{ fontSize: '0.88rem', color: 'var(--text)' }}>{step.title}</strong>
-              <span style={{ fontSize: '0.8rem', fontWeight: 400, color: 'var(--muted)' }}>
+            <div className="pv-work-bp-node pv-diagram-node">
+              <strong className="pv-diagram-node-title">{step.title}</strong>
+              <span className="pv-diagram-node-detail">
                 {step.detail}
               </span>
             </div>

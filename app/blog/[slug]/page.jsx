@@ -186,7 +186,7 @@ export default async function BlogPostPage({ params }) {
             <article className="pv-blog-prose">
               <BodyBlocks blocks={post.body} />
               {Array.isArray(post.faqs) && post.faqs.length > 0 ? (
-                <section aria-label="Frequently asked questions" style={{ display: 'grid', gap: '12px', marginTop: '12px' }}>
+                <section aria-label="Frequently asked questions" className="pv-stack-lg pv-mt-12">
                   <h2 id="article-faq" className="pv-prose-h2">
                     Frequently asked questions
                   </h2>
@@ -213,10 +213,10 @@ export default async function BlogPostPage({ params }) {
 
               {Array.isArray(post.takeaways) && post.takeaways.length ? (
                 <div className="pv-surface-box">
-                  <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '10px' }}>
+                  <span className="pv-work-bp-kicker pv-kicker-mb-10">
                     {takeawaysHeading}
                   </span>
-                  <ul className="pv-check-list" style={{ fontSize: '0.92rem' }}>
+                  <ul className="pv-check-list pv-list-md">
                     {post.takeaways.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -229,7 +229,7 @@ export default async function BlogPostPage({ params }) {
 
         {(relatedService || (relatedStudy && relatedStudy.published && !relatedStudy.sample)) ? (
           <Reveal as="aside" className="pv-subpage-band" aria-labelledby="blog-related-proof-heading">
-            <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
               Apply this architecture
             </span>
             <p id="blog-related-proof-heading" className="pv-subpage-h2">
@@ -237,12 +237,12 @@ export default async function BlogPostPage({ params }) {
             </p>
             <div className="pv-two-col-cards">
               {relatedService ? (
-                <article className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
+                <article className="pv-surface-box pv-stack-sm">
                   <span className="pv-work-bp-kicker">Service capability</span>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+                  <h3 className="pv-card-h pv-card-h--lg">
                     {relatedService.title}
                   </h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  <p className="pv-card-p pv-card-p--sm">
                     {relatedService.shortLine}
                   </p>
                   <Link className="pv-work-bp-link" href={`/services/${relatedService.slug}`}>
@@ -253,12 +253,12 @@ export default async function BlogPostPage({ params }) {
               ) : null}
 
               {relatedStudy && relatedStudy.published && !relatedStudy.sample ? (
-                <article className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
+                <article className="pv-surface-box pv-stack-sm">
                   <span className="pv-work-bp-kicker">Verified case study · {relatedStudy.client}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+                  <h3 className="pv-card-h pv-card-h--lg">
                     {relatedStudy.title}
                   </h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  <p className="pv-card-p pv-card-p--sm">
                     {relatedStudy.headline}
                   </p>
                   <Link className="pv-work-bp-link" href={`/case-studies/${relatedStudy.slug}`}>
@@ -278,16 +278,16 @@ export default async function BlogPostPage({ params }) {
             </p>
             <div className="pv-two-col-cards">
               {otherPosts.map((other) => (
-                <article key={other.slug} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
+                <article key={other.slug} className="pv-surface-box pv-stack-sm">
                   <span className="pv-work-bp-kicker">
                     {other.category || 'Guide'} · {getPostReadingTime(other)}
                   </span>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text)' }}>
-                    <Link href={`/blog/${other.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  <h3 className="pv-card-h pv-card-h--md">
+                    <Link href={`/blog/${other.slug}`} className="pv-inherit-link">
                       {other.title}
                     </Link>
                   </h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  <p className="pv-card-p pv-card-p--sm">
                     {other.excerpt}
                   </p>
                   <Link className="pv-work-bp-link" href={`/blog/${other.slug}`}>
@@ -301,13 +301,13 @@ export default async function BlogPostPage({ params }) {
         ) : null}
 
         <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-closing-cta">
-          <div className="pv-surface-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
-            <div style={{ display: 'grid', gap: '10px', maxWidth: '60ch' }}>
+          <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
+            <div className="pv-stack-md pv-max-60">
               <span className="pv-work-bp-kicker">Written scope in 1 business day</span>
-              <p id="blog-closing-cta" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <p id="blog-closing-cta" className="pv-subpage-h2 pv-m-0">
                 Ready to put this into production?
               </p>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p">
                 Fixed project quotes for new builds, monthly contracts for ongoing SEO and ads, zero hourly billing, and 100% source code ownership.
               </p>
             </div>

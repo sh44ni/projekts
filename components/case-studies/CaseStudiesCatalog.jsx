@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ClientMark } from '../work/WorkStaticPrimitives';
+import { CLIENTS } from '../../content/clients';
 
-export default function CaseStudiesCatalog({ projects = [], services = [], clients = [] }) {
+export default function CaseStudiesCatalog({ projects = [], services = [], clients = CLIENTS }) {
   const [selectedSector, setSelectedSector] = useState('all');
   const [selectedService, setSelectedService] = useState('all');
 
@@ -20,10 +21,10 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
   }).length;
 
   return (
-    <div style={{ display: 'grid', gap: '20px' }}>
-      <div style={{ display: 'grid', gap: '12px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }} aria-label="Filter by industry">
-          <span className="pv-work-bp-kicker" style={{ marginRight: '6px' }}>Industry:</span>
+    <div className="pv-stack-2xl">
+      <div className="pv-stack-lg">
+        <div className="pv-row-wrap" aria-label="Filter by industry">
+          <span className="pv-work-bp-kicker">Industry:</span>
           <button
             type="button"
             className={`pv-filter-pill${selectedSector === 'all' ? ' is-active' : ''}`}
@@ -43,8 +44,8 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
           ))}
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }} aria-label="Filter by capability">
-          <span className="pv-work-bp-kicker" style={{ marginRight: '6px' }}>Primary build:</span>
+        <div className="pv-row-wrap" aria-label="Filter by capability">
+          <span className="pv-work-bp-kicker">Primary build:</span>
           <button
             type="button"
             className={`pv-filter-pill${selectedService === 'all' ? ' is-active' : ''}`}
@@ -66,8 +67,8 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
       </div>
 
       {visibleCount === 0 ? (
-        <div className="pv-surface-box" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <p style={{ margin: 0, color: 'var(--muted)' }}>
+        <div className="pv-surface-box pv-banner-row pv-banner-row--gap12">
+          <p className="pv-card-p">
             No production platforms match both filters together.
           </p>
           <button
@@ -125,7 +126,7 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
               </div>
 
               <h3 className="pv-slim-project-title">{project.headline}</h3>
-              {project.summary && <p style={{fontSize:"1rem",lineHeight:1.75}}>{project.summary}</p>}
+              {project.summary && <p className="pv-prose-p">{project.summary}</p>}
               {project.stack?.length > 0 && <p className="pv-growth-status">Delivered stack: {project.stack.join(" · ")}</p>}
 
               {Array.isArray(project.externalTags) && project.externalTags.length > 0 ? (

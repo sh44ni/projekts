@@ -162,7 +162,7 @@ export default function AboutPage() {
         <LeadershipSection />
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="about-principles-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             How we operate
           </span>
           <h2 id="about-principles-heading" className="pv-subpage-h2">
@@ -170,17 +170,17 @@ export default function AboutPage() {
           </h2>
           <div className="pv-two-col-cards">
             {OPERATING_PRINCIPLES.map((item) => (
-              <article key={item.code} className="pv-surface-box" style={{ display: 'grid', gap: '8px' }}>
+              <article key={item.code} className="pv-surface-box pv-stack-sm">
                 <span className="pv-work-bp-kicker">Standard {item.code}</span>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>{item.title}</h3>
-                <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.58 }}>{item.detail}</p>
+                <h3 className="pv-card-h pv-card-h--lg">{item.title}</h3>
+                <p className="pv-card-p">{item.detail}</p>
               </article>
             ))}
           </div>
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="about-pillars-heading">
-          <span className="pv-work-bp-kicker" style={{ display: 'block', marginBottom: '8px' }}>
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
             Integrated practice
           </span>
           <h2 id="about-pillars-heading" className="pv-subpage-h2">
@@ -188,19 +188,18 @@ export default function AboutPage() {
           </h2>
           <div className="pv-three-col-cards">
             {DELIVERY_PILLARS.map((pillar) => (
-              <article key={pillar.code} className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'space-between' }}>
-                <div style={{ display: 'grid', gap: '8px' }}>
+              <article key={pillar.code} className="pv-surface-box pv-stack-lg pv-stack-between">
+                <div className="pv-stack-sm">
                   <span className="pv-work-bp-kicker">{pillar.code}</span>
-                  <h3 style={{ margin: 0, fontSize: '1.14rem', color: 'var(--text)' }}>{pillar.title}</h3>
-                  <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.58 }}>{pillar.body}</p>
+                  <h3 className="pv-card-h pv-card-h--lg">{pillar.title}</h3>
+                  <p className="pv-card-p pv-card-p--md">{pillar.body}</p>
                 </div>
                 <div className="pv-work-tags">
                   {pillar.links.map((item) => (
                     <Link
                       key={item.href + item.label}
                       href={item.href}
-                      className="pv-filter-pill"
-                      style={{ textDecoration: 'none' }}
+                      className="pv-filter-pill pv-pill-link"
                     >
                       {item.label}
                     </Link>
@@ -217,48 +216,47 @@ export default function AboutPage() {
       <Container>
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="about-entity-heading">
           <div className="pv-two-col-cards">
-            <div className="pv-surface-box" style={{ display: 'grid', gap: '10px' }}>
+            <div className="pv-surface-box pv-stack-md">
               <span className="pv-work-bp-kicker">Company contact</span>
-              <h2 id="about-entity-heading" className="pv-subpage-h2" style={{ margin: 0 }}>
+              <h2 id="about-entity-heading" className="pv-subpage-h2 pv-m-0">
                 Studio &amp; contact details
               </h2>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
-                Studio: <strong style={{ color: 'var(--text)' }}>{SITE.name}</strong>
+              <p className="pv-card-p">
+                Studio: <strong className="pv-text-link">{SITE.name}</strong>
               </p>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
-                Operating hubs: <strong style={{ color: 'var(--text)' }}>Americas · Sultanate of Oman · Pakistan</strong>
+              <p className="pv-card-p">
+                Operating hubs: <strong className="pv-text-link">Americas · Sultanate of Oman · Pakistan</strong>
               </p>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p">
                 Direct contact:{' '}
-                <a href={`mailto:${SITE.email}`} style={{ color: 'var(--text)' }}>
+                <a href={`mailto:${SITE.email}`} className="pv-text-link">
                   {SITE.email}
                 </a>
               </p>
               {/* CONFIRM: Add registered street address, corporate registration number, and official social URLs once confirmed. */}
               {caseStudies.length ? (
-                <div className="pv-work-tags" style={{ marginTop: '4px' }}>
+                <div className="pv-work-tags pv-mt-4">
                   {caseStudies.map((cs) => (
                     <Link
                       key={cs.slug}
                       href={`/case-studies/${cs.slug}`}
-                      className="pv-filter-pill"
-                      style={{ textDecoration: 'none' }}
+                      className="pv-filter-pill pv-pill-link"
                     >
                       {cs.client} Case Study
                     </Link>
                   ))}
-                  <Link href="/services" className="pv-filter-pill" style={{ textDecoration: 'none' }}>
+                  <Link href="/services" className="pv-filter-pill pv-pill-link">
                     All 8 Services
                   </Link>
                 </div>
               ) : null}
             </div>
 
-            <div className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text)' }}>
+            <div className="pv-surface-box pv-stack-lg pv-stack-center">
+              <h3 className="pv-card-h pv-card-h--xl">
                 Planning a fixed-quote software build or monthly growth plan?
               </h3>
-              <p style={{ margin: 0, color: 'var(--muted)', lineHeight: 1.6 }}>
+              <p className="pv-card-p">
                 New software builds run on written fixed project quotes and ongoing work runs on predictable monthly contracts—zero hourly billing. Share your goals and our senior leads reply within 1 business day.
               </p>
               <div className="pv-subpage-actions">

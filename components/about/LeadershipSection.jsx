@@ -35,118 +35,64 @@ function getInitials(name = '') {
 function LeaderGlyph({ glyph }) {
   if (glyph === 'ops') {
     return (
-      <svg
-        viewBox="0 0 32 32"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="pv-leader-glyph-svg"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 32 32" className="pv-leader-glyph-svg" aria-hidden="true">
         <polygon points="16,3.5 27,9.8 27,22.2 16,28.5 5,22.2 5,9.8" strokeOpacity="0.45" />
         <circle cx="16" cy="16" r="4.25" />
         <line x1="16" y1="3.5" x2="16" y2="11.75" />
         <line x1="27" y1="22.2" x2="19.7" y2="18.1" />
         <line x1="5" y1="22.2" x2="12.3" y2="18.1" />
-        <circle cx="16" cy="3.5" r="1.4" fill="currentColor" stroke="none" />
-        <circle cx="27" cy="22.2" r="1.4" fill="currentColor" stroke="none" />
-        <circle cx="5" cy="22.2" r="1.4" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="3.5" r="1.4" />
+        <circle cx="27" cy="22.2" r="1.4" />
+        <circle cx="5" cy="22.2" r="1.4" />
       </svg>
     );
   }
 
   if (glyph === 'americas') {
     return (
-      <svg
-        viewBox="0 0 32 32"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="pv-leader-glyph-svg"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 32 32" className="pv-leader-glyph-svg" aria-hidden="true">
         <circle cx="16" cy="16" r="11.5" strokeOpacity="0.45" />
         <ellipse cx="16" cy="16" rx="5.6" ry="11.5" />
         <line x1="4.8" y1="16" x2="27.2" y2="16" strokeOpacity="0.6" />
         <line x1="6.6" y1="10.5" x2="25.4" y2="10.5" strokeOpacity="0.38" />
         <line x1="6.6" y1="21.5" x2="25.4" y2="21.5" strokeOpacity="0.38" />
-        <circle cx="16" cy="10.5" r="1.6" fill="currentColor" stroke="none" />
-        <circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none" />
-        <circle cx="16" cy="21.5" r="1.6" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="10.5" r="1.6" />
+        <circle cx="16" cy="16" r="1.6" />
+        <circle cx="16" cy="21.5" r="1.6" />
       </svg>
     );
   }
 
   if (glyph === 'systems') {
     return (
-      <svg
-        viewBox="0 0 32 32"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="pv-leader-glyph-svg"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 32 32" className="pv-leader-glyph-svg" aria-hidden="true">
         <rect x="5" y="5" width="9" height="7" rx="1.8" />
         <rect x="18" y="5" width="9" height="7" rx="1.8" />
         <rect x="9.5" y="20" width="13" height="7" rx="1.8" />
         <path d="M9.5 12v4h13v-4" strokeOpacity="0.65" />
         <line x1="16" y1="16" x2="16" y2="20" />
-        <circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="16" r="1.6" />
       </svg>
     );
   }
 
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="pv-leader-glyph-svg"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 32 32" className="pv-leader-glyph-svg" aria-hidden="true">
       <path d="M5 25.5h22" strokeOpacity="0.45" />
       <path d="M5 6.5v19" strokeOpacity="0.45" />
       <polyline points="8.5,21 14,15.5 18.2,18 25.5,9.5" />
       <polyline points="20.8,9.5 25.5,9.5 25.5,14.2" />
-      <circle cx="14" cy="15.5" r="1.4" fill="currentColor" stroke="none" />
-      <circle cx="18.2" cy="18" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="14" cy="15.5" r="1.4" />
+      <circle cx="18.2" cy="18" r="1.4" />
     </svg>
   );
 }
 
 function DossierWatermark({ monogram }) {
   return (
-    <svg
-      viewBox="0 0 132 92"
-      fill="none"
-      className="pv-leader-watermark"
-      aria-hidden="true"
-    >
-      <line x1="8" y1="14" x2="124" y2="14" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" />
-      <line x1="114" y1="4" x2="114" y2="84" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" />
-      <text
-        x="108"
-        y="72"
-        textAnchor="end"
-        fill="currentColor"
-        fontFamily="Outfit, sans-serif"
-        fontSize="56"
-        fontWeight="700"
-        letterSpacing="-2"
-      >
-        {monogram}
-      </text>
-    </svg>
+    <span className="pv-leader-watermark" aria-hidden="true">
+      {monogram}
+    </span>
   );
 }
 
@@ -280,10 +226,7 @@ export default function LeadershipSection() {
         <ul className="pv-about-ledger" aria-label="International operating ledger">
           {ledgerEntries.map((item) => (
             <li key={item.title} className="pv-about-ledger-item">
-              <span className="pv-about-ledger-meta">
-                <span className="pv-about-ledger-pip" aria-hidden="true" />
-                {item.meta}
-              </span>
+              <span className="pv-about-ledger-meta">{item.meta}</span>
               <p className="pv-about-ledger-title">{item.title}</p>
               <p className="pv-about-ledger-detail">{item.detail}</p>
             </li>
@@ -301,13 +244,9 @@ export default function LeadershipSection() {
 
                 <div className="pv-leader-index-bar">
                   <span className="pv-leader-index-code">
-                    <span className="pv-leader-index-node" aria-hidden="true" />
                     {leader.code} // {leader.hub.toUpperCase()}
                   </span>
-                  <span className="pv-leader-hub-pill">
-                    <span className="pv-leader-hub-dot" aria-hidden="true" />
-                    {hubPill}
-                  </span>
+                  <span className="pv-leader-hub-pill">{hubPill}</span>
                 </div>
 
                 <div className="pv-leader-body">
@@ -331,9 +270,7 @@ export default function LeadershipSection() {
                     aria-label={`${leader.name} technical and operational focus`}
                   >
                     {leader.stack.map((skill) => (
-                      <li key={skill} className="pv-leader-pill">
-                        {skill}
-                      </li>
+                      <li key={skill}>{skill}</li>
                     ))}
                   </ul>
                 </div>
@@ -355,16 +292,7 @@ export default function LeadershipSection() {
           </div>
 
           <div className="pv-footprint-mandate">
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="pv-footprint-mandate-icon"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 20 20" className="pv-footprint-mandate-icon" aria-hidden="true">
               <path d="M10 2.5l6.5 3.2v4.6c0 4.1-2.7 7.6-6.5 8.9-3.8-1.3-6.5-4.8-6.5-8.9V5.7L10 2.5z" />
               <polyline points="7.2,10.2 9.2,12.2 13.2,8.2" />
             </svg>
@@ -402,18 +330,13 @@ export default function LeadershipSection() {
                         <Link href={clientItem.caseStudyHref} className="pv-footprint-cs-link">
                           <span>Verified case study</span>
                           <svg
-                            viewBox="0 0 14 14"
+                            viewBox="0 0 16 16"
                             width="13"
                             height="13"
                             fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
                             aria-hidden="true"
                           >
-                            <path d="M3 7h8" />
-                            <path d="M7.5 3.5L11 7l-3.5 3.5" />
+                            <use href="#pv-arrow-right" />
                           </svg>
                         </Link>
                       ) : null}

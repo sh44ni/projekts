@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import Container from '../shared/Container';
 import { SERVICES_SUMMARY as SERVICES } from '../../content/services-summary';
@@ -49,14 +51,7 @@ export default function SiteFooter({
               aria-label="Projekts Vision home"
             >
               <svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-                <polygon
-                  points="46,12 92,38.5 92,90 50,114.5 50,92.5 74,78.5 74,49.5 27,22.5"
-                  fill="#F4F4F8"
-                />
-                <polygon
-                  points="8,64 28.5,52 47,62.5 26.5,74.5 26.5,118 8,107.5"
-                  fill="#A9A9BC"
-                />
+                <use href="#pv-brand-mark" />
               </svg>
               <span>projekts</span>
             </Link>
