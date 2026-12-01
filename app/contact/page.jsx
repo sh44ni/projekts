@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import './contact.css';
 import Link from 'next/link';
 import Container from '../../components/shared/Container';
 import Reveal from '../../components/shared/Reveal';
@@ -100,7 +100,7 @@ export default async function ContactPage({ searchParams }) {
       />
 
       <Container>
-        <header className="pv-subpage-hero-split" style={{ paddingBottom: '12px' }}>
+        <header className="pv-subpage-hero-split pv-contact-hero-split">
           <div className="pv-subpage-hero-copy">
             <span className="pv-eyebrow">Direct senior response · 1 business day</span>
             <h1 className="pv-subpage-h1">
@@ -126,30 +126,30 @@ export default async function ContactPage({ searchParams }) {
             </div>
           </div>
 
-          <aside className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'start' }}>
+          <aside className="pv-surface-box pv-surface-stack">
             <span className="pv-work-bp-kicker">Operating hubs &amp; ownership</span>
-            <h2 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+            <h2 className="pv-surface-title">
               Direct engineering, zero lock-in
             </h2>
-            <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.58 }}>
+            <p className="pv-surface-copy">
               Serving clients across the Americas, the Sultanate of Oman, and Pakistan. Upon final payment under our standard agreement, your company owns all custom source code, Figma designs, schemas, and ad accounts.
             </p>
-            <p style={{ margin: 0, color: 'var(--lavender-hi, #EFE6FF)', fontSize: '0.88rem', lineHeight: 1.5 }}>
+            <p className="pv-surface-note">
               Confidentiality: mutual NDA available before sharing internal workflows or private schemas.
             </p>
           </aside>
         </header>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="contact-basics-heading" style={{ paddingTop: '12px' }}>
+        <Reveal as="section" className="pv-subpage-band pv-contact-basics-band" aria-labelledby="contact-basics-heading">
           <h2 id="contact-basics-heading" className="pv-subpage-h2">
             How every engagement is structured
           </h2>
           <div className="pv-three-col-cards">
             {ENGAGEMENT_BASICS.map((step) => (
-              <article key={step.code} className="pv-surface-box" style={{ display: 'grid', gap: '6px' }}>
+              <article key={step.code} className="pv-surface-box pv-surface-step">
                 <span className="pv-work-bp-kicker">Standard {step.code}</span>
-                <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--text)' }}>{step.title}</h3>
-                <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.56 }}>
+                <h3 className="pv-surface-title pv-surface-title--sm">{step.title}</h3>
+                <p className="pv-surface-copy">
                   {step.detail}
                 </p>
               </article>
@@ -158,9 +158,7 @@ export default async function ContactPage({ searchParams }) {
         </Reveal>
       </Container>
 
-      <Suspense fallback={null}>
-        <ContactSection defaultService={defaultService} />
-      </Suspense>
+      <ContactSection defaultService={defaultService} />
 
       <Container>
         <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="contact-faq-heading">

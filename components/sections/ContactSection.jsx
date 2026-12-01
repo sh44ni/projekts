@@ -1,5 +1,6 @@
 'use client';
 
+import './ContactSection.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Container from '../shared/Container';
 import ProboCameo from '../shared/ProboCameo';

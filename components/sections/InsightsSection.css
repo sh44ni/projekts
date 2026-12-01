@@ -1,0 +1,110 @@
+/* =========================================================================
+   SECTION 6: INSIGHTS & BLOG ROUTES
+   ========================================================================= */
+.pv-insights-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.pv-insight-card {
+  border-radius: 18px;
+  background: var(--surface, #0c0c11);
+  border: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  transition:
+    transform var(--dur-state) var(--ease-out-expo),
+    border-color var(--dur-state) ease,
+    background-color var(--dur-state) ease;
+}
+
+.pv-insight-card:hover,
+.pv-insight-card:focus-within {
+  border-color: rgba(239, 230, 255, 0.28);
+  transform: translate3d(0, -2px, 0);
+}
+
+.pv-insight-card-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  height: 100%;
+  padding: 26px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.pv-insight-card-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pv-insight-h3 {
+  margin: 0;
+  font-size: 1.225rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+  color: var(--text, #F4F4F8);
+}
+
+.pv-insight-excerpt {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--muted, #9A9AAE);
+}
+
+.pv-insight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  font-size: 0.8125rem;
+  color: var(--lavender, #A9A9BC);
+}
+
+.pv-insight-cta {
+  font-weight: 600;
+  color: var(--text, #F4F4F8);
+}
+
+
+/* --- components/sections/InsightsSection.jsx --- */
+:where(.pv-insight-cta) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  :where(.pv-insight-cta-arrow) {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    transition: transform 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  :where(.pv-insight-card-link:hover .pv-insight-cta-arrow),
+  :where(.pv-insight-card-link:focus-visible .pv-insight-cta-arrow),
+  :where(.pv-section-link:hover .pv-work-cta-arrow),
+  :where(.pv-section-link:focus-visible .pv-work-cta-arrow) {
+    transform: translate3d(3px, 0, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.pv-insight-cta-arrow),
+    :where(.pv-section-link .pv-work-cta-arrow) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+
+
+
+@media (max-width: 768px) {
+  .pv-insight-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

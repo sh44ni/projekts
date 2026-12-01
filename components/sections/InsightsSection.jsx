@@ -1,3 +1,4 @@
+import './InsightsSection.css';
 import Link from 'next/link';
 import Section from '../shared/Section';
 import Reveal from '../shared/Reveal';
@@ -10,15 +11,10 @@ function InsightArrow({ className = 'pv-work-cta-arrow' }) {
       width="16"
       height="16"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      <path d="M3.25 8h9.5" />
-      <path d="M8.75 4l4 4-4 4" />
+      <use href="#pv-arrow-right" />
     </svg>
   );
 }

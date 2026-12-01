@@ -1,0 +1,95 @@
+/* --- components/sections/FaqSection.jsx --- */
+:where(.pv-faq-layout) {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+:where(.pv-faq-sidebar) {
+  position: sticky;
+  top: calc(var(--nav-h, 72px) + 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+:where(.pv-faq-list) {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+}
+:where(.pv-faq-copilot) {
+  margin-top: 20px;
+  border: 0;
+  border-left: 1px solid rgba(185, 166, 255, 0.45);
+  border-radius: 0;
+  background: transparent;
+  padding: 2px 0 2px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:where(.pv-faq-copilot-copy) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+:where(.pv-faq-copilot-kicker) {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--halo, #B9A6FF);
+}
+:where(.pv-faq-copilot-summary) {
+  margin: 0;
+  font-size: 0.84375rem;
+  line-height: 1.48;
+  color: var(--text, #EAEAF3);
+}
+:where(.pv-faq-copilot-cta) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #d7cbff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 166, 255, 0.45);
+  padding-bottom: 2px;
+}
+:where(.pv-faq-copilot-cta svg) {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+:where(.pv-faq-copilot-cta:hover),
+:where(.pv-faq-copilot-cta:focus-visible) {
+  color: #ffffff;
+  border-color: rgba(185, 166, 255, 0.9);
+}
+:where(.pv-faq-copilot-cta:hover svg),
+:where(.pv-faq-copilot-cta:focus-visible svg) {
+  transform: translate3d(3px, 0, 0);
+}
+:where(.pv-faq-copilot-cta:focus-visible) {
+  outline: 2px solid var(--halo, #B9A6FF);
+  outline-offset: 3px;
+}
+@media (max-width: 960px) {
+  :where(.pv-faq-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  :where(.pv-faq-sidebar) {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-faq-copilot-cta svg {
+    transition: none !important;
+  }
+}

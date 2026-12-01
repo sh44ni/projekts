@@ -1,6 +1,7 @@
+import './home.css';
+import '../components/cards/pv-hero-cards.css';
 import GrowthDiscovery from '../components/sections/GrowthDiscovery';
 import PrimaryLinks from '../components/shared/PrimaryLinks';
-import { Suspense } from 'react';
 import Link from 'next/link';
 import HeroSection from '../components/HeroSection';
 import ClientsStrip from '../components/sections/ClientsStrip';
@@ -18,6 +19,15 @@ import DeferredScrollSpy from '../components/shared/DeferredScrollSpy';
 import { getClients } from '../content/clients';
 import { getPublishedPosts } from '../content/posts';
 import { FOUNDED_YEAR } from '../content/portfolio';
+import { SITE } from '../content/site';
+import { buildMetadata } from '../lib/seo';
+
+export const metadata = buildMetadata({
+  title: `Custom Software & AI Automation Company | ${SITE.name}`,
+  description:
+    'Custom software, web and mobile apps, startup MVPs, AI automation, technical SEO, and Google & Meta Ads built since 2021 with full code ownership.',
+  path: '/',
+});
 
 const PROOF_STATS = [
   { label: 'Est.', value: String(FOUNDED_YEAR) },
@@ -154,6 +164,19 @@ export default function HomePage() {
 
       {/* Main Hero Surface */}
       <main id="main">
+        <svg className="pv-svg-sprite" aria-hidden="true">
+          <defs>
+            <symbol id="pv-arrow-right" viewBox="0 0 16 16">
+              <path
+                d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </symbol>
+          </defs>
+        </svg>
         <section className="hero" aria-labelledby="hero-heading" data-hero>
           <div className="hero-grid">
             {/* Left Column: Copy */}
@@ -199,13 +222,7 @@ export default function HomePage() {
                   <a className="btn-primary" href="#contact" data-primary-cta>
                     <span>Start your project</span>
                     <svg className="btn-primary-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
+                      <use href="#pv-arrow-right" />
                     </svg>
                   </a>
                   <a className="btn-secondary" href="#work" data-secondary-cta>
@@ -306,19 +323,15 @@ export default function HomePage() {
           </Container>
         </section>
         <ClientsStrip clients={clients} />
-        <Suspense fallback={null}>
-          <ServicesSection />
-        </Suspense>
-        <Suspense fallback={null}>
-          <ProcessSection />
-        </Suspense>
+        <ServicesSection />
+        <ProcessSection />
         <WorkSection />
         <section id="industries" className="pv-section" aria-labelledby="industries-heading">
           <Container>
             <div className="pv-home-band-head">
               <div>
                 <span className="pv-work-bp-kicker">Industries &amp; engineering stack</span>
-                <h2 id="industries-heading" className="pv-h2" style={{ marginTop: '8px' }}>
+                <h2 id="industries-heading" className="pv-h2 pv-home-band-title">
                   Industries &amp; core technology we ship on
                 </h2>
               </div>
@@ -352,18 +365,12 @@ export default function HomePage() {
             </div>
           </Container>
         </section>
-        <Suspense fallback={null}>
-          <AudiencesSection />
-        </Suspense>
+        <AudiencesSection />
         <GrowthDiscovery />
         <PricingBand />
         <InsightsSection posts={publishedPosts} />
-        <Suspense fallback={null}>
-          <FaqSection />
-        </Suspense>
-        <Suspense fallback={null}>
-          <ContactSection />
-        </Suspense>
+        <FaqSection />
+        <ContactSection />
       </main>
 
       <SiteFooter />
