@@ -45,8 +45,8 @@ export const bilingualContractSigningSolution: Solution = {
   ],
   "example": "Illustrative rule: changing the event date or agreed package after signature creates a revision workflow. It does not silently regenerate the original signed document with different commercial terms.",
   "guides": [
-    "bilingual-contract-signing-workflow",
-    "booking-platform-development-cost"
+    "web-app-vs-website-which-does-your-business-need",
+    "how-much-does-custom-software-development-cost"
   ],
   "sources": [
     {

@@ -45,8 +45,9 @@ export const webMobileSharedBackendSolution: Solution = {
   ],
   "example": "Illustrative scenario: a mobile app shows a cached booking. A cancellation is not confirmed until the shared backend accepts it; the web client then sees the same authoritative state.",
   "guides": [
-    "shared-web-mobile-backend-architecture",
-    "mobile-companion-app-vs-wallet-only-launch"
+    "wallet-passes-vs-loyalty-app",
+    "flutter-vs-react-native-which-should-you-choose",
+    "how-much-does-it-cost-to-build-a-mobile-app"
   ],
   "sources": [
     {

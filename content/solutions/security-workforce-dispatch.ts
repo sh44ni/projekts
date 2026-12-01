@@ -45,8 +45,8 @@ export const securityWorkforceDispatchSolution: Solution = {
   ],
   "example": "Illustrative queue: an enterprise inquiry remains under review until a supervisor confirms coverage. A proposal is not shown as an active staff deployment.",
   "guides": [
-    "security-workforce-dispatch-crm-workflow",
-    "custom-crm-reporting-audit-trail-requirements"
+    "how-much-does-custom-software-development-cost",
+    "how-to-choose-a-software-development-company-checklist"
   ],
   "sources": [
     {

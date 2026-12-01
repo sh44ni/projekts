@@ -209,7 +209,7 @@ const capiPayload = {
     },
     {
       type: 'p',
-      text: 'Ready to align campaign targeting, fast landing engineering, and server tracking under one team? Review our [pricing policy](/pricing) (written fixed project quotes for landing builds, monthly contracts for ongoing campaign management, and zero hourly billing) or book a walkthrough on our [contact page](/contact?service=paid-advertising).',
+      text: 'Ready to align campaign targeting, fast landing engineering, and server tracking under one team? Review our [pricing policy](/pricing) (written fixed project quotes for landing builds, monthly contracts for ongoing campaign management, and zero hourly billing), compare channel economics in our [Google Ads vs Meta Ads guide](/blog/google-ads-vs-meta-ads-for-service-businesses), or book a walkthrough on our [contact page](/contact?service=paid-advertising).',
     },
     {
       type: 'cta',

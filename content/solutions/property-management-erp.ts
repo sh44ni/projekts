@@ -45,8 +45,8 @@ export const propertyManagementErpSolution: Solution = {
   ],
   "example": "Illustrative ledger: a monthly charge of 500 receives allocations of 300 and 200 on different dates. The lease balance becomes zero without pretending there was one payment of 500.",
   "guides": [
-    "property-erp-lease-billing-maintenance-requirements",
-    "custom-crm-reporting-audit-trail-requirements"
+    "how-much-does-custom-software-development-cost",
+    "custom-software-vs-off-the-shelf-saas-tco-guide"
   ],
   "sources": [
     {

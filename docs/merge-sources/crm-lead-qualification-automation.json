@@ -1,0 +1,77 @@
+{
+  "survivor": "/solutions/crm-lead-qualification-automation",
+  "sources": [
+    {
+      "slug": "ai-lead-qualification-rules-staff-review",
+      "sourcePath": "content/expanded-guides-ai.ts",
+      "data": {
+        "slug": "ai-lead-qualification-rules-staff-review",
+        "title": "AI lead qualification rules with staff review",
+        "answer": "Use AI to extract and summarise a prospect request, then apply explicit business rules for assignment and follow-up. Keep uncertainty visible. A plausible summary is not evidence that a budget, deadline or buying authority was actually supplied.",
+        "service": "ai-automation",
+        "solution": "crm-lead-qualification-automation",
+        "sections": [
+          {
+            "heading": "Separate observed information from a suggestion",
+            "paragraphs": [
+              "Store the original brief alongside extracted fields. For each important field, distinguish supplied, inferred and unknown. A customer asking about cost has not necessarily disclosed a budget. A model should not fill an empty phone number or turn an exploratory question into purchase intent.",
+              "Define which rules can run deterministically: supported service, stated region, existing customer identity and an assigned owner. Send conflicting or missing information to a review queue. Avoid a hidden numerical score that staff cannot explain or correct."
+            ]
+          },
+          {
+            "heading": "Qualification should help an accountable person act",
+            "paragraphs": [
+              "A useful record says what is known, what is missing and the next permitted action. Staff can accept or amend a proposed service classification while preserving the original inquiry. Keep the reason for reassignment so two teams do not send incompatible follow-ups.",
+              "Messaging requires actual business authority and the applicable preference policy; an extraction pipeline is not permission to send automatic sales messages. Scope model context to the information needed for the current task and prevent unrelated CRM records from entering the prompt."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A mixed software and loyalty inquiry",
+          "text": "A fictional prospect asks for customer booking and Wallet rewards, with no budget supplied. The extractor proposes two interests and marks budget unknown. Rules assign one owner and create a request for clarification instead of two independent deals.",
+          "columns": [
+            "Field",
+            "Evidence",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Service interests",
+              "Two tasks in submitted brief",
+              "Preserve both under one inquiry"
+            ],
+            [
+              "Budget",
+              "Not supplied",
+              "Leave unknown"
+            ],
+            [
+              "Owner",
+              "Routing policy",
+              "Assign once and record reason"
+            ]
+          ]
+        },
+        "checks": [
+          "Inspect summaries against the original text for unsupported details.",
+          "Replay the inquiry and verify the deduplication rule.",
+          "Check that staff can amend classification without deleting provenance."
+        ],
+        "sources": [
+          {
+            "label": "OWASP AI agent security",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+          },
+          {
+            "label": "W3C data minimization",
+            "url": "https://www.w3.org/TR/privacy-principles/#data-minimization"
+          },
+          {
+            "label": "OWASP authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

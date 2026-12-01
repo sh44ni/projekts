@@ -1,0 +1,78 @@
+{
+  "survivor": "/solutions/ecommerce-order-management",
+  "sources": [
+    {
+      "slug": "ecommerce-order-management-integration-planning",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "ecommerce-order-management-integration-planning",
+        "title": "Plan ecommerce order management integrations",
+        "service": "web-application-development",
+        "solution": "ecommerce-order-management",
+        "answer": "Keep order, payment, inventory and fulfillment states distinct, with a defined owner for each. Integrate stable identities and repeatable events so late callbacks and repeated webhooks do not duplicate orders or hide incomplete fulfillment.",
+        "sections": [
+          {
+            "heading": "Define the transaction snapshot",
+            "paragraphs": [
+              "An order retains purchased items, prices and relevant terms even when the catalog changes. Identify which system owns stock and records payments. One completed flag cannot explain whether items are paid, packed, shipped or returned.",
+              "Map identifiers across storefront, payment provider, warehouse and carrier. Record event IDs and validate provider messages. Look up the affected order instead of trusting arbitrary customer or amount fields."
+            ]
+          },
+          {
+            "heading": "Reconcile partial work and delayed events",
+            "paragraphs": [
+              "A paid order may be partially fulfilled. A payment may arrive after a stock hold expires. Define the recovery queue and accountable person rather than turning every payment callback into an unconditional shipment instruction.",
+              "Returns and refunds preserve the original history. Reporting needs explicit definitions for gross orders, paid amounts and dispatched items. A faster storefront alone is not evidence of increased revenue or conversion."
+            ]
+          }
+        ],
+        "example": {
+          "title": "One order with partial fulfillment",
+          "text": "A fictional two-item order is paid, but only one item is ready. Staff record partial fulfillment while the customer sees the outstanding item and next known action.",
+          "columns": [
+            "Record",
+            "State",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Payment",
+              "Accepted",
+              "Money event recorded"
+            ],
+            [
+              "Order",
+              "Open",
+              "Work remains"
+            ],
+            [
+              "Item A",
+              "Dispatched",
+              "One item sent"
+            ],
+            [
+              "Item B",
+              "Pending",
+              "Not silently completed"
+            ]
+          ]
+        },
+        "checks": [
+          "Replay a provider event and inspect records.",
+          "Test a late payment after stock changes.",
+          "Reconcile partial refunds against the original order."
+        ],
+        "sources": [
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

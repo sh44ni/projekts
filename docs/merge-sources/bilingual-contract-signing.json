@@ -1,0 +1,73 @@
+{
+  "survivor": "/solutions/bilingual-contract-signing",
+  "sources": [
+    {
+      "slug": "bilingual-contract-signing-workflow",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "bilingual-contract-signing-workflow",
+        "title": "Build a bilingual contract signing workflow",
+        "service": "custom-software-development",
+        "solution": "bilingual-contract-signing",
+        "answer": "Keep approved language templates, calculations, document versions and signing events in one controlled process. A translation toggle is insufficient when prices or clauses diverge. Applicable wording and signature requirements need qualified legal review.",
+        "sections": [
+          {
+            "heading": "Version terms and trusted values",
+            "paragraphs": [
+              "Link equivalent language templates to the same approved commercial rules and version. Resolve dates, currency and included services before signature. Calculate totals on the server rather than accepting a browser amount as authoritative.",
+              "Define which edits invalidate an earlier approval. A change to package, date or price must not silently regenerate the old signed artifact with new terms. Preserve the original and use a deliberate revision or cancellation process."
+            ]
+          },
+          {
+            "heading": "Make review and archival access explicit",
+            "paragraphs": [
+              "Make long agreements readable on mobile while preserving access to essential terms. Provide a final review of commercial values and language version. Initials and drawn signatures are interface features, not proof of legal sufficiency everywhere.",
+              "Store the final artifact with defined access and provenance. Decide how customers retrieve it and staff correct errors. Private documents do not belong in a public static-assets directory."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Commercial changes after signature",
+          "text": "A fictional booking is signed for package P1 on date D1. Changing it to P2 requires a new reviewed version. The original remains accessible to authorized parties and is not overwritten.",
+          "columns": [
+            "Event",
+            "Document effect",
+            "Review"
+          ],
+          "rows": [
+            [
+              "Translation changes",
+              "New template version",
+              "Language parity"
+            ],
+            [
+              "Package changes",
+              "New commercial revision",
+              "Customer approval"
+            ],
+            [
+              "Original requested",
+              "Preserved artifact",
+              "Access authorization"
+            ]
+          ]
+        },
+        "checks": [
+          "Compare terms and values across languages.",
+          "Test changes after signature.",
+          "Confirm wording and retention with the responsible owner."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

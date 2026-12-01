@@ -3,6 +3,7 @@ import http from 'node:http';
 const origin = process.argv[2] || 'http://127.0.0.1:3100';
 if (!['127.0.0.1','localhost'].includes(new URL(origin).hostname)) throw Error('This checker only targets a local preview.');
 const manifest = JSON.parse(fs.readFileSync(new URL('../SEO-SINGLE-LAUNCH-MANIFEST.json', import.meta.url), 'utf8'));
+const redirects = JSON.parse(fs.readFileSync(new URL('../content/redirects.json', import.meta.url), 'utf8'));
 const active = manifest.pages.filter(p => p.release !== 'excluded-standalone');
 const errors = [], records = [], titles = new Map(), htmlByPath = new Map();
 const strip = s => s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -54,6 +55,16 @@ for(const asset of assets){const {r}=await fetchPage(asset);if(r.status!==200)er
 // Exercise the actual host rule without leaving localhost.
 const hostResponse=await new Promise((resolve,reject)=>{const req=http.get(origin+'/solutions/salon-loyalty-software?utm_source=qa',{headers:{Host:'www.projektsvision.com'}},r=>{r.resume();resolve({status:r.statusCode,location:r.headers.location});});req.on('error',reject);});
 if(hostResponse.status!==308||hostResponse.location!=='https://projektsvision.com/solutions/salon-loyalty-software?utm_source=qa')errors.push('Host redirect did not preserve path/query');
-const result={testedAt:new Date().toISOString(),buildId:fs.readFileSync('.next/BUILD_ID','utf8').trim(),origin,indexable:expected.length,publicPages:active.length,sitemap:listed.length,negativeRoutes:negative.length,images:assets.size,errors,records};
+for(const {source,destination}of redirects){
+  const {r}=await fetchPage(source,{redirect:'manual'});
+  if(r.status!==301&&r.status!==308){errors.push(`Redirect ${source}: expected 301/308, received ${r.status}`);continue;}
+  const loc=r.headers.get('location')||'';
+  let locPath='';
+  try{locPath=new URL(loc,origin).pathname;}catch{}
+  if(locPath!==destination){errors.push(`Redirect ${source}: expected Location ${destination}, received ${loc}`);continue;}
+  const destRes=await fetchPage(destination,{redirect:'manual'});
+  if(destRes.r.status!==200)errors.push(`Redirect ${source} -> ${destination}: destination returned ${destRes.r.status}`);
+}
+const result={testedAt:new Date().toISOString(),buildId:fs.readFileSync('.next/BUILD_ID','utf8').trim(),origin,indexable:expected.length,publicPages:active.length,sitemap:listed.length,redirects:redirects.length,negativeRoutes:negative.length,images:assets.size,errors,records};
 fs.mkdirSync('.local-seo',{recursive:true});fs.writeFileSync('.local-seo/release-crawl.json',JSON.stringify(result,null,2));
 console.log(JSON.stringify({...result,records:undefined},null,2));if(errors.length)process.exitCode=1;

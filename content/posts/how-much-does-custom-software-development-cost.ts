@@ -249,7 +249,7 @@ export const costPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bringing real sample screenshots or messy spreadsheet tabs directly into your initial call eliminates guesswork on both sides. Within one business day, our engineers map the leanest Phase 1 scope, separate optional Phase 2 ideas cleanly, and send back a plain-English fixed project quote with zero hourly billing.',
+      text: 'Bringing real sample screenshots or messy spreadsheet tabs directly into your initial call eliminates guesswork on both sides. Within one business day, our engineers map the leanest Phase 1 scope, separate optional Phase 2 ideas cleanly, and send back a plain-English fixed project quote with zero hourly billing. For example operational boundaries, inspect [bilingual contract review and signing](/solutions/bilingual-contract-signing) and [security workforce inquiry and dispatch](/solutions/security-workforce-dispatch).',
     },
     {
       type: 'cta',

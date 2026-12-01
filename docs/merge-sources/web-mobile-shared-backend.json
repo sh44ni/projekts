@@ -1,0 +1,77 @@
+{
+  "survivor": "/solutions/web-mobile-shared-backend",
+  "sources": [
+    {
+      "slug": "shared-web-mobile-backend-architecture",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "shared-web-mobile-backend-architecture",
+        "title": "Design a shared backend for web and mobile",
+        "service": "mobile-app-development",
+        "solution": "web-mobile-shared-backend",
+        "answer": "Keep business rules, records and authorization in a shared backend while treating web and mobile as separate clients. React Native and Flutter can both consume HTTP APIs. Sharing a backend does not eliminate native-device work, offline decisions or support for older installed app versions.",
+        "sections": [
+          {
+            "heading": "Share contracts rather than copying business authority",
+            "paragraphs": [
+              "Define requests, responses, error states and identity boundaries independently of individual screens. Both clients must use the same server rules for booking, reward balances and record access. Do not duplicate a critical eligibility calculation in two client codebases and assume they will remain synchronized.",
+              "Shared types can help a TypeScript team, but runtime inputs still need validation. A browser or app can send an old, malformed or unauthorized command. The server checks permissions and material values on every request, regardless of which supported client created it."
+            ]
+          },
+          {
+            "heading": "Plan compatibility and disconnection",
+            "paragraphs": [
+              "A web client can update immediately while a mobile installation remains old. Make compatible changes where possible and define the minimum supported version before removing fields or operations. Test old-client requests against the new server, not only the newest app build.",
+              "Offline reads and queued writes need different rules. Show cached or pending information accurately and revalidate a consequential action when reconnecting. A local success animation must not imply that a reservation or payment is committed."
+            ]
+          }
+        ],
+        "example": {
+          "title": "One booking state across two clients",
+          "text": "A fictional app displays a cached appointment. A cancellation becomes pending offline and is confirmed only after the shared backend accepts it. The web portal then reads the same committed state.",
+          "columns": [
+            "Layer",
+            "Responsibility",
+            "Failure case"
+          ],
+          "rows": [
+            [
+              "Client",
+              "Presentation and pending state",
+              "Offline or old version"
+            ],
+            [
+              "API",
+              "Validation and authorization",
+              "Stale or invalid command"
+            ],
+            [
+              "Database",
+              "Authoritative state",
+              "Concurrent mutation"
+            ]
+          ]
+        },
+        "checks": [
+          "Test supported older client contracts.",
+          "Verify both clients enforce the same server-side boundaries.",
+          "Show cached, pending and confirmed states distinctly."
+        ],
+        "sources": [
+          {
+            "label": "OWASP authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "React Native platform-specific code",
+            "url": "https://reactnative.dev/docs/platform-specific-code"
+          },
+          {
+            "label": "Flutter HTTP networking",
+            "url": "https://docs.flutter.dev/cookbook/networking/fetch-data"
+          }
+        ]
+      }
+    }
+  ]
+}

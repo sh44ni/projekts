@@ -45,8 +45,8 @@ export const customerSelfServicePortalSolution: Solution = {
   ],
   "example": "Illustrative access test: customer A requests customer B's document ID. Authentication succeeds but authorization fails, and the response does not expose file metadata or a storage URL.",
   "guides": [
-    "customer-portal-requirements-permissions-documents",
-    "customer-portal-integration-cost-phases"
+    "web-app-vs-website-which-does-your-business-need",
+    "custom-software-vs-off-the-shelf-saas-tco-guide"
   ],
   "sources": [
     {

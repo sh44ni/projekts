@@ -45,9 +45,8 @@ export const customBookingPlatformSolution: Solution = {
   ],
   "example": "Illustrative workflow: a two-person service needs two staff resources for the same interval. Availability is calculated over both resources, not two unrelated free slots.",
   "guides": [
-    "booking-platform-development-cost",
-    "booking-double-booking-prevention",
-    "booking-software-ownership-total-cost"
+    "ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+    "how-much-does-custom-software-development-cost"
   ],
   "sources": [
     {

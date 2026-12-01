@@ -1,0 +1,145 @@
+{
+  "survivor": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
+  "sources": [
+    {
+      "slug": "google-wallet-loyalty-class-object-architecture",
+      "sourcePath": "content/expanded-guides-wallet.ts",
+      "data": {
+        "slug": "google-wallet-loyalty-class-object-architecture",
+        "title": "Google Wallet loyalty classes and objects",
+        "answer": "Use LoyaltyClass for shared programme configuration and LoyaltyObject for a particular member. Keep earning and redemption authority in your application. Scope updates carefully: a class change can affect many issued passes, while an object update targets one account.",
+        "service": "apple-google-wallet-development",
+        "solution": "salon-loyalty-software",
+        "sections": [
+          {
+            "heading": "Model shared branding separately from member state",
+            "paragraphs": [
+              "A programme class can contain common identity and presentation settings. A member object references that class and carries account-specific fields such as a loyalty balance or barcode. Choose stable issuer-scoped identifiers, and record the mapping in your own member database so a retry reuses the same object.",
+              "Do not confuse a Wallet object with a complete customer record. Keep sensitive operational history and business-rule inputs in the application; project only the fields appropriate for a device-visible card. A member changing phone should trigger a recovery or save flow, not an accidental second account."
+            ]
+          },
+          {
+            "heading": "Understand replacement semantics before mutating resources",
+            "paragraphs": [
+              "Google distinguishes update/PUT from patch/PATCH. A full update can clear omitted fields; a patch changes selected fields, but patching an array replaces that array. Read the current state when necessary before constructing a mutation, especially when more than one integration manages the same resource.",
+              "The save-to-Wallet JWT is signed on the server using issuer-authorized credentials. Signing provides integrity; it should not be described as encrypting member information. Never expose a service-account private key in browser code or a public repository."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Change one balance without changing the programme",
+          "text": "Class C represents the studio programme. Objects O-1 and O-2 belong to separate members. Updating O-1 to seven points should not modify O-2. A branding change to C is reviewed as a programme-wide operation.",
+          "columns": [
+            "Change",
+            "Resource",
+            "Review boundary"
+          ],
+          "rows": [
+            [
+              "Member earns a point",
+              "One object",
+              "Check member/event identity"
+            ],
+            [
+              "Programme logo changes",
+              "Class",
+              "Review impact on all issued objects"
+            ],
+            [
+              "Message array changes",
+              "Target resource array",
+              "Preserve intended existing entries"
+            ]
+          ]
+        },
+        "checks": [
+          "Replay issuance and confirm the same object ID is reused.",
+          "Test an object patch without clearing unrelated fields.",
+          "Test array replacement with representative existing entries."
+        ],
+        "sources": [
+          {
+            "label": "Google Wallet classes and objects",
+            "url": "https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work"
+          },
+          {
+            "label": "Google Wallet update semantics",
+            "url": "https://developers.google.com/wallet/retail/loyalty-cards/use-cases/updates"
+          },
+          {
+            "label": "LoyaltyObject reference",
+            "url": "https://developers.google.com/wallet/reference/rest/v1/loyaltyobject"
+          },
+          {
+            "label": "Google Wallet signed save flow",
+            "url": "https://developers.google.com/wallet/retail/loyalty-cards/use-cases/jwt"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "apple-wallet-pass-updates-certificates",
+      "sourcePath": "content/expanded-guides-wallet.ts",
+      "data": {
+        "slug": "apple-wallet-pass-updates-certificates",
+        "title": "Apple Wallet pass updates and certificate operations",
+        "answer": "An updatable Apple Wallet pass requires a signed package and a web service that supports device registration and updated-pass retrieval. APNs signals that an update is available; the device fetches the updated pass. Signing identity and certificate renewal are ongoing operating responsibilities.",
+        "service": "apple-google-wallet-development",
+        "solution": "salon-loyalty-software",
+        "sections": [
+          {
+            "heading": "Separate the notification from the updated package",
+            "paragraphs": [
+              "The pass includes its update-service URL and an authentication token. A device can register so the issuer knows where to send update signals. When data changes, the server prepares the new pass and notifies registered devices; the notification is not a replacement pass payload.",
+              "Preserve the pass type identifier and serial number when updating an existing pass. Use the required secure endpoints and validate the pass-specific authorization rather than accepting any serial number from the browser. Keep registration data and logs scoped to the service purpose."
+            ]
+          },
+          {
+            "heading": "Plan renewal before a certificate expires",
+            "paragraphs": [
+              "Apple documents that installed passes can continue functioning after the signing certificate expires, while new signing and updates require a valid certificate. This is not a reason to ignore expiry: a card that cannot reflect current data creates an operational mismatch. Revocation is a different event and should not be treated as equivalent to routine expiry.",
+              "Assign issuer-account ownership and an expiry-monitoring owner. Rehearse certificate renewal using test passes, store credentials outside the client bundle and verify signing plus update retrieval after rotation. Also remove invalid registrations and monitor failures without logging complete tokens."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Renew credentials without changing member identity",
+          "text": "A fictional issuer renews its signing certificate while retaining the same programme and pass identities. Its smoke test issues a new pass, changes a test balance, requests an update and confirms the installed card fetches the new value.",
+          "columns": [
+            "Check",
+            "Expected observation"
+          ],
+          "rows": [
+            [
+              "Sign new package",
+              "Valid package accepted on test device"
+            ],
+            [
+              "Update installed pass",
+              "Same serial receives current content"
+            ],
+            [
+              "Expired/invalid registration",
+              "Failure recorded and invalid registration handled"
+            ]
+          ]
+        },
+        "checks": [
+          "Document account custody, renewal owner and secure credential storage.",
+          "Verify a newly issued and an already installed pass after renewal.",
+          "Keep staff ledger access available when pass delivery is delayed."
+        ],
+        "sources": [
+          {
+            "label": "Apple Wallet issuer setup",
+            "url": "https://developer.apple.com/wallet/get-started/"
+          },
+          {
+            "label": "Apple pass update service",
+            "url": "https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes"
+          }
+        ]
+      }
+    }
+  ]
+}

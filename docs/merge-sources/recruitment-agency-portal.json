@@ -1,0 +1,73 @@
+{
+  "survivor": "/solutions/recruitment-agency-portal",
+  "sources": [
+    {
+      "slug": "recruitment-portal-candidate-placement-workflow",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "recruitment-portal-candidate-placement-workflow",
+        "title": "Recruitment portal requirements from intake to placement",
+        "service": "web-application-development",
+        "solution": "recruitment-agency-portal",
+        "answer": "Separate candidate intake, document review, employer requests, shortlisting and placement. An approved summary is not a complete personnel file, and a proposed match is not a placement. Build permissions around each task.",
+        "sections": [
+          {
+            "heading": "Review information in stages",
+            "paragraphs": [
+              "Identify which information is necessary now and who maintains each checklist. A document can be received without being accepted, and can expire or need replacement. Clear states let staff ask for the exact missing item rather than requesting everything again.",
+              "Keep candidate identity separate from employer requests. One candidate may be considered for different positions over time. A single employer field loses that history. Define reviewed duplicate-merging rules and preserve the source of the decision."
+            ]
+          },
+          {
+            "heading": "Limit employer visibility deliberately",
+            "paragraphs": [
+              "An employer may need a profile summary but not every document or internal note. Check each record and file download server-side. Changing a candidate ID in a URL must not reveal an unrelated account.",
+              "Maintain supported language versions across forms, notifications and staff operations. A translated landing page alone does not establish that the entire workflow is bilingual. Test the full journey before making that promise."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A shortlist with limited visibility",
+          "text": "A fictional employer request E-12 includes three approved summaries. Agency reviewers retain document access. The employer cannot retrieve underlying files or another shortlist by guessing its URL.",
+          "columns": [
+            "Actor",
+            "Useful access",
+            "Excluded by default"
+          ],
+          "rows": [
+            [
+              "Candidate",
+              "Own intake",
+              "Other candidate records"
+            ],
+            [
+              "Employer",
+              "Own approved shortlist",
+              "Internal review notes"
+            ],
+            [
+              "Reviewer",
+              "Assigned validation task",
+              "Unrelated files"
+            ]
+          ]
+        },
+        "checks": [
+          "Test downloads with two employer accounts.",
+          "Preserve expired and replaced document history.",
+          "Check the full supported-language journey."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "W3C data minimization",
+            "url": "https://www.w3.org/TR/privacy-principles/#data-minimization"
+          }
+        ]
+      }
+    }
+  ]
+}

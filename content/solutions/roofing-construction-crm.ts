@@ -45,8 +45,8 @@ export const roofingConstructionCrmSolution: Solution = {
   ],
   "example": "Illustrative record: job R-104 includes an inspection, three roof observations and estimate revision 2. The office can distinguish a revised draft from the customer-approved document.",
   "guides": [
-    "roofing-crm-requirements-inspection-to-estimate",
-    "spreadsheet-to-crm-migration-checklist"
+    "how-much-does-custom-software-development-cost",
+    "custom-software-vs-off-the-shelf-saas-tco-guide"
   ],
   "sources": [
     {

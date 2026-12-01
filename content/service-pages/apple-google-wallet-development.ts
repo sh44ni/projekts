@@ -157,7 +157,7 @@ export const walletDevelopmentService: ServiceItem = {
   "relatedPostSlugs": [
     "apple-google-wallet-loyalty-cards-for-business",
     "apple-wallet-vs-google-wallet-loyalty-implementation",
-    "wallet-loyalty-system-development-cost",
-    "loyalty-redemption-duplicate-event-prevention"
+    "automatic-loyalty-stamps-after-appointment-completion",
+    "wallet-passes-vs-loyalty-app"
   ]
 };

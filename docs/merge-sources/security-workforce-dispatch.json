@@ -1,0 +1,78 @@
+{
+  "survivor": "/solutions/security-workforce-dispatch",
+  "sources": [
+    {
+      "slug": "security-workforce-dispatch-crm-workflow",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "security-workforce-dispatch-crm-workflow",
+        "title": "Security workforce dispatch CRM requirements",
+        "service": "custom-software-development",
+        "solution": "security-workforce-dispatch",
+        "answer": "Separate incoming inquiries, approved staffing assignments and active deployment records. A dispatch CRM should make responsibility and capacity visible. An inquiry workflow does not automatically include payroll, live tracking or every workforce feature.",
+        "sections": [
+          {
+            "heading": "Define the commitment behind the status",
+            "paragraphs": [
+              "Record the site, coverage request, interval and contact, then identify who can commit resources. A proposal can exist without confirmed staff. Make the distinction visible so dispatch does not treat a sales conversation as an active deployment.",
+              "Model resource intervals and overlap rules. Some exceptions may require explicit approval. A change needs an operator and reason instead of a generic status edit that conceals a staffing conflict."
+            ]
+          },
+          {
+            "heading": "Limit personnel information",
+            "paragraphs": [
+              "Supervisors, coordinators and clients need different views. Share only information required for the task and check record access on every endpoint. Opening a site inquiry should not expose all employee files.",
+              "Scope reporting and integrations around actual operations. Public project overviews should disclose known technology and delivered scope without implying an unbuilt payroll engine or live GPS capability."
+            ]
+          }
+        ],
+        "example": {
+          "title": "An inquiry becomes a reviewed assignment",
+          "text": "A fictional site request stays under review while a supervisor checks capacity. An authorized operator commits the allocation. A conflicting schedule change returns it for review.",
+          "columns": [
+            "Stage",
+            "Meaning",
+            "Next action"
+          ],
+          "rows": [
+            [
+              "Inquiry",
+              "Request received",
+              "Clarify requirements"
+            ],
+            [
+              "Proposal",
+              "Scope offered",
+              "Commercial review"
+            ],
+            [
+              "Assignment",
+              "Resources committed",
+              "Authorized dispatch"
+            ],
+            [
+              "Change requested",
+              "Allocation affected",
+              "Revalidate capacity"
+            ]
+          ]
+        },
+        "checks": [
+          "Test overlapping assignments.",
+          "Verify client views exclude unrelated personnel data.",
+          "Preserve the reason and actor for schedule changes."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

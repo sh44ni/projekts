@@ -1,0 +1,146 @@
+{
+  "survivor": "/solutions/spreadsheet-to-custom-crm",
+  "sources": [
+    {
+      "slug": "spreadsheet-to-crm-migration-checklist",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "spreadsheet-to-crm-migration-checklist",
+        "title": "A spreadsheet to CRM migration checklist",
+        "service": "custom-software-development",
+        "solution": "spreadsheet-to-custom-crm",
+        "answer": "Migrate a defined process using a source of truth, mapping rules, exception reports and reconciliation. Importing rows is only one step. The outcome is that staff can perform the task and explain how records and totals moved.",
+        "sections": [
+          {
+            "heading": "Inventory the process before the rows",
+            "paragraphs": [
+              "Identify active workbooks, duplicated copies, formulas and manual decisions. A computed display, a lookup and a source field should not all become independently editable values. Ask a daily user to demonstrate an actual job.",
+              "Define identifiers and relationships. A repeated name does not establish that two rows belong to the same person. Preserve source-row references and send ambiguous matches to review rather than merging them silently."
+            ]
+          },
+          {
+            "heading": "Rehearse and reconcile",
+            "paragraphs": [
+              "Import a copy into an isolated environment. Compare record counts, key totals and known examples. List each rejected or transformed row with its reason. A script exiting successfully does not prove that operational meaning survived.",
+              "Plan when the old workbook stops accepting changes and who reconciles late edits. A rollback must account for data created after cutover. Training, reconciliation and a fallback path belong in the project scope."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Repeated rows become related records",
+          "text": "Six example rows describe one verified customer and six jobs. A reviewed rule creates one customer with six jobs. A seventh row with a similar name but conflicting details stays in the exception list.",
+          "columns": [
+            "Source situation",
+            "Action",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Verified repeated customer",
+              "Link one identity",
+              "Matching rule"
+            ],
+            [
+              "Conflicting contact",
+              "Hold for review",
+              "Exception report"
+            ],
+            [
+              "Formula output",
+              "Recalculate or preserve deliberately",
+              "Reconciliation"
+            ]
+          ]
+        },
+        "checks": [
+          "Account for every source row.",
+          "Compare operational totals, not only row counts.",
+          "Rehearse rollback and late-change handling."
+        ],
+        "sources": [
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "custom-crm-reporting-audit-trail-requirements",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "custom-crm-reporting-audit-trail-requirements",
+        "title": "Custom CRM reporting and audit trail requirements",
+        "service": "custom-software-development",
+        "solution": "spreadsheet-to-custom-crm",
+        "answer": "Define the questions a report must answer and preserve enough event history to explain changes. Current state alone cannot establish who changed a record, which value changed or why a historical total differs.",
+        "sections": [
+          {
+            "heading": "Separate state from evidence of change",
+            "paragraphs": [
+              "A job can show its current owner and status while a log records assignment and transition events. Decide which actions require an actor, timestamp, target, before/after values and reason. Protect audit records from routine editing through the same interface that changes operational data.",
+              "Logging everything is not a good default. Credentials, session secrets, raw private files and unnecessary message content can create a new exposure. Record necessary metadata, sanitize untrusted input and restrict export access."
+            ]
+          },
+          {
+            "heading": "Make definitions reproducible",
+            "paragraphs": [
+              "Specify timezone, inclusion rules, period and date field. Counting records created in a month is different from counting work completed in that month. A late update can change a current-state report without making an earlier snapshot dishonest.",
+              "Agree whether each report is live, a historical snapshot or a reconciled output. Show readers the period and definition. Preserve classification corrections so a later comparison remains explainable."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A lead changes stage and owner",
+          "text": "A fictional lead moves from new to scoping and is reassigned. The operational table shows current state; separate events explain transitions without copying sensitive conversation text into every entry.",
+          "columns": [
+            "Field",
+            "Example",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Actor",
+              "Authorized staff identity",
+              "Accountability"
+            ],
+            [
+              "Target",
+              "Lead L-21",
+              "Record identity"
+            ],
+            [
+              "Change",
+              "New to scoping",
+              "Transition"
+            ],
+            [
+              "Reason",
+              "Scope discussion started",
+              "Explanation"
+            ]
+          ]
+        },
+        "checks": [
+          "Reproduce a report against a known record set.",
+          "Inspect logs for secrets and unnecessary personal data.",
+          "Verify corrections preserve original events."
+        ],
+        "sources": [
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

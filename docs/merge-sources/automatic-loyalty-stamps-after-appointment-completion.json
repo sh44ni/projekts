@@ -1,0 +1,73 @@
+{
+  "survivor": "/blog/automatic-loyalty-stamps-after-appointment-completion",
+  "sources": [
+    {
+      "slug": "loyalty-redemption-duplicate-event-prevention",
+      "sourcePath": "content/expanded-guides-wallet.ts",
+      "data": {
+        "slug": "loyalty-redemption-duplicate-event-prevention",
+        "title": "Loyalty redemption without duplicate rewards",
+        "answer": "Authorize redemption against an authoritative reward ledger and commit it once using a stable operation key. A barcode identifies a lookup; it does not prove the displayed balance is current or that the holder may redeem. Separate eligibility, reservation and completed redemption.",
+        "service": "apple-google-wallet-development",
+        "solution": "salon-loyalty-software",
+        "sections": [
+          {
+            "heading": "Treat redemption as a business transaction",
+            "paragraphs": [
+              "Identify the member and confirm the programme rules on the server. Check whether a reward exists, whether it has expired and whether the operator can redeem it at that location. If the process spans an external system, use an explicit reservation with a bounded lifetime rather than decrementing optimistically in a browser.",
+              "Concurrent requests must not both consume the same available reward. Use a transaction or equivalent concurrency guarantee around eligibility and commitment. A request key lets the client retry an ambiguous result without creating a second redemption."
+            ]
+          },
+          {
+            "heading": "Make corrections explainable",
+            "paragraphs": [
+              "Record who redeemed the reward, when, for which transaction and under which rule. A correction is a separate authorised event, not an invisible edit that erases the original staff action. Decide what happens if the paid service is later cancelled or refunded.",
+              "A pass update follows the committed ledger result. If delivery fails, staff should still see that the reward was redeemed. Avoid letting the displayed stamp image become the business authority; stale screenshots and delayed updates are normal cases to handle."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Two devices try to redeem the same reward",
+          "text": "Reward R-9 is available. Staff terminal A reserves and commits it with request K-1. Terminal B attempts a different request while the reward is unavailable and receives a clear rejection. A retry of K-1 returns the original success.",
+          "columns": [
+            "State",
+            "Allowed next action",
+            "Required record"
+          ],
+          "rows": [
+            [
+              "Available",
+              "Reserve",
+              "Member and reward identity"
+            ],
+            [
+              "Reserved",
+              "Commit or expire",
+              "Request key and expiry"
+            ],
+            [
+              "Redeemed",
+              "Authorised correction only",
+              "Operator, transaction and reason"
+            ]
+          ]
+        },
+        "checks": [
+          "Run two concurrent redemption attempts and inspect the final ledger.",
+          "Retry after a simulated response timeout.",
+          "Verify corrections require authority and preserve the original event."
+        ],
+        "sources": [
+          {
+            "label": "LoyaltyObject reference",
+            "url": "https://developers.google.com/wallet/reference/rest/v1/loyaltyobject"
+          },
+          {
+            "label": "OWASP transaction authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

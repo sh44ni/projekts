@@ -45,8 +45,8 @@ export const spreadsheetToCustomCrmSolution: Solution = {
   ],
   "example": "Illustrative mapping: spreadsheet rows become customers, jobs and invoices joined by stable identifiers. A customer appearing on six job rows becomes one customer with six jobs, subject to a reviewed matching rule.",
   "guides": [
-    "spreadsheet-to-crm-migration-checklist",
-    "custom-software-vs-off-the-shelf-saas-tco-guide"
+    "custom-software-vs-off-the-shelf-saas-tco-guide",
+    "how-much-does-custom-software-development-cost"
   ],
   "sources": [
     {

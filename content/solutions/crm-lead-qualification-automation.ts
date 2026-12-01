@@ -45,8 +45,8 @@ export const crmLeadQualificationAutomationSolution: Solution = {
   ],
   "example": "Illustrative routing: a prospect asks about a Wallet pass and a mobile app. Preserve both interests, assign one accountable owner and avoid creating two competing opportunities solely because two service labels were detected.",
   "guides": [
-    "ai-lead-qualification-rules-staff-review",
-    "ai-workflow-automation-human-in-the-loop-guardrails"
+    "ai-workflow-automation-human-in-the-loop-guardrails",
+    "ai-chatbot-for-bookings-lead-qualification-build-vs-buy"
   ],
   "sources": [
     {

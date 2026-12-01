@@ -158,8 +158,7 @@ export const nextjsSeoService: ServiceItem = {
   ],
   "relatedPostSlugs": [
     "check-nextjs-page-indexability",
-    "nextjs-canonical-sitemap-troubleshooting",
-    "nextjs-rendering-search-troubleshooting-example",
-    "website-migration-url-preservation-checklist"
+    "website-migration-url-preservation-checklist",
+    "programmatic-local-seo-nextjs-technical-checklist"
   ]
 };

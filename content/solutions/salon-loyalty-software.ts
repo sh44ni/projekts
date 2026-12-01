@@ -47,7 +47,7 @@ export const salonLoyaltySoftwareSolution: Solution = {
   "guides": [
     "apple-google-wallet-loyalty-cards-for-business",
     "automatic-loyalty-stamps-after-appointment-completion",
-    "loyalty-redemption-duplicate-event-prevention"
+    "apple-wallet-vs-google-wallet-loyalty-implementation"
   ],
   "sources": [
     {

@@ -181,7 +181,7 @@ export type BookingRequest = z.infer<typeof BookingRequestSchema>;`,
     },
     {
       type: 'p',
-      text: 'When a dedicated app is justified, we scope focused companion apps and full cross-platform builds individually under a written fixed project quote agreed before development begins—with zero hourly billing. Compare fixed project builds vs ongoing maintenance plans on our [pricing page](/pricing) or estimate full scope in our [software cost breakdown](/blog/how-much-does-custom-software-development-cost).',
+      text: 'When a dedicated app is justified, we scope focused companion apps and full cross-platform builds individually under a written fixed project quote agreed before development begins—with zero hourly billing. Compare fixed project builds vs ongoing maintenance plans on our [pricing page](/pricing), estimate full scope in our [software cost breakdown](/blog/how-much-does-custom-software-development-cost), or review how one API supports both clients in [one backend for web and mobile products](/solutions/web-mobile-shared-backend).',
     },
     {
       type: 'cta',

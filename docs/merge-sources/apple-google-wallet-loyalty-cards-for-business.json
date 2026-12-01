@@ -1,0 +1,73 @@
+{
+  "survivor": "/blog/apple-google-wallet-loyalty-cards-for-business",
+  "sources": [
+    {
+      "slug": "wallet-loyalty-measurement-retention",
+      "sourcePath": "content/expanded-guides-wallet.ts",
+      "data": {
+        "slug": "wallet-loyalty-measurement-retention",
+        "title": "Measure a Wallet loyalty programme honestly",
+        "answer": "Measure enrolment, active use, qualifying visits and redemption using defined populations and time windows. A pass issued is not proof that a customer installed it, used it or returned because of it. Describe observed behaviour before claiming retention uplift.",
+        "service": "apple-google-wallet-development",
+        "solution": "salon-loyalty-software",
+        "sections": [
+          {
+            "heading": "Define the events and the denominator",
+            "paragraphs": [
+              "Keep programme enrolment distinct from a save-link click, a confirmed platform event where available, a qualifying appointment and a redemption. Document what each system actually observes. If installation cannot be established reliably for a platform, label the proxy instead of silently treating clicks as installs.",
+              "Choose cohorts by an explicit event, such as first programme enrolment in a calendar month. Define active membership and repeat visits over a fixed period. Report the number of eligible members alongside any percentage so a small group does not look more conclusive than it is."
+            ]
+          },
+          {
+            "heading": "Do not confuse association with an intervention effect",
+            "paragraphs": [
+              "Customers who choose loyalty may already visit more often. Comparing members against all nonmembers does not isolate the effect of the programme. Seasonality, new services and changes to pricing or booking availability can change visits at the same time.",
+              "Start with a transparent operational dashboard. A stronger causal claim needs an appropriate experiment or defensible comparison and enough observation time. Keep customer-level identifiers in authorised systems and use only the event data needed for the measurement purpose."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A cohort with explicit observation time",
+          "text": "A fictional cohort has 100 enrolled members. Over the following 60 days, 35 complete another qualifying visit and 12 redeem a reward. Report 35 of 100 with a repeat visit in that window; do not call it a 35% uplift without a valid baseline.",
+          "columns": [
+            "Metric",
+            "Definition",
+            "Avoid claiming"
+          ],
+          "rows": [
+            [
+              "Enrolled",
+              "Recorded member enrolment",
+              "Confirmed installation from a click"
+            ],
+            [
+              "Repeat visit",
+              "Qualifying later visit in fixed window",
+              "Causal retention gain"
+            ],
+            [
+              "Redemption",
+              "Committed reward use",
+              "Incremental revenue without attribution"
+            ]
+          ]
+        },
+        "checks": [
+          "Write each event and population definition beside the dashboard.",
+          "Use complete comparable observation windows.",
+          "Separate operational results from causal claims and modelled scenarios."
+        ],
+        "sources": [
+          {
+            "label": "LoyaltyObject reference",
+            "url": "https://developers.google.com/wallet/reference/rest/v1/loyaltyobject"
+          },
+          {
+            "label": "W3C data minimization",
+            "url": "https://www.w3.org/TR/privacy-principles/#data-minimization"
+          }
+        ]
+      }
+    }
+  ]
+}

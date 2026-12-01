@@ -1,0 +1,73 @@
+{
+  "survivor": "/solutions/property-management-erp",
+  "sources": [
+    {
+      "slug": "property-erp-lease-billing-maintenance-requirements",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "property-erp-lease-billing-maintenance-requirements",
+        "title": "Property ERP requirements for leases billing and maintenance",
+        "service": "custom-software-development",
+        "solution": "property-management-erp",
+        "answer": "Model properties, units, tenants, leases, charges, payments and maintenance as related records. This preserves history when occupants change and makes balances explainable. This reference model is operational guidance, not an accounting or legal determination.",
+        "sections": [
+          {
+            "heading": "A balance is not one editable number",
+            "paragraphs": [
+              "A charge records what is due; a payment records money received; an allocation connects a payment to a charge. Keeping those facts distinct makes partial payments, advances and adjustments more understandable than overwriting a balance field.",
+              "Lease dates and occupancy history must survive a tenant move. A unit retains its identity while old access ends and new access begins. Define whether each manager sees all buildings or an assigned portfolio, and how exports reconcile with the accounts process."
+            ]
+          },
+          {
+            "heading": "Maintenance has separate access rules",
+            "paragraphs": [
+              "A maintenance request needs a location, issue, owner and state. Contractors may need an access instruction without the financial ledger. Authorize the actual task rather than exposing every field to anyone who can open a property.",
+              "Issued charges need an explainable adjustment process. Do not silently rewrite a receipt or historical charge. Billing and contract rules must come from the responsible business owner and applicable professional advice."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Two payments settle one charge",
+          "text": "An illustrative charge of 500 receives payments of 300 and 200 on separate dates. Both allocations remain visible. A correction records an adjustment instead of changing the original receipt.",
+          "columns": [
+            "Record",
+            "Amount",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Charge",
+              "500",
+              "Amount due"
+            ],
+            [
+              "First allocation",
+              "300",
+              "200 outstanding"
+            ],
+            [
+              "Second allocation",
+              "200",
+              "Zero outstanding"
+            ]
+          ]
+        },
+        "checks": [
+          "Reconcile opening balances and allocations with source records.",
+          "Test a tenant move without losing history.",
+          "Verify contractor views exclude financial data."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

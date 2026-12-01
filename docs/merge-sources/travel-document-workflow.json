@@ -1,0 +1,78 @@
+{
+  "survivor": "/solutions/travel-document-workflow",
+  "sources": [
+    {
+      "slug": "travel-agency-document-approval-workflow",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "travel-agency-document-approval-workflow",
+        "title": "Travel agency document review workflow",
+        "service": "web-application-development",
+        "solution": "travel-document-workflow",
+        "answer": "Track requested, received, reviewed and replacement-needed documents separately. Give customers a precise next action while separating agency progress from external authority decisions. A complete internal checklist is not a guarantee of approval.",
+        "sections": [
+          {
+            "heading": "Maintain an accountable checklist",
+            "paragraphs": [
+              "Choose a checklist for the service and version changes. Each item needs a reason and a review rule, not merely an upload slot. A file can be unreadable, expired or unrelated to the requirement even when upload succeeds.",
+              "Collect necessary information at the relevant stage and restrict private attachments. A customer progress view must not reveal internal notes or unrelated traveler documents. Define who can amend the checklist for an active request."
+            ]
+          },
+          {
+            "heading": "Keep reminders specific and outcomes qualified",
+            "paragraphs": [
+              "A useful follow-up names the missing item and correction needed. Avoid asking customers to resend accepted documents. Record whether the customer, agency or an external organization is expected to act next.",
+              "External authorities control their decisions and timing. Report what staff actually completed rather than turning an internal status into an approval promise. Published retention and support statements must match the operating process."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Received does not mean accepted",
+          "text": "A fictional customer uploads an unreadable image. That item becomes replacement-needed with a reason; other accepted files remain accepted. The portal requests only the required replacement.",
+          "columns": [
+            "State",
+            "Meaning",
+            "Next actor"
+          ],
+          "rows": [
+            [
+              "Requested",
+              "Item needed",
+              "Customer"
+            ],
+            [
+              "Received",
+              "Awaiting review",
+              "Reviewer"
+            ],
+            [
+              "Replacement needed",
+              "Specific issue",
+              "Customer"
+            ],
+            [
+              "Accepted",
+              "Meets agency review rule",
+              "Next workflow stage"
+            ]
+          ]
+        },
+        "checks": [
+          "Test cross-customer file access.",
+          "Verify reminders identify exact missing items.",
+          "Remove unsupported promises about external outcomes."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "W3C data minimization",
+            "url": "https://www.w3.org/TR/privacy-principles/#data-minimization"
+          }
+        ]
+      }
+    }
+  ]
+}

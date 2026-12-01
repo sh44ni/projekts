@@ -216,7 +216,7 @@ export const customVsSaasTcoPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Every new build or integration is scoped individually and locked in a **written fixed project quote** broken into clear milestones before engineering starts—with zero hourly billing. After launch, you pay direct cloud hosting to your own accounts and choose freely: run internally with your complete source code, or engage a predictable **monthly contract** for ongoing feature sprints, security maintenance, [AI workflow automation](/services/ai-automation), or technical SEO. You can also explore how engineering complexity shapes upfront quotes in our [custom software cost breakdown](/blog/how-much-does-custom-software-development-cost).',
+      text: 'Every new build or integration is scoped individually and locked in a **written fixed project quote** broken into clear milestones before engineering starts—with zero hourly billing. After launch, you pay direct cloud hosting to your own accounts and choose freely: run internally with your complete source code, or engage a predictable **monthly contract** for ongoing feature sprints, security maintenance, [AI workflow automation](/services/ai-automation), or technical SEO. You can also explore how engineering complexity shapes upfront quotes in our [custom software cost breakdown](/blog/how-much-does-custom-software-development-cost). See concrete operational scopes for [moving spreadsheet workflows into a custom CRM](/solutions/spreadsheet-to-custom-crm), [property management ERP and lease billing](/solutions/property-management-erp), and [roofing and construction CRM workflows](/solutions/roofing-construction-crm).',
     },
     {
       type: 'cta',

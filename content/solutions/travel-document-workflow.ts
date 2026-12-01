@@ -45,8 +45,8 @@ export const travelDocumentWorkflowSolution: Solution = {
   ],
   "example": "Illustrative progress: all agency-required documents are received, but review is still pending. The portal states that fact rather than implying that an application has been approved.",
   "guides": [
-    "travel-agency-document-approval-workflow",
-    "customer-portal-requirements-permissions-documents"
+    "web-app-vs-website-which-does-your-business-need",
+    "ai-workflow-automation-human-in-the-loop-guardrails"
   ],
   "sources": [
     {

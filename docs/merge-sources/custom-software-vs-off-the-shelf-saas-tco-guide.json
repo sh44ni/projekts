@@ -1,0 +1,73 @@
+{
+  "survivor": "/blog/custom-software-vs-off-the-shelf-saas-tco-guide",
+  "sources": [
+    {
+      "slug": "saas-integration-vs-custom-replacement-example",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "saas-integration-vs-custom-replacement-example",
+        "title": "Integrate existing SaaS or build a replacement?",
+        "service": "custom-software-development",
+        "solution": "spreadsheet-to-custom-crm",
+        "answer": "Integrate when the existing product fits the core workflow and exposes the required data and operations reliably. Consider replacement when essential rules, access or portability cannot be supported. Make that decision using a worked scope and complete cost model rather than ownership rhetoric alone.",
+        "sections": [
+          {
+            "heading": "Separate an integration gap from a product mismatch",
+            "paragraphs": [
+              "Write down the exact missing task. It may be a reliable export, a specific approval rule or a two-way sync. Confirm whether the provider supports it under the actual subscription and permissions. Avoid assuming that an API listing guarantees every business operation.",
+              "An integration preserves a useful product but adds dependency and reconciliation work. Replacement offers design freedom but transfers responsibility for features the provider already operated, such as backups, account support and upgrades. Include those obligations in the comparison."
+            ]
+          },
+          {
+            "heading": "Use an explicit decision record",
+            "paragraphs": [
+              "Compare workflow fit, data access, migration, recurring fees, staff effort and maintenance capability. Set a time horizon and use actual supplier quotes where available. A fictional calculation can explain the method but cannot establish the cost of your project.",
+              "If replacing, define what will be migrated and what remains archived, how users transition and what rollback can recover. If integrating, define conflict resolution and the owner of each field. Either path needs accountable operations."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A missing approval rule",
+          "text": "A fictional team likes its current booking service but needs a staff approval step. If the provider supports a safe draft-to-confirmed API transition, a small integration may fit. If it cannot represent that state, a workaround that fabricates confirmed bookings is a poor substitute.",
+          "columns": [
+            "Question",
+            "Integrate if",
+            "Reconsider if"
+          ],
+          "rows": [
+            [
+              "Core workflow",
+              "Product already fits",
+              "Essential states cannot exist"
+            ],
+            [
+              "Data and commands",
+              "Supported access and ownership",
+              "Required operations unavailable"
+            ],
+            [
+              "Operations",
+              "Dependency can be managed",
+              "No reliable recovery or export"
+            ]
+          ]
+        },
+        "checks": [
+          "Verify required APIs with a representative request.",
+          "Include maintenance and migration in the comparison.",
+          "Record why the selected path fits the business task."
+        ],
+        "sources": [
+          {
+            "label": "OWASP authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP transaction authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

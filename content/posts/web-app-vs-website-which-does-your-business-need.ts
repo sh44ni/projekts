@@ -196,7 +196,7 @@ export const webAppVsWebsitePost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'If you are unsure whether Phase 1 needs a high-converting website or a full authenticated portal, start by mapping the single manual bottleneck costing your team the most time or lost bookings today. Often the sharpest Phase 1 scope pairs clean public landing pages with one focused self-service workflow—then expands modularly onto the same PostgreSQL schema once real customer volume proves what to automate next.',
+      text: 'If you are unsure whether Phase 1 needs a high-converting website or a full authenticated portal, start by mapping the single manual bottleneck costing your team the most time or lost bookings today. Often the sharpest Phase 1 scope pairs clean public landing pages with one focused self-service workflow—then expands modularly onto the same PostgreSQL schema once real customer volume proves what to automate next. Explore representative scopes including [customer portals for records and tasks](/solutions/customer-self-service-portal), [recruitment agency portals](/solutions/recruitment-agency-portal), [travel agency document workflows](/solutions/travel-document-workflow), and [ecommerce order and fulfilment workflows](/solutions/ecommerce-order-management).',
     },
     {
       type: 'cta',

@@ -1,0 +1,73 @@
+{
+  "survivor": "/services/apple-google-wallet-development",
+  "sources": [
+    {
+      "slug": "wallet-loyalty-system-development-cost",
+      "sourcePath": "content/expanded-guides-wallet.ts",
+      "data": {
+        "slug": "wallet-loyalty-system-development-cost",
+        "title": "Wallet loyalty costs: build a complete scope",
+        "answer": "A Wallet loyalty budget includes programme setup, the member and reward ledger, booking or POS integration, pass issuance, operating costs and ongoing support. A pass design alone is not the cost of a working loyalty programme. Compare supplier quotes using the same responsibilities and period.",
+        "service": "apple-google-wallet-development",
+        "solution": "salon-loyalty-software",
+        "sections": [
+          {
+            "heading": "Price the workflow before the artwork",
+            "paragraphs": [
+              "List the actions the system must support: enrol a member, award a qualifying visit, correct a mistake, redeem a reward and recover access. Then identify the source of each event and the person who handles an exception. An existing booking API with reliable completion events can reduce integration uncertainty; manual exports require a different operating plan.",
+              "Your quote should distinguish reusable infrastructure from project-specific rules. A single-location stamp programme differs from a multi-location points programme with refund reversals, tier changes and several POS providers. Ask which environments, test devices, data imports and handover materials are included."
+            ]
+          },
+          {
+            "heading": "Include costs after launch without inventing a price tier",
+            "paragraphs": [
+              "Recurring cost can include hosting, database operation, messages, monitoring, provider subscriptions and maintenance. Staff time spent correcting incomplete records also belongs in the comparison. A custom implementation removes neither platform obligations nor the need for an accountable operator.",
+              "We do not publish an unverified price range as a substitute for scoping. Use your supplier numbers in the [Wallet cost calculator](/tools/wallet-loyalty-cost-calculator), keeping one currency and time horizon. Its example is fictional and is not a Projekts Vision quote."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Compare two fictional 24-month options",
+          "text": "A managed option has 300 setup, 120 monthly platform cost and 50 monthly staff cost: 4,380 over 24 months. A custom option has 5,000 setup, 60 monthly operation and the same staff cost: 7,640. The custom option is not cheaper in this example; scope and fit still matter.",
+          "columns": [
+            "Cost",
+            "Managed example",
+            "Custom example"
+          ],
+          "rows": [
+            [
+              "Upfront",
+              "300",
+              "5,000"
+            ],
+            [
+              "Recurring per month",
+              "170",
+              "110"
+            ],
+            [
+              "24-month total",
+              "4,380",
+              "7,640"
+            ]
+          ]
+        },
+        "checks": [
+          "Include enrolment, corrections, redemption and recovery in both scopes.",
+          "List subscriptions, usage charges, credentials and maintenance ownership.",
+          "Request a written scope before treating an illustrative calculation as a budget."
+        ],
+        "sources": [
+          {
+            "label": "Apple Wallet issuer setup",
+            "url": "https://developer.apple.com/wallet/get-started/"
+          },
+          {
+            "label": "Google Wallet classes and objects",
+            "url": "https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work"
+          }
+        ]
+      }
+    }
+  ]
+}

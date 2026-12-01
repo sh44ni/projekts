@@ -1,0 +1,73 @@
+{
+  "survivor": "/solutions/roofing-construction-crm",
+  "sources": [
+    {
+      "slug": "roofing-crm-requirements-inspection-to-estimate",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "roofing-crm-requirements-inspection-to-estimate",
+        "title": "Roofing CRM requirements from inspection to estimate",
+        "service": "custom-software-development",
+        "solution": "roofing-construction-crm",
+        "answer": "Connect one job identity to the inquiry, inspection evidence, estimate revisions and office handoff. Start with decisions staff need to make rather than turning each spreadsheet column into a feature. The following workflow is an illustrative requirements model.",
+        "sections": [
+          {
+            "heading": "Separate the job from its changing documents",
+            "paragraphs": [
+              "Keep the site, customer, inspection and estimate as related records. A customer may have several sites; a site may have several inspections; an estimate may have several revisions. One status field cannot explain those independent facts. Define stable identifiers before building the dashboard.",
+              "An incomplete inspection is a valid state, not a failed submission to hide. Associate photos with the relevant job and observation rather than an email subject. Decide who may correct field notes and what evidence must survive after an estimate is sent."
+            ]
+          },
+          {
+            "heading": "Define the office handoff",
+            "paragraphs": [
+              "The estimator needs to know whether evidence is sufficient, not just whether a technician pressed submit. Record missing items and their owner. A sent estimate needs an identifiable version so later edits do not silently change what the customer reviewed.",
+              "Scope mobile and offline work explicitly. A responsive form with live uploads is different from offline photo capture and reconciliation. Describe how staff recover from partial uploads, duplicate submissions and a job changed while a device was disconnected."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A job with a revised estimate",
+          "text": "Fictional job R-104 has inspection I-7 and estimate E-3. Revision 1 was sent; revision 2 changes the scope and awaits approval. Staff can see both versions and the reason for change. This is a reference model, not a client result.",
+          "columns": [
+            "Record",
+            "Purpose",
+            "Important state"
+          ],
+          "rows": [
+            [
+              "Job",
+              "Stable operational identity",
+              "Open or closed"
+            ],
+            [
+              "Inspection",
+              "Observations and evidence",
+              "Incomplete or reviewed"
+            ],
+            [
+              "Estimate version",
+              "Commercial snapshot",
+              "Draft, sent or accepted"
+            ]
+          ]
+        },
+        "checks": [
+          "Trace a sent estimate to its inspection evidence.",
+          "Test incomplete uploads and duplicate submissions.",
+          "Confirm price changes require the intended role."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP logging guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

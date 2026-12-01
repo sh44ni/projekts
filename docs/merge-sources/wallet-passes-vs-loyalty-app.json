@@ -1,0 +1,77 @@
+{
+  "survivor": "/blog/wallet-passes-vs-loyalty-app",
+  "sources": [
+    {
+      "slug": "mobile-companion-app-vs-wallet-only-launch",
+      "sourcePath": "content/expanded-guides-wallet.ts",
+      "data": {
+        "slug": "mobile-companion-app-vs-wallet-only-launch",
+        "title": "Companion app or Wallet-only first launch?",
+        "answer": "A Wallet-only first release can suit membership presentation and reward display. A companion app earns its scope when customers repeatedly need richer account, booking or device capabilities. Define the extra workflow before accepting the cost of app release and long-term support.",
+        "service": "mobile-app-development",
+        "solution": "web-mobile-shared-backend",
+        "sections": [
+          {
+            "heading": "Choose the smallest complete customer workflow",
+            "paragraphs": [
+              "A pass, a mobile website and an app are different surfaces for the same operation. A responsive portal can cover appointment changes and account support alongside a pass. An app is useful when native interactions, repeated account tasks or carefully designed offline work provide a meaningful advantage.",
+              "Avoid a first release that forces a download simply to display a membership number. Equally, do not call a pass a complete app replacement when users need document capture, complex forms or a substantial interactive history. Write the acceptance criteria around the actual task."
+            ]
+          },
+          {
+            "heading": "Shared code still requires platform work",
+            "paragraphs": [
+              "React Native/Expo and Flutter can both use a shared HTTP backend. The choice depends on team skills, required native libraries, product interaction and release ownership. Expo development builds support native dependencies beyond the fixed Expo Go environment; confirm what each required SDK needs.",
+              "An installed app may remain on an older version after the web client changes. Define compatible API versions, access rules and retry semantics. Add app-store accounts, privacy disclosures, release testing and operating support to the project scope rather than treating them as a last-day upload."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Stage capability, not disconnected databases",
+          "text": "A fictional studio launches pass display plus a web booking portal against one backend. A later app adds appointment management and reminders from the same identity and booking records, without creating an independent loyalty balance.",
+          "columns": [
+            "Need",
+            "First useful surface",
+            "Additional commitment"
+          ],
+          "rows": [
+            [
+              "Present membership",
+              "Wallet pass",
+              "Issuance and update operations"
+            ],
+            [
+              "Manage booking",
+              "Responsive portal or app",
+              "Reliable account and calendar commands"
+            ],
+            [
+              "Native/offline task",
+              "App when justified",
+              "Device QA, sync and store lifecycle"
+            ]
+          ]
+        },
+        "checks": [
+          "Identify the specific task requiring an installed app.",
+          "Confirm native SDK requirements with a development build.",
+          "Test an older supported app against the new backend."
+        ],
+        "sources": [
+          {
+            "label": "Expo development builds",
+            "url": "https://docs.expo.dev/develop/development-builds/faq/"
+          },
+          {
+            "label": "React Native platform-specific code",
+            "url": "https://reactnative.dev/docs/platform-specific-code"
+          },
+          {
+            "label": "Flutter architecture",
+            "url": "https://docs.flutter.dev/resources/architectural-overview"
+          }
+        ]
+      }
+    }
+  ]
+}

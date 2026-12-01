@@ -1,0 +1,68 @@
+{
+  "survivor": "/blog/how-to-choose-a-software-development-company-checklist",
+  "sources": [
+    {
+      "slug": "software-agency-case-study-evidence-checklist",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "software-agency-case-study-evidence-checklist",
+        "title": "How to evaluate a software agency case study",
+        "service": "custom-software-development",
+        "answer": "Look for a defined problem, exact delivered scope, evidence, measurement period and limitations. A named client logo or attractive screenshot alone does not establish authorship of every feature, business impact or a causal traffic improvement.",
+        "sections": [
+          {
+            "heading": "Ask what was actually delivered",
+            "paragraphs": [
+              "A useful case separates design, implementation, integrations and ongoing operation. Look for the parts the team controlled and the boundaries that remained with the client or another supplier. A stack list helps establish context but is not a substitute for an explanation of the business workflow.",
+              "Screenshots should represent the claimed work and be approved for disclosure. Reference demos should be labelled. Missing testimonials or financial metrics need not invalidate a technical case, but invented figures or implied permissions make it harder to trust."
+            ]
+          },
+          {
+            "heading": "Read the denominator and the time window",
+            "paragraphs": [
+              "A larger raw total over a longer measurement period does not establish equivalent growth. Compare like-for-like windows or normalized daily averages, and identify whether changes in seasonality, paid campaigns or product availability could affect the result.",
+              "A before/after chart is an observation unless the evidence supports causation. Ask what changed, when, how it was measured and what remains unresolved. Clear limitations usually help assess fit better than a universal success claim."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Normalize unequal windows",
+          "text": "A fictional baseline has 100 visits over 20 days and a later window has 300 over 60 days. Both average five visits/day. The raw total tripled, but the daily rate did not improve.",
+          "columns": [
+            "Window",
+            "Total / days",
+            "Daily average"
+          ],
+          "rows": [
+            [
+              "Baseline",
+              "100 / 20",
+              "5"
+            ],
+            [
+              "Later",
+              "300 / 60",
+              "5"
+            ],
+            [
+              "Interpretation",
+              "Longer observation period",
+              "No daily-rate increase"
+            ]
+          ]
+        },
+        "checks": [
+          "Identify the team actual delivery scope.",
+          "Check metrics, denominator and measurement dates.",
+          "Separate client results from agency-site performance."
+        ],
+        "sources": [
+          {
+            "label": "Google Search Console metric definitions",
+            "url": "https://support.google.com/webmasters/answer/7042828?hl=en"
+          }
+        ]
+      }
+    }
+  ]
+}

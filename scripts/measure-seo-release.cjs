@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, '..');
 const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
 const cli = path.join(root, '.perf/tools/node_modules/lighthouse/cli/index.js');
 if (!fs.existsSync(cli)) throw Error('Use the existing pinned Lighthouse tools before running this measurement.');
-const targets = [['home','/'],['service','/services/apple-google-wallet-development'],['solution','/solutions/salon-loyalty-software'],['guide','/blog/google-wallet-loyalty-class-object-architecture'],['case','/case-studies/glitz-and-glamour-studio'],['wallet-tool','/tools/wallet-loyalty-cost-calculator'],['tco-tool','/tools/custom-software-tco-calculator']];
+const targets = [['home','/'],['service','/services/apple-google-wallet-development'],['solution','/solutions/salon-loyalty-software'],['guide','/blog/apple-wallet-vs-google-wallet-loyalty-implementation'],['case','/case-studies/glitz-and-glamour-studio'],['wallet-tool','/tools/wallet-loyalty-cost-calculator'],['tco-tool','/tools/custom-software-tco-calculator']];
 const directory = path.join(root,'.local-seo/lighthouse'); fs.mkdirSync(directory,{recursive:true});
 const selected=process.argv.slice(2);
 const summary=selected.length&&fs.existsSync(path.join(directory,'summary.json'))?JSON.parse(fs.readFileSync(path.join(directory,'summary.json'),'utf8')).filter(r=>!selected.includes(r.name)):[];

@@ -45,8 +45,8 @@ export const ecommerceOrderManagementSolution: Solution = {
   ],
   "example": "Illustrative state: an order is paid but partially fulfilled. Staff and customers see the outstanding item rather than a generic completed badge.",
   "guides": [
-    "ecommerce-order-management-integration-planning",
-    "saas-integration-vs-custom-replacement-example"
+    "custom-software-vs-off-the-shelf-saas-tco-guide",
+    "web-app-vs-website-which-does-your-business-need"
   ],
   "sources": [
     {

@@ -20,26 +20,14 @@ import { automaticLoyaltyStampsAfterAppointmentCompletionPost } from './posts/au
 import { walletPassesVsLoyaltyAppPost } from './posts/wallet-passes-vs-loyalty-app';
 import { checkNextjsPageIndexabilityPost } from './posts/check-nextjs-page-indexability';
 import { websiteMigrationUrlPreservationChecklistPost } from './posts/website-migration-url-preservation-checklist';
-import { walletGuides } from './expanded-guides-wallet';
-import { aiGuides } from './expanded-guides-ai';
-import { seoGuides } from './expanded-guides-seo';
-import { operationsGuides } from './expanded-guides-operations';
-import { planningGuides } from './expanded-guides-planning';
 import { enrichPost } from './post-enrichment';
 
 export const POSTS: BlogPost[] = [
   appleWalletVsGoogleWalletLoyaltyImplementationPost,
-  walletGuides[0],
   automaticLoyaltyStampsAfterAppointmentCompletionPost,
   walletPassesVsLoyaltyAppPost,
-  ...walletGuides.slice(1),
-  ...aiGuides,
   checkNextjsPageIndexabilityPost,
-  seoGuides[0],
   websiteMigrationUrlPreservationChecklistPost,
-  ...seoGuides.slice(1),
-  ...operationsGuides,
-  ...planningGuides,
   costPost,
   mvpPost,
   capiPost,

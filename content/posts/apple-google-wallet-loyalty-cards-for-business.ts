@@ -212,7 +212,7 @@ export const walletLoyaltyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'When your roadmap expands into persistent push campaigns, rich photo-inspo browsing, or deeper member accounts, adding a cross-platform Expo React Native app on top of the exact same REST API and PostgreSQL ledger keeps business logic unified. We break down that decision step by step in our [Flutter vs React Native / Expo guide](/blog/flutter-vs-react-native-which-should-you-choose).',
+      text: 'When your roadmap expands into persistent push campaigns, rich photo-inspo browsing, or deeper member accounts, adding a cross-platform Expo React Native app on top of the exact same REST API and PostgreSQL ledger keeps business logic unified. We break down that decision step by step in our [Flutter vs React Native / Expo guide](/blog/flutter-vs-react-native-which-should-you-choose), or compare managed loyalty subscriptions against an owned build in the [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator).',
     },
     {
       type: 'h2',

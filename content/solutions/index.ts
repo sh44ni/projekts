@@ -15,7 +15,6 @@ export interface Solution {
 }
 
 import { salonLoyaltySoftwareSolution } from './salon-loyalty-software';
-import { aiAppointmentBookingSolution } from './ai-appointment-booking';
 import { customBookingPlatformSolution } from './custom-booking-platform';
 import { crmLeadQualificationAutomationSolution } from './crm-lead-qualification-automation';
 import { roofingConstructionCrmSolution } from './roofing-construction-crm';
@@ -31,7 +30,6 @@ import { webMobileSharedBackendSolution } from './web-mobile-shared-backend';
 
 export const SOLUTIONS: Solution[] = [
   salonLoyaltySoftwareSolution,
-  aiAppointmentBookingSolution,
   customBookingPlatformSolution,
   crmLeadQualificationAutomationSolution,
   roofingConstructionCrmSolution,

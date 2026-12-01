@@ -1,0 +1,267 @@
+{
+  "survivor": "/solutions/custom-booking-platform",
+  "sources": [
+    {
+      "slug": "booking-double-booking-prevention",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "booking-double-booking-prevention",
+        "title": "Prevent double bookings with clear transaction boundaries",
+        "service": "web-application-development",
+        "solution": "custom-booking-platform",
+        "answer": "Check and commit resource capacity as one concurrency-controlled operation. A browser availability check followed by an independent insert can race with another request. Define holds, committed reservations and retries so the final stored state cannot allocate the same capacity twice.",
+        "sections": [
+          {
+            "heading": "Availability is a time-sensitive observation",
+            "paragraphs": [
+              "A service may consume staff, a room and equipment for different intervals, including preparation or cleanup. Define what conflicts and whether capacity exceeds one. A unique key on start time is not automatically sufficient for overlapping durations or multi-resource bookings.",
+              "Choose a transaction, constraint, locking or provider reservation design appropriate to the data model. The required guarantee is about simultaneous operations, not just a serial test where one user books after another. Keep client-side checks as helpful feedback rather than the authority."
+            ]
+          },
+          {
+            "heading": "Define the payment and retry boundary",
+            "paragraphs": [
+              "A hold can expire before a delayed payment arrives. Record that state and reconcile the event rather than automatically confirming a resource that has been reassigned. If a provider call times out, use a stable request key and lookup to distinguish failure from a response lost after success.",
+              "Rescheduling needs an atomic or carefully recoverable transition between the old and new allocation. Do not release the old slot before a replacement can be secured unless the user has explicitly accepted that behaviour. Keep staff override permissions and reasons clear."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Two simultaneous requests for one resource",
+          "text": "This reference acceptance case sends two requests for the same capacity interval. Exactly one can become committed; the other must receive a useful conflict response. This is a test requirement, not an untested database snippet.",
+          "columns": [
+            "Request",
+            "Observation",
+            "Required result"
+          ],
+          "rows": [
+            [
+              "A",
+              "Slot appeared free",
+              "May commit once"
+            ],
+            [
+              "B at the same time",
+              "Same earlier observation",
+              "Cannot over-allocate"
+            ],
+            [
+              "Retry of A",
+              "Response was lost",
+              "Return original booking identity"
+            ]
+          ]
+        },
+        "checks": [
+          "Run genuinely concurrent requests and inspect final allocations.",
+          "Test overlap with different durations and multiple resources.",
+          "Test hold expiry, late payment and rescheduling failure."
+        ],
+        "sources": [
+          {
+            "label": "OWASP transaction authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "booking-platform-development-cost",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "booking-platform-development-cost",
+        "title": "Booking platform development cost and scope",
+        "service": "web-application-development",
+        "solution": "custom-booking-platform",
+        "answer": "Estimate a booking platform from resource rules, payment states, staff access, integrations and operating responsibilities. A calendar screen alone is not a complete reservation system. Obtain a written scope instead of treating a generic development price range as a reliable quote.",
+        "sections": [
+          {
+            "heading": "Describe the reservation that must remain valid",
+            "paragraphs": [
+              "List service duration, staff, rooms, capacity, preparation time and timezone. A single appointment may consume several resources. State whether availability is merely proposed, temporarily held or committed, and what happens when a payment arrives after a hold expires.",
+              "Deposits, cancellation, rescheduling, refunds and group quotes each add states and acceptance cases. An existing payment or calendar API can help, but its permissions, retry behaviour and limitations still require investigation. Include integration discovery rather than assuming every provider offers the needed operation."
+            ]
+          },
+          {
+            "heading": "Compare equivalent delivery boundaries",
+            "paragraphs": [
+              "Ask what the quote includes: customer booking, staff operations, imports, emails/messages, data exports, testing, release and handover. Separate third-party charges and optional ongoing care from the initial build. A low scope that omits exception handling is not equivalent to a complete operating system.",
+              "No verified public project-price examples are available here. Our [pricing policy](/pricing) explains fixed project quotes. Use the discovery output to compare precise deliverables, exclusions and recurring obligations without invented dollar tiers."
+            ]
+          }
+        ],
+        "example": {
+          "title": "Three scope boundaries to compare",
+          "text": "These are illustrative scope categories, not package prices. Each can be quoted once the actual rules and integrations are defined.",
+          "columns": [
+            "Boundary",
+            "Included workflow",
+            "Key uncertainty"
+          ],
+          "rows": [
+            [
+              "Booking front end",
+              "Discovery and request submission",
+              "Where staff confirm availability"
+            ],
+            [
+              "Transactional reservation",
+              "Resources, holds and payment state",
+              "Concurrent and late events"
+            ],
+            [
+              "Operating platform",
+              "Staff queues, corrections and reporting",
+              "Roles and migration"
+            ]
+          ]
+        },
+        "checks": [
+          "Include cancellation, reschedule and ambiguous timeout cases.",
+          "Separate provider charges from development and care.",
+          "Require deliverables and exclusions in the written quote."
+        ],
+        "sources": [
+          {
+            "label": "OWASP transaction authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "OWASP authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "booking-software-ownership-total-cost",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "booking-software-ownership-total-cost",
+        "title": "Booking software ownership and total cost",
+        "service": "web-application-development",
+        "solution": "custom-booking-platform",
+        "answer": "Compare managed booking software and owned software over the same period with equivalent workflow and support assumptions. Include setup, subscriptions, transactions, integration, staff work and maintenance. Source ownership is one decision factor, not proof that a custom system is cheaper.",
+        "sections": [
+          {
+            "heading": "Include the work outside the subscription invoice",
+            "paragraphs": [
+              "Managed software may be an excellent fit when the standard booking rules, integrations and exports meet the operation. Count configuration, migration, transaction or messaging charges and the staff work needed around missing functions. Verify those numbers in the actual provider contract rather than guessing.",
+              "Owned software needs hosting, monitoring, credentials, updates and an accountable support path. A code handover without operating instructions does not remove those obligations. Confirm who can recover data, renew certificates and maintain payment or calendar integrations."
+            ]
+          },
+          {
+            "heading": "Use scenarios instead of a predetermined winner",
+            "paragraphs": [
+              "Choose a horizon and currency, then state customer volume, staff count and administration effort. Keep revenue uplift outside a cost comparison unless a separate defensible model is supplied. A higher initial build cost may or may not be offset by lower later expenses.",
+              "Use the [TCO calculator](/tools/custom-software-tco-calculator) with your own inputs. It models costs, not suitability, reliability or a guaranteed saving. Compare data exports, feature fit and the cost of a future migration alongside its total."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A transparent fictional comparison",
+          "text": "Option A has 1,000 setup and 200 monthly cost: 5,800 over 24 months. Option B has 8,000 setup and 100 monthly cost: 10,400. Under these inputs the managed option costs less; the example does not select a supplier.",
+          "columns": [
+            "Input",
+            "A",
+            "B"
+          ],
+          "rows": [
+            [
+              "Setup",
+              "1,000",
+              "8,000"
+            ],
+            [
+              "Monthly",
+              "200",
+              "100"
+            ],
+            [
+              "24-month total",
+              "5,800",
+              "10,400"
+            ]
+          ]
+        },
+        "checks": [
+          "Use the same period, currency and functional boundary.",
+          "Include internal work and ongoing maintenance.",
+          "Document export and exit arrangements."
+        ],
+        "sources": [
+          {
+            "label": "OWASP authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ai-appointment-booking",
+      "sourcePath": "content/solutions/ai-appointment-booking.ts",
+      "data": {
+        "slug": "ai-appointment-booking",
+        "title": "AI appointment booking with staff takeover",
+        "intro": "Let a booking assistant answer grounded questions and check availability while keeping reservations, pricing and customer choices under explicit server control. Staff can take over without restarting the conversation.",
+        "service": "ai-automation",
+        "study": "glitz-and-glamour-studio",
+        "workflow": [
+          {
+            "title": "Understand",
+            "text": "Collect the requested service, date window and necessary booking details. Keep inspiration or free text separate from trusted policy."
+          },
+          {
+            "title": "Check",
+            "text": "Read the actual catalog and available resources. A proposed time is not a reservation and must be checked again before commitment."
+          },
+          {
+            "title": "Confirm",
+            "text": "Show the selected service, time, price terms and cancellation conditions. Bind confirmation to those exact parameters."
+          },
+          {
+            "title": "Commit or hand over",
+            "text": "Authorize and validate the command on the server. A changed slot or staff takeover invalidates the pending action."
+          }
+        ],
+        "questions": [
+          "Which actions are read-only, and which change a real appointment?",
+          "What is the fallback when a calendar is unavailable?",
+          "Can staff pause automation while a write is queued?"
+        ],
+        "risks": [
+          [
+            "Calendar timeout",
+            "Explain uncertainty; look up a request key before retrying a write."
+          ],
+          [
+            "Prompt injection",
+            "Customer text cannot expand tool permissions or set policy."
+          ],
+          [
+            "Human takeover",
+            "Recheck ownership of the thread at execution time."
+          ]
+        ],
+        "example": "Illustrative handoff: a visitor requests a group booking that needs a quote. The assistant gathers the minimum details and creates a review item; it does not invent a group price or charge a deposit.",
+        "guides": [
+          "ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+          "booking-chatbot-human-takeover-workflow",
+          "ai-appointment-booking-calendar-integrations"
+        ],
+        "sources": [
+          {
+            "label": "OWASP authorization guidance",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "W3C data minimization principles",
+            "url": "https://www.w3.org/TR/privacy-principles/#data-minimization"
+          }
+        ],
+        "updatedAt": "2026-11-30",
+        "published": true
+      }
+    }
+  ]
+}

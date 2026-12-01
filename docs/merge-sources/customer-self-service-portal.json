@@ -1,0 +1,137 @@
+{
+  "survivor": "/solutions/customer-self-service-portal",
+  "sources": [
+    {
+      "slug": "customer-portal-requirements-permissions-documents",
+      "sourcePath": "content/expanded-guides-operations.ts",
+      "data": {
+        "slug": "customer-portal-requirements-permissions-documents",
+        "title": "Customer portal requirements for permissions and documents",
+        "service": "web-application-development",
+        "solution": "customer-self-service-portal",
+        "answer": "Define the customer task, then authorize each record and document request against the customer. Authentication establishes identity; it does not authorize every record. Include useful empty, pending and failed states so the visitor knows what to do next.",
+        "sections": [
+          {
+            "heading": "Write an actor and record matrix",
+            "paragraphs": [
+              "List customers, staff reviewers and managers, then identify the records each can read or change. Include file previews, downloads and exports as well as pages. Hiding a button is not an access-control check; direct requests require server-side authorization.",
+              "Consider shared organizations and account transfers. A departing employee should not retain access indefinitely. A person belonging to two organizations needs a clear workspace boundary rather than an ambiguous combined record list."
+            ]
+          },
+          {
+            "heading": "Design the unsuccessful path",
+            "paragraphs": [
+              "Distinguish no records, missing permission, processing and temporary failure. Each needs a useful action without exposing private metadata. An empty table can otherwise conceal both legitimate absence and a permission defect.",
+              "For uploads, specify accepted types, limits, ownership, review state and retention. Keep private storage behind authorization. Test both preview and download with two customer accounts; a working main screen does not prove file isolation."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A document review access matrix",
+          "text": "In this reference workflow, a customer uploads a requested file, an assigned reviewer accepts or rejects it, and a manager reassigns review. Each remains limited to its authorized organization and task.",
+          "columns": [
+            "Role",
+            "Read",
+            "Write"
+          ],
+          "rows": [
+            [
+              "Customer",
+              "Own requested files",
+              "Permitted upload or replacement"
+            ],
+            [
+              "Reviewer",
+              "Assigned customer files",
+              "Review state and reason"
+            ],
+            [
+              "Manager",
+              "Authorized scope",
+              "Reassignment within scope"
+            ]
+          ]
+        },
+        "checks": [
+          "Request another customer document by ID.",
+          "Test interrupted, invalid and oversized uploads.",
+          "Verify account removal invalidates existing access paths."
+        ],
+        "sources": [
+          {
+            "label": "OWASP access control",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          },
+          {
+            "label": "W3C data minimization",
+            "url": "https://www.w3.org/TR/privacy-principles/#data-minimization"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "customer-portal-integration-cost-phases",
+      "sourcePath": "content/expanded-guides-planning.ts",
+      "data": {
+        "slug": "customer-portal-integration-cost-phases",
+        "title": "Customer portal integration scope and cost phases",
+        "service": "web-application-development",
+        "solution": "customer-self-service-portal",
+        "answer": "Scope a customer portal around the records customers can access, the actions they can take and the systems that own those records. Integration and permission boundaries often matter more than screen count. Separate discovery, a useful first workflow and optional later expansion.",
+        "sections": [
+          {
+            "heading": "Identify the owner of each record",
+            "paragraphs": [
+              "List customer identity, invoices, files, job status and messages, then name the authoritative system. Confirm supported APIs, access scopes, rate limits and update behaviour with the actual provider. A portal can display a field without being authorized to edit it.",
+              "Decide how stale data is presented and what happens when a dependency is unavailable. A read-only status portal has a different responsibility from a portal that changes bookings or financial details. Those differences should be visible in the quote."
+            ]
+          },
+          {
+            "heading": "Keep a first release complete but bounded",
+            "paragraphs": [
+              "Choose one end-to-end task, including sign-in recovery, empty states, errors, permissions and the staff follow-up. An unfinished collection of many screens is less useful than a reliable document-request workflow with explicit limits.",
+              "Include migration, provider charges, monitoring and support in the commercial discussion. No verified fixed price bands are supplied here. A written scope should identify what is included, what requires an integration investigation and how later work is agreed."
+            ]
+          }
+        ],
+        "example": {
+          "title": "A document portal with staged capability",
+          "text": "An illustrative first release lets customers see requested files and upload replacements. Staff review them in the existing process. A later payment or booking integration is separately scoped rather than implied by the initial portal label.",
+          "columns": [
+            "Stage",
+            "Useful output",
+            "Acceptance boundary"
+          ],
+          "rows": [
+            [
+              "Discovery",
+              "Record/access map",
+              "Dependencies established"
+            ],
+            [
+              "First workflow",
+              "Request, upload and review",
+              "Complete error/access handling"
+            ],
+            [
+              "Expansion",
+              "Additional authorized commands",
+              "Separate agreed scope"
+            ]
+          ]
+        },
+        "checks": [
+          "Name the authoritative source for every displayed field.",
+          "Test another customer record and a provider outage.",
+          "Separate recurring provider and support charges."
+        ],
+        "sources": [
+          {
+            "label": "OWASP authorization",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      }
+    }
+  ]
+}

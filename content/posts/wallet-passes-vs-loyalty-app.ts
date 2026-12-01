@@ -119,7 +119,7 @@ export const walletPassesVsLoyaltyAppPost: BlogPost = {
     },
     {
       "type": "p",
-      "text": "For delivery scope, fit and operational boundaries, explore the [related workflow](/solutions/salon-loyalty-software)."
+      "text": "For delivery scope, fit and operational boundaries, explore the [related workflow](/solutions/salon-loyalty-software). You can also compare managed vs owned costs in the [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)."
     }
   ]
 };

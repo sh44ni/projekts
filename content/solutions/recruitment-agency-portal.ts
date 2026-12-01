@@ -45,8 +45,8 @@ export const recruitmentAgencyPortalSolution: Solution = {
   ],
   "example": "Illustrative access rule: an employer sees an approved candidate summary for its own request. Agency reviewers manage document validation; unrelated employer accounts cannot retrieve the files by changing an ID.",
   "guides": [
-    "recruitment-portal-candidate-placement-workflow",
-    "customer-portal-requirements-permissions-documents"
+    "web-app-vs-website-which-does-your-business-need",
+    "how-to-choose-a-software-development-company-checklist"
   ],
   "sources": [
     {

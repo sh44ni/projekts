@@ -211,7 +211,7 @@ export async function handleIncomingCustomerChat(rawBody: unknown) {
     },
     {
       type: 'p',
-      text: 'Avoid committing to vague multi-month AI retainers before proving one workflow on real customer conversations. At Projekts Vision, initial AI concierge builds and guardrails are scoped individually as a written **fixed project quote** based on tool count, photo intake, and CRM depth—with zero hourly billing. Once live, optional prompt tuning, model updates, and ongoing monitoring run on a predictable [monthly contract](/pricing).',
+      text: 'Avoid committing to vague multi-month AI retainers before proving one workflow on real customer conversations. At Projekts Vision, initial AI concierge builds and guardrails are scoped individually as a written **fixed project quote** based on tool count, photo intake, and CRM depth—with zero hourly billing. Once live, optional prompt tuning, model updates, and ongoing monitoring run on a predictable [monthly contract](/pricing). For underlying operational boundaries, see our [custom booking platform workflow](/solutions/custom-booking-platform) and [CRM lead qualification and routing workflow](/solutions/crm-lead-qualification-automation).',
     },
     {
       type: 'ol',
