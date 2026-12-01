@@ -2704,11 +2704,11 @@ details.pv-faq-details[open] .pv-faq-details-inner {
 
 .pv-reading-progress {
   position: fixed;
-  top: var(--nav-h, 72px);
+  top: 0;
   left: 0;
   right: 0;
   height: 2px;
-  z-index: 99;
+  z-index: 110;
   pointer-events: none;
   background: linear-gradient(90deg, var(--lavender), var(--lavender-hi));
   transform-origin: 0 50%;

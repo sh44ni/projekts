@@ -206,7 +206,7 @@ export const productDesignProcessPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Rise Up Roofing & Construction in California needed similar state clarity. We built a **5-macro / 15-Kanban stage CRM pipeline** with 24h to 168h SLA status badges (`ok`, `warning`, `breached`) and 55+ role permissions. Its **Proposal Studio** passed Playwright checks across **13 scenarios and 103 Letter PDF pages** with zero overflow.',
+      text: 'Rise Up Roofing & Construction in California needed similar state clarity. We built a **5-macro / 15-Kanban stage CRM pipeline** with 24h to 168h SLA status badges (`ok`, `warning`, `breached`) and 53 RBAC permissions. Its **Proposal Studio** passed Playwright checks across **13 scenarios and 103 Letter PDF pages** with zero overflow.',
     },
     {
       type: 'p',

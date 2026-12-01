@@ -20,7 +20,7 @@ export function ArchitecturePreviewCard({ paused = false }) {
         <div className="pv-mini-badges">
           <span className="pv-mini-pill pv-mini-pill--emerald">
             <span className="pv-mini-dot" />
-            <span>99.98% uptime</span>
+            <span>Service healthy</span>
           </span>
           <span className="pv-mini-pill pv-mini-pill--neutral">Production</span>
         </div>
@@ -149,7 +149,7 @@ export function ArchitecturePreviewCard({ paused = false }) {
           <div className="pv-arch-event">
             <span className="pv-arch-event-left">
               <span className="pv-arch-node-dot" />
-              <span>Webhook verified · Order #4821 synced · 42ms</span>
+              <span>Webhook verified · Order synced</span>
             </span>
             <span className="pv-arch-event-status">200 OK</span>
           </div>
@@ -310,7 +310,7 @@ export function DesignCanvasPreviewCard({ paused = false }) {
       <header className="pv-mini-topbar">
         <div className="pv-mini-title-wrap">
           <span className="pv-mini-brand-dot" />
-          <span className="pv-mini-title">Checkout flow · v2.4</span>
+          <span className="pv-mini-title">Checkout flow · Specs</span>
         </div>
         <div className="pv-mini-badges">
           <span className="pv-canvas-swatches">
@@ -327,7 +327,7 @@ export function DesignCanvasPreviewCard({ paused = false }) {
               title="#B9A6FF"
             />
           </span>
-          <span className="pv-mini-pill pv-mini-pill--neutral">100%</span>
+          <span className="pv-mini-pill pv-mini-pill--neutral">Fit</span>
         </div>
       </header>
 
@@ -393,7 +393,7 @@ export function DesignCanvasPreviewCard({ paused = false }) {
               className="pv-canvas-shot"
             />
             <div className="pv-canvas-mock-card">
-              <span className="pv-canvas-card-title">Session Locked · 10:30</span>
+              <span className="pv-canvas-card-title">Session Locked</span>
               <span className="pv-canvas-card-meta">Wallet pass delivered</span>
             </div>
             <div className="pv-canvas-mock-btn pv-canvas-mock-btn--emerald">Confirmed</div>
