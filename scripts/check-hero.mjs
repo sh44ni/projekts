@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import * as THREE from 'three';
+
+// Fail when a Three.js upgrade invalidates the custom robot shaders.
+for (const chunk of ['<project_vertex>', '<begin_vertex>', '<defaultnormal_vertex>']) {
+  assert(THREE.ShaderLib.physical.vertexShader.includes(chunk), chunk);
+}
+for (const chunk of ['<emissivemap_fragment>', '<dithering_fragment>']) {
+  assert(THREE.ShaderLib.physical.fragmentShader.includes(chunk), chunk);
+}
+const html = fs.readFileSync('.next/server/app/index.html', 'utf8');
+for (const token of ['data-hero', 'data-probo-mount', 'data-card-mount="web"', 'data-card-mount="phone"', 'data-card-mount="flow"', 'proboStageGlow', 'js-intro-pending']) {
+  assert(html.includes(token), `Missing hero content: ${token}`);
+}
+const robotButton = html.match(/<button[^>]*data-probo-btn[^>]*>([\s\S]*?)<\/button>/)?.[1];
+assert(robotButton, 'Missing existing robot interaction');
+assert(!/<img|<picture|<video/i.test(robotButton), 'The robot must never show a poster or stand-in');
+assert(!/data-probo-poster|class="probo-poster"/.test(html), 'Unexpected robot poster');
+assert(html.includes('pv-work-stage-tabs') && html.includes('/case-studies/glitz/storefront-hero.webp'), 'Missing redesigned case study stage');
+const workSectionHtml = html.split('id="work"')[1]?.split('</section>')[0] || '';
+assert(!workSectionHtml.includes('pv-work-diagram-dots'), 'Case study card must not render nested browser-dot chrome');
+const serviceHtml = fs.readFileSync('.next/server/app/services/custom-software-development.html', 'utf8');
+assert(
+  serviceHtml.includes('pv-service-hero-photo') &&
+    serviceHtml.includes('/services/custom-software-development.webp') &&
+    serviceHtml.includes('pv-service-workbench') &&
+    serviceHtml.includes('/services/media/thumb-ops.webp'),
+  'Missing editorial service hero scene or realistic deliverable media'
+);
+const proboSrc = fs.readFileSync('lib/probo.js', 'utf8');
+const waveLine = proboSrc.match(/^\s*wave:\s*\{.*$/m)?.[0] || '';
+const shZ = Number(waveLine.match(/shoulderL:\s*\[[^\]]*,\s*([-\d.]+)\s*\]/)?.[1]);
+const elZ = Number(waveLine.match(/elbowL:\s*\[[^\]]*,\s*([-\d.]+)\s*\]/)?.[1]);
+assert(waveLine.includes("expression: 'happy'") && shZ + elZ <= 140, `Wave pose folds too close to head (${shZ + elZ}deg)`);
+const heroSrc = fs.readFileSync('components/HeroSection.jsx', 'utf8');
+const waveHoldMatch = heroSrc.match(/waveHoldSec:\s*([\d.]+)/);
+assert(waveHoldMatch && Number(waveHoldMatch[1]) >= 1.8, 'Hero entry waveHoldSec must hold long enough for a clear greeting');
+assert(fs.existsSync('public/probo-avatar.webp') && fs.statSync('public/probo-avatar.webp').size < 40 * 1024, 'Missing or oversized public/probo-avatar.webp');
+assert(fs.existsSync('app/api/chat/route.js'), 'Missing app/api/chat/route.js');
+for (const rel of fs.readdirSync('.next/static', { recursive: true })) {
+  const p = path.join('.next/static', rel);
+  if (fs.statSync(p).isFile() && /\.(js|css|html)$/i.test(p)) {
+    assert(!fs.readFileSync(p, 'utf8').includes('sk-proj-'), `Secret leak in ${p}`);
+  }
+}
+
+const legacyEmail = ['ch' + 'ris', 'projektsvision.com'].join('@');
+for (const dir of ['app', 'components', 'content', 'lib', 'scripts']) {
+  for (const rel of fs.readdirSync(dir, { recursive: true })) {
+    const p = path.join(dir, rel);
+    if (fs.statSync(p).isFile() && /\.(js|jsx|ts|tsx|mjs|cjs|css|json)$/i.test(p)) {
+      assert(!fs.readFileSync(p, 'utf8').includes(legacyEmail), `Legacy email found in ${p}`);
+    }
+  }
+}
+
+const aboutHtml = fs.readFileSync('.next/server/app/about.html', 'utf8');
+const caseStudiesHtml = fs.readFileSync('.next/server/app/case-studies.html', 'utf8');
+for (const [label, doc] of [['index.html', html], ['about.html', aboutHtml], ['case-studies.html', caseStudiesHtml], ['custom-software-development.html', serviceHtml]]) {
+  assert(!doc.includes(legacyEmail), `Legacy email found in built ${label}`);
+}
+assert(html.includes('info@projektsvision.com'), 'Missing info@projektsvision.com in index.html');
+assert(aboutHtml.includes('info@projektsvision.com'), 'Missing info@projektsvision.com in about.html');
+
+const aboutVisible = aboutHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+const zkIdx = aboutVisible.indexOf('Zeeshan Khan');
+const clIdx = aboutVisible.indexOf('Christian Lavalle');
+const ufIdx = aboutVisible.indexOf('Umar Farooq');
+const baIdx = aboutVisible.indexOf('Bilal Ahmed');
+assert(
+  zkIdx !== -1 && zkIdx < clIdx && clIdx < ufIdx && ufIdx < baIdx,
+  `Invalid leadership order in about.html (ZK=${zkIdx}, CL=${clIdx}, UF=${ufIdx}, BA=${baIdx})`
+);
+assert(!/north\s+america/i.test(aboutHtml), 'about.html must not restrict Christian Lavalle to North America');
+
+for (const token of ['riseuprac.com', 'Telal Al-Bidaya', 'alghawalimanpower.com', 'himalayasecurity.com']) {
+  assert(html.includes(token), `Missing featured frosted project in index.html: ${token}`);
+}
+for (const token of ['riseuprac.com', 'Telal Al-Bidaya', 'alghawalimanpower.com', 'himalayasecurity.com', 'thinkontrip.com', 'opuliqueoman.com']) {
+  assert(caseStudiesHtml.includes(token), `Missing portfolio project in case-studies.html: ${token}`);
+}
+
+const getTagText = (doc, tag) =>
+  (doc.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'))?.[1] || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+assert(/Custom Software (Development )?& AI Automation Company/i.test(getTagText(html, 'title')), 'Home title SEO regression');
+assert(/Custom software development and AI automation that run your business\./i.test(getTagText(html, 'h1')), 'Home H1 SEO regression');
+assert(/About Us \| Software Company Since 2021/i.test(getTagText(aboutHtml, 'title')), 'About title SEO regression');
+assert(/software development company/i.test(getTagText(aboutHtml, 'h1')), 'About H1 SEO regression');
+assert(/Case Studies: Software, Apps & SEO \| Projekts Vision/i.test(getTagText(caseStudiesHtml, 'title')), 'Case studies title SEO regression');
+assert(/Software development case studies & client results/i.test(getTagText(caseStudiesHtml, 'h1')), 'Case studies H1 SEO regression');
+assert(/Custom Software Development Company \| Projekts Vision/i.test(getTagText(serviceHtml, 'title')), 'Service title SEO regression');
+assert.equal(getTagText(serviceHtml, 'h1'), 'Custom software development', 'Service H1 SEO regression');
+
+const bannedTokens = [
+  'pause-motion',
+  'is-motion-paused',
+  'pv-motion-paused',
+  'projekts:motion-change',
+  'Teams we',
+  'Read the case studies',
+];
+for (const dir of ['app', 'components', 'lib']) {
+  for (const rel of fs.readdirSync(dir, { recursive: true })) {
+    const p = path.join(dir, rel);
+    if (fs.statSync(p).isFile() && /\.(js|jsx|ts|tsx|mjs|cjs|css|json)$/i.test(p)) {
+      const src = fs.readFileSync(p, 'utf8');
+      for (const banned of bannedTokens) {
+        assert(!src.includes(banned), `Forbidden legacy token "${banned}" found in ${p}`);
+      }
+    }
+  }
+}
+for (const [label, doc] of [['index.html', html], ['about.html', aboutHtml]]) {
+  for (const banned of bannedTokens) {
+    assert(!doc.includes(banned), `Forbidden legacy token "${banned}" found in built ${label}`);
+  }
+}
+
+assert(
+  fs.existsSync('public/probo-hero-mobile.webp') &&
+    fs.statSync('public/probo-hero-mobile.webp').size < 35 * 1024,
+  'Missing or oversized public/probo-hero-mobile.webp (< 35 KB required)'
+);
+assert(fs.existsSync('lib/device-tier.js'), 'Missing lib/device-tier.js');
+
+const clientsSectionHtml = html.match(/<section\b[^>]*id="clients"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '';
+assert(clientsSectionHtml.includes('pv-clients-grid'), 'Missing .pv-clients-grid in index.html #clients');
+const clientImgTags = clientsSectionHtml.match(/<img\b[^>]*>/gi) || [];
+assert(clientImgTags.length >= 6, `Expected client logo <img> tags in #clients SSR HTML, found ${clientImgTags.length}`);
+for (const imgTag of clientImgTags) {
+  assert(/\bsrc="\/clients\/[^"]+"/i.test(imgTag), `Client logo missing SSR src="/clients/...": ${imgTag}`);
+  assert(!imgTag.includes('data:image/gif'), `Client logo contains EMPTY_PIXEL placeholder: ${imgTag}`);
+}
+assert(!clientsSectionHtml.includes('data:image/gif'), 'Unexpected data:image/gif placeholder in #clients SSR HTML');
+assert(
+  html.includes('div[hidden][id^="S:"]{display:block!important}'),
+  'Missing noscript fallback rule un-hiding React Suspense streaming containers when JS is disabled'
+);
+
+// CRM SEO isolation & zero public CSS payload checks
+const robotsSrc = fs.readFileSync('content/robots.ts', 'utf8');
+assert(robotsSrc.includes("'/crm'"), 'content/robots.ts must disallow /crm');
+assert(fs.existsSync('.next/server/app/robots.txt.body'), 'Missing built .next/server/app/robots.txt.body');
+const robotsBody = fs.readFileSync('.next/server/app/robots.txt.body', 'utf8');
+assert(/Disallow:\s*\/crm(\s|$)/m.test(robotsBody), 'Built robots.txt must include Disallow: /crm');
+const crmPageSrc = fs.readFileSync('app/crm/page.jsx', 'utf8');
+assert(crmPageSrc.includes('index: false') && crmPageSrc.includes('follow: false'), 'app/crm/page.jsx must set robots noindex/nofollow');
+
+const crmCssChunks = [];
+for (const rel of fs.readdirSync('.next/static', { recursive: true })) {
+  const p = path.join('.next/static', rel);
+  if (fs.statSync(p).isFile() && /\.css$/i.test(p)) {
+    const css = fs.readFileSync(p, 'utf8');
+    if (css.includes('.crm-shell') || css.includes('.crm-login-stage')) {
+      crmCssChunks.push(path.basename(p));
+    }
+  }
+}
+assert(crmCssChunks.length >= 1, 'Expected compiled crm.css chunk in .next/static');
+for (const chunkName of crmCssChunks) {
+  assert(!html.includes(chunkName), `Public index.html must NOT load CRM stylesheet chunk ${chunkName}`);
+}
+assert(!html.includes('.crm-shell') && !html.includes('crm.css'), 'Public index.html must not inline or reference crm.css');
+
+console.log('Production hero, CRM SEO/CSS isolation, mobile tier/fallback, SSR client logos, email migration, leadership order, frosted portfolio, SEO H1/titles, Probo chat safety, and shader checks passed');

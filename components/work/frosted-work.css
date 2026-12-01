@@ -1,0 +1,482 @@
+/* =========================================================================
+   SELECTIVE OPTICAL FROST SHOWCASE CARDS (INTERNATIONAL SYSTEMS)
+   ========================================================================= */
+
+.pv-work-directory-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.pv-frosted-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pv-frosted-subheader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 8px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+}
+
+.pv-frosted-subheader-title {
+  margin: 0;
+  font-size: clamp(1.1875rem, 1.65vw, 1.4375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  color: var(--text, #F4F4F8);
+  text-wrap: balance;
+}
+
+.pv-frosted-subheader-note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted, #9A9AAE);
+  max-width: 58ch;
+}
+
+/* Stage Status Pill ("Case Study In Compilation") */
+.pv-frosted-stage-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(185, 166, 255, 0.12);
+  border: 1px solid rgba(239, 230, 255, 0.26);
+  color: var(--lavender-hi, #EFE6FF);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.pv-frosted-stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--halo, #B9A6FF);
+}
+
+/* Selective Optical Frost Viewport */
+.pv-frosted-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.2;
+  min-height: 248px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #06060a;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58);
+}
+
+/* Sensitive Dashboard Schematic Layer — ONLY this layer receives optical frost */
+.pv-frosted-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(4.5px) saturate(1.08);
+  transform: scale(1.045);
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+  transition: transform var(--dur-panel) var(--ease-out);
+}
+
+.pv-frosted-scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle hover depth clarification (prefers-reduced-motion safe) */
+.pv-frosted-card:hover .pv-frosted-scene,
+.pv-frosted-card:focus-within .pv-frosted-scene {
+  transform: scale(1.055) translate3d(0, -2px, 0);
+}
+
+/* Optical vignette & surface glaze between blurred data and crisp foreground HUD */
+.pv-frosted-glaze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 7, 0.08) 0%,
+      rgba(5, 5, 7, 0.22) 52%,
+      rgba(5, 5, 7, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse 80% 55% at 50% 24%,
+      rgba(185, 166, 255, 0.08) 0%,
+      transparent 72%
+    );
+}
+
+/* Razor-Sharp Foreground Glass Telemetry Badge */
+.pv-frosted-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(10, 10, 16, 0.94);
+  border: 1px solid rgba(239, 230, 255, 0.22);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform var(--dur-panel) var(--ease-out),
+    border-color var(--dur-state) var(--ease-out);
+}
+
+.pv-frosted-card:hover .pv-frosted-hud,
+.pv-frosted-card:focus-within .pv-frosted-hud {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(239, 230, 255, 0.34);
+}
+
+.pv-frosted-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pv-frosted-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text, #F4F4F8);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.pv-frosted-hud-badge-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pv-frosted-lock-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--lavender-hi, #EFE6FF);
+  flex-shrink: 0;
+}
+
+.pv-frosted-live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  flex-shrink: 0;
+}
+
+.pv-frosted-hud-sector {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--lavender, #A9A9BC);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3 Crisp Telemetry KPIs inside Foreground HUD */
+.pv-frosted-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.pv-frosted-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pv-frosted-kpi + .pv-frosted-kpi {
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pv-frosted-kpi-label {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  color: var(--muted, #9A9AAE);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pv-frosted-kpi-value {
+  font-size: 0.78125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text, #F4F4F8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stage Footer Pipeline Strip */
+.pv-frosted-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pv-frosted-pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.71875rem;
+  color: var(--muted, #9A9AAE);
+}
+
+.pv-frosted-pipeline-idx {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--halo, #B9A6FF);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.pv-frosted-pipeline-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card Body — Client Monogram, Domain Badge & Core Capability Highlights */
+.pv-frosted-body {
+  flex: 1;
+}
+
+.pv-frosted-body-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.pv-frosted-meta-row {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pv-frosted-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(185, 166, 255, 0.13);
+  border: 1px solid rgba(239, 230, 255, 0.28);
+  color: var(--lavender-hi, #EFE6FF);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.pv-frosted-domain-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--lavender, #A9A9BC);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pv-frosted-h3 {
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  line-height: 1.24;
+}
+
+/* Highlighted Custom CRM & Technical SEO Tags */
+.pv-work-tag--core {
+  background: rgba(185, 166, 255, 0.12);
+  border-color: rgba(239, 230, 255, 0.28);
+  color: var(--lavender-hi, #EFE6FF);
+  font-weight: 500;
+}
+
+.pv-frosted-footer {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Homepage Compact Regional Strip (Additional Oman Platforms) */
+.pv-frosted-regional-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: var(--surface, #0c0c11);
+  border: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.pv-frosted-regional-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.pv-frosted-regional-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text, #F4F4F8);
+}
+
+.pv-frosted-regional-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pv-frosted-regional-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(185, 166, 255, 0.09);
+  border: 1px solid rgba(239, 230, 255, 0.2);
+  color: var(--lavender-hi, #EFE6FF);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.pv-frosted-regional-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lavender-hi, #EFE6FF);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-state) var(--ease-out);
+}
+
+.pv-frosted-regional-link:hover,
+.pv-frosted-regional-link:focus-visible {
+  color: var(--text, #F4F4F8);
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .pv-frosted-scene,
+  .pv-frosted-hud {
+    transition: none !important;
+  }
+
+  .pv-frosted-card:hover .pv-frosted-scene,
+  .pv-frosted-card:focus-within .pv-frosted-scene {
+    filter: blur(4.5px) saturate(1.08);
+    transform: scale(1.045);
+  }
+
+  .pv-frosted-card:hover .pv-frosted-hud,
+  .pv-frosted-card:focus-within .pv-frosted-hud {
+    transform: none;
+  }
+}
+
+/* Mobile GPU Compositor Diet (<= 768px) */
+@media (max-width: 768px) {
+  .pv-frosted-scene,
+  .pv-frosted-card:hover .pv-frosted-scene,
+  .pv-frosted-card:focus-within .pv-frosted-scene {
+    filter: blur(2.5px);
+    transform: translateZ(0);
+    will-change: auto;
+    transition: none;
+  }
+
+  .pv-frosted-hud {
+    background: rgba(11, 11, 17, 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Mobile & Narrow Viewport Refinements (390px zero-overflow safety) */
+@media (max-width: 640px) {
+  .pv-frosted-viewport {
+    aspect-ratio: 16 / 12.2;
+    min-height: 256px;
+  }
+
+  .pv-frosted-hud-sector {
+    display: none;
+  }
+
+  .pv-frosted-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pv-frosted-hud {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 10px;
+  }
+
+  .pv-frosted-kpis {
+    gap: 6px;
+  }
+
+  .pv-frosted-kpi + .pv-frosted-kpi {
+    padding-left: 6px;
+  }
+
+  .pv-frosted-regional-strip {
+    padding: 16px;
+  }
+}

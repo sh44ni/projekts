@@ -1,0 +1,415 @@
+{
+  "buildId": "03VETr9VidtgymRWytm33",
+  "observationsOnly": true,
+  "qualification": "Word counts, tables and references are observable content features, not ranking or quality scores. Counts cover the article body, excluding navigation and commercial sections.",
+  "guideCount": 50,
+  "articleWords": {
+    "min": 279,
+    "median": 370,
+    "max": 1751
+  },
+  "allHaveReferences": true,
+  "allHaveTechnicalContact": true,
+  "guides": [
+    {
+      "path": "/blog/security-workforce-dispatch-crm-workflow",
+      "title": "Security workforce dispatch CRM requirements",
+      "articleWords": 279,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/travel-agency-document-approval-workflow",
+      "title": "Travel agency document review workflow",
+      "articleWords": 286,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/ecommerce-order-management-integration-planning",
+      "title": "Plan ecommerce order management integrations",
+      "articleWords": 287,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/bilingual-contract-signing-workflow",
+      "title": "Build a bilingual contract signing workflow",
+      "articleWords": 290,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/recruitment-portal-candidate-placement-workflow",
+      "title": "Recruitment portal requirements from intake to placement",
+      "articleWords": 292,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/custom-crm-reporting-audit-trail-requirements",
+      "title": "Custom CRM reporting and audit trail requirements",
+      "articleWords": 298,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/spreadsheet-to-crm-migration-checklist",
+      "title": "A spreadsheet to CRM migration checklist",
+      "articleWords": 299,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/customer-portal-requirements-permissions-documents",
+      "title": "Customer portal requirements for permissions and documents",
+      "articleWords": 300,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/property-erp-lease-billing-maintenance-requirements",
+      "title": "Property ERP requirements for leases billing and maintenance",
+      "articleWords": 300,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/software-agency-case-study-evidence-checklist",
+      "title": "How to evaluate a software agency case study",
+      "articleWords": 303,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/booking-software-ownership-total-cost",
+      "title": "Booking software ownership and total cost",
+      "articleWords": 317,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/booking-platform-development-cost",
+      "title": "Booking platform development cost and scope",
+      "articleWords": 327,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/customer-portal-integration-cost-phases",
+      "title": "Customer portal integration scope and cost phases",
+      "articleWords": 327,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/nextjs-canonical-sitemap-troubleshooting",
+      "title": "Troubleshoot Next.js canonicals and sitemaps",
+      "articleWords": 337,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/shared-web-mobile-backend-architecture",
+      "title": "Design a shared backend for web and mobile",
+      "articleWords": 340,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/roofing-crm-requirements-inspection-to-estimate",
+      "title": "Roofing CRM requirements from inspection to estimate",
+      "articleWords": 342,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/website-migration-url-preservation-checklist",
+      "title": "Preserve useful URLs during a website migration",
+      "articleWords": 350,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/ai-lead-qualification-rules-staff-review",
+      "title": "AI lead qualification rules with staff review",
+      "articleWords": 352,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/booking-double-booking-prevention",
+      "title": "Prevent double bookings with clear transaction boundaries",
+      "articleWords": 352,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/saas-integration-vs-custom-replacement-example",
+      "title": "Integrate existing SaaS or build a replacement?",
+      "articleWords": 352,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/check-nextjs-page-indexability",
+      "title": "How to check whether a Next.js page is indexable",
+      "articleWords": 356,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/loyalty-redemption-duplicate-event-prevention",
+      "title": "Loyalty redemption without duplicate rewards",
+      "articleWords": 356,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/wallet-loyalty-measurement-retention",
+      "title": "Measure a Wallet loyalty programme honestly",
+      "articleWords": 362,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/ai-appointment-booking-calendar-integrations",
+      "title": "AI appointment booking and calendar failure handling",
+      "articleWords": 363,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/booking-chatbot-privacy-retention-design",
+      "title": "Booking chatbot privacy and retention design",
+      "articleWords": 370,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/google-wallet-loyalty-class-object-architecture",
+      "title": "Google Wallet loyalty classes and objects",
+      "articleWords": 370,
+      "tables": 1,
+      "externalReferences": 4,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/automatic-loyalty-stamps-after-appointment-completion",
+      "title": "Automatic loyalty stamps after a completed appointment",
+      "articleWords": 372,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/mobile-companion-app-vs-wallet-only-launch",
+      "title": "Companion app or Wallet-only first launch?",
+      "articleWords": 373,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/wallet-loyalty-system-development-cost",
+      "title": "Wallet loyalty costs: build a complete scope",
+      "articleWords": 373,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/nextjs-rendering-search-troubleshooting-example",
+      "title": "A Next.js rendering and search diagnosis example",
+      "articleWords": 374,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/booking-chatbot-human-takeover-workflow",
+      "title": "Design a booking chatbot staff takeover workflow",
+      "articleWords": 375,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/apple-wallet-pass-updates-certificates",
+      "title": "Apple Wallet pass updates and certificate operations",
+      "articleWords": 376,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/wallet-passes-vs-loyalty-app",
+      "title": "Wallet passes vs a dedicated loyalty app",
+      "articleWords": 383,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
+      "title": "Apple Wallet vs Google Wallet: loyalty implementation",
+      "articleWords": 414,
+      "tables": 1,
+      "externalReferences": 4,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/flutter-vs-react-native-which-should-you-choose",
+      "title": "Flutter vs React Native / Expo: Practical trade-offs for product teams",
+      "articleWords": 1518,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/product-design-process-discovery-to-dev-ready-ui",
+      "title": "Product design process: turning rough workflow notes into dev-ready Figma UI",
+      "articleWords": 1530,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/how-to-choose-a-software-development-company-checklist",
+      "title": "How to choose a software development company: 15-point buyer checklist",
+      "articleWords": 1566,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/what-is-an-mvp-and-how-do-you-build-one",
+      "title": "What is an MVP—and how to ship one on a codebase you will not throw away",
+      "articleWords": 1567,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+      "title": "AI chatbot for bookings lead qualification: Build vs buy guide",
+      "articleWords": 1582,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/google-ads-vs-meta-ads-for-service-businesses",
+      "title": "Google Ads vs Meta Ads for service businesses: Strategy tracking",
+      "articleWords": 1589,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/nextjs-vs-wordpress-for-business-sites-portals",
+      "title": "Next.js vs WordPress for business sites, local SEO hubs, and customer portals",
+      "articleWords": 1593,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/web-app-vs-website-which-does-your-business-need",
+      "title": "Web app vs website: which architecture does your business actually need?",
+      "articleWords": 1601,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/ai-workflow-automation-human-in-the-loop-guardrails",
+      "title": "AI workflow automation with human-in-the-loop guardrails",
+      "articleWords": 1613,
+      "tables": 3,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/custom-software-vs-off-the-shelf-saas-tco-guide",
+      "title": "Custom software vs off-the-shelf SaaS: a 24-month TCO decision guide",
+      "articleWords": 1620,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/programmatic-local-seo-nextjs-technical-checklist",
+      "title": "Programmatic local SEO in Next.js: Technical architecture indexing checklist",
+      "articleWords": 1632,
+      "tables": 2,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/google-ads-meta-capi-server-side-attribution",
+      "title": "Google Ads Meta Conversions API: Clean attribution landing page speed",
+      "articleWords": 1680,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/how-much-does-it-cost-to-build-a-mobile-app",
+      "title": "How much does it cost to build a mobile app? (Scope pricing guide)",
+      "articleWords": 1710,
+      "tables": 1,
+      "externalReferences": 3,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/design-systems-for-startups-when-to-build-one",
+      "title": "Design systems for startups: when to build one vs stay lean in V1",
+      "articleWords": 1736,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/how-much-does-custom-software-development-cost",
+      "title": "How much does custom software development cost? (Practical scoping breakdown)",
+      "articleWords": 1743,
+      "tables": 1,
+      "externalReferences": 1,
+      "technicalContact": true
+    },
+    {
+      "path": "/blog/apple-google-wallet-loyalty-cards-for-business",
+      "title": "Apple Google Wallet loyalty cards for business: Build vs SaaS",
+      "articleWords": 1751,
+      "tables": 1,
+      "externalReferences": 2,
+      "technicalContact": true
+    }
+  ]
+}

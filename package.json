@@ -1,0 +1,28 @@
+{
+  "name": "projekts-vision",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/build-probo-worker.cjs",
+    "prebuild": "node scripts/build-probo-worker.cjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node scripts/check-inline-text.mjs && node scripts/check-hero.mjs && node scripts/check-probo-context.mjs && node scripts/check-probo-worker.mjs && node scripts/check-probo-stage-worker.mjs",
+    "test:seo": "node scripts/check-cost-models.mjs && node scripts/check-contact-idempotency.mjs",
+    "check:seo-release": "node scripts/check-seo-release.mjs",
+    "measure:seo-release": "node scripts/measure-seo-release.cjs",
+    "preview:seo-release": "node scripts/preview-seo-release.cjs",
+    "check:contact-api": "node scripts/check-contact-api.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

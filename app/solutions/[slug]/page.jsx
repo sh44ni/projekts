@@ -1,0 +1,28 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Container from '../../../components/shared/Container';
+import SubpageLayout from '../../../components/shared/SubpageLayout';
+import { getPublishedSolutions, getSolution } from '../../../content/solutions';
+import { getServiceBySlug } from '../../../content/services';
+import { getPublishedCaseStudies } from '../../../content/case-studies';
+import { getPublishedPosts } from '../../../content/posts';
+import { buildMetadata, buildServiceSchema, buildBreadcrumbSchema } from '../../../lib/seo';
+export const dynamicParams = false;
+export function generateStaticParams() { return getPublishedSolutions().map(s => ({ slug: s.slug })); }
+export async function generateMetadata({ params }) { const s = getSolution((await params).slug); return s ? buildMetadata({ title: s.title, description: s.intro, path: `/solutions/${s.slug}` }) : { robots: { index: false } }; }
+export default async function SolutionPage({ params }) {
+  const s = getSolution((await params).slug); if (!s) notFound();
+  const service = getServiceBySlug(s.service);
+  const study = getPublishedCaseStudies().find(c => c.slug === s.study);
+  const guides = getPublishedPosts().filter(p => s.guides.includes(p.slug));
+  const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions' }, { label: s.title, href: `/solutions/${s.slug}` }];
+  return <SubpageLayout breadcrumbs={breadcrumbs}><Container>
+    <header className="pv-growth-hero"><span className="pv-eyebrow">Business workflow · {service?.title || 'Custom software'}</span><h1 className="pv-subpage-h1">{s.title}</h1><p className="pv-subpage-lead">{s.intro}</p><div className="pv-subpage-actions"><Link className="btn-primary" href={`/contact?service=${s.service}`}>Discuss this workflow</Link><Link className="btn-secondary" href={`/services/${s.service}`}>Service and delivery scope</Link></div></header>
+    <section className="pv-subpage-band" aria-labelledby="workflow-heading"><h2 id="workflow-heading" className="pv-subpage-h2">From the first input to a reliable outcome</h2><div className="pv-growth-grid pv-growth-grid--two">{s.workflow.map(step => <article key={step.title} className="pv-growth-card"><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></section>
+    <section className="pv-subpage-band"><h2 className="pv-subpage-h2">An illustrative workflow</h2><div className="pv-growth-example"><p>{s.example}</p><p className="pv-growth-note">Reference design, not a client result or a complete production implementation. Final rules depend on the agreed scope.</p></div></section>
+    <section className="pv-subpage-band"><h2 className="pv-subpage-h2">Decisions to settle before the build</h2><ul className="pv-check-list">{s.questions.map(q => <li key={q}>{q}</li>)}</ul><p>A first release needs an accountable owner, a source of truth and clear integration boundaries. An existing product may be sufficient when its workflow, access controls and exports meet those needs.</p></section>
+    <section className="pv-subpage-band"><h2 className="pv-subpage-h2">Exceptions belong in the scope</h2><div className="pv-prose-table-wrap"><table className="pv-comparison-table"><caption>Failure cases and design decisions</caption><thead><tr><th>Situation</th><th>Design requirement</th></tr></thead><tbody>{s.risks.map(([name,text]) => <tr key={name}><th scope="row">{name}</th><td>{text}</td></tr>)}</tbody></table></div></section>
+    <section className="pv-subpage-band"><h2 className="pv-subpage-h2">Relevant work and practical next steps</h2>{study ? <p>See the relevant delivered scope in <Link className="pv-inline-link" href={`/case-studies/${study.slug}`}>{study.client}</Link>. That implementation does not establish every capability in this reference workflow.</p> : <p>Our <Link className="pv-inline-link" href="/case-studies">portfolio compilation</Link> includes project overviews and delivered stacks, separate from detailed case studies.</p>}<p>New builds use a written fixed project quote. Scope depends on roles, integrations, migration, operating rules and testing. Hosting, third-party services and maintenance should be explicit. Read our <Link className="pv-inline-link" href="/pricing">pricing policy</Link>.</p>{guides.length > 0 && <ul className="pv-growth-resource-list">{guides.map(p => <li key={p.slug}><Link className="pv-inline-link" href={`/blog/${p.slug}`}>{p.title}</Link></li>)}</ul>}</section>
+    <section className="pv-subpage-band"><h2 className="pv-subpage-h2">Engineering references</h2><p>Check access and data boundaries against the actual operation rather than assuming that login authorizes every action.</p><ul>{s.sources.map(source => <li key={source.url}><a className="pv-inline-link" href={source.url}>{source.label}</a></li>)}</ul><Link className="btn-primary" href={`/contact?service=${s.service}`}>Scope a suitable first release</Link></section>
+  </Container><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema(breadcrumbs)) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServiceSchema({ title: s.title, intro: s.intro, path: `/solutions/${s.slug}` })) }} /></SubpageLayout>;
+}

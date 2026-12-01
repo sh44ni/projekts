@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+.perf/tools/node_modules/
+data/*.sqlite*
+data/*.db*
+
+.local-seo/
+/projekts-seo-intellegence/

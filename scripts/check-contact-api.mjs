@@ -1,0 +1,24 @@
+// Run only against scripts/preview-seo-release.cjs, which isolates storage and delivery.
+import fs from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
+import assert from 'node:assert/strict';
+const submissionId=randomUUID();
+const email=`qa-${submissionId}@example.test`;
+const payload={submissionId,name:'Local QA Nextjs',email,projectType:'nextjs-seo-audit',message:'Isolated local API check',visitorId:'qa-visitor',sessionId:'qa-session',pagePath:'/contact',utmSource:'local-qa'};
+const send=async body=>{const r=await fetch('http://127.0.0.1:3100/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return {status:r.status,body:await r.json()};};
+const pair=await Promise.all([send(payload),send(payload)]);
+assert(pair.every(r=>r.status===200));assert.equal(pair[0].body.leadId,pair[1].body.leadId);
+assert(pair.some(r=>r.body.replayed===true));
+assert.equal((await send({...payload,message:'Changed details'})).status,409);
+assert.equal((await send({...payload,submissionId:randomUUID(),email:'invalid',projectType:'unknown'})).status,400);
+const chatPayload={...payload,submissionId:randomUUID(),email:`chat-${submissionId}@example.test`,projectType:'apple-google-wallet-development',source:'probo_chat_card',chatSessionId:`qa-chat-${submissionId}`,requirementsSummary:'Wallet project from the local chat card'};
+const chatPair=await Promise.all([send(chatPayload),send(chatPayload)]);
+assert(chatPair.every(r=>r.status===200));assert.equal(chatPair[0].body.leadId,chatPair[1].body.leadId);assert(chatPair.some(r=>r.body.replayed===true));
+const db=new DatabaseSync('.local-seo/qa.sqlite',{readOnly:true});
+const leads=db.prepare('SELECT service_slug,utm_source FROM leads WHERE email=?').all(email);
+const chatLeads=db.prepare('SELECT service_slug,source,chat_session_id FROM leads WHERE email=?').all(chatPayload.email);db.close();
+assert.equal(leads.length,1);assert.equal(leads[0].service_slug,'nextjs-seo-audit');assert.equal(leads[0].utm_source,'local-qa');
+assert.equal(chatLeads.length,1);assert.equal(chatLeads[0].service_slug,'apple-google-wallet-development');assert.equal(chatLeads[0].source,'probo_chat_card');assert.equal(chatLeads[0].chat_session_id,chatPayload.chatSessionId);
+const result={testedAt:new Date().toISOString(),buildId:fs.readFileSync('.next/BUILD_ID','utf8').trim(),acceptedRequests:4,uniqueAcceptedLeads:2,changedPayload:409,invalidInput:400,services:['nextjs-seo-audit','apple-google-wallet-development'],sources:['contact_form','probo_chat_card'],attribution:'local-qa',delivery:'disabled in isolated preview'};
+fs.writeFileSync('.local-seo/contact-check.json',JSON.stringify(result,null,2));console.log(result);

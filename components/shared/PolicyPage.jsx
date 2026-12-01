@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import Container from './Container';
+import SubpageLayout from './SubpageLayout';
+import { SITE } from '../../content/site';
+export default function PolicyPage({ title, path, intro, sections }) {
+  return <SubpageLayout breadcrumbs={[{ label: 'Home', href: '/' }, { label: title, href: path }]}><Container><header className="pv-growth-hero"><span className="pv-eyebrow">Website information · Updated 30 November 2026</span><h1 className="pv-subpage-h1">{title}</h1><p className="pv-subpage-lead">{intro}</p></header><div className="pv-blog-article-layout"><article className="pv-blog-prose">{sections.map(section => <section key={section.id} id={section.id} className="pv-subpage-band"><h2 className="pv-prose-h2">{section.title}</h2>{section.paragraphs.map(text => <p className="pv-prose-p" key={text}>{text}</p>)}</section>)}<section className="pv-subpage-band"><h2 className="pv-prose-h2">Contact</h2><p className="pv-prose-p">Contact Projekts Vision at <a className="pv-inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a> or use our <Link className="pv-inline-link" href="/contact">contact page</Link>. Read the <Link className="pv-inline-link" href={path === '/privacy' ? '/terms' : '/privacy'}>{path === '/privacy' ? 'website terms' : 'privacy notice'}</Link>.</p></section></article><nav className="pv-blog-toc" aria-label="Policy contents"><ol>{sections.map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol></nav></div></Container></SubpageLayout>;
+}

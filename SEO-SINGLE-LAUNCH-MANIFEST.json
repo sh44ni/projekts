@@ -1,0 +1,1591 @@
+{
+  "title": "Projekts Vision single launch page manifest",
+  "updatedOn": "2026-11-30",
+  "deploymentMode": "Build and verify entire release on isolated staging; deploy once",
+  "excludedProject": "projekts-seo-intellegence",
+  "expected": {
+    "indexablePages": 86,
+    "publicNoindexPages": 2,
+    "totalPublicPages": 88,
+    "existingIndexableToImprove": 32,
+    "newIndexableToCreateOrComplete": 54,
+    "compilationEntries": 6,
+    "excludedStandaloneCases": 6
+  },
+  "scopeRule": "Build all 86 indexable routes and two legal pages for one launch. Six client projects remain stack/overview compilation entries. No deployment is authorized.",
+  "pages": [
+    {
+      "path": "/",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Understand the company and choose a relevant service",
+      "requiredContent": "Clear buyer outcome; eight service groups; two specialist offers; approved proof; selected solutions, guides and tools; enquiry CTA",
+      "linksTo": [
+        "/services",
+        "/solutions",
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/about",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Verify the team and delivery experience",
+      "requiredContent": "Confirmed company identity; contributor biographies and stable anchors; actual roles; delivery process; supported markets and contact information",
+      "linksTo": [
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Compare available development and growth services",
+      "requiredContent": "Ten distinct service summaries; capability and fit comparison; grouped navigation; relevant proof and enquiries",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/services/nextjs-seo-audit",
+        "/contact"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/pricing",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Understand pricing and request an informed scope",
+      "requiredContent": "Fixed project and monthly engagement models; inclusions and exclusions; verified example scopes if available; ownership, maintenance and change policy",
+      "linksTo": [
+        "/tools/custom-software-tco-calculator",
+        "/contact"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/contact",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Submit a qualified project enquiry",
+      "requiredContent": "Accessible service-specific form; validation; clear confirmation and failure states; attribution; actual response expectations; working contact fallback",
+      "linksTo": [
+        "/services",
+        "/privacy"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Find a relevant implementation or buying guide",
+      "requiredContent": "All fifty guides linked in server HTML; meaningful topic groups; excerpts; accessible filtering without crawlable parameter proliferation",
+      "linksTo": [
+        "/services",
+        "/solutions",
+        "/tools"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/case-studies",
+      "type": "core",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Inspect delivery evidence by workflow",
+      "requiredContent": "Seven cleared case studies with accurate scope and results; link to related services and solutions; no unpublished snapshots",
+      "linksTo": [
+        "/services",
+        "/solutions",
+        "/contact"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions",
+      "type": "core",
+      "work": "create",
+      "indexable": true,
+      "intent": "Find software by business workflow or industry",
+      "requiredContent": "Fourteen solution summaries organized by buyer need; comparison to service categories; contextual case links",
+      "linksTo": [
+        "/services",
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/tools",
+      "type": "core",
+      "work": "create",
+      "indexable": true,
+      "intent": "Choose a useful planning calculator",
+      "requiredContent": "Two working tools with methodology summaries, assumptions and clear limitations",
+      "linksTo": [
+        "/tools/wallet-loyalty-cost-calculator",
+        "/tools/custom-software-tco-calculator"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/custom-software-development",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Commission owned operational software",
+      "requiredContent": "Workflow and role examples; migration scope; build-versus-buy criteria; ownership and maintenance boundaries; relevant operational case",
+      "linksTo": [
+        "/solutions/roofing-construction-crm",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/web-application-development",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Commission a transactional web platform",
+      "requiredContent": "Portal and booking workflows; access boundaries; integrations; delivery milestones; browser accessibility; evidence",
+      "linksTo": [
+        "/solutions/custom-booking-platform",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Commission an iOS or Android product",
+      "requiredContent": "React Native/Expo evidence; shared-backend scope; offline limits; release accounts; store handover; native versus Wallet decision",
+      "linksTo": [
+        "/solutions/web-mobile-shared-backend",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/mvp-development",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Scope and build a first useful product",
+      "requiredContent": "Validation assumption; primary workflow; explicit exclusions; release criteria; migration path; owned code and realistic timetable",
+      "linksTo": [
+        "/solutions/customer-self-service-portal",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=mvp-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/ai-automation",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Automate a defined business workflow",
+      "requiredContent": "Read/write boundaries; human review; real integration example; failure handling; evaluation and ongoing operating costs",
+      "linksTo": [
+        "/solutions/ai-appointment-booking",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/product-design",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Commission usable product design",
+      "requiredContent": "Discovery output; real workflow states; accessible interaction examples; Figma handoff; acceptance and ownership",
+      "linksTo": [
+        "/solutions/customer-self-service-portal",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=product-design"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/search-engine-optimization",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Commission technical SEO and content improvements",
+      "requiredContent": "Specific audit and implementation deliverables; crawl/indexation example; measurement; dependencies; honest client result context",
+      "linksTo": [
+        "/solutions/spreadsheet-to-custom-crm",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=search-engine-optimization"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/paid-advertising",
+      "type": "service",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Commission Google or Meta campaign management",
+      "requiredContent": "Channel fit; landing page and tracking scope; media spend separation; reporting; owned accounts; no invented campaign outcomes",
+      "linksTo": [
+        "/solutions/crm-lead-qualification-automation",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=paid-advertising"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/apple-google-wallet-development",
+      "type": "service",
+      "work": "create",
+      "indexable": true,
+      "intent": "Commission Wallet pass and loyalty integration",
+      "requiredContent": "Pass examples; issuance and updates; Apple and Google differences; redemption; POS/CRM integration; operating costs and credentials",
+      "linksTo": [
+        "/solutions/salon-loyalty-software",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/services/nextjs-seo-audit",
+      "type": "service",
+      "work": "create",
+      "indexable": true,
+      "intent": "Commission a Next.js SEO audit and implementation",
+      "requiredContent": "Sample audit; rendering and canonical checks; fix scope; deliverables; implementation proof; limitations and measurement",
+      "linksTo": [
+        "/solutions/customer-self-service-portal",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=nextjs-seo-audit"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/salon-loyalty-software",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Booking-linked salon loyalty",
+      "requiredContent": "Stamp and redemption workflow; pass screenshots; staff exception handling; customer enrolment; wallet versus standalone app boundaries",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/ai-appointment-booking",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Appointment booking with AI assistance",
+      "requiredContent": "Availability and booking tools; cancellation policies; write confirmation; confidence and staff takeover; failure examples",
+      "linksTo": [
+        "/services/ai-automation",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/custom-booking-platform",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Owned booking and deposit operations",
+      "requiredContent": "Scheduling state; resources; deposits; cancellations; permissions; notifications and loyalty integration",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/crm-lead-qualification-automation",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Structured lead intake and CRM routing",
+      "requiredContent": "Intake fields; qualification rules; duplicate handling; routing; human queue; attribution and follow-up boundaries",
+      "linksTo": [
+        "/services/ai-automation",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/roofing-construction-crm",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Inspection to estimate and dispatch workflow",
+      "requiredContent": "Field intake; photos; estimating stages; office handoff; crew visibility; role permissions and migration",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/property-management-erp",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Tenant lease billing and maintenance operations",
+      "requiredContent": "Units and tenants; lease ledger; payment status; maintenance workflow; access; integration boundaries",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/recruitment-agency-portal",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Candidate intake and placement operations",
+      "requiredContent": "Candidate records; employer requests; document access; placement states; localisation and operating permissions",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/spreadsheet-to-custom-crm",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Replace a defined spreadsheet business workflow",
+      "requiredContent": "Data inventory; cleanup; deduplication; roles; migration rehearsal; reconciliation; rollout and rollback",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/bilingual-contract-signing",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Multilingual service agreement workflow",
+      "requiredContent": "Language parity; document versions; pricing calculations; signature and initials; PDF archive; audit trail; qualified legal boundaries",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/customer-self-service-portal",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Customer access to records and documents",
+      "requiredContent": "Account access; scoped records; document uploads; task/status visibility; support workflow and data boundaries",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/security-workforce-dispatch",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Security inquiry and workforce dispatch operations",
+      "requiredContent": "Inquiry routing; staff assignment; deployment records; roles; operational reporting; exact verified scope",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/travel-document-workflow",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Travel document intake and progress tracking",
+      "requiredContent": "Required documents; traveller intake; staff review; missing-item follow-ups; access and status; no unsupported visa promises",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/ecommerce-order-management",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Order and fulfilment operations",
+      "requiredContent": "Catalog and order state; buyer records; fulfilment handoffs; inventory integration limits; reporting",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies",
+        "/pricing",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/solutions/web-mobile-shared-backend",
+      "type": "solution",
+      "work": "create",
+      "indexable": true,
+      "intent": "Shared business state across web and mobile",
+      "requiredContent": "API boundaries; shared identity; permissions; synchronisation; offline constraints; release ownership",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/case-studies/glitz-and-glamour-studio",
+        "/pricing",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "AI chatbot for bookings & lead qualification: Build vs buy guide",
+      "requiredContent": "Buyer comparison with SaaS fit, integration scope and human takeover; avoid repeating engineering guardrail guide; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/ai-automation",
+        "/case-studies",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/ai-workflow-automation-human-in-the-loop-guardrails",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "AI workflow automation with human-in-the-loop guardrails",
+      "requiredContent": "Workflow selection, typed actions, approvals and evaluation example; distinguish broad architecture from booking-specific guide; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/ai-automation",
+        "/case-studies",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/apple-google-wallet-loyalty-cards-for-business",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Apple & Google Wallet loyalty cards for business: Build vs SaaS",
+      "requiredContent": "Buyer-level Wallet introduction and build-versus-buy criteria; distinct from platform-specific technical guides; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/case-studies",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/custom-software-vs-off-the-shelf-saas-tco-guide",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Custom software vs off-the-shelf SaaS: a 24-month TCO decision guide",
+      "requiredContent": "Transparent complete cost model and worked example linked to the TCO calculator; recognise SaaS fit; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/design-systems-for-startups-when-to-build-one",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Design systems for startups: when to build one vs stay lean in V1",
+      "requiredContent": "Decision thresholds and minimum useful system; avoid overlap with full design process guide; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/product-design",
+        "/case-studies",
+        "/contact?service=product-design"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/flutter-vs-react-native-which-should-you-choose",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Flutter vs React Native / Expo: Practical trade-offs for product teams",
+      "requiredContent": "Balanced decision table; real shipped-stack example; limitations and current primary platform sources; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/case-studies",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/google-ads-meta-capi-server-side-attribution",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Google Ads & Meta Conversions API: Clean attribution & landing page speed",
+      "requiredContent": "Separate platform measurement responsibilities; worked event flow; consent and deduplication boundaries; official sources; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/paid-advertising",
+        "/case-studies",
+        "/contact?service=paid-advertising"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/google-ads-vs-meta-ads-for-service-businesses",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Google Ads vs Meta Ads for service businesses: Strategy & tracking",
+      "requiredContent": "Buyer channel comparison with meaningful measurement and budget assumptions; no fabricated benchmarks; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/paid-advertising",
+        "/case-studies",
+        "/contact?service=paid-advertising"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/how-much-does-custom-software-development-cost",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "How much does custom software development cost? (Practical scoping breakdown)",
+      "requiredContent": "Answer cost intent with verified scoped examples or clearly stated cost-driver framing; assumptions, exclusions and calculation; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/how-much-does-it-cost-to-build-a-mobile-app",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "How much does it cost to build a mobile app? (Scope & pricing guide)",
+      "requiredContent": "Explain backend readiness, platforms and store costs using substantiated scenarios; no invented quote tiers; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/case-studies",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/how-to-choose-a-software-development-company-checklist",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "How to choose a software development company: 15-point buyer checklist",
+      "requiredContent": "Practical evidence checklist; questions to ask; balanced assessment criteria; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/case-studies",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/nextjs-vs-wordpress-for-business-sites-portals",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Next.js vs WordPress for business sites, local SEO hubs, and customer portals",
+      "requiredContent": "Balanced maintenance, content and workflow comparison; qualified costs and official documentation; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/product-design-process-discovery-to-dev-ready-ui",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Product design process: turning rough workflow notes into dev-ready Figma UI",
+      "requiredContent": "Actual discovery outputs, edge states and development handoff example; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/product-design",
+        "/case-studies",
+        "/contact?service=product-design"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/programmatic-local-seo-nextjs-technical-checklist",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Programmatic local SEO in Next.js: Technical architecture & indexing checklist",
+      "requiredContent": "Working indexing example; unique page-value requirements; accurate current schema and llms.txt claims; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/search-engine-optimization",
+        "/case-studies",
+        "/contact?service=search-engine-optimization"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/web-app-vs-website-which-does-your-business-need",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Web app vs website: which architecture does your business actually need?",
+      "requiredContent": "Decision matrix and examples; clear boundaries between editorial site and transactional application; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/web-application-development",
+        "/case-studies",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/what-is-an-mvp-and-how-do-you-build-one",
+      "type": "guide",
+      "work": "improve",
+      "indexable": true,
+      "intent": "What is an MVP\u2014and how to ship one on a codebase you will not throw away",
+      "requiredContent": "Direct definition; scope and validation example; release criteria; distinguish prototype and production MVP; direct answer, original example, named review, primary citations, contextual links",
+      "linksTo": [
+        "/services/mvp-development",
+        "/case-studies",
+        "/contact?service=mvp-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Apple versus Google Wallet implementation",
+      "requiredContent": "Platform capability and signing/update comparison with an original worked pass example",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/booking-chatbot-human-takeover-workflow",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Booking chatbot staff takeover",
+      "requiredContent": "Exact takeover states, race/failure cases and an approved operator workflow",
+      "linksTo": [
+        "/services/ai-automation",
+        "/solutions/ai-appointment-booking",
+        "/blog",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/wallet-loyalty-system-development-cost",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Wallet loyalty cost planning",
+      "requiredContent": "Verified scoped examples; setup and recurring costs; assumptions and exclusions; calculator relationship",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/automatic-loyalty-stamps-after-appointment-completion",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Automatic appointment loyalty stamps",
+      "requiredContent": "Completion event to award flow; idempotency; correction and retry example",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/wallet-passes-vs-loyalty-app",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Wallet passes versus a loyalty app",
+      "requiredContent": "Customer enrolment and operator tradeoffs; balanced launch and maintenance comparison",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/ai-appointment-booking-calendar-integrations",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "AI booking calendar integrations",
+      "requiredContent": "Availability checks; race conditions; write confirmation; cancellation and API failure handling",
+      "linksTo": [
+        "/services/ai-automation",
+        "/solutions/ai-appointment-booking",
+        "/blog",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/check-nextjs-page-indexability",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Check Next.js indexability",
+      "requiredContent": "Reproducible response, robots, canonical and rendering checklist; tested example and official sources",
+      "linksTo": [
+        "/services/nextjs-seo-audit",
+        "/blog",
+        "/contact?service=nextjs-seo-audit"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/booking-platform-development-cost",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Booking platform scope and cost",
+      "requiredContent": "Substantiated example scopes; deposit and cancellation complexity; actual estimate assumptions",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/custom-booking-platform",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/roofing-crm-requirements-inspection-to-estimate",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Roofing CRM requirements",
+      "requiredContent": "Original inspection-to-estimate requirements matrix and role handoff example",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/roofing-construction-crm",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/property-erp-lease-billing-maintenance-requirements",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Property ERP requirements",
+      "requiredContent": "Sample unit, tenant, lease and maintenance model with operational boundaries",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/property-management-erp",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/recruitment-portal-candidate-placement-workflow",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Recruitment portal workflow",
+      "requiredContent": "Candidate intake to placement state map; document access and review roles",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/recruitment-agency-portal",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/spreadsheet-to-crm-migration-checklist",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Spreadsheet to CRM migration",
+      "requiredContent": "Original import mapping, cleanup and reconciliation checklist; rollback example",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/spreadsheet-to-custom-crm",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/bilingual-contract-signing-workflow",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Bilingual agreement implementation",
+      "requiredContent": "Version and language consistency; signing states; archive example and qualified legal limitations",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/bilingual-contract-signing",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/customer-portal-requirements-permissions-documents",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Customer portal requirements",
+      "requiredContent": "Role/record access matrix; upload limits and error states; example user task",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/customer-self-service-portal",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/booking-software-ownership-total-cost",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Booking software ownership and cost",
+      "requiredContent": "Worked multi-year comparison including operational costs, exports, support and vendor fit",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/custom-booking-platform",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/ai-lead-qualification-rules-staff-review",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "AI lead qualification rules",
+      "requiredContent": "Worked rule set, exceptions and staff approval points; no unsupported conversion claim",
+      "linksTo": [
+        "/services/ai-automation",
+        "/solutions/crm-lead-qualification-automation",
+        "/blog",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/google-wallet-loyalty-class-object-architecture",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Google Wallet class and object design",
+      "requiredContent": "Tested example model, issuance/update flow and primary documentation",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/apple-wallet-pass-updates-certificates",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Apple Wallet pass updates",
+      "requiredContent": "Tested update flow; certificate lifecycle; ownership and operational failure examples",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/nextjs-canonical-sitemap-troubleshooting",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Next.js canonicals and sitemaps",
+      "requiredContent": "Reproducible diagnostic examples for host, parameters, metadata and URL inventory",
+      "linksTo": [
+        "/services/nextjs-seo-audit",
+        "/blog",
+        "/contact?service=nextjs-seo-audit"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/website-migration-url-preservation-checklist",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Preserve useful URLs during migration",
+      "requiredContent": "Example redirect map, canonical checks, staging isolation and production verification checklist",
+      "linksTo": [
+        "/services/search-engine-optimization",
+        "/blog",
+        "/contact?service=search-engine-optimization"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/security-workforce-dispatch-crm-workflow",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Security dispatch CRM workflow",
+      "requiredContent": "Verified operational states, roles and inquiry-to-deployment example",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/security-workforce-dispatch",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/travel-agency-document-approval-workflow",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Travel document approval workflow",
+      "requiredContent": "Original missing-document and review state map; access and retention boundaries",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/travel-document-workflow",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/ecommerce-order-management-integration-planning",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Order integration planning",
+      "requiredContent": "Example order and fulfilment state map; ownership, retry and reconciliation boundaries",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/ecommerce-order-management",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/shared-web-mobile-backend-architecture",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Shared web and mobile backend",
+      "requiredContent": "Original identity, API and permission diagram; offline and versioning constraints",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/solutions/web-mobile-shared-backend",
+        "/blog",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/booking-double-booking-prevention",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Prevent double bookings",
+      "requiredContent": "Tested concurrency scenario; transaction boundaries; cancellation/retry behaviour",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/custom-booking-platform",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/loyalty-redemption-duplicate-event-prevention",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Loyalty redemption and duplicates",
+      "requiredContent": "Worked redemption state machine; replay protection and staff corrections",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/booking-chatbot-privacy-retention-design",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Booking chatbot data design",
+      "requiredContent": "Data-flow map and actual minimisation/retention decisions; qualified policy scope",
+      "linksTo": [
+        "/services/ai-automation",
+        "/solutions/ai-appointment-booking",
+        "/blog",
+        "/contact?service=ai-automation"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/custom-crm-reporting-audit-trail-requirements",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "CRM audit and reporting requirements",
+      "requiredContent": "Sample event record and report; access, exports and change-history limitations",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/spreadsheet-to-custom-crm",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/wallet-loyalty-measurement-retention",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Wallet programme measurement",
+      "requiredContent": "Defined enrolment, active use and redemption metrics; worked measurement design without invented uplift",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/blog",
+        "/contact?service=apple-google-wallet-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/software-agency-case-study-evidence-checklist",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Evaluate agency case study evidence",
+      "requiredContent": "Concrete scope, dates, measurement and permission checklist; real qualified example",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/customer-portal-integration-cost-phases",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Portal integration scope and cost",
+      "requiredContent": "Verified example scope with integrations, permissions and ongoing costs; no guessed price bands",
+      "linksTo": [
+        "/services/web-application-development",
+        "/solutions/customer-self-service-portal",
+        "/blog",
+        "/contact?service=web-application-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/nextjs-rendering-search-troubleshooting-example",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Next.js rendering search diagnosis",
+      "requiredContent": "Distinct tested rendering failure and fix; server versus browser evidence; source and version",
+      "linksTo": [
+        "/services/nextjs-seo-audit",
+        "/blog",
+        "/contact?service=nextjs-seo-audit"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/mobile-companion-app-vs-wallet-only-launch",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Companion app launch scope",
+      "requiredContent": "Compare workflows requiring an app against a Wallet-only first launch; distinct from basic pass comparison",
+      "linksTo": [
+        "/services/mobile-app-development",
+        "/solutions/web-mobile-shared-backend",
+        "/blog",
+        "/contact?service=mobile-app-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/blog/saas-integration-vs-custom-replacement-example",
+      "type": "guide",
+      "work": "create",
+      "indexable": true,
+      "intent": "Integrate SaaS or replace it",
+      "requiredContent": "Worked integration-versus-replacement decision with data ownership and maintenance assumptions",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/solutions/spreadsheet-to-custom-crm",
+        "/blog",
+        "/contact?service=custom-software-development"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/case-studies/glitz-and-glamour-studio",
+      "type": "case-study",
+      "work": "improve",
+      "indexable": true,
+      "intent": "Booking, Wallet loyalty, bilingual agreement and search delivery",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "Approved artefacts and existing claims; scope and measurement windows separated; preserve client attribution",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/case-studies/rise-up-construction",
+      "type": "case-study",
+      "work": "retain-compilation",
+      "indexable": false,
+      "intent": "Roofing inspection to estimate CRM",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
+      "release": "excluded-standalone",
+      "state": "compilation-only",
+      "compiledAt": "/case-studies"
+    },
+    {
+      "path": "/case-studies/telal-al-bidaya",
+      "type": "case-study",
+      "work": "retain-compilation",
+      "indexable": false,
+      "intent": "Property ERP and lease operations",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
+      "release": "excluded-standalone",
+      "state": "compilation-only",
+      "compiledAt": "/case-studies"
+    },
+    {
+      "path": "/case-studies/al-ghawali-manpower",
+      "type": "case-study",
+      "work": "retain-compilation",
+      "indexable": false,
+      "intent": "Recruitment portal and placement CRM",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
+      "release": "excluded-standalone",
+      "state": "compilation-only",
+      "compiledAt": "/case-studies"
+    },
+    {
+      "path": "/case-studies/himalaya-security",
+      "type": "case-study",
+      "work": "retain-compilation",
+      "indexable": false,
+      "intent": "Security inquiries and dispatch",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
+      "release": "excluded-standalone",
+      "state": "compilation-only",
+      "compiledAt": "/case-studies"
+    },
+    {
+      "path": "/case-studies/think-on-trip",
+      "type": "case-study",
+      "work": "retain-compilation",
+      "indexable": false,
+      "intent": "Travel and document workflow",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
+      "release": "excluded-standalone",
+      "state": "compilation-only",
+      "compiledAt": "/case-studies"
+    },
+    {
+      "path": "/case-studies/opulique-oman",
+      "type": "case-study",
+      "work": "retain-compilation",
+      "indexable": false,
+      "intent": "Ecommerce and order operations",
+      "requiredContent": "Business problem; starting state; shipped scope; screenshots; verified qualitative or measured result; limitations; relevant next step",
+      "linksTo": [
+        "/case-studies",
+        "/services/custom-software-development",
+        "/contact"
+      ],
+      "evidenceGate": "User requested stack and overview in compilation; no standalone case",
+      "release": "excluded-standalone",
+      "state": "compilation-only",
+      "compiledAt": "/case-studies"
+    },
+    {
+      "path": "/tools/wallet-loyalty-cost-calculator",
+      "type": "tool",
+      "work": "create",
+      "indexable": true,
+      "intent": "Compare Wallet programme setup and operating costs",
+      "requiredContent": "Editable assumptions; setup, subscription, messaging and maintenance costs; transparent formula; worked example; useful output without a lead form",
+      "linksTo": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/pricing"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/tools/custom-software-tco-calculator",
+      "type": "tool",
+      "work": "create",
+      "indexable": true,
+      "intent": "Compare total cost of software options",
+      "requiredContent": "Configurable 24/36 month horizon; implementation, licenses, integrations, support, migration and internal admin effort; comparable units; explicit exclusions",
+      "linksTo": [
+        "/services/custom-software-development",
+        "/blog/custom-software-vs-off-the-shelf-saas-tco-guide",
+        "/pricing"
+      ],
+      "evidenceGate": "Verified claims and actual contributor review",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/privacy",
+      "type": "legal",
+      "work": "improve",
+      "indexable": false,
+      "intent": "Understand actual website data handling",
+      "requiredContent": "Complete policy matching actual operations; replace unresolved placeholders; qualified owner/legal review; effective date and contact",
+      "linksTo": [
+        "/contact"
+      ],
+      "evidenceGate": "All factual policy statements confirmed; no unresolved placeholders",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    },
+    {
+      "path": "/terms",
+      "type": "legal",
+      "work": "improve",
+      "indexable": false,
+      "intent": "Understand actual website use and engagement boundaries",
+      "requiredContent": "Complete policy matching actual operations; replace unresolved placeholders; qualified owner/legal review; effective date and contact",
+      "linksTo": [
+        "/contact"
+      ],
+      "evidenceGate": "All factual policy statements confirmed; no unresolved placeholders",
+      "release": "single-launch",
+      "state": "deployed-verified-production"
+    }
+  ],
+  "verification": {
+    "deployed": true,
+    "productionBuildId": "1kaIj5LW_r-uQ0U0mODrR",
+    "localCandidateBuildId": "03VETr9VidtgymRWytm33",
+    "verifiedAt": "2026-12-01T03:34:12.267957+00:00",
+    "publicPages": 88,
+    "indexablePages": 86,
+    "negativeRoutes": 10,
+    "report": "SEO-DEPLOYMENT-2026-12-01.json",
+    "qualityFollowupsRemain": true
+  },
+  "priorLocalVerification": {
+    "buildId": "03VETr9VidtgymRWytm33",
+    "testedAt": "2026-12-01T02:11:58.248Z",
+    "readyForDeployment": false,
+    "report": "SEO-RELEASE-VERIFICATION.json"
+  }
+}

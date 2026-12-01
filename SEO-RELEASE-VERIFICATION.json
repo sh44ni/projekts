@@ -1,0 +1,1356 @@
+{
+  "recordedAt": "2026-12-01T02:14:31.145Z",
+  "buildId": "03VETr9VidtgymRWytm33",
+  "sourceSha256": "dd946f739832eca4cde07fa1c998284756c5c8379a9365088596421085bcefb2",
+  "sourceFiles": 246,
+  "deploymentPerformed": true,
+  "deploymentAuthorized": true,
+  "state": "deployed-verified-production-with-quality-followups",
+  "inventory": {
+    "indexablePages": 86,
+    "publicNoindexPages": 2,
+    "totalPublicPages": 88,
+    "existingIndexableToImprove": 32,
+    "newIndexableToCreateOrComplete": 54,
+    "compilationEntries": 6,
+    "excludedStandaloneCases": 6
+  },
+  "commandsPassed": [
+    "npm run build",
+    "npm test",
+    "npm run test:seo",
+    "npm run check:seo-release",
+    "npm run check:contact-api",
+    "python scripts/check-sqlite-backup.py",
+    "node scripts/check-release-restart.cjs"
+  ],
+  "isolatedRestartDrill": {
+    "testedAt": "2026-12-01T02:13:01.691Z",
+    "buildId": "03VETr9VidtgymRWytm33",
+    "productionTouched": false,
+    "sourceDirectorySwitch": true,
+    "sharedDatabasePreserved": true,
+    "retryReceiptPreserved": true,
+    "uniqueLeads": 1,
+    "qualification": "Same Windows candidate build restarted from two directories using a disposable shared database; not an old-production-version rollback, Linux, PM2 or Nginx rehearsal."
+  },
+  "crawl": {
+    "testedAt": "2026-12-01T02:11:58.248Z",
+    "indexable": 86,
+    "publicPages": 88,
+    "sitemap": 86,
+    "negativeRoutes": 10,
+    "images": 46,
+    "errors": []
+  },
+  "contact": {
+    "testedAt": "2026-12-01T02:11:58.993Z",
+    "buildId": "03VETr9VidtgymRWytm33",
+    "acceptedRequests": 4,
+    "uniqueAcceptedLeads": 2,
+    "changedPayload": 409,
+    "invalidInput": 400,
+    "services": [
+      "nextjs-seo-audit",
+      "apple-google-wallet-development"
+    ],
+    "sources": [
+      "contact_form",
+      "probo_chat_card"
+    ],
+    "attribution": "local-qa",
+    "delivery": "disabled in isolated preview"
+  },
+  "contentObservations": {
+    "guides": 50,
+    "articleWords": {
+      "min": 279,
+      "median": 370,
+      "max": 1751
+    },
+    "allHaveReferences": true,
+    "allHaveTechnicalContact": true,
+    "qualification": "Word counts, tables and references are observable content features, not ranking or quality scores. Counts cover the article body, excluding navigation and commercial sections."
+  },
+  "browserVerification": {
+    "widths": [
+      320,
+      390,
+      1366
+    ],
+    "checks": [
+      "live worker-rendered homepage robot and click response",
+      "narrow mobile layout without horizontal overflow",
+      "cold mobile contact anchor settles under the header",
+      "desktop process scene transition and contact stage handoff",
+      "outgoing scene snapshots retained; one shared live stage",
+      "contact field interaction without console errors",
+      "Wallet specialist maps to the mobile scene"
+    ],
+    "qualification": "Representative desktop/mobile UI checks, plus prior tool/solution/guide checks. This is not exhaustive physical-device coverage, a six-emote sweep or a deterministic twelve-pose pixel comparison."
+  },
+  "performance": {
+    "conditions": "Lighthouse 12.8.2, Chrome 158, local production preview; one sample per each of seven templates and two devices, supplemented by five sequential fresh-profile cold samples per home/service/device group. Simulated presets; lab values, not field Core Web Vitals.",
+    "belowPerformance90": [
+      {
+        "template": "home",
+        "device": "mobile",
+        "score": 85
+      },
+      {
+        "template": "service",
+        "device": "desktop",
+        "score": 84
+      },
+      {
+        "template": "case",
+        "device": "mobile",
+        "score": 88
+      }
+    ],
+    "repeatability": {
+      "buildId": "03VETr9VidtgymRWytm33",
+      "conditions": "Five fresh Chrome profiles per template/device, sequential Lighthouse 12.8.2 default simulated presets on the same local production build; no parallel build or audit. Lab results, not field Core Web Vitals.",
+      "groups": [
+        {
+          "name": "home",
+          "device": "mobile",
+          "runs": 5,
+          "score": {
+            "median": 84,
+            "min": 75,
+            "max": 87
+          },
+          "lcpMs": {
+            "median": 3472.6378999999997,
+            "min": 3433.2249999999995,
+            "max": 3618.93645
+          },
+          "tbtMs": {
+            "median": 312,
+            "min": 217.62070000000017,
+            "max": 581.1878499999998
+          },
+          "cls": {
+            "median": 0.01263590942200981,
+            "min": 0.01263590942200981,
+            "max": 0.01263590942200981
+          }
+        },
+        {
+          "name": "home",
+          "device": "desktop",
+          "runs": 5,
+          "score": {
+            "median": 99,
+            "min": 95,
+            "max": 99
+          },
+          "lcpMs": {
+            "median": 752.6905999999999,
+            "min": 746.5286,
+            "max": 830.7260000000001
+          },
+          "tbtMs": {
+            "median": 34,
+            "min": 5.500000000000057,
+            "max": 170.49999999999994
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "service",
+          "device": "mobile",
+          "runs": 5,
+          "score": {
+            "median": 93,
+            "min": 90,
+            "max": 94
+          },
+          "lcpMs": {
+            "median": 3140.7388500000006,
+            "min": 2940.5301499999996,
+            "max": 3281.7385
+          },
+          "tbtMs": {
+            "median": 91.50000000000023,
+            "min": 79.5,
+            "max": 172.49999999999955
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "service",
+          "device": "desktop",
+          "runs": 5,
+          "score": {
+            "median": 83,
+            "min": 78,
+            "max": 94
+          },
+          "lcpMs": {
+            "median": 687.8584526979935,
+            "min": 674.8015,
+            "max": 706.4214121086565
+          },
+          "tbtMs": {
+            "median": 369.35939999999994,
+            "min": 195.88051576733568,
+            "max": 498.69286263044785
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "samples": [
+        {
+          "name": "home",
+          "device": "mobile",
+          "run": 1,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:00:33.407Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 84,
+          "lcpMs": 3467.57425,
+          "tbtMs": 312,
+          "cls": 0.01263590942200981,
+          "scores": {
+            "performance": 84,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "desktop",
+          "run": 1,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:00:53.506Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 99,
+          "lcpMs": 746.5286,
+          "tbtMs": 45.5,
+          "cls": 0,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "mobile",
+          "run": 1,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:01:15.161Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 93,
+          "lcpMs": 3140.7388500000006,
+          "tbtMs": 91.50000000000023,
+          "cls": 0,
+          "scores": {
+            "performance": 93,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "desktop",
+          "run": 1,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:01:33.136Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 83,
+          "lcpMs": 694.4218000000001,
+          "tbtMs": 369.35939999999994,
+          "cls": 0,
+          "scores": {
+            "performance": 83,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "mobile",
+          "run": 2,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:01:51.505Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 84,
+          "lcpMs": 3433.2249999999995,
+          "tbtMs": 327.9250000000002,
+          "cls": 0.01263590942200981,
+          "scores": {
+            "performance": 84,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "desktop",
+          "run": 2,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:02:11.321Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 99,
+          "lcpMs": 830.7260000000001,
+          "tbtMs": 31,
+          "cls": 0,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "mobile",
+          "run": 2,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:02:34.043Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 94,
+          "lcpMs": 2940.5301499999996,
+          "tbtMs": 90.50000000000023,
+          "cls": 0,
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "desktop",
+          "run": 2,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:02:51.829Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 78,
+          "lcpMs": 706.4214121086565,
+          "tbtMs": 498.69286263044785,
+          "cls": 0,
+          "scores": {
+            "performance": 78,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "mobile",
+          "run": 3,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:03:10.347Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 86,
+          "lcpMs": 3550.48405,
+          "tbtMs": 239.5,
+          "cls": 0.01263590942200981,
+          "scores": {
+            "performance": 86,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "desktop",
+          "run": 3,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:03:31.214Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 99,
+          "lcpMs": 752.6905999999999,
+          "tbtMs": 5.500000000000057,
+          "cls": 0,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "mobile",
+          "run": 3,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:03:55.381Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 93,
+          "lcpMs": 3111.75505,
+          "tbtMs": 79.5,
+          "cls": 0,
+          "scores": {
+            "performance": 93,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "desktop",
+          "run": 3,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:04:13.278Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 89,
+          "lcpMs": 674.8015,
+          "tbtMs": 273,
+          "cls": 0,
+          "scores": {
+            "performance": 89,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "mobile",
+          "run": 4,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:04:31.600Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 87,
+          "lcpMs": 3472.6378999999997,
+          "tbtMs": 217.62070000000017,
+          "cls": 0.01263590942200981,
+          "scores": {
+            "performance": 87,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "desktop",
+          "run": 4,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:04:51.584Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 99,
+          "lcpMs": 746.54285,
+          "tbtMs": 34,
+          "cls": 0,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "mobile",
+          "run": 4,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:05:12.034Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 90,
+          "lcpMs": 3281.7385,
+          "tbtMs": 172.49999999999955,
+          "cls": 0,
+          "scores": {
+            "performance": 90,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "desktop",
+          "run": 4,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:05:30.033Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 94,
+          "lcpMs": 687.8584526979935,
+          "tbtMs": 195.88051576733568,
+          "cls": 0,
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "mobile",
+          "run": 5,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:05:48.579Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 75,
+          "lcpMs": 3618.93645,
+          "tbtMs": 581.1878499999998,
+          "cls": 0.01263590942200981,
+          "scores": {
+            "performance": 75,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "home",
+          "device": "desktop",
+          "run": 5,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:06:08.895Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 95,
+          "lcpMs": 772.1476,
+          "tbtMs": 170.49999999999994,
+          "cls": 0,
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "mobile",
+          "run": 5,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:06:29.468Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 92,
+          "lcpMs": 3182.14905,
+          "tbtMs": 116,
+          "cls": 0,
+          "scores": {
+            "performance": 92,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "name": "service",
+          "device": "desktop",
+          "run": 5,
+          "buildId": "03VETr9VidtgymRWytm33",
+          "fetchTime": "2026-12-01T02:06:46.954Z",
+          "lighthouseVersion": "12.8.2",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "score": 82,
+          "lcpMs": 686.3414,
+          "tbtMs": 398,
+          "cls": 0,
+          "scores": {
+            "performance": 82,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        }
+      ]
+    },
+    "missedBudgets": [
+      {
+        "name": "home",
+        "device": "mobile",
+        "runs": 5,
+        "score": {
+          "median": 84,
+          "min": 75,
+          "max": 87
+        },
+        "lcpMs": {
+          "median": 3472.6378999999997,
+          "min": 3433.2249999999995,
+          "max": 3618.93645
+        },
+        "tbtMs": {
+          "median": 312,
+          "min": 217.62070000000017,
+          "max": 581.1878499999998
+        },
+        "cls": {
+          "median": 0.01263590942200981,
+          "min": 0.01263590942200981,
+          "max": 0.01263590942200981
+        }
+      },
+      {
+        "name": "service",
+        "device": "desktop",
+        "runs": 5,
+        "score": {
+          "median": 83,
+          "min": 78,
+          "max": 94
+        },
+        "lcpMs": {
+          "median": 687.8584526979935,
+          "min": 674.8015,
+          "max": 706.4214121086565
+        },
+        "tbtMs": {
+          "median": 369.35939999999994,
+          "min": 195.88051576733568,
+          "max": 498.69286263044785
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    ],
+    "samples": [
+      {
+        "name": "home",
+        "route": "/",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:07:05.237Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 85,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 3429.91385,
+        "tbtMs": 297.8620500000002,
+        "cls": 0.01263590942200981,
+        "issues": [
+          {
+            "id": "mainthread-work-breakdown",
+            "title": "Minimize main-thread work",
+            "score": 0
+          },
+          {
+            "id": "dom-size",
+            "title": "Avoid an excessive DOM size",
+            "score": 0
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "home",
+        "route": "/",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:07:24.852Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 738.5582000000002,
+        "tbtMs": 43.98060000000004,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "dom-size",
+            "title": "Avoid an excessive DOM size",
+            "score": 0.5
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "service",
+        "route": "/services/apple-google-wallet-development",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:07:45.664Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 3120.23935,
+        "tbtMs": 88.99999999999977,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "service",
+        "route": "/services/apple-google-wallet-development",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:08:03.126Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 84,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 728.3168499999999,
+        "tbtMs": 356.56104999999997,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "solution",
+        "route": "/solutions/salon-loyalty-software",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:08:21.373Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 2423.7258,
+        "tbtMs": 108,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "solution",
+        "route": "/solutions/salon-loyalty-software",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:08:38.285Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 569.58105,
+        "tbtMs": 19.000000000000057,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "guide",
+        "route": "/blog/google-wallet-loyalty-class-object-architecture",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:08:54.727Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 96,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 2625.11785,
+        "tbtMs": 77.5,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "guide",
+        "route": "/blog/google-wallet-loyalty-class-object-architecture",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:09:11.489Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 602.8103000000001,
+        "tbtMs": 43.72989999999987,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "case",
+        "route": "/case-studies/glitz-and-glamour-studio",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:09:28.714Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 88,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 3176.9062999999996,
+        "tbtMs": 254.1978999999999,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "dom-size",
+            "title": "Avoid an excessive DOM size",
+            "score": 0
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "case",
+        "route": "/case-studies/glitz-and-glamour-studio",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:09:46.329Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 713.93345,
+        "tbtMs": 11,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0
+          },
+          {
+            "id": "dom-size",
+            "title": "Avoid an excessive DOM size",
+            "score": 0.5
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "wallet-tool",
+        "route": "/tools/wallet-loyalty-cost-calculator",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:10:04.285Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 3100.2784000000006,
+        "tbtMs": 131.00000000000045,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "wallet-tool",
+        "route": "/tools/wallet-loyalty-cost-calculator",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:10:20.053Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 538.5401999999999,
+        "tbtMs": 0,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "tco-tool",
+        "route": "/tools/custom-software-tco-calculator",
+        "device": "mobile",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:10:36.063Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 3037.84775,
+        "tbtMs": 118.99999999999955,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "tco-tool",
+        "route": "/tools/custom-software-tco-calculator",
+        "device": "desktop",
+        "buildId": "03VETr9VidtgymRWytm33",
+        "testedAt": "2026-12-01T02:10:51.794Z",
+        "version": "12.8.2",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 554.35265,
+        "tbtMs": 9.000000000000057,
+        "cls": 0,
+        "issues": [
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "title": "Legacy JavaScript",
+            "score": 0.5
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render blocking requests",
+            "score": 0
+          }
+        ]
+      }
+    ]
+  },
+  "hostingInspection": {
+    "inspectedAt": "2026-12-01T01:47:31.119081+00:00",
+    "readOnly": true,
+    "node": "v22.18.0",
+    "application": "projektsvision-website",
+    "directory": "/var/www/projektsvision",
+    "productionBuildId": "c9ZyiLyeBmeGdfZnjuqNe",
+    "productionSitemapUrls": 21,
+    "nginxValid": true,
+    "publicChecks": {
+      "checkedAt": "2026-12-01T02:08:48.221927+00:00",
+      "readOnly": true,
+      "checks": [
+        {
+          "url": "https://projektsvision.com/",
+          "status": 200,
+          "location": null,
+          "robotsHeader": null,
+          "contentEncoding": null,
+          "canonical": "https://projektsvision.com/"
+        },
+        {
+          "url": "https://projektsvision.com/sitemap.xml",
+          "status": 200,
+          "location": null,
+          "robotsHeader": null,
+          "contentEncoding": null,
+          "urlCount": 21
+        },
+        {
+          "url": "http://projektsvision.com/contact?utm_source=deployment-audit",
+          "status": 301,
+          "location": "https://projektsvision.com/contact?utm_source=deployment-audit",
+          "robotsHeader": null,
+          "contentEncoding": null,
+          "canonical": null
+        },
+        {
+          "url": "https://www.projektsvision.com/case-studies/glitz-and-glamour-studio?utm_source=deployment-audit",
+          "status": 200,
+          "location": null,
+          "robotsHeader": null,
+          "contentEncoding": null,
+          "canonical": "https://projektsvision.com/case-studies/glitz-and-glamour-studio"
+        },
+        {
+          "url": "http://187.127.253.49:3007/",
+          "errorType": "URLError",
+          "error": "<urlopen error timed out>"
+        }
+      ]
+    },
+    "runbook": "ops/VPS-RELEASE.md"
+  },
+  "externalLaunchWork": [
+    "Submit the production sitemap in the owned Search Console property and monitor coverage and qualified enquiries.",
+    "Complete the documented performance and deterministic visual follow-ups.",
+    "Actual provider delivery was not tested with an outgoing production test enquiry."
+  ],
+  "qualifications": [
+    "Six additional clients remain compilation entries with overview/stack; six standalone paths return 404.",
+    "Illustrative workflows and calculator inputs are labelled; they are not verified client outcomes or agency price quotes.",
+    "Organization authorship and named technical contacts do not assert independent human review.",
+    "An unconfirmed registered legal entity name is omitted; the established brand remains.",
+    "No Search Console traffic baseline or keyword-volume dataset was available; 10000 impressions/day remains an objective, not a forecast."
+  ],
+  "evidenceFiles": [
+    ".local-seo/release-crawl.json",
+    ".local-seo/contact-check.json",
+    ".local-seo/lighthouse/summary.json",
+    "SEO-CONTENT-INVENTORY.json"
+  ],
+  "priorCheckpointReadiness": {
+    "state": "page-build-verified-local-release-held",
+    "readyForDeployment": false,
+    "releaseHolds": [
+      "home mobile: five-run performance median 84, median TBT 312ms; target 90 performance and <=200ms TBT.",
+      "service desktop: five-run performance median 83, median TBT 369ms; target 90 performance and <=200ms TBT.",
+      "Offscreen rendering uses the original rig/shaders and passed representative visual/interaction checks, but the existing twelve-pose deterministic pixel-comparison gate has not been rerun for this architecture.",
+      "VPS permissions need hardening; inactive Linux build, production data backup, retained assets, actual rollback rehearsal and provider delivery remain release-window checks. The server was inspected read-only and has not been changed."
+    ]
+  },
+  "productionBuildId": "1kaIj5LW_r-uQ0U0mODrR",
+  "deploymentReport": "SEO-DEPLOYMENT-2026-12-01.json",
+  "deployment": {
+    "verifiedAt": "2026-12-01T03:34:12.267957+00:00",
+    "deploymentPerformed": true,
+    "deploymentAuthorized": true,
+    "url": "https://projektsvision.com",
+    "releaseId": "20261201-8c92d3613c0c",
+    "releaseDirectory": "/var/www/projektsvision-releases/20261201-8c92d3613c0c",
+    "sourceSha256": "8c92d3613c0c81c8abb3c7a479f522ba8905376aea0f32063f5726c0a9c1f5ca",
+    "archiveSha256": "9ef56000551a44af289dd3e7035fbc6ad487dd79173a090e24902db3b478fb42",
+    "linuxBuildId": "1kaIj5LW_r-uQ0U0mODrR",
+    "previousBuildId": "c9ZyiLyeBmeGdfZnjuqNe",
+    "pm2": {
+      "name": "projektsvision-website",
+      "pid": 3405761,
+      "id": 4,
+      "status": "online",
+      "restarts": 0,
+      "bind": "127.0.0.1:3007",
+      "startupPersisted": true
+    },
+    "scope": {
+      "otherProcessCount": 3,
+      "otherProcessesUnchanged": true,
+      "nginxConfigurationUnchanged": true,
+      "unrelatedStartupEntriesPreservedDuringUpdate": true
+    },
+    "data": {
+      "databasePath": "/var/www/projektsvision/data/crm.sqlite",
+      "existingEnquiriesPreserved": true,
+      "uploadsPathPreserved": true,
+      "effectiveProviderAndCrmCredentialsPreserved": true,
+      "environmentAndDatabaseMode": "0600",
+      "databaseDirectoryMode": "0700",
+      "onlineBackupsIntegrityVerified": true,
+      "backupDirectory": "/var/backups/projektsvision/20261201-8c92d3613c0c"
+    },
+    "checks": {
+      "linuxBuild": true,
+      "regressionTests": true,
+      "seoUnitTests": true,
+      "publicPages": 88,
+      "sitemapUrls": 86,
+      "negativeRoutes": 10,
+      "referencedImages": 46,
+      "contactRetryTests": "passed using isolated database and disabled providers",
+      "oldNewOldCompatibility": "passed using schema-only database and disposable fixture enquiries",
+      "legacyAssetRequests": true,
+      "workerAssetRequests": true,
+      "preferredHostRedirect": true,
+      "crmAuthenticationBoundary": true,
+      "qaServersStopped": true
+    },
+    "notificationTestSent": false,
+    "rollback": {
+      "originalAppDirectory": "/var/www/projektsvision",
+      "command": "node /var/backups/projektsvision/20261201-8c92d3613c0c/rollback.cjs",
+      "liveRollbackInvoked": false
+    },
+    "knownLimitations": [
+      "Previous local Lighthouse performance medians remain below target for mobile homepage and desktop service. No claim that these lab budgets or field Core Web Vitals are now resolved.",
+      "Representative live desktop/mobile browser checks complement preflight; exhaustive twelve-pose deterministic visual comparison remains uncompleted.",
+      "Real notification delivery was not exercised with a production test enquiry."
+    ],
+    "publicVerification": {
+      "checkedAt": "2026-12-01T03:32:39.540810+00:00",
+      "origin": "https://projektsvision.com",
+      "publicPages": 88,
+      "indexablePages": 86,
+      "sitemapUrls": 86,
+      "negativeRoutes": 10,
+      "images": 46,
+      "workerAndLegacyAssets": 5,
+      "errors": []
+    },
+    "browserVerification": {
+      "desktopHomepageLiveWorker": true,
+      "desktopRobotClickResponse": "wave",
+      "mobileWidth": 390,
+      "mobileLiveWorker": true,
+      "mobileHorizontalOverflow": false,
+      "contactAnchorTopPx": 72.1875,
+      "contactFormPresent": true,
+      "walletServiceScene": "mobile-app-development",
+      "walletServiceLiveWorker": true,
+      "sampledConsoleErrors": [],
+      "qualification": "Representative production desktop/mobile checks. No form enquiry or chat message was submitted, and no exhaustive twelve-pose pixel comparison was performed."
+    },
+    "finalServerCheck": {
+      "checkedAt": "2026-12-01T03:36:18.894068+00:00",
+      "pid": 3405761,
+      "restarts": 0,
+      "otherProcessesUnchanged": true,
+      "nginxUnchanged": true,
+      "rollbackRunnerSyntaxValid": true,
+      "qaPortFree": true
+    }
+  },
+  "remainingQualityWork": [
+    "Previous local Lighthouse performance medians remain below target for mobile homepage and desktop service. No claim that these lab budgets or field Core Web Vitals are now resolved.",
+    "Representative live desktop/mobile browser checks complement preflight; exhaustive twelve-pose deterministic visual comparison remains uncompleted.",
+    "Real notification delivery was not exercised with a production test enquiry."
+  ],
+  "qualificationAfterDeployment": "The latest user instruction authorized this release. Linux build, functional preflight, persistence and public verification passed. Historical local performance evidence remains unchanged and does not assert that its outstanding budgets or exhaustive visual gate have passed."
+}

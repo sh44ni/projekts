@@ -1,0 +1,624 @@
+/* =========================================================================
+   ABOUT LEADERSHIP & INTERNATIONAL FOOTPRINT — OBSIDIAN ARCHITECTURAL CRAFT
+   ========================================================================= */
+
+.pv-about-team-band {
+  display: grid;
+  gap: clamp(36px, 5vw, 56px);
+}
+
+.pv-about-team-section,
+.pv-footprint-section {
+  display: grid;
+  gap: clamp(20px, 2.8vw, 28px);
+  min-width: 0;
+}
+
+.pv-about-team-head,
+.pv-footprint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  min-width: 0;
+}
+
+.pv-about-team-head-copy,
+.pv-footprint-head-copy {
+  display: grid;
+  gap: 10px;
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.pv-about-team-h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  color: var(--text, #f4f4f8);
+  text-wrap: balance;
+}
+
+.pv-about-team-lead {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--muted, #9a9aae);
+}
+
+/* -------------------------------------------------------------------------
+   1. INTERNATIONAL OPERATING LEDGER
+   ------------------------------------------------------------------------- */
+
+.pv-about-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 16px;
+  border: 1px solid rgba(185, 166, 255, 0.2);
+  background:
+    radial-gradient(90% 120% at 50% 0%, rgba(185, 166, 255, 0.08) 0%, rgba(185, 166, 255, 0) 68%),
+    linear-gradient(180deg, rgba(16, 16, 24, 0.96) 0%, rgba(10, 10, 16, 0.96) 100%);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.pv-about-ledger-item {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: clamp(18px, 2.2vw, 24px);
+  min-width: 0;
+  border-right: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+}
+
+.pv-about-ledger-item:last-child {
+  border-right: 0;
+}
+
+.pv-about-ledger-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--halo, #b9a6ff);
+}
+
+.pv-about-ledger-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--halo, #b9a6ff);
+  flex-shrink: 0;
+}
+
+.pv-about-ledger-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #f4f4f8);
+}
+
+.pv-about-ledger-detail {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted, #9a9aae);
+}
+
+/* -------------------------------------------------------------------------
+   2. 2x2 ARCHITECTURAL DOSSIER CARDS (ZERO-PORTRAIT EXECUTIVE SYSTEM)
+   ------------------------------------------------------------------------- */
+
+.pv-leader-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+
+.pv-leader-dossier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(110% 85% at 100% 0%, rgba(185, 166, 255, 0.085) 0%, rgba(185, 166, 255, 0) 60%),
+    linear-gradient(180deg, #111119 0%, #0a0a10 100%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.46),
+    0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition:
+    border-color 200ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 240ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 240ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.pv-leader-dossier:hover {
+  border-color: rgba(185, 166, 255, 0.3);
+  transform: translate3d(0, -2px, 0);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.54),
+    0 6px 16px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(239, 230, 255, 0.1);
+}
+
+.pv-leader-index-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 13px clamp(18px, 2.2vw, 24px);
+  border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  background: rgba(7, 7, 12, 0.62);
+}
+
+.pv-leader-index-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.73rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--halo, #b9a6ff);
+  min-width: 0;
+}
+
+.pv-leader-index-node {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--halo, #b9a6ff);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.pv-leader-hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(185, 166, 255, 0.24);
+  background: rgba(185, 166, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lavender-hi, #efe6ff);
+  white-space: nowrap;
+}
+
+.pv-leader-hub-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #34d399;
+  flex-shrink: 0;
+}
+
+.pv-leader-watermark {
+  position: absolute;
+  top: 46px;
+  right: 12px;
+  width: 132px;
+  height: 92px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  color: rgba(185, 166, 255, 0.11);
+}
+
+.pv-leader-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 2.4vw, 26px) clamp(18px, 2.2vw, 24px) 18px;
+  min-width: 0;
+}
+
+.pv-leader-identity {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+  min-width: 0;
+}
+
+.pv-leader-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(185, 166, 255, 0.2), rgba(14, 14, 22, 0.96) 72%);
+  border: 1px solid rgba(185, 166, 255, 0.28);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(239, 230, 255, 0.12);
+  color: var(--lavender-hi, #efe6ff);
+  flex-shrink: 0;
+}
+
+.pv-leader-glyph-svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.pv-leader-titles {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-right: 48px;
+}
+
+.pv-leader-name {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.55vw, 1.38rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  color: var(--text, #f4f4f8);
+}
+
+.pv-leader-role {
+  margin: 0;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--halo, #b9a6ff);
+}
+
+.pv-leader-specialty {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #c5c1dc;
+}
+
+.pv-leader-bio {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.925rem;
+  line-height: 1.62;
+  color: var(--muted, #9a9aae);
+}
+
+.pv-leader-footer {
+  position: relative;
+  z-index: 2;
+  padding: 14px clamp(18px, 2.2vw, 24px) clamp(18px, 2.2vw, 22px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(6, 6, 10, 0.38);
+}
+
+.pv-leader-pills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pv-leader-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #d4d1e6;
+}
+
+/* -------------------------------------------------------------------------
+   3. GLOBAL FOOTPRINT & SHIPPED SYSTEMS MATRIX
+   ------------------------------------------------------------------------- */
+
+.pv-footprint-mandate {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: rgba(185, 166, 255, 0.07);
+  border: 1px solid rgba(185, 166, 255, 0.22);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #dcd7f2;
+  max-width: 46ch;
+}
+
+.pv-footprint-mandate strong {
+  color: var(--lavender-hi, #efe6ff);
+  font-weight: 600;
+}
+
+.pv-footprint-mandate-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--halo, #b9a6ff);
+  flex-shrink: 0;
+}
+
+.pv-footprint-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 18px;
+  border: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  background:
+    linear-gradient(180deg, rgba(14, 14, 21, 0.96) 0%, rgba(9, 9, 14, 0.98) 100%);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.pv-footprint-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+}
+
+.pv-footprint-col:last-child {
+  border-right: 0;
+}
+
+.pv-footprint-region-head {
+  display: grid;
+  gap: 8px;
+  padding: clamp(20px, 2.3vw, 26px);
+  border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  background:
+    radial-gradient(100% 90% at 0% 0%, rgba(185, 166, 255, 0.07) 0%, rgba(185, 166, 255, 0) 70%);
+}
+
+.pv-footprint-region-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pv-footprint-hub-code {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--halo, #b9a6ff);
+}
+
+.pv-footprint-count {
+  padding: 2px 9px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #cfcde2;
+}
+
+.pv-footprint-region-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text, #f4f4f8);
+}
+
+.pv-footprint-region-summary {
+  margin: 0;
+  font-size: 0.865rem;
+  line-height: 1.56;
+  color: var(--muted, #9a9aae);
+}
+
+.pv-footprint-roster {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pv-footprint-item {
+  display: grid;
+  gap: 6px;
+  padding: 16px clamp(20px, 2.3vw, 26px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 0;
+}
+
+.pv-footprint-item:last-child {
+  border-bottom: 0;
+}
+
+.pv-footprint-client-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.pv-footprint-client-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text, #f4f4f8);
+}
+
+.pv-footprint-domain {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--halo, #b9a6ff);
+  overflow-wrap: anywhere;
+}
+
+.pv-footprint-client-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted, #9a9aae);
+}
+
+.pv-footprint-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pv-footprint-arch-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(185, 166, 255, 0.07);
+  border: 1px solid rgba(185, 166, 255, 0.18);
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: #d2cef0;
+}
+
+.pv-footprint-cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lavender-hi, #efe6ff);
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 166, 255, 0.45);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.pv-footprint-cs-link:hover,
+.pv-footprint-cs-link:focus-visible {
+  color: #ffffff;
+  text-decoration-color: var(--halo, #b9a6ff);
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS (< 980px MATRIX, < 760px 1-COL DOSSIERS, < 520px)
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .pv-about-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-about-ledger-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  }
+
+  .pv-about-ledger-item:last-child {
+    border-bottom: 0;
+  }
+
+  .pv-footprint-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-footprint-col {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  }
+
+  .pv-footprint-col:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 759px) {
+  .pv-leader-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .pv-leader-titles {
+    padding-right: 0;
+  }
+
+  .pv-leader-watermark {
+    width: 96px;
+    height: 68px;
+    top: 52px;
+    right: 8px;
+    opacity: 0.65;
+  }
+
+  .pv-leader-identity {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pv-leader-emblem {
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+  }
+
+  .pv-leader-glyph-svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-leader-dossier,
+  .pv-footprint-cs-link {
+    transition: none !important;
+  }
+
+  .pv-leader-dossier:hover {
+    transform: none !important;
+  }
+}
