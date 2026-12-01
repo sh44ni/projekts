@@ -8,7 +8,7 @@ import zlib from 'node:zlib';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONCURRENCY = 6;
 const JACCARD_THRESHOLD = 0.15;
-const GENERIC_ANCHORS = new Set([
+export const GENERIC_ANCHORS = new Set([
   'explore service',
   'read article',
   'read more',
@@ -65,7 +65,7 @@ export function parseAttrs(attrString) {
   return attrs;
 }
 
-function getIgnoredRanges(html) {
+export function getIgnoredRanges(html) {
   const ranges = [];
   const re = /<!--[\s\S]*?-->|<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi;
   let m;
@@ -75,7 +75,7 @@ function getIgnoredRanges(html) {
   return ranges;
 }
 
-function inRanges(idx, ranges) {
+export function inRanges(idx, ranges) {
   for (let i = 0; i < ranges.length; i++) {
     if (idx >= ranges[i][0] && idx < ranges[i][1]) return true;
     if (ranges[i][0] > idx) break;
@@ -151,12 +151,12 @@ export function computeReadability(text) {
   };
 }
 
-function normalizePath(p) {
+export function normalizePath(p) {
   if (!p) return '/';
   return p.length > 1 ? p.replace(/\/+$/, '') : '/';
 }
 
-function normalizeInternalHref(href, pageOrigin) {
+export function normalizeInternalHref(href, pageOrigin) {
   if (!href) return null;
   const trimmed = href.trim();
   if (!trimmed || trimmed.startsWith('#') || /^(mailto|tel|javascript|data):/i.test(trimmed)) {
@@ -180,29 +180,49 @@ function normalizeInternalHref(href, pageOrigin) {
   }
 }
 
+function resolveJsonLdRef(val, idMap) {
+  if (!val) return null;
+  if (typeof val === 'string') return idMap.get(val) || null;
+  if (typeof val === 'object' && !val['@type'] && typeof val['@id'] === 'string') {
+    return idMap.get(val['@id']) || val;
+  }
+  return val;
+}
+
+function nodeTypesOf(node) {
+  const raw = node?.['@type'];
+  return Array.isArray(raw) ? raw : raw ? [raw] : [];
+}
+
 export function extractJsonLd(html) {
   const types = [];
   const typeSet = new Set();
   const idMap = new Map();
   const articles = [];
+  const trackedNodes = [];
+  const jsonLdParseErrors = [];
 
-  function walk(node) {
+  function walk(node, parentKey = null) {
     if (!node || typeof node !== 'object') return;
     if (Array.isArray(node)) {
-      node.forEach(walk);
+      node.forEach((item) => walk(item, parentKey));
       return;
     }
-    if (typeof node['@id'] === 'string') idMap.set(node['@id'], node);
-    const rawTypes = node['@type'];
-    const nodeTypes = Array.isArray(rawTypes) ? rawTypes : rawTypes ? [rawTypes] : [];
+    const nodeTypes = nodeTypesOf(node);
+    if (typeof node['@id'] === 'string' && (nodeTypes.length > 0 || !idMap.has(node['@id']))) {
+      idMap.set(node['@id'], node);
+    }
     for (const t of nodeTypes) {
       if (typeof t === 'string' && !typeSet.has(t)) {
         typeSet.add(t);
         types.push(t);
       }
     }
+    if (nodeTypes.length) trackedNodes.push({ node, nodeTypes, parentKey });
     if (nodeTypes.some((t) => ARTICLE_TYPES.has(t))) articles.push(node);
-    if (Array.isArray(node['@graph'])) walk(node['@graph']);
+    for (const [k, v] of Object.entries(node)) {
+      if (v && typeof v === 'object') walk(v, k);
+    }
   }
 
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
@@ -210,8 +230,8 @@ export function extractJsonLd(html) {
     if ((attrs.type || '').toLowerCase() !== 'application/ld+json') continue;
     try {
       walk(JSON.parse(m[2]));
-    } catch {
-      // Ignore malformed JSON-LD blocks rather than aborting crawl.
+    } catch (err) {
+      jsonLdParseErrors.push(err?.message || 'Invalid JSON-LD');
     }
   }
 
@@ -224,15 +244,54 @@ export function extractJsonLd(html) {
     if (!dateModified && typeof art.dateModified === 'string') dateModified = art.dateModified;
     const authors = Array.isArray(art.author) ? art.author : art.author ? [art.author] : [];
     for (const rawAuthor of authors) {
-      const resolved =
-        rawAuthor && typeof rawAuthor === 'object' && !rawAuthor['@type'] && typeof rawAuthor['@id'] === 'string'
-          ? idMap.get(rawAuthor['@id']) || rawAuthor
-          : typeof rawAuthor === 'string'
-            ? idMap.get(rawAuthor)
-            : rawAuthor;
-      const aTypes = resolved?.['@type'];
-      const list = Array.isArray(aTypes) ? aTypes : aTypes ? [aTypes] : [];
-      for (const t of list) authorTypeSet.add(t);
+      const resolved = resolveJsonLdRef(rawAuthor, idMap);
+      for (const t of nodeTypesOf(resolved)) authorTypeSet.add(t);
+    }
+  }
+
+  const schemaIssues = [];
+  const seenIssues = new Set();
+  const addIssue = (msg) => {
+    if (!seenIssues.has(msg)) {
+      seenIssues.add(msg);
+      schemaIssues.push(msg);
+    }
+  };
+
+  for (const { node, nodeTypes, parentKey } of trackedNodes) {
+    const nonRefKeys = Object.keys(node).filter((k) => k !== '@id' && k !== '@type' && k !== '@context');
+    if (nonRefKeys.length === 0) continue;
+
+    if (nodeTypes.includes('Organization') && !String(node.name || '').trim()) {
+      addIssue('Organization missing name');
+    }
+    if (nodeTypes.includes('WebSite') && !String(node.url || '').trim()) {
+      addIssue('WebSite missing url');
+    }
+    if (nodeTypes.some((t) => ARTICLE_TYPES.has(t)) && parentKey !== 'blogPost') {
+      if (!String(node.headline || '').trim()) addIssue('Article missing headline');
+      if (!String(node.datePublished || '').trim()) addIssue('Article missing datePublished');
+      const authors = Array.isArray(node.author) ? node.author : node.author ? [node.author] : [];
+      if (!authors.length) {
+        addIssue('Article missing author');
+      } else {
+        const aTypes = authors.flatMap((a) => nodeTypesOf(resolveJsonLdRef(a, idMap)));
+        if (!aTypes.includes('Person')) {
+          addIssue(`Article author must be Person (got ${aTypes.join(', ') || 'unknown'})`);
+        }
+      }
+    }
+    if (nodeTypes.includes('Service') && parentKey !== 'itemOffered') {
+      if (!String(node.name || '').trim()) addIssue('Service missing name');
+      const provider = resolveJsonLdRef(node.provider, idMap);
+      if (!provider || (typeof provider === 'object' && !provider.name && !provider['@id'])) {
+        addIssue('Service missing provider');
+      }
+    }
+    if (nodeTypes.includes('BreadcrumbList')) {
+      if (!Array.isArray(node.itemListElement) || node.itemListElement.length === 0) {
+        addIssue('BreadcrumbList missing itemListElement');
+      }
     }
   }
 
@@ -241,9 +300,91 @@ export function extractJsonLd(html) {
     articleAuthorTypes: [...authorTypeSet],
     datePublished,
     dateModified,
+    jsonLdParseErrors,
+    jsonLdSchemaIssues: schemaIssues,
   };
 }
 
+const VOID_HTML_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr',
+]);
+
+function analyzeVisibleImages(html, ignoredRanges) {
+  let imgCount = 0;
+  let imgsMissingAlt = 0;
+  let nonDecorativeImgsMissingAlt = 0;
+  let contentImgCount = 0;
+  let imgsMissingDims = 0;
+  const formats = {};
+  const stack = [];
+
+  for (const m of html.matchAll(/<\/?([a-zA-Z][\w:-]*)\b([^>]*)>/g)) {
+    if (inRanges(m.index, ignoredRanges)) continue;
+    const isClose = m[0][1] === '/';
+    const tag = m[1].toLowerCase();
+    if (isClose) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) {
+          stack.length = i;
+          break;
+        }
+      }
+      continue;
+    }
+
+    const attrText = m[2];
+    const attrs = parseAttrs(attrText);
+    const selfClosing = VOID_HTML_TAGS.has(tag) || /\/\s*$/.test(attrText);
+
+    if (tag === 'img') {
+      imgCount++;
+      const classes = (attrs.class || '').split(/\s+/).filter(Boolean);
+      const isProboFallback = classes.includes('probo-stage-fallback');
+      const inAriaHidden = attrs['aria-hidden'] === 'true' || stack.some((s) => s.ariaHidden);
+      const inProboStage = stack.some((s) => s.proboStage);
+      const hasAlt = 'alt' in attrs;
+      const altText = hasAlt ? attrs.alt.trim() : '';
+      const isDecorative =
+        isProboFallback ||
+        inAriaHidden ||
+        attrs.role === 'presentation' ||
+        attrs.role === 'none' ||
+        (inProboStage && hasAlt && altText === '');
+
+      if (!hasAlt) imgsMissingAlt++;
+      if (!isDecorative && !altText) nonDecorativeImgsMissingAlt++;
+      if (!isDecorative && altText) contentImgCount++;
+
+      const w = Number.parseFloat(attrs.width || '');
+      const h = Number.parseFloat(attrs.height || '');
+      if (!(w > 0 && h > 0)) imgsMissingDims++;
+
+      const src = (attrs.src || '').split(/[?#]/)[0];
+      const ext = src.startsWith('data:')
+        ? 'data'
+        : (path.posix.extname(src).replace(/^\./, '').toLowerCase() || 'unknown');
+      formats[ext] = (formats[ext] || 0) + 1;
+    }
+
+    if (!selfClosing) {
+      const classes = (attrs.class || '').split(/\s+/).filter(Boolean);
+      stack.push({
+        tag,
+        ariaHidden: attrs['aria-hidden'] === 'true',
+        proboStage: classes.includes('probo-cameo-stage'),
+      });
+    }
+  }
+
+  return {
+    count: imgCount,
+    imgsMissingAlt,
+    nonDecorativeImgsMissingAlt,
+    contentImgCount,
+    imgsMissingDims,
+    formats,
+  };
+}
 function round1(n) {
   return Math.round(n * 10) / 10;
 }
@@ -276,6 +417,7 @@ export function analyzePage({
   const robotsParts = [];
   let ogImage = '';
   let ogType = '';
+  let evidenceMeta = null;
   for (const m of html.matchAll(/<meta\b([^>]*)>/gi)) {
     const attrs = parseAttrs(m[1]);
     const name = (attrs.name || '').toLowerCase();
@@ -285,6 +427,10 @@ export function analyzePage({
     if (name === 'robots' && content) robotsParts.push(content);
     if ((prop === 'og:image' || name === 'og:image') && !ogImage) ogImage = content;
     if ((prop === 'og:type' || name === 'og:type') && !ogType) ogType = content;
+    if (name === 'pv-evidence-count' && content !== '') {
+      const n = Number.parseInt(content, 10);
+      if (Number.isFinite(n)) evidenceMeta = n;
+    }
   }
 
   let canonical = '';
@@ -326,15 +472,24 @@ export function analyzePage({
   const totalText = stripHtmlToText(bodyMatch ? bodyMatch[1] : html);
   const totalTextBytes = Buffer.byteLength(totalText, 'utf8');
 
-  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-  const mainHtml = mainMatch ? mainMatch[1] : '';
+  const mainMatch = html.match(/<main\b([^>]*)>([\s\S]*?)<\/main>/i);
+  const mainAttrs = mainMatch ? parseAttrs(mainMatch[1]) : {};
+  const mainHtml = mainMatch ? mainMatch[2] : '';
   const mainText = stripHtmlToText(mainHtml);
   const mainTextBytes = Buffer.byteLength(mainText, 'utf8');
   const readability = computeReadability(mainText);
+  const evidenceAttrRaw = mainAttrs['data-evidence-count'] ?? html.match(/<article\b[^>]*\bdata-evidence-count="(\d+)"/i)?.[1];
+  const evidenceCount =
+    evidenceMeta !== null
+      ? evidenceMeta
+      : evidenceAttrRaw != null && /^\d+$/.test(String(evidenceAttrRaw).trim())
+        ? Number.parseInt(String(evidenceAttrRaw).trim(), 10)
+        : null;
 
   const nonRscBytes = Math.max(1, htmlBytes - rscBytes);
   const textToHtmlPct = htmlBytes ? round1((totalTextBytes / htmlBytes) * 100) : 0;
   const textToHtmlExclRscPct = round1((totalTextBytes / nonRscBytes) * 100);
+  const mainTextPctOfAllText = totalTextBytes ? round1((mainTextBytes / totalTextBytes) * 100) : 0;
   const rscPct = htmlBytes ? round1((rscBytes / htmlBytes) * 100) : 0;
 
   // Streamed hidden divs (<div hidden id="S:...">)
@@ -378,24 +533,7 @@ export function analyzePage({
   }
 
   // Images in visible HTML
-  let imgCount = 0;
-  let imgsMissingAlt = 0;
-  let imgsMissingDims = 0;
-  const formats = {};
-  for (const m of html.matchAll(/<img\b([^>]*)>/gi)) {
-    if (inRanges(m.index, ignoredRanges)) continue;
-    imgCount++;
-    const attrs = parseAttrs(m[1]);
-    if (!('alt' in attrs)) imgsMissingAlt++;
-    const w = Number.parseFloat(attrs.width || '');
-    const h = Number.parseFloat(attrs.height || '');
-    if (!(w > 0 && h > 0)) imgsMissingDims++;
-    const src = (attrs.src || '').split(/[?#]/)[0];
-    const ext = src.startsWith('data:')
-      ? 'data'
-      : (path.posix.extname(src).replace(/^\./, '').toLowerCase() || 'unknown');
-    formats[ext] = (formats[ext] || 0) + 1;
-  }
+  const images = analyzeVisibleImages(html, ignoredRanges);
 
   const jld = extractJsonLd(html);
 
@@ -425,8 +563,10 @@ export function analyzePage({
     totalTextBytes,
     textToHtmlPct,
     textToHtmlExclRscPct,
+    mainTextPctOfAllText,
     rscBytes,
     rscPct,
+    evidenceCount,
     hiddenStreamDivCount: hiddenDivs.length,
     hiddenStreamChars,
     hiddenStreamPct,
@@ -439,16 +579,13 @@ export function analyzePage({
       count: genericMatches.length,
       matches: genericMatches,
     },
-    images: {
-      count: imgCount,
-      imgsMissingAlt,
-      imgsMissingDims,
-      formats,
-    },
+    images,
     jsonLdTypes: jld.jsonLdTypes,
     articleAuthorTypes: jld.articleAuthorTypes,
     datePublished: jld.datePublished,
     dateModified: jld.dateModified,
+    jsonLdParseErrors: jld.jsonLdParseErrors,
+    jsonLdSchemaIssues: jld.jsonLdSchemaIssues,
     fleschReadingEase: readability.fleschReadingEase,
     avgWordsPerSentence: readability.avgWordsPerSentence,
     sitemapLastmod,

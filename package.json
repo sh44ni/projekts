@@ -11,6 +11,7 @@
     "test": "node scripts/check-inline-text.mjs && node scripts/check-hero.mjs && node scripts/check-probo-context.mjs && node scripts/check-probo-worker.mjs && node scripts/check-probo-stage-worker.mjs",
     "test:seo": "node scripts/check-cost-models.mjs && node scripts/check-contact-idempotency.mjs",
     "check:seo-release": "node scripts/check-seo-release.mjs",
+    "check:seo-quality": "node scripts/check-seo-quality.mjs",
     "measure:seo-release": "node scripts/measure-seo-release.cjs",
     "preview:seo-release": "node scripts/preview-seo-release.cjs",
     "check:contact-api": "node scripts/check-contact-api.mjs"

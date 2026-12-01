@@ -173,7 +173,9 @@ How to get there:
 ### 1.8 Sitemap & indexing
 
 - `content/sitemap.ts`:
-  - Use the **real** `lastModified` on every entry.
+  - Every sitemap entry MUST have `lastModified` (`<lastmod>`).
+  - Every `<lastmod>` MUST be `<=` today's UTC date (`YYYY-MM-DD`) and `>=` the page's JSON-LD `datePublished` where known.
+  - NEVER require `lastmod` dates to differ across pages.
   - Add `updatedAt` to case studies, tools and the static pages (a per-page constant you bump when the page is edited).
   - `updatedAt` changes only on material content edits, never on a rebuild.
 - Add `images` to sitemap entries for case-study and guide screenshots (supported by Next's sitemap API).
@@ -228,7 +230,7 @@ Runs against the local preview, the same way as `scripts/check-seo-release.mjs` 
 - Inbound contextual links < 3. Any internal link to a redirecting URL.
 - Duplicate `og:image` across indexable pages.
 - Article `author` is not a Person, or the required properties per schema type are missing.
-- Sitemap `lastmod` values all identical, or any non-200 URL in the sitemap.
+- Any sitemap entry missing `<lastmod>`, any `<lastmod>` after today's UTC date (`YYYY-MM-DD`) or before the page's JSON-LD `datePublished` (where known), or any non-200 URL in the sitemap (never require `lastmod` dates to differ across pages).
 - HTML gzipped size or text/HTML ratio over the §1.3 budget.
 
 **Warnings:** Flesch below target, average sentence > 20 words, banned-phrase hits (Appendix C), pages without an `evidence` entry.
@@ -583,7 +585,7 @@ The query "Projekts Vision" should show, on page one: the site with sitelinks, L
 - [ ] Every indexable page meets its blueprint word band and has ≥ 2 `evidence` items and ≥ 1 real image.
 - [ ] No page pair above 0.20 Jaccard.
 - [ ] Every article/case study has a Person author with a team page. Organization has `sameAs`. JSON-LD validates.
-- [ ] Sitemap carries real `lastmod` and only final URLs. All 301s resolve in one hop.
+- [ ] Every sitemap entry carries a valid `lastmod` (`<=` today's UTC date `YYYY-MM-DD` and `>=` JSON-LD `datePublished` where known; never required to differ across pages) and only final URLs. All 301s resolve in one hop.
 - [ ] Per-page OG images. Brotli on. Inline CSS removed. Global CSS ≤ 80 KB.
 - [ ] Lighthouse gates pass on every template. Field CWV "Good".
 - [ ] 7 case studies live with client permission. 4 team pages live.

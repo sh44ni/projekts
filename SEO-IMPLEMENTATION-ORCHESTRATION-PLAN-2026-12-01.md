@@ -116,7 +116,7 @@ Agent A builds a single script with profiles, so content-dependent rules only be
 | Blocked H2 phrases / generic anchors | **error** | **error** | **error** | **error** |
 | `<img>` width/height; content images have alt | **error** | **error** | **error** | **error** |
 | Article author is a Person; schema required props | **error** | **error** | **error** | **error** |
-| Sitemap lastmod not all identical; sitemap URLs return 200 | **error** | **error** | **error** | **error** |
+| Every sitemap entry has `<lastmod>` (`<=` today UTC, `>=` `datePublished` where known; never require dates to differ); sitemap URLs return 200 | **error** | **error** | **error** | **error** |
 | Unique `og:image` per indexable page | **error** | **error** | **error** | **error** |
 | HTML gzip and text/HTML budgets (§1.3) | warn | warn | **error** | **error** |
 | No internal link to a redirect; 301 map resolves in one hop | — | **error** | **error** | **error** |

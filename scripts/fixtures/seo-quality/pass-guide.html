@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Apple Wallet Loyalty Cards: Costs and Setup</title>
+  <meta name="description" content="Learn how Apple Wallet and Google Wallet loyalty passes share one backend ledger, cut app maintenance, and update customer stamps right after checkout." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://projektsvision.com/blog/wallet-guide" />
+  <meta property="og:image" content="https://projektsvision.com/og/wallet-guide.png" />
+  <meta property="og:type" content="article" />
+  <meta name="pv-evidence-count" content="2" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://projektsvision.com/#organization",
+        "name": "Projekts Vision"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://projektsvision.com/#website",
+        "url": "https://projektsvision.com/"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://projektsvision.com/about/team/zeeshan-khan#person",
+        "name": "Zeeshan Khan",
+        "jobTitle": "Founder"
+      },
+      {
+        "@type": "Article",
+        "headline": "Apple Wallet Loyalty Cards: Costs and Setup",
+        "datePublished": "2026-11-15",
+        "dateModified": "2026-11-28",
+        "author": { "@id": "https://projektsvision.com/about/team/zeeshan-khan#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://projektsvision.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://projektsvision.com/blog" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <noscript><style>div[hidden][id^="S:"]{display:block!important}</style></noscript>
+  <header><nav><a href="/">Home</a> <a href="/services">Services</a></nav></header>
+  <main data-evidence-count="2">
+    <article>
+      <h1>Apple Wallet Loyalty Cards: Costs and Setup</h1>
+      <p>Wallet loyalty cards sit inside Apple Wallet and Google Wallet on the phone your customer already carries. You skip app store installs and keep one stamp ledger on your own server.</p>
+      <div class="probo-cameo-stage">
+        <img class="probo-stage-fallback" src="/probo-poster.png" alt="" width="400" height="400" />
+      </div>
+      <h2>How Apple Wallet and Google Wallet passes sync stamps</h2>
+      <p>Each pass links to a single member record in your database. When staff scan the barcode at the register, your backend adds one stamp and sends an update notice to Apple or Google. The phone refreshes the pass card on the lock screen within seconds.</p>
+      <figure>
+        <img src="/case-studies/glitz/loyalty-wallet-pass.webp" alt="Digital ten-stamp loyalty card rendered inside Apple Wallet" width="1200" height="630" />
+        <figcaption>Digital stamp card synced across iOS and Android without a separate mobile app.</figcaption>
+      </figure>
+      <p>Apple passes ship as signed zip archives that hold pass data, icons, and a manifest file. Google Wallet passes use a JSON class and object model served over HTTPS. Because both formats read from one ledger API, a customer who switches phones never loses earned stamps or rewards.</p>
+      <p>For a real store rollout, see our <a href="/services/apple-google-wallet-development">Apple and Google Wallet development service</a> and the <a href="/case-studies/glitz-and-glamour-studio">Glitz and Glamour Studio case study</a>.</p>
+      <h2>What shapes wallet loyalty setup cost and timeline</h2>
+      <p>Most small chains launch with one card template, one reward tier, and one staff scanner page. That setup takes three to four weeks when your booking or checkout system already has webhooks. Custom POS bridges, multi-branch reporting, and bilingual member portals add another two to four weeks.</p>
+      <p>Apple requires an active developer account to issue Pass Type ID certificates. Certificates expire every year, so set a calendar alert two months early and keep a rotation script ready. Google Wallet requires a Google Cloud service account key with Wallet Objects permissions enabled.</p>
+      <p>Do not store business rules inside the pass file itself. Keep stamp balances, expiry rules, and reward redemption states inside your own relational database. Use unique idempotency keys on every scan endpoint so a flaky tablet connection cannot grant duplicate stamps.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>Do customers need to install an app first?</h3>
+      <p>No. Customers scan a QR code at the desk or tap a link after booking, and the card saves straight into Apple Wallet or Google Wallet.</p>
+      <h3>Can we update offers after a card is installed?</h3>
+      <p>Yes. Your server pushes a silent notice so the phone fetches fresh balances, expiry dates, and nearby store alerts.</p>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://developer.apple.com/documentation/walletpasses">Apple Wallet Passes Documentation</a></li>
+        <li><a href="https://developers.google.com/wallet/retail/loyalty-cards">Google Wallet Loyalty Cards API</a></li>
+      </ul>
+    </article>
+  </main>
+  <script>self.__next_f.push([1,"fixture payload"])</script>
+</body>
+</html>
