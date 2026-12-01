@@ -2,250 +2,329 @@ import type { BlogPost } from '../types';
 
 export const programmaticSeoPost: BlogPost = {
   slug: 'programmatic-local-seo-nextjs-technical-checklist',
-  title: 'Programmatic local SEO in Next.js: Technical architecture & indexing checklist',
-  seoTitle: 'Programmatic Local SEO in Next.js | Projekts Vision',
+  title: 'Programmatic Local SEO in Next.js: Architecture & QA Checklist',
+  seoTitle: 'Programmatic Local SEO in Next.js: Indexing Checklist',
   metaDescription:
-    'Next.js programmatic SEO checklist for local service routes: avoiding thin doorway clones, SSR canonicals, appropriate structured data, internal links, and Search Console QA.',
+    'Build programmatic local SEO in Next.js without doorway clones: App Router metadata, Service schema, 64/69 Glitz indexation proof, and a 16-step QA list.',
+  ogTitle: 'Programmatic Local SEO in Next.js: Architecture & Indexing Checklist',
   excerpt:
-    'How to architect multi-city and specialty landing hubs in Next.js without doorway-page penalties—combining single-H1 HTML templates, linked JSON-LD, and Search Console QA.',
+    'Shipping programmatic local SEO in Next.js works only when each city or service route adds real buyer value. Skip word-swapped clones and write distinct local logistics, pricing context, and FAQs. Lock routes with typed static params, early 404 guards, honest Service areaServed schema, real lastmod dates, and Search Console pruning.',
   category: 'SEO & Ads',
   cluster: 'SEO & Ads',
   readingTime: '10 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-11-27',
-  image: '/services/search-engine-optimization.webp',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  author: 'bilal-ahmed',
+  reviewedBy: 'zeeshan-khan',
+  editorId: 'bilal-ahmed',
+  primaryKeyword: 'programmatic local SEO in Next.js',
+  secondaryKeywords: [
+    'Next.js programmatic SEO checklist',
+    'local service area pages Next.js App Router',
+    'doorway page prevention local SEO',
+    'Next.js generateStaticParams sitemap SEO',
+    'Service areaServed JSON-LD schema',
+  ],
+  searchIntent: 'informational',
+  review: 'pending-sme',
+  published: true,
+  image: '/diagrams/programmatic-local-seo-nextjs-technical-checklist-architecture.svg',
   ctaLabel: 'Book a technical SEO & indexation audit',
   relatedServiceSlug: 'search-engine-optimization',
-  relatedServiceSlugs: ['search-engine-optimization', 'web-application-development', 'paid-advertising'],
+  relatedServiceSlugs: ['search-engine-optimization', 'nextjs-seo-audit', 'web-application-development', 'paid-advertising'],
+  relatedSolutionSlug: 'salon-loyalty-software',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'search-engine-optimization',
+  sources: [
+    {
+      label: 'Google Search Central — Spam Policies: Doorway Abuse',
+      url: 'https://developers.google.com/search/docs/essentials/spam-policies#doorways',
+      claim: 'Thin location pages created solely to funnel users to one destination without distinct local value violate Google doorway policies.',
+    },
+    {
+      label: 'Google Search Central — LocalBusiness Structured Data Guidelines',
+      url: 'https://developers.google.com/search/docs/appearance/structured-data/local-business',
+      claim: 'LocalBusiness PostalAddress markup applies to real staffed business locations rather than unstaffed regional service-area pages.',
+    },
+    {
+      label: 'Next.js Documentation — generateStaticParams Reference',
+      url: 'https://nextjs.org/docs/app/api-reference/functions/generate-static-params',
+      claim: 'generateStaticParams paired with dynamicParams = false pre-renders approved slugs at build time and returns 404 for unknown routes.',
+    },
+    {
+      label: 'Next.js Documentation — sitemap.xml File Convention',
+      url: 'https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap',
+      claim: 'Next.js MetadataRoute.Sitemap generates typed XML sitemaps directly from published route data.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'diagram',
+      ref: 'public/diagrams/programmatic-local-seo-nextjs-technical-checklist-architecture.svg',
+      note: '4-layer Next.js local SEO pipeline covering typed geo data gates, App Router 404 guards, Service areaServed schema, and GSC pruning.',
+    },
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Verified Dec 1, 2026 Glitz & Glamour Studio GSC & indexing audit (266 clicks and 11,851 impressions in 90 days; 64 of 69 sitemap URLs indexed; 7 city + 5 event hubs; 80/80 single-H1 pass).',
+    },
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/riseup.md',
+      note: 'Verified Oct 11, 2026 Rise Up Roofing & Construction GSC export (68 clicks and 24,081 impressions over 34 days across 81 canonical Next.js URLs including 32 city hubs).',
+    },
+  ],
   takeaways: [
-    'Programmatic local pages only survive Google quality filters when each URL delivers genuine service depth, local relevance, and clean internal links—not word-swapped clones.',
-    'Next.js App Router templates enforce single-H1 hierarchy, server-rendered metadata, canonical URLs, and draft noindex guards systematically across dozens of routes.',
-    'In Glitz & Glamour Studio, fixing crawl/H1 debt alongside localized San Marcos & Vista hubs grew indexed URLs from 7 to 75 and lifted daily clicks 2.4x across matched comparisons.',
+    'Never ship 50 cloned city pages that only swap a town name. Each URL needs distinct travel rules, pricing context, proof, and FAQs.',
+    'Lock Next.js App Router with dynamicParams = false, early notFound() calls before streaming, real lastmod dates, and Service areaServed schema.',
+    'Prune overlapping URLs in Search Console: consolidating Glitz down to 69 clean URLs kept 64 indexed while 90-day impressions climbed 77.7%.',
   ],
   diagram: {
-    title: 'Next.js Local SEO Indexing Funnel',
+    title: 'Next.js Local SEO Indexing Pipeline',
     status: 'Search architecture',
     steps: [
-      { code: '01', title: 'Audit Baseline Debt', detail: 'Spot unindexed sitemap URLs, duplicate H1s & LCP' },
-      { code: '02', title: 'Intent Taxonomy', detail: 'Separate core services, geo hubs & specialty topics' },
-      { code: '03', title: 'SSR + Canonicals + Links', detail: 'Emit useful HTML and consistent canonical signals' },
-      { code: '04', title: 'Weekly GSC QA', detail: 'Compare normalized daily clicks, impr. & indexing' },
+      { code: '01', title: 'Gate Local Data', detail: 'Require published flags, distinct scope, and unique copy.' },
+      { code: '02', title: 'Lock App Router', detail: 'Pre-render slugs and fire 404s before HTML streaming.' },
+      { code: '03', title: 'Emit Honest Schema', detail: 'Use Service areaServed + real updatedAt in sitemap.ts.' },
+      { code: '04', title: 'Prune via GSC', detail: 'Track clicks/day and merge cannibalizing city slugs.' },
     ],
   },
   body: [
     {
-      type: 'callout',
-      tone: 'warn',
-      title: 'Why thin programmatic city pages fail cleanly in 2026',
-      text: 'Spinning up 40 identical Next.js pages that only swap `{city}` tokens triggers "Crawled — currently not indexed" inside Google Search Console and risks doorway-page suppression. Every indexed route must justify why a buyer in that location or specialty benefits from landing there.',
+      type: 'p',
+      text: 'Building **programmatic local SEO in Next.js** works only when every dynamic city or service URL gives local buyers distinct answers. Never ship a cloned paragraph with a town token swapped in. Combine typed route data, server-rendered HTML, honest Service schema, and strict sitemap gates so Google indexes your hubs.',
     },
     {
       type: 'p',
-      text: 'Multi-location and regional service businesses face an uncomfortable dilemma. Put every service and city onto a single flat homepage and high-intent local searches vanish to smaller competitors with city-specific pages. Yet hire a cheap automation script to churn out 100 thin cloned templates and Google leaves 85% of your sitemap out of the index altogether.',
+      text: 'Regional service brands face a common trap. Stuffing twelve cities onto one homepage loses local searches to nearby shops, while publishing 100 thin city clones triggers quality filters. Across our [search engine optimization](/services/search-engine-optimization), [Next.js SEO audit](/services/nextjs-seo-audit), and [web application development](/services/web-application-development) work, we build regional hubs as clean TypeScript code. Skip spreadsheet exports and bloated plugins—see our [Next.js vs WordPress guide](/blog/nextjs-vs-wordpress-for-business-sites-portals).',
     },
     {
-      type: 'p',
-      text: 'Through our [technical SEO services](/services/search-engine-optimization) and [Next.js web application engineering](/services/web-application-development), we solve programmatic local search inside code rather than relying on fragile spreadsheet exports—combining strict App Router metadata guarantees with meaningful content depth per hub.',
+      type: 'image',
+      src: '/diagrams/programmatic-local-seo-nextjs-technical-checklist-architecture.svg',
+      alt: 'Architecture diagram for programmatic local SEO in Next.js from typed data gates to Search Console pruning',
+      caption:
+        '4-layer pipeline: typed local data gates, App Router status guards, policy-compliant Service schema, and monthly Search Console pruning.',
+      width: 1200,
+      height: 675,
     },
     {
       type: 'h2',
       id: 'doorway-pages-vs-structured-hubs',
-      text: 'Doorway pages vs legitimate regional & specialty landing architecture',
+      text: 'Doorway clones vs helpful programmatic local SEO in Next.js',
     },
     {
       type: 'p',
-      text: 'Search engines do not penalize structured multi-page architectures simply because pages share a React component layout—large directories, marketplaces, and multi-office firms rely cleanly on dynamic `[slug]` routes every day. Google suppresses **doorway abuse** when generated URLs exist purely as thin keyword funnels offering no distinct utility, staff proof, neighborhood service details, or direct conversion next steps.',
+      text: 'Google does not penalize websites for using dynamic city templates in React. Per [Google Search Central doorway abuse rules](https://developers.google.com/search/docs/essentials/spam-policies#doorways), suppression hits when generated URLs act only as keyword funnels. Every city page needs distinct local value rather than recycled copy.',
     },
     {
       type: 'table',
-      caption: 'Thin doorway templates vs production-grade Next.js local architecture',
-      columns: ['Signal', 'Thin doorway template (Avoid)', 'Structured Next.js local hub (Ship)'],
+      caption: 'Comparing risky doorway templates against durable Next.js regional hubs.',
+      columns: ['Signal', 'Thin doorway clone (Fails)', 'Helpful Next.js local hub (Indexes)'],
       rows: [
-        ['Content differentiation', 'Identical paragraphs with city string replaced', 'Distinct neighborhood services, pricing context, FAQs & local notes'],
-        ['Proof & imagery', 'Stock banners reused across every city', 'Location-relevant case examples, catalog details & reviewed copy'],
-        ['Heading structure', 'Missing hero H1 or duplicated H1 logo wrappers', 'Strict one `<h1>` per route checked via Screaming Frog crawls'],
-        ['Sitemap & draft hygiene', 'Unfinished sample routes submitted publicly', 'Strict `published` gate keeping unfinished routes out of XML sitemap & indexed results'],
+        ['Body copy', '95% identical prose with city token swapped.', 'Real travel radius, local rules, pricing notes, and city FAQs.'],
+        ['Headquarters overlap', 'Separate /service-areas/hq-city fighting Home.', 'Home owns the HQ city; /service-areas/[city] covers nearby towns.'],
+        ['Heading discipline', 'Missing hero H1 or extra H1s in nav/footer.', 'Exactly one descriptive H1 per route verified by crawl.'],
+        ['Draft & unknown slugs', 'Half-empty rows or soft-200 error shells.', 'Strict published gate plus crisp HTTP 404 on unknown slugs.'],
       ],
     },
     {
       type: 'h2',
       id: 'nextjs-app-router-architecture',
-      text: 'Next.js App Router implementation pattern (`generateMetadata` + canonical safety)',
+      text: 'App Router route guards: generateStaticParams, metadata, and 404s',
     },
     {
       type: 'p',
-      text: 'Centralizing SEO gates inside Next.js `generateStaticParams` and `generateMetadata` ensures unpublished drafts never slip into `sitemap.xml` accidentally and every live URL outputs matching canonical tags server-side before hydration runs.',
+      text: 'Many Next.js SEO tutorials leave two subtle bugs in production. Either arbitrary slugs render empty pages, or notFound() runs inside a streamed child after Next.js flushes an HTTP 200 header. Per the [Next.js generateStaticParams reference](https://nextjs.org/docs/app/api-reference/functions/generate-static-params), set dynamicParams = false and verify the record at the top of the page:',
     },
     {
       type: 'code',
       lang: 'ts',
-      caption: 'Safe programmatic route metadata and sitemap gating in Next.js App Router',
-      code: `export async function generateStaticParams() {
-  return getPublishedAreas().map((area) => ({ city: area.slug }));
+      caption: 'Production App Router pattern preventing unpublished leaks and soft-200 missing slugs.',
+      code: `import { notFound } from 'next/navigation';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getPublishedServiceAreas().map((area) => ({ city: area.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { city } = await params;
   const area = getPublishedAreaBySlug(city);
-  if (!area) {
-    return buildMetadata({ title: 'Not found', path: '/service-areas', published: false });
-  }
-  return buildMetadata({
-    title: area.seoTitle,        // <= 60 chars strictly verified
-    description: area.metaDesc,  // 140-155 chars unique per hub
-    path: \`/service-areas/\${area.slug}\`,
-    published: true,
-  });
+  if (!area) return { robots: { index: false, follow: false } };
+  return {
+    title: area.seoTitle,        // strictly <= 60 chars
+    description: area.metaDesc,  // unique 115-155 chars
+    alternates: { canonical: \`https://yourdomain.com/service-areas/\${area.slug}\` },
+  };
+}
+
+export default async function ServiceAreaPage({ params }: Props) {
+  const { city } = await params;
+  const area = getPublishedAreaBySlug(city);
+  if (!area) notFound(); // fires before streaming so HTTP status is 404
+  return <ServiceAreaTemplate area={area} />;
 }`,
     },
     {
-      type: 'h2',
-      id: 'glitz-verified-seo-results',
-      text: 'Real Search Console & crawl proof: Glitz & Glamour Studio (matched windows)',
+      type: 'p',
+      text: 'Want a repeatable test script to verify headers, canonicals, and negative slugs on your own build? Walk through our step-by-step guide on [how to check whether a Next.js page is indexable](/blog/check-nextjs-page-indexability).',
     },
     {
-      // CONFIRM: Add approved Search Console chart screenshot once owner-cleared.
-      type: 'image',
-      src: '/case-studies/glitz/seo-service-areas.webp',
-      alt: 'Glitz & Glamour Studio localized San Marcos North County San Diego SEO landing hub',
-      caption:
-        'Live local landing hub (`/service-areas/san-marcos-ca`) shipped on Next.js 16 with server-rendered metadata, breadcrumbs, and distinct North County service context.',
-      width: 1440,
-      height: 900,
+      type: 'h2',
+      id: 'json-ld-and-sitemap-rules',
+      text: 'Schema and sitemap rules: Service areaServed, real lastmod, and llms.txt',
     },
     {
       type: 'p',
-      text: 'When we audited [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in May 2026, only 7 of 45 sitemap URLs were indexed in Google Search Console, and Screaming Frog flagged missing and conflicting H1 headings across site templates. We fixed 2 missing H1 and 8 multiple-H1 violations so **80/80 crawled HTML routes pass single-H1 validation**, launched 8 localized North County San Diego `/service-areas/[city]` hubs, 10 `/special-events/[slug]` pages, 5 category hubs, a full service catalog, and `llms.txt`.',
+      text: 'Many pSEO tutorials teach a risky shortcut: pasting LocalBusiness JSON-LD with invented street addresses onto unstaffed city pages. Per [Google LocalBusiness structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/local-business), only staffed offices carry LocalBusiness PostalAddress markup. For surrounding cities served by mobile teams or appointments, emit Service schema with areaServed linked to one root Organization node:',
+    },
+    {
+      type: 'code',
+      lang: 'json',
+      caption: 'Policy-compliant Service + areaServed JSON-LD linked to one staffed Organization node.',
+      code: `{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Mobile Bridal Hair & Makeup — Carlsbad & Coastal North County",
+  "url": "https://yourdomain.com/service-areas/carlsbad-ca",
+  "areaServed": ["Carlsbad, CA", "Oceanside, CA", "Encinitas, CA"],
+  "provider": { "@id": "https://yourdomain.com/#organization" }
+}`,
+    },
+    {
+      type: 'p',
+      text: 'Apply the same honesty to sitemap.ts and llms.txt. Per the [Next.js sitemap.xml convention](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap), build your sitemap from the same published helper and set lastModified to each record’s real updatedAt date. Never stamp today’s date on every deploy. Google also confirms llms.txt plays zero role in Google Search indexing, so prioritize clean HTML and canonicals.',
+    },
+    {
+      type: 'h2',
+      id: 'verified-search-console-results',
+      text: 'Verified Search Console proof on Glitz & Glamour Studio and Rise Up',
+    },
+    {
+      type: 'p',
+      text: 'Real Search Console exports from our [client case studies](/case-studies) show how regional hubs scale and why pruning matters:',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**[Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) (935 W San Marcos Blvd, Suite 101, San Marcos, CA).** One San Marcos salon plus an Oceanside mobile bridal team serves North County. In May 2026, **7 of 45** sitemap URLs were indexed (53 clicks, 1,730 impressions over 46 days). We fixed heading bugs (**80 of 80** single-H1 pass), shipped 28 services across 5 hubs, and kept **7** /service-areas/[city] hubs plus **5** /special-events/[slug] pages.',
+        '**Glitz Dec 1, 2026 GSC & indexing results.** Over Sep 1 – Nov 29, 2026 (90 days), Glitz earned **266 clicks** (2.96/day) and **11,851 impressions** (131.7/day), up **+77.7%** in impressions over the prior 90 days (249 clicks, 6,670 impressions). November hit 3.45 clicks/day and 190.2 impressions/day, with **64 of 69** sitemap URLs indexed (612 clicks, 21,755 impressions all-time). See the loyalty side on our [salon loyalty software](/solutions/salon-loyalty-software) page.',
+        '**Rise Up Roofing & Construction (riseuprac.com).** Runs **81 canonical URLs** in Next.js 16.3.3 across 16 services, 32 city hubs, 13 static pages, 9 guides, and 11 projects. Its 34-day Oct 11, 2026 GSC export logged **68 clicks** and **24,081 impressions**, feeding its [roofing and construction CRM](/solutions/roofing-construction-crm) (5 macro / 15 Kanban stages, 53 RBAC permissions).',
+      ],
     },
     {
       type: 'table',
-      caption: 'Verified Glitz Search Console metrics normalized across equal daily run-rates',
-      columns: ['Audit metric', 'Baseline window (Mar 20 – May 4, 46d)', 'Post-launch window (Aug 11 – Nov 10, 92d)', 'Normalized comparison'],
+      caption: 'Verified Glitz & Glamour Studio Search Console progression across normalized daily rates.',
+      columns: ['Audit metric', 'May 7, 2026 baseline (46d)', 'Latest 90d (Sep 1 – Nov 29, 2026)', 'Nov 2026 run-rate (29d)'],
       rows: [
-        ['Indexed URLs in Search Console', '7 / 45 sitemap URLs (May 7)', '75 indexed URLs (Nov 9)', '+68 indexed routes'],
-        ['Total organic clicks', '53 clicks', '259 clicks', 'Normalized per-day comparison below'],
-        ['Daily click run-rate', '1.15 clicks / day', '2.82 clicks / day', '2.4x daily click lift'],
-        ['Total impressions', '1,730 impressions', '9,358 impressions', '2.77% steady CTR'],
-        ['Daily impression run-rate', '37.6 impressions / day', '101.7 impressions / day', '2.7x daily impression lift'],
-        ['Single-H1 template validation', '2 missing H1 + 8 multi-H1 defects', '80/80 HTML routes clean (Nov 12 crawl)', '100% single-H1 compliant'],
+        ['Submitted & indexed URLs', '7 / 45 sitemap URLs (15.6%)', '64 / 69 indexed (as of Dec 1, 2026)', '92.8% sitemap indexation'],
+        ['Organic clicks', '53 clicks (1.15 / day)', '266 clicks (2.96 / day)', '100 clicks (3.45 / day)'],
+        ['Organic impressions', '1,730 impr (37.6 / day)', '11,851 impr (131.7 / day)', '5,517 impr (190.2 / day)'],
+        ['Template H1 & code QA', 'Missing & duplicate H1s', '80 / 80 single-H1 crawl pass', 'Soft-200 C01 guard queued'],
       ],
     },
     {
       type: 'callout',
       tone: 'info',
-      title: 'Core Web Vitals honesty note',
-      text: 'Our Aug 17 PageSpeed Insights baseline recorded a 7.0s mobile Largest Contentful Paint prior to SSR cleanup. Moving metadata cleanly server-side stabilized crawlability while ongoing hero asset compression continues—another reminder to verify real telemetry rather than hiding slow baselines.',
-    },
-    {
-      type: 'h2',
-      id: 'json-ld-and-llms-txt',
-      text: 'Accurate structured data and crawlable discovery paths',
-    },
-    {
-      type: 'p',
-      text: 'Clean HTML wins crawls; explicit structured entities tell both Google and AI retrieval systems exactly what your company offers and where you operate. Connect page-level `Service` and `BreadcrumbList` nodes back cleanly to your root `@id` Organization entity rather than emitting orphaned JSON fragments.',
-    },
-    {
-      type: 'code',
-      lang: 'json',
-      caption: 'Linked BreadcrumbList + Service schema pattern per local hub',
-      code: `{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Local Service Hub Title",
-  "url": "https://yourdomain.com/service-areas/city-name",
-  "areaServed": ["City Name", "Surrounding Region"],
-  "provider": { "@id": "https://yourdomain.com/#organization" }
-}`,
+      title: 'Telemetry honesty: track CWV and streaming edge cases openly',
+      text: 'Our Glitz audit logs wins and open fixes side by side. It records an Aug 17 lab baseline of 7.0s mobile LCP before SSR cleanup, 5 service URLs awaiting indexing out of 69, and code finding C01 for missing event 404 guards.',
     },
     {
       type: 'h2',
       id: '16-point-technical-seo-qa-checklist',
-      text: '16-point technical SEO & programmatic launch checklist',
+      text: '16-point Next.js local SEO launch and indexing checklist',
     },
     {
       type: 'ol',
       items: [
-        'Confirm `sitemap.xml` includes published canonical routes only and omits draft, sample, or `noindex` pages.',
-        'Verify `<link rel="canonical">` resolves identically to the preferred `https://` URL without trailing-slash duplicates.',
-        'Enforce exactly one descriptive `<h1>` per page inside `<main>` (no logo spans or nav banners using `<h1>`).',
-        'Keep unique `<title>` tags cleanly at <= 60 characters and meta descriptions between 140 and 155 characters.',
-        'Verify critical copy, navigation links, and interactive tab content exist in server-rendered HTML without requiring JS clicks.',
-        'Include explicit neighborhood/regional context so local routes never read as pure city-swap duplicates.',
-        'Build shallow internal links connecting blog playbooks -> service detail pages -> local hubs -> case studies.',
-        'Validate `Service`, `FAQPage` (matching visible DOM answers), and `BreadcrumbList` schemas via schema validators.',
-        'Use real internal links and accurate structured data. An optional llms.txt may serve other systems, but Google states it does not improve Google visibility or rankings.',
-        'Check mobile layouts at `390px` width to guarantee zero horizontal overflow and readable tap targets.',
-        'Optimize hero/above-the-fold images (`loading="eager"`, explicit width/height) to protect mobile LCP.',
-        'Test `404` responses so unknown slugs return crisp HTTP 404 rather than soft-404 duplicate redirects.',
-        'Run a post-deploy full-site Screaming Frog crawl checking status codes, duplicate titles, and broken internal anchors.',
-        'Verify Google Search Console sitemap submission and inspect newly launched hubs via URL Inspection.',
-        'Compare Search Console daily averages strictly across matched windows (`clicks/day` and `impressions/day`).',
-        'Review Search Console "Crawled — currently not indexed" monthly and strengthen any thin or overlapping route.',
+        'Sync sitemap.xml strictly to published canonical routes. Exclude drafts, redirects, and noindex pages.',
+        'Set dynamicParams = false or call notFound() before streaming. Unknown slugs must return HTTP 404.',
+        'Match each canonical link tag to the exact HTTPS URL. Avoid trailing-slash drift.',
+        'Render one descriptive H1 per page inside main content. Never wrap header logos in H1 tags.',
+        'Keep unique title tags at 60 characters or under. Write meta descriptions inside 115–155 characters.',
+        'Render primary copy, city notes, and FAQ details blocks in server HTML. Never hide core text behind JS clicks.',
+        'Let your homepage own your physical HQ city. Skip competing HQ city sub-pages.',
+        'Write distinct service notes, travel rules, and local FAQs per city. Keep cross-page similarity low.',
+        'Use Service and areaServed JSON-LD for unstaffed areas. Reserve LocalBusiness addresses for staffed offices.',
+        'Stamp real per-page updatedAt dates in sitemap.ts. Never output today’s date on every deploy.',
+        'Link /services and /service-areas hubs down to child pages. Add BreadcrumbList schema pointing back up.',
+        'Ship one-hop permanent redirects when merging thin slugs. See our [website migration URL checklist](/blog/website-migration-url-preservation-checklist).',
+        'Set explicit width and height on every image. Keep hero WebP files light to protect mobile LCP.',
+        'Test layouts at 390px mobile width. Check tap spacing and confirm zero horizontal scroll.',
+        'Inspect new hubs in Google Search Console. Track your submitted-and-indexed ratio weekly.',
+        'Measure Search Console progress using daily rates. Compare clicks/day and impressions/day across matched windows.',
       ],
     },
     {
       type: 'h2',
       id: 'ongoing-qa-and-cannibalization',
-      text: 'Weekly post-launch Search Console cadence & preventing cannibalization',
+      text: 'Monthly Search Console pruning and cannibalization control',
     },
     {
       type: 'p',
-      text: 'Launching clean local routes is half the discipline; watching how Google indexes and matches queries across weeks 2 through 12 keeps momentum compounding rather than fragmenting across overlapping URLs:',
+      text: 'Publishing routes is half the job. Watching query overlap over weeks 4 through 12 keeps authority concentrated:',
     },
     {
       type: 'ul',
       items: [
-        '**Watch overlapping service vs city queries:** If two routes compete silently for the same primary city phrase, tighten anchor links and distinguish one URL squarely around local execution while centering the main capability guide on service scope.',
-        '**Prune or merge chronic zero-impression URLs:** When a thin sub-location gathers zero impressions after two crawl cycles despite internal links, consolidate it cleanly into its stronger metro parent rather than hoarding deadweight URLs.',
-        '**Refresh proven winners monthly:** Pages hovering in positions 6–15 inside Search Console deliver fast gains when strengthened with sharper FAQs, real screenshot captions, and direct internal links from new engineering articles.',
-        '**Guard metadata & H1 invariants in CI:** Wire automated HTML smoke checks into `npm test` (mirroring our own `check-hero` and metadata length scripts) so routine UI refactors never reintroduce duplicate H1s or missing canonical tags.',
+        '**Merge cannibalizing slugs fast.** On Nov 28, Glitz consolidated 11 URLs via 308 redirects: 1 overlapping HQ city page (/service-areas/san-marcos-ca), 5 secondary event slugs, and 5 overlapping blog posts. Submitted sitemap URLs dropped from **80** (**68** indexed on Nov 26) to **69** (**64** indexed as of Dec 1, 2026).',
+        '**Upgrade page-two hubs first.** Routes ranking at positions 8–18 respond fastest to sharper titles, 50-word opening answers, and fresh internal links.',
+        '**Pair organic hubs with paid search tests.** High-converting city pages double as fast landing pages for [Google and Meta paid advertising](/services/paid-advertising) while organic rankings mature.',
       ],
     },
     {
       type: 'p',
-      text: 'Pairing clean programmatic Next.js templates with genuine regional utility ensures growth stays durable across core search updates. When every location hub answers local buyer questions cleanly, carries unique examples, serves fast HTML without heavy JavaScript bloat, links cleanly back to sibling guides and capability pages, and monitors real Search Console click velocity monthly, organic impressions compound smoothly quarter after quarter without risking doorway penalties. Treating technical SEO metrics—indexation coverage, single-H1 HTML compliance, and normalized daily click trajectories—with the same automated rigor as production software tests turns search acquisition into reliable long-term engineering equity rather than unpredictable guesswork.',
+      text: 'Want engineers to wire these checks directly into your Next.js repo? Review our [monthly SEO and fixed-quote plans](/pricing) (zero hourly billing) or browse more search playbooks on our [insights hub](/blog).',
     },
     {
-      type: 'p',
-      text: 'Need hands-on engineers to execute these fixes directly in your Next.js repository rather than sending another spreadsheet? Explore our [pricing policy](/pricing) (predictable monthly contracts for ongoing SEO and zero hourly billing) or pair organic discovery cleanly with [fast paid acquisition landing pages](/services/paid-advertising).',
+      type: 'h2',
+      id: 'sources',
+      text: 'Sources',
+    },
+    {
+      type: 'ul',
+      items: [
+        '[Google Search Central — Spam Policies: Doorway Abuse](https://developers.google.com/search/docs/essentials/spam-policies#doorways) — Quality rules against thin word-swapped city funnels.',
+        '[Google Search Central — LocalBusiness Structured Data Guidelines](https://developers.google.com/search/docs/appearance/structured-data/local-business) — Physical branch vs service-area schema rules.',
+        '[Next.js Documentation — generateStaticParams Reference](https://nextjs.org/docs/app/api-reference/functions/generate-static-params) — Build-time static route generation and dynamicParams behavior.',
+        '[Next.js Documentation — sitemap.xml File Convention](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap) — Programmatic XML sitemap generation in App Router.',
+      ],
     },
     {
       type: 'cta',
-      title: 'Turn unindexed pages into compounding search visibility',
-      text: 'Share your domain for a baseline crawl, Search Console coverage review, and engineering-led technical SEO roadmap.',
+      title: 'Fix "Crawled — currently not indexed" on your Next.js site',
+      text: 'Send your domain for an H1, canonical, schema, and Search Console coverage audit—delivered with a clear engineering fix plan.',
       ctaLabel: 'Book a technical SEO audit',
       href: '/contact?service=search-engine-optimization',
     },
   ],
   faqs: [
     {
-      question: 'Does Next.js rank well on Google compared to WordPress?',
+      question: 'How many programmatic city pages should a local business launch first?',
       answer:
-        'Yes—when configured properly with App Router server components, clean metadata exports, single-H1 templates, and fast Core Web Vitals, Next.js gives developers tighter technical SEO control than sprawling plugin stacks.',
+        'Start with 5 to 15 nearby cities you genuinely serve. Write distinct travel rules, pricing context, and local FAQs—seven strong hubs beat 80 clones.',
     },
     {
-      question: 'How many programmatic city pages should we launch on day one?',
+      question: 'Should we create a separate /service-areas/city page for our headquarters city?',
       answer:
-        'Start strictly with regions and specialties you actively serve where you can supply genuinely useful details, workflows, and FAQs—even 8 high-quality local hubs outperform 80 thin cloned templates.',
+        'Usually no. Let your homepage own your physical HQ city and keep /service-areas/[city] routes for nearby towns to prevent cannibalization.',
     },
     {
-      question: 'Why normalize Search Console clicks per day instead of raw totals?',
+      question: 'Can we put LocalBusiness PostalAddress schema on every city page?',
       answer:
-        'Comparing a 46-day export raw total against a 92-day export exaggerates growth artificially. Converting to daily rates (`clicks / days`) lets stakeholders evaluate true SEO momentum fairly.',
+        'Only if you staff a real office at that street address. For surrounding mobile or appointment areas, use Service schema with areaServed linked to your root Organization.',
     },
     {
-      question: 'Do we still need `llms.txt` if we already publish XML sitemaps and JSON-LD?',
+      question: 'Why did my unknown Next.js dynamic slug return HTTP 200 instead of 404?',
       answer:
-        'No. Google states that llms.txt is not needed for Google Search and does not improve visibility or rankings. Maintain useful pages, crawlable links, accurate canonicals and a consistent sitemap.',
+        'Streaming a Suspense boundary before calling notFound() flushes HTTP 200 headers early. Set dynamicParams = false or call notFound() at the top of the page.',
     },
     {
-      question: 'How do you bill ongoing technical SEO & content expansion?',
+      question: 'Does adding an llms.txt file help Google index programmatic pages faster?',
       answer:
-        'Technical SEO runs on a transparent monthly contract tailored to site scale and market scope—never hourly billing or open-ended ticket estimates.',
+        'No. Google confirms llms.txt is not used for Google Search indexing or ranking. Focus on server HTML, internal links, canonicals, and your XML sitemap.',
     },
   ],
-  published: true,
 };

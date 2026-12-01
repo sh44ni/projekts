@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">What Is an MVP: End-to-End Vertical Slice vs Deferred Version 2 Scope</title>
+  <desc id="desc">Diagram explaining what is an MVP as a six-week production vertical slice that keeps authentication, normalized PostgreSQL tables, and error states while deferring multi-theme builders, CSV wizards, and secondary logins to Version 2.</desc>
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080a13" />
+      <stop offset="55%" stop-color="#11172a" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="vgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#vbg)" />
+  <rect width="1200" height="675" fill="url(#vgrid)" />
+
+  <rect x="64" y="40" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="68" r="6" fill="#34d399" />
+  <text x="114" y="74" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">What Is an MVP: Keepable Six-Week Vertical Slice vs Deferred V2 Wish List</text>
+  <text x="1112" y="73" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Zero Throwaway Code</text>
+
+  <!-- Left: Included in V1 -->
+  <rect x="64" y="122" width="540" height="328" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="90" y="156" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHIP IN VERSION 1 · ONE COMPLETE USER LOOP</text>
+  <text x="90" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">6-Week Production MVP Foundations</text>
+  <text x="90" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Weeks 1–2: Scope freeze &amp; clickable Figma flows</text>
+  <text x="90" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Weeks 3–4: Auth, server row checks &amp; PostgreSQL tables</text>
+  <text x="90" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Week 5: Empty, loading, permission &amp; error UI states</text>
+  <text x="90" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Week 6: Live domain cutover, backups &amp; funnel events</text>
+  <text x="90" y="346" fill="#a7f3d0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Protected standards: OWASP ASVS session/access checks,</text>
+  <text x="90" y="368" fill="#a7f3d0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">W3C data minimization &amp; WCAG 2.2 keyboard/form labels.</text>
+  <text x="90" y="422" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">100% Client Repo &amp; Schema Custody</text>
+
+  <!-- Right: Deferred to V2 -->
+  <rect x="632" y="122" width="504" height="328" rx="14" fill="#1b1526" stroke="#f87171" stroke-opacity="0.85" stroke-width="1.6" />
+  <text x="658" y="156" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">CUT FROM VERSION 1 · EARN VIA LIVE DEMAND</text>
+  <text x="658" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Deferred Until Users Retain &amp; Pay</text>
+  <text x="658" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Multi-tier seat matrices &amp; white-label themes</text>
+  <text x="658" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Self-serve CSV column-mapping import wizards</text>
+  <text x="658" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Custom BI chart builders before cohort volume</text>
+  <text x="658" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Secondary social OAuth (e.g. deferred Google login)</text>
+  <text x="658" y="346" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Rule: Handle 2x/week admin exceptions via a simple</text>
+  <text x="658" y="368" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">staff status button instead of a rule-builder UI.</text>
+  <text x="658" y="422" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Scoped Later as Fixed Add-Ons</text>
+
+  <!-- Modular Growth Proof Bar -->
+  <rect x="64" y="476" width="1072" height="156" rx="14" fill="#121829" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="90" y="508" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">MODULAR V1 -&gt; V2 PROOF · GLITZ &amp; GLAMOUR STUDIO (SAN MARCOS, CA — SUITE 101)</text>
+  <text x="90" y="538" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="700">Core Next.js 16.1.1 + PostgreSQL tables expanded without a rewrite into full omnichannel ops</text>
+  <text x="90" y="568" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Added on the same schema: Apple/Google Wallet stamps, 7-stage / 29-step EN/ES contracts, Kitty 2.0 AI &amp; Expo app.</text>
+  <text x="90" y="598" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Verified GSC (as of Dec 1, 2026): 266 clicks &amp; 11,851 impressions over 90 days · 64 of 69 sitemap URLs indexed.</text>
+</svg>

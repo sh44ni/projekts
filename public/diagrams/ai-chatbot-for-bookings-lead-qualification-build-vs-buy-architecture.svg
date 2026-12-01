@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">AI Chatbot for Bookings and Lead Qualification: Build vs Buy Architecture</title>
+  <desc id="desc">Comparison of rented SaaS FAQ widgets, no-code webhook bots, and owned database-backed AI booking concierges with server-enforced slot locks and instant staff takeover.</desc>
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080911" />
+      <stop offset="50%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#cbg)" />
+  <rect width="1200" height="675" fill="url(#cgrid)" />
+
+  <!-- Header -->
+  <rect x="56" y="38" width="1088" height="54" rx="12" fill="#13182e" stroke="#313d6b" stroke-width="1.5" />
+  <circle cx="86" cy="65" r="6" fill="#38bdf8" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">AI Chatbot for Bookings &amp; Lead Qualification: Build vs Buy Architecture</text>
+  <text x="1120" y="70" text-anchor="end" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">PILLAR DECISION MAP</text>
+
+  <!-- Option A -->
+  <rect x="56" y="114" width="344" height="296" rx="14" fill="#121424" stroke="#64748b" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="80" y="146" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPTION A · RENTED SAAS WIDGET</text>
+  <text x="80" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Static FAQ &amp; Link Bot</text>
+  <text x="80" y="210" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Answers static policy &amp; hours text</text>
+  <text x="80" y="236" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Drops external booking URL for slots</text>
+  <text x="80" y="262" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Separate vendor inbox for staff</text>
+  <text x="80" y="288" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Per-seat or per-chat monthly tiers</text>
+  <rect x="80" y="314" width="296" height="74" rx="10" fill="#191d30" />
+  <text x="98" y="340" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">BEST WHEN</text>
+  <text x="98" y="364" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Standard Calendly + HubSpot stack with</text>
+  <text x="98" y="381" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">no custom rules or photo intake.</text>
+
+  <!-- Option B -->
+  <rect x="428" y="114" width="344" height="296" rx="14" fill="#161329" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.5" />
+  <text x="452" y="146" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPTION B · HYBRID / NO-CODE BOT</text>
+  <text x="452" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Webhook Wrapper</text>
+  <text x="452" y="210" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Visual flow builder + API webhooks</text>
+  <text x="452" y="236" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Sync lag on concurrent slot holds</text>
+  <text x="452" y="262" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Hard to cancel queued writes mid-chat</text>
+  <text x="452" y="288" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Stacked bot + iPaaS task billing</text>
+  <rect x="452" y="314" width="296" height="74" rx="10" fill="#211c3a" />
+  <text x="470" y="340" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">BEST WHEN</text>
+  <text x="470" y="364" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Testing low-volume lead routing before</text>
+  <text x="470" y="381" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">committing to an owned database flow.</text>
+
+  <!-- Option C -->
+  <rect x="800" y="114" width="344" height="296" rx="14" fill="#111c2d" stroke="#38bdf8" stroke-width="2" />
+  <text x="824" y="146" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">OPTION C · OWNED AI CONCIERGE</text>
+  <text x="824" y="176" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Typed DB Tools + Takeover</text>
+  <text x="824" y="210" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Multimodal text + up to 4 inspo photos</text>
+  <text x="824" y="236" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Live PostgreSQL slot &amp; block checks</text>
+  <text x="824" y="262" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Server isTakenOver blocks stale writes</text>
+  <text x="824" y="288" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Fixed build quote; raw API token cost</text>
+  <rect x="824" y="314" width="296" height="74" rx="10" fill="#162840" />
+  <text x="842" y="340" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">BEST WHEN</text>
+  <text x="842" y="364" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Bookings need live slots, photo triage,</text>
+  <text x="842" y="381" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">idempotent retries, and CRM custody.</text>
+
+  <!-- Safe Server Mutation and Takeover Strip -->
+  <rect x="56" y="434" width="1088" height="198" rx="14" fill="#0f1526" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="466" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SERVER-AUTHORITATIVE BOOKING &amp; TAKEOVER SEQUENCE (OPTION C)</text>
+
+  <!-- 4 Flow Nodes -->
+  <rect x="80" y="486" width="236" height="120" rx="10" fill="#161f36" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="98" y="512" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">01 · OBSERVE</text>
+  <text x="98" y="536" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Read Calendar State</text>
+  <text x="98" y="560" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Query Bookings, BlockedDates</text>
+  <text x="98" y="579" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">&amp; ManualBlocks in studio TZ.</text>
+
+  <path d="M 316 546 L 348 546" stroke="#60a5fa" stroke-width="2" />
+  <polygon points="348,546 340,541 340,551" fill="#60a5fa" />
+
+  <rect x="350" y="486" width="236" height="120" rx="10" fill="#161f36" stroke="#38bdf8" stroke-width="1.2" />
+  <text x="368" y="512" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">02 · PROPOSE</text>
+  <text x="368" y="536" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Bind Exact Slot Terms</text>
+  <text x="368" y="560" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Confirm service, date, time,</text>
+  <text x="368" y="579" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">duration &amp; stable requestId.</text>
+
+  <path d="M 586 546 L 618 546" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="618,546 610,541 610,551" fill="#38bdf8" />
+
+  <rect x="620" y="486" width="236" height="120" rx="10" fill="#16283a" stroke="#34d399" stroke-width="1.4" />
+  <text x="638" y="512" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">03 · VERIFY AUTHORITY</text>
+  <text x="638" y="536" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Check !isTakenOver</text>
+  <text x="638" y="560" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Recheck thread owner &amp; slot</text>
+  <text x="638" y="579" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">lock inside SQL transaction.</text>
+
+  <path d="M 856 546 L 888 546" stroke="#34d399" stroke-width="2" />
+  <polygon points="888,546 880,541 880,551" fill="#34d399" />
+
+  <rect x="890" y="486" width="230" height="120" rx="10" fill="#192234" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="908" y="512" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">04 · COMMIT OR HANDOFF</text>
+  <text x="908" y="536" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Idempotent Save / Staff</text>
+  <text x="908" y="560" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Commit once by requestId or</text>
+  <text x="908" y="579" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">hand thread to /admin/chats.</text>
+</svg>

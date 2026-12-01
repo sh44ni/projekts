@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Container from '../../components/shared/Container';
 import ProboCameo from '../../components/shared/ProboCameo';
-import Reveal from '../../components/shared/Reveal';
 import SubpageLayout from '../../components/shared/SubpageLayout';
 import ClientsStrip from '../../components/sections/ClientsStrip';
 import { CaseStudiesDirectory } from '../../components/sections/WorkSection';
@@ -21,19 +20,19 @@ import {
 
 const CASE_STUDY_FAQS = [
   {
-    question: 'Why do we normalize Search Console metrics by daily averages instead of raw totals?',
+    question: 'Why do you compare equal Search Console date windows and daily averages?',
     answer:
-      'Comparing a 46-day window raw total directly against a 92-day window overstates traffic lift simply because one window has twice as many days. Reporting normalized daily run-rates (clicks/day and impressions/day) keeps SEO measurement honest.',
+      'Comparing a 90-day total against a 45-day baseline inflates growth just because one period has twice as many days. We report matched 90-day windows and daily clicks or impressions so search progress stays fair and easy to verify.',
   },
   {
-    question: 'Why do six live production builds appear here without full standalone case study articles?',
+    question: 'Why do six live client builds appear here as compact overviews instead of full articles?',
     answer:
-      'We never invent dates, testimonials, or unverified conversion metrics. Those six live platforms show their verified domains and delivered stack transparently while full metric exports await written client clearance.',
+      'We never invent launch dates, client quotes, or unverified conversion counts. Those six live systems show their real domains or verified stacks today, while standalone case studies publish only after written client sign-off.',
   },
   {
-    question: 'Can we walk through similar system architectures before signing a contract?',
+    question: 'Can our team review a similar database or workflow architecture before signing?',
     answer:
-      'Yes. Request a scope walkthrough through our contact page and a senior engineer will walk through relevant database schemas, admin queues, or search architecture under a mutual NDA if helpful.',
+      'Yes. Send a short brief on our contact page, and a senior engineer will walk you through relevant SQL schemas, staff queues, or Next.js SEO setups—under a mutual NDA whenever needed.',
   },
 ];
 
@@ -42,7 +41,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Case Studies: Software, Apps & SEO | Projekts Vision',
     description:
-      'Verified software development case studies covering custom platforms, Apple & Google Wallet loyalty passes, AI workflows, and matched-window SEO growth.',
+      'Explore verified software development case studies covering custom web apps, Apple & Google Wallet passes, AI workflows, and Search Console growth.',
     path: '/case-studies',
     published: published.length > 0,
   });
@@ -91,7 +90,7 @@ export default function CaseStudiesIndexPage() {
   const collectionSchema = buildCollectionPageSchema({
     name: 'Software development case studies & client results',
     description:
-      'Verified software engineering, AI automation, Wallet loyalty, and technical SEO case studies from Projekts Vision.',
+      'Explore verified software development case studies covering custom web apps, Apple & Google Wallet passes, AI workflows, and Search Console growth.',
     url: '/case-studies',
     items: publishedCaseStudies.map((cs) => ({
       name: cs.title,
@@ -122,17 +121,20 @@ export default function CaseStudiesIndexPage() {
               Software development case studies &amp; client results
             </h1>
             <p className="pv-subpage-lead">
-              How we combine custom software development, web applications, mobile apps, AI automation, and technical SEO into measurable business infrastructure.
+              Our software development case studies pair live client code with dated Google Search Console and crawl proof. You see what each system runs across custom web apps, Apple and Google Wallet passes, AI tools, CRMs, and local SEO. We never publish made-up lift numbers or unverified client quotes.
             </p>
             <p className="pv-subpage-intro">
-              Every published case study pairs exact architecture built in production with matched-window Search Console or crawl exports—never placeholder percentages or unverified quotes.
+              <InlineText text="Browse our flagship breakdown and six live regional platforms below, or jump straight to our [10 delivery services](/services), [13 workflow solutions](/solutions), and [written fixed-quote pricing](/pricing)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
                 Start a project
               </Link>
+              <Link className="btn-secondary" href="/solutions">
+                Explore workflow solutions
+              </Link>
               <Link className="btn-secondary" href="/pricing">
-                See pricing policy
+                Fixed quotes &amp; monthly plans
               </Link>
             </div>
           </div>
@@ -143,34 +145,52 @@ export default function CaseStudiesIndexPage() {
               sceneKey="improve"
               width={250}
               height={200}
-              caption="Matched-window search & production verification"
+              caption="Matched-window search & production verification."
               priority
               mobileStatic
             />
           </aside>
         </header>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-verify-heading">
+        <section className="pv-subpage-band" aria-labelledby="cs-verify-heading">
           <div className="pv-surface-box pv-stack-lg">
-            <span className="pv-work-bp-kicker">Measurement discipline</span>
+            <span className="pv-work-bp-kicker">Measurement discipline.</span>
             <h2 id="cs-verify-heading" className="pv-subpage-h2 pv-m-0">
-              How we verify client results
+              How we verify software development case studies.
             </h2>
             <p className="pv-card-p--wide">
-              <InlineText text="Software and marketing agencies routinely present cherry-picked percentage multipliers across mismatched calendar ranges or showcase speculative mockups without production telemetry. We follow a stricter standard: [technical SEO results](/services/search-engine-optimization) are normalized into equal daily run-rates directly from Google Search Console exports alongside dated Screaming Frog HTML crawls. System capabilities—including our [Glitz & Glamour Studio platform](/case-studies/glitz-and-glamour-studio), automated Wallet stamps, 10-phase EN/ES contracts in [custom software](/services/custom-software-development), and human takeover in [AI automation](/services/ai-automation)—are checked straight against live production repositories." />
+              Many agencies quote big percentage jumps across mismatched date ranges or show mockups that never ran in production. We check every claim against source code and primary reports. Search numbers come straight from{' '}
+              <a
+                href="https://support.google.com/webmasters/answer/7576553"
+                target="_blank"
+                rel="noopener"
+                className="pv-inline-link"
+              >
+                Google Search Console performance exports
+              </a>{' '}
+              and Screaming Frog HTML crawls. Wallet pass architecture follows{' '}
+              <a
+                href="https://developer.apple.com/wallet/"
+                target="_blank"
+                rel="noopener"
+                className="pv-inline-link"
+              >
+                Apple PassKit
+              </a>{' '}
+              and Google Wallet specs.
             </p>
             <p className="pv-card-p--wide">
-              <InlineText text="Where additional client builds are live across the Americas, Oman, and Pakistan while formal metrics or client quotes await signed release, we list their verified production domains honestly without inventing KPIs—backed by our transparent [fixed-quote & monthly pricing policy](/pricing)." />
+              <InlineText text="In San Marcos, CA, our [Glitz & Glamour Studio build](/case-studies/glitz-and-glamour-studio) reached 266 clicks and 11,851 impressions over 90 days (as of Dec 1, 2026), with 64 of 69 sitemap URLs indexed, auto-stamped Wallet passes, a 7-stage (29-step) EN/ES contract wizard in [custom software](/services/custom-software-development), and one-click human takeover in [AI automation](/services/ai-automation). In California roofing, Rise Up runs a 5-macro / 15-Kanban stage CRM plus Proposal Studio with 68 clicks and 24,081 impressions (as of Oct 11, 2026). In Oman, Telal Al-Bidaya runs a v2 internal ERP on SQLite WAL with EN/AR RTL views, 3-decimal OMR math, 5% VAT tax invoices, and Puppeteer PDF contracts." />
             </p>
           </div>
-        </Reveal>
+        </section>
 
         <section className="pv-subpage-band" aria-labelledby="cs-featured-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Featured full case study
+            Featured full case study.
           </span>
           <h2 id="cs-featured-heading" className="pv-subpage-h2">
-            Glitz &amp; Glamour Studio: booking platform, Wallet passes &amp; local SEO
+            Glitz &amp; Glamour Studio: booking platform, Wallet passes &amp; local SEO.
           </h2>
 
           <CaseStudiesDirectory
@@ -186,7 +206,7 @@ export default function CaseStudiesIndexPage() {
                 <div className="pv-work-shot-wrap">
                   <img
                     src="/case-studies/glitz/storefront-hero.webp"
-                    alt="Glitz & Glamour Studio bilingual Next.js 16 storefront hero"
+                    alt="Glitz & Glamour Studio storefront featured in our software development case studies"
                     width={1440}
                     height={900}
                     loading="lazy"
@@ -195,7 +215,7 @@ export default function CaseStudiesIndexPage() {
                   />
                 </div>
                 <figcaption className="pv-cs-figcaption">
-                  Bilingual EN/ES Next.js storefront supporting 8 North County San Diego hubs and 75 indexed Google URLs.
+                  San Marcos, CA Next.js 16 storefront anchoring 7 North County city pages and 64 of 69 indexed sitemap URLs as of Dec 1, 2026.
                 </figcaption>
               </figure>
               <figure className="pv-cs-figure">
@@ -211,37 +231,40 @@ export default function CaseStudiesIndexPage() {
                   />
                 </div>
                 <figcaption className="pv-cs-figcaption">
-                  10-stamp Apple &amp; Google Wallet pass automatically credited on completed visits—replacing recurring SaaS fees.
+                  10-stamp Apple &amp; Google Wallet pass auto-updated when visits finish—replacing recurring loyalty SaaS fees.
                 </figcaption>
               </figure>
             </div>
           ) : null}
         </section>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-production-directory-heading">
+        <section className="pv-subpage-band" aria-labelledby="cs-production-directory-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Live deployments by industry &amp; service
+            Live deployments by industry &amp; service.
           </span>
           <h2 id="cs-production-directory-heading" className="pv-subpage-h2">
-            Additional live client platforms in production
+            Six more live client software platforms in production.
           </h2>
           <p className="pv-card-p--subwide">
-            Filter our six additional production systems by industry or capability. Full single-page breakdowns publish only once each client clears metrics and permission for release.
+            Filter our six other live builds across the Americas, Oman, and Pakistan by sector or build type. Standalone articles go live only after each client clears metrics and written release permission.
           </p>
 
           <CaseStudiesCatalog
             projects={catalogProjects}
             services={serviceSummaries}
           />
-        </Reveal>
+        </section>
 
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="case-studies-capabilities-heading">
+        <section className="pv-subpage-band" aria-labelledby="case-studies-capabilities-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Full capability stack
+            Full capability stack.
           </span>
           <h2 id="case-studies-capabilities-heading" className="pv-subpage-h2">
-            Explore the services behind these launches
+            Software, AI &amp; SEO services behind these launches.
           </h2>
+          <p className="pv-card-p--subwide">
+            <InlineText text="Compare all [10 software and growth services](/services), explore sector blueprints on our [solutions hub](/solutions), or model 24-month ownership inside the [custom software TCO calculator](/tools/custom-software-tco-calculator)." />
+          </p>
           <div className="pv-work-tags">
             {publishedServices.map((service) => (
               <Link
@@ -249,19 +272,19 @@ export default function CaseStudiesIndexPage() {
                 href={`/services/${service.slug}`}
                 className="pv-filter-pill pv-pill-link"
               >
-                {service.title}
+                {service.title}.
               </Link>
             ))}
           </div>
-        </Reveal>
+        </section>
       </Container>
 
       <ClientsStrip clients={CLIENTS} />
 
       <Container>
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="cs-verify-faq-heading">
+        <section className="pv-subpage-band" aria-labelledby="cs-verify-faq-heading">
           <h2 id="cs-verify-faq-heading" className="pv-subpage-h2">
-            Case study &amp; verification FAQs
+            Frequently asked questions
           </h2>
           <div className="pv-faq-grid">
             {CASE_STUDY_FAQS.map((faq, idx) => (
@@ -280,26 +303,26 @@ export default function CaseStudiesIndexPage() {
               </details>
             ))}
           </div>
-        </Reveal>
+        </section>
 
-        <Reveal as="section" className="pv-subpage-band pv-subpage-band--last" aria-labelledby="case-studies-cta-heading">
+        <section className="pv-subpage-band pv-subpage-band--last" aria-labelledby="case-studies-cta-heading">
           <div className="pv-surface-box pv-stack-xl">
             <h2 id="case-studies-cta-heading" className="pv-subpage-h2 pv-m-0">
-              Need a custom platform, loyalty pass integration or technical SEO overhaul?
+              Plan your custom software, Wallet pass or SEO build.
             </h2>
             <p className="pv-card-p pv-max-64">
-              Share what your team is building—new software projects carry a written fixed quote tailored to scope, and ongoing SEO, ads, or care run on clear monthly contracts with zero hourly billing.
+              Share what your team wants to ship. New software builds run on a written fixed quote agreed up front, and ongoing SEO, ads, or support run on flat monthly plans with zero hourly billing.
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
                 Start a project
               </Link>
-              <Link className="btn-secondary" href="/pricing">
-                Read pricing policy
+              <Link className="btn-secondary" href="/services">
+                Compare all 10 services
               </Link>
             </div>
           </div>
-        </Reveal>
+        </section>
       </Container>
     </SubpageLayout>
   );

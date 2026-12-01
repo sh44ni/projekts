@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Google Ads vs Meta Ads for Service Businesses: Channel-to-CRM Funnel</title>
+  <desc id="desc">Decision and attribution diagram comparing Google Search Ads demand capture and Meta Ads visual discovery feeding dedicated landing pages, anti-spam validation, and CRM qualification stages.</desc>
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080911" />
+      <stop offset="50%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="agrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#abg)" />
+  <rect width="1200" height="675" fill="url(#agrid)" />
+
+  <!-- Header -->
+  <rect x="56" y="38" width="1088" height="54" rx="12" fill="#13182e" stroke="#313d6b" stroke-width="1.5" />
+  <circle cx="86" cy="65" r="6" fill="#60a5fa" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Google Ads vs Meta Ads for Service Businesses: Intent, Landing UX &amp; CRM Loop</text>
+  <text x="1120" y="70" text-anchor="end" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">CHANNEL ARCHITECTURE</text>
+
+  <!-- Top Lane: Google Search Ads -->
+  <rect x="56" y="118" width="356" height="196" rx="14" fill="#111c2d" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="80" y="150" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GOOGLE SEARCH ADS · DEMAND CAPTURE</text>
+  <text x="80" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Active Problem Intent</text>
+  <text x="80" y="208" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Urgent trades, repairs &amp; B2B scopes</text>
+  <text x="80" y="232" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Exact/phrase match + negative lists</text>
+  <text x="80" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Split branded vs non-branded spend</text>
+  <text x="80" y="280" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Captures gclid / gbraid / wbraid</text>
+
+  <path d="M 412 216 L 452 216" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="452,216 444,211 444,221" fill="#38bdf8" />
+
+  <rect x="454" y="118" width="310" height="196" rx="14" fill="#141e33" stroke="#60a5fa" stroke-width="1.4" />
+  <text x="476" y="150" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SEARCH LANDING ROUTE</text>
+  <text x="476" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Direct Answer &amp; Quote Form</text>
+  <text x="476" y="208" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Exact query mirrored in opening H1</text>
+  <text x="476" y="232" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Clear service area &amp; pricing model</text>
+  <text x="476" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Zero header menu distraction</text>
+  <text x="476" y="280" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Fast server-rendered mobile paint</text>
+
+  <!-- Bottom Lane: Meta Ads -->
+  <rect x="56" y="340" width="356" height="196" rx="14" fill="#18132c" stroke="#a78bfa" stroke-width="1.8" />
+  <text x="80" y="372" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">META ADS (FB &amp; IG) · DISCOVERY</text>
+  <text x="80" y="402" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Visual Proof &amp; Retargeting</text>
+  <text x="80" y="430" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Aesthetics, remodeling &amp; new offers</text>
+  <text x="80" y="454" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Reels &amp; before/after creative hooks</text>
+  <text x="80" y="478" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Warm retargeting for site visitors</text>
+  <text x="80" y="502" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Captures fbclid + _fbp / _fbc</text>
+
+  <path d="M 412 438 L 452 438" stroke="#a78bfa" stroke-width="2" />
+  <polygon points="452,438 444,433 444,443" fill="#a78bfa" />
+
+  <rect x="454" y="340" width="310" height="196" rx="14" fill="#1b1633" stroke="#c084fc" stroke-width="1.4" />
+  <text x="476" y="372" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SOCIAL LANDING ROUTE</text>
+  <text x="476" y="402" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Visual Continuity &amp; Proof</text>
+  <text x="476" y="430" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Matches ad hook &amp; visual outcome</text>
+  <text x="476" y="454" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Answers cost &amp; trust objections</text>
+  <text x="476" y="478" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Thumb-friendly 390px intake step</text>
+  <text x="476" y="502" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Deduplicated Pixel + CAPI event_id</text>
+
+  <!-- Convergence to Shared CRM -->
+  <path d="M 764 216 L 806 286" stroke="#38bdf8" stroke-width="2" />
+  <path d="M 764 438 L 806 368" stroke="#a78bfa" stroke-width="2" />
+
+  <rect x="808" y="118" width="336" height="418" rx="14" fill="#102224" stroke="#34d399" stroke-width="2" />
+  <text x="832" y="152" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">UNIFIED CRM &amp; ATTRIBUTION GATE</text>
+  <text x="832" y="182" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Qualified Pipeline Scoring</text>
+
+  <rect x="832" y="204" width="288" height="82" rx="10" fill="#152e32" />
+  <text x="850" y="228" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">1 · SPAM &amp; SERVER VALIDATION</text>
+  <text x="850" y="250" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Turnstile check + DB save before</text>
+  <text x="850" y="270" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">any Lead or Schedule event fires.</text>
+
+  <rect x="832" y="300" width="288" height="98" rx="10" fill="#152e32" />
+  <text x="850" y="324" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">2 · STAGE DISPOSITION</text>
+  <text x="850" y="346" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Track cold lead → inspection or</text>
+  <text x="850" y="366" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">booking → estimate → closed won</text>
+  <text x="850" y="384" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">(e.g. 5-macro / 15-stage CRM)</text>
+
+  <rect x="832" y="412" width="288" height="98" rx="10" fill="#152e32" />
+  <text x="850" y="436" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">3 · BUDGET REALLOCATION</text>
+  <text x="850" y="458" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Judge channels by cost per</text>
+  <text x="850" y="478" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">qualified proposal, never raw</text>
+  <text x="850" y="496" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">click price or unverified forms.</text>
+
+  <!-- Footer -->
+  <rect x="56" y="558" width="1088" height="76" rx="12" fill="#0f1526" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="590" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">Account Custody Rule:</text>
+  <text x="242" y="590" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Your company owns Google Ads, Meta Business Manager, GA4, and direct card billing from day one.</text>
+  <text x="80" y="614" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Managed on flat monthly plans with zero hourly billing and zero percentage-of-spend markups</text>
+</svg>

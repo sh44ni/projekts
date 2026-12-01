@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Server-Side Attribution Flow: Google Ads Enhanced Conversions and Meta CAPI</title>
+  <desc id="desc">Sequence diagram showing click identifier capture, server-side lead validation in Next.js and PostgreSQL, shared UUID event_id deduplication between browser Pixel and Meta Conversions API, and SHA-256 Google Ads Enhanced Conversions.</desc>
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080911" />
+      <stop offset="50%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="sgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sbg)" />
+  <rect width="1200" height="675" fill="url(#sgrid)" />
+
+  <!-- Header -->
+  <rect x="56" y="38" width="1088" height="54" rx="12" fill="#13182e" stroke="#313d6b" stroke-width="1.5" />
+  <circle cx="86" cy="65" r="6" fill="#38bdf8" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Server-Side Attribution: Deduplicated Meta CAPI &amp; Google Enhanced Conversions</text>
+  <text x="1120" y="70" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">SIGNAL PIPELINE</text>
+
+  <!-- Step 1: Browser Entry -->
+  <rect x="56" y="120" width="244" height="398" rx="14" fill="#121629" stroke="#64748b" stroke-width="1.5" />
+  <text x="78" y="154" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">01 · LANDING SESSION</text>
+  <text x="78" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Click ID &amp; Consent</text>
+  <text x="78" y="216" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Fast SSR Next.js paint</text>
+  <text x="78" y="242" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Store gclid, gbraid, wbraid</text>
+  <text x="78" y="268" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Store fbclid, _fbp, _fbc</text>
+  <text x="78" y="294" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Capture 5 UTM parameters</text>
+  <rect x="78" y="324" width="200" height="168" rx="10" fill="#192038" stroke="#60a5fa" stroke-opacity="0.4" />
+  <text x="94" y="350" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">CONSENT MODE V2</text>
+  <text x="94" y="374" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Record ad_storage,</text>
+  <text x="94" y="394" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">ad_user_data &amp;</text>
+  <text x="94" y="414" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">ad_personalization state</text>
+  <text x="94" y="434" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">before firing ad tags.</text>
+
+  <path d="M 300 318 L 336 318" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="336,318 328,313 328,323" fill="#38bdf8" />
+
+  <!-- Step 2: Backend Commit and UUID -->
+  <rect x="338" y="120" width="268" height="398" rx="14" fill="#111c2d" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="360" y="154" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">02 · BACKEND VALIDATION</text>
+  <text x="360" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">POST /api/leads</text>
+  <text x="360" y="216" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Validate inputs &amp; spam check</text>
+  <text x="360" y="242" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Save lead + click IDs in SQL</text>
+  <text x="360" y="268" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Mint 1 UUID event_id</text>
+  <text x="360" y="294" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Normalize + SHA-256 email</text>
+  <text x="360" y="316" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">  &amp; E.164 phone on server</text>
+  <rect x="360" y="344" width="224" height="148" rx="10" fill="#162840" />
+  <text x="378" y="370" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">SHARED DEDUP KEY</text>
+  <text x="378" y="394" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">event_name: "Lead"</text>
+  <text x="378" y="416" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">event_id: uuid-v4</text>
+  <text x="378" y="442" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Returned to browser AND</text>
+  <text x="378" y="462" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">queued to ad endpoints.</text>
+
+  <!-- Split to Meta and Google -->
+  <path d="M 606 230 L 648 230" stroke="#a78bfa" stroke-width="2" />
+  <polygon points="648,230 640,225 640,235" fill="#a78bfa" />
+  <path d="M 606 410 L 648 410" stroke="#34d399" stroke-width="2" />
+  <polygon points="648,410 640,405 640,415" fill="#34d399" />
+
+  <!-- Step 3A: Meta Pixel + CAPI -->
+  <rect x="650" y="120" width="256" height="186" rx="14" fill="#18132c" stroke="#a78bfa" stroke-width="1.6" />
+  <text x="672" y="152" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">03A · META ADS DEDUPLICATION</text>
+  <text x="672" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Pixel + Conversions API</text>
+  <text x="672" y="208" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Browser fbq passes eventID</text>
+  <text x="672" y="232" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Server Graph API sends event_id</text>
+  <text x="672" y="256" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Hashed em, ph + _fbp / _fbc</text>
+  <text x="672" y="280" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Meta keeps 1 deduplicated Lead</text>
+
+  <!-- Step 3B: Google Enhanced + Offline -->
+  <rect x="650" y="332" width="256" height="186" rx="14" fill="#102320" stroke="#34d399" stroke-width="1.6" />
+  <text x="672" y="364" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">03B · GOOGLE ADS SIGNAL</text>
+  <text x="672" y="392" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Enhanced &amp; Offline Sync</text>
+  <text x="672" y="420" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• SHA-256 email &amp; E.164 phone</text>
+  <text x="672" y="444" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Transaction / order ID dedup</text>
+  <text x="672" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Later CRM stage upload via</text>
+  <text x="672" y="488" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">  stored gclid / gbraid</text>
+
+  <!-- Step 4: Diagnostics and CRM -->
+  <path d="M 906 213 L 940 270" stroke="#a78bfa" stroke-width="2" />
+  <path d="M 906 425 L 940 368" stroke="#34d399" stroke-width="2" />
+
+  <rect x="942" y="120" width="202" height="398" rx="14" fill="#13182e" stroke="#f59e0b" stroke-width="1.6" />
+  <text x="962" y="154" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">04 · QA &amp; CRM LOOP</text>
+  <text x="962" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Verified Signal</text>
+  <text x="962" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">• Meta Test Events</text>
+  <text x="962" y="238" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">  dedup verification</text>
+  <text x="962" y="268" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">• Tag Assistant &amp;</text>
+  <text x="962" y="288" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">  API status alerts</text>
+  <text x="962" y="318" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">• First-party UTM</text>
+  <text x="962" y="338" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">  PageView logs</text>
+  <rect x="962" y="366" width="162" height="126" rx="10" fill="#1b2240" />
+  <text x="976" y="392" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">NEVER FIRE ON</text>
+  <text x="976" y="416" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Raw button clicks,</text>
+  <text x="976" y="436" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">failed forms, or</text>
+  <text x="976" y="456" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">denied consent.</text>
+
+  <!-- Footer -->
+  <rect x="56" y="544" width="1088" height="88" rx="12" fill="#0f1526" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="576" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5" font-weight="700">Engineering Rule:</text>
+  <text x="206" y="576" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Server-side dispatch recovers blocked browser drops only within granted consent and verified DB commits.</text>
+  <text x="80" y="604" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Direct Next.js route handler or first-party Server-Side GTM container — monitored weekly for HTTP 200 delivery</text>
+</svg>

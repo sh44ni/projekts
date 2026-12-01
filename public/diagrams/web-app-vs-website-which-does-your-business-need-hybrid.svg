@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Web App vs Website: Hybrid Next.js Architecture Split</title>
+  <desc id="desc">Architecture diagram comparing public server-rendered website routes for search discovery against authenticated web application routes for bookings, contracts, and RBAC portals over one shared PostgreSQL database.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080912" />
+      <stop offset="55%" stop-color="#10182b" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="grid2" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg2)" />
+  <rect width="1200" height="675" fill="url(#grid2)" />
+
+  <!-- Header -->
+  <rect x="64" y="38" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="66" r="6" fill="#38bdf8" />
+  <text x="114" y="72" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Web App vs Website: How Hybrid Next.js Platforms Combine Both Layers</text>
+  <text x="1112" y="71" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">One Domain · Two Roles</text>
+
+  <!-- Left: Website Layer -->
+  <rect x="64" y="122" width="516" height="320" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="90" y="156" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PUBLIC WEBSITE LAYER · READ &amp; DISCOVER</text>
+  <text x="90" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Anonymous Search &amp; Trust Routes</text>
+  <text x="90" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Server-rendered HTML cached via HTTP headers</text>
+  <text x="90" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Service pages, city hubs, pricing &amp; case proof</text>
+  <text x="90" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Single-H1 structure, canonicals &amp; JSON-LD</text>
+  <text x="90" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Zero forced login wall before reading or inquiring</text>
+  <rect x="90" y="334" width="464" height="84" rx="10" fill="#0b1614" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.2" />
+  <text x="108" y="362" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700">Routes: /, /services/[slug], /service-areas/[city]</text>
+  <text x="108" y="388" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Glitz: 64/69 sitemap URLs indexed · Rise Up: 81 canonical URLs</text>
+
+  <!-- Right: Web App Layer -->
+  <rect x="620" y="122" width="516" height="320" rx="14" fill="#17132b" stroke="#c084fc" stroke-width="1.8" />
+  <text x="646" y="156" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">WEB APPLICATION LAYER · AUTH &amp; MUTATE STATE</text>
+  <text x="646" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Stateful Portals &amp; Staff Consoles</text>
+  <text x="646" y="222" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• HttpOnly session cookies, JWTs &amp; CSRF guards</text>
+  <text x="646" y="250" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Live slot locks, file uploads &amp; e-signatures</text>
+  <text x="646" y="278" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Server-enforced RBAC &amp; row-level record scope</text>
+  <text x="646" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">• Excluded from Google via noindex &amp; auth middleware</text>
+  <rect x="646" y="334" width="464" height="84" rx="10" fill="#110e21" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.2" />
+  <text x="664" y="362" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700">Routes: /book, /sign/[token], /proposal/[id], /admin</text>
+  <text x="664" y="388" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Rise Up CRM: 5 macro / 15 Kanban stages + 53 RBAC permissions</text>
+
+  <!-- Connectors -->
+  <path d="M 322 442 L 322 486" stroke="#34d399" stroke-width="2.5" />
+  <path d="M 878 442 L 878 486" stroke="#c084fc" stroke-width="2.5" />
+
+  <!-- Shared Data and API Foundation -->
+  <rect x="64" y="488" width="1072" height="144" rx="14" fill="#121829" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="92" y="520" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHARED TRANSACTIONAL BACKEND · ZERO CSV COPY-PASTE</text>
+  <text x="92" y="552" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Typed API Routes / FastAPI + Relational Database (PostgreSQL or SQLite WAL) + S3 / MinIO Vault</text>
+  <text x="92" y="582" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Pure internal app option: Telal Al-Bidaya v2 runs 100% behind auth (EN/AR RTL, 3-decimal OMR, 5% VAT TaxInvoice).</text>
+  <text x="92" y="610" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Rule: build a website for anonymous reading; build a web app when users log in and mutate shared state.</text>
+</svg>

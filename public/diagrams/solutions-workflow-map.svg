@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Architecture map of 13 business workflow software solutions grouped by industry and core process">
+  <defs>
+    <linearGradient id="bg-sol" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#10101a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg-sol)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="60" y="76" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="600" letter-spacing="1.5">PROJEKTS VISION · 13 DOMAIN &amp; WORKFLOW BLUEPRINTS</text>
+  <text x="60" y="112" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="700">Business Workflow Software Solutions on One Owned Stack</text>
+
+  <!-- Left Column: 7 Industry Solutions -->
+  <rect x="60" y="144" width="524" height="338" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="86" y="178" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">TRACK 01 · 7 INDUSTRY SOFTWARE SOLUTIONS</text>
+  <text x="86" y="206" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Built for Specialized Sector Rules</text>
+  <text x="86" y="240" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">1. Salon Loyalty Software — bookings + auto Wallet stamps</text>
+  <text x="86" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">2. Roofing &amp; Construction CRM — 5-macro / 15-Kanban pipeline</text>
+  <text x="86" y="300" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">3. Property Management ERP — EN/AR RTL, 3-dec OMR &amp; 5% VAT</text>
+  <text x="86" y="330" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">4. Recruitment Agency Portal — candidate vetting &amp; sponsor CRM</text>
+  <text x="86" y="360" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">5. Security Workforce Dispatch — multi-city guard SLA intake</text>
+  <text x="86" y="390" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">6. Travel Document Workflow — visa upload &amp; embassy stage CRM</text>
+  <text x="86" y="420" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">7. E-Commerce Order Management — fast store &amp; fulfillment CRM</text>
+  <text x="86" y="456" fill="#6EE7B7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Backed by real client deployments across the USA, Oman &amp; Pakistan</text>
+
+  <!-- Right Column: 6 Workflow Solutions -->
+  <rect x="616" y="144" width="524" height="338" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="642" y="178" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">TRACK 02 · 6 WORKFLOW AUTOMATION SOLUTIONS</text>
+  <text x="642" y="206" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Built for Cross-Industry Bottlenecks</text>
+  <text x="642" y="240" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">8. Custom Booking Platform — live slots, deposits &amp; staff rules</text>
+  <text x="642" y="274" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">9. CRM Lead Qualification — AI intake with one-click takeover</text>
+  <text x="642" y="308" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">10. Spreadsheet to Custom CRM — clean import, roles &amp; audit logs</text>
+  <text x="642" y="342" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">11. Bilingual Contract Signing — clause initials, deposits &amp; PDFs</text>
+  <text x="642" y="376" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">12. Customer Self-Service Portal — scoped files &amp; status views</text>
+  <text x="642" y="410" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">13. Shared Web &amp; Mobile Backend — one SQL API for web &amp; Expo</text>
+  <text x="642" y="456" fill="#6EE7B7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Zero per-seat SaaS fees · Written fixed project quotes</text>
+
+  <!-- Shared Foundation Band -->
+  <rect x="60" y="506" width="1080" height="110" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="86" y="538" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">SHARED OWNED FOUNDATION</text>
+  <text x="86" y="568" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="600">Role-Gated SQL Data  →  Staff Queues &amp; Approvals  →  Wallet Passes &amp; Signed PDFs  →  100% Code Ownership</text>
+  <text x="86" y="596" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Solutions define the business job your team runs; our 10 services define how we design, code, and grow it.</text>
+</svg>

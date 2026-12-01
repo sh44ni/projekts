@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Software TCO Calculator 36-Month Crossover Model</title>
+  <desc id="desc">Illustrative 36-month total cost of ownership chart comparing a 12-seat SaaS subscription plus workaround labor against a fixed-quote custom software build, crossing at Month 28.</desc>
+  <defs>
+    <linearGradient id="bgT" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080910" />
+      <stop offset="55%" stop-color="#0d1122" />
+      <stop offset="100%" stop-color="#07080e" />
+    </linearGradient>
+    <pattern id="gridT" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgT)" />
+  <rect width="1200" height="675" fill="url(#gridT)" />
+
+  <!-- Header -->
+  <rect x="64" y="38" width="1072" height="54" rx="12" fill="#121629" stroke="#2d345c" stroke-width="1.5" />
+  <circle cx="92" cy="65" r="6" fill="#34d399" />
+  <text x="112" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Custom Software TCO Calculator — Illustrative 36-Month Build vs SaaS Crossover</text>
+  <text x="1112" y="70" text-anchor="end" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">ILLUSTRATIVE MODEL</text>
+
+  <!-- Left Chart Card -->
+  <rect x="64" y="114" width="660" height="492" rx="14" fill="#101322" stroke="#283054" stroke-width="1.5" />
+  <text x="92" y="150" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Cumulative Total Cost Over 0–36 Months (Undiscounted USD)</text>
+  <text x="92" y="172" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Fictional EXAMPLE_TCO inputs: 12-seat SaaS ($720/mo) vs Custom Build ($14k + $255/mo)</text>
+
+  <!-- Plot axes: x = 140..684 (544px for 0..36m => 15.111px/m), y = 520..210 (310px for $0..$30,000 => 0.010333px/$) -->
+  <line x1="140" y1="520" x2="684" y2="520" stroke="#334155" stroke-width="1.5" />
+  <line x1="140" y1="416.7" x2="684" y2="416.7" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="140" y1="313.3" x2="684" y2="313.3" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="140" y1="210" x2="684" y2="210" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- Y labels -->
+  <text x="128" y="524" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$0</text>
+  <text x="128" y="421" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$10k</text>
+  <text x="128" y="317" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$20k</text>
+  <text x="128" y="214" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$30k</text>
+
+  <!-- X labels: M0=140, M12=321.3, M24=502.7, M28=563.1, M36=684 -->
+  <text x="140" y="544" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">M0</text>
+  <text x="321" y="544" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">M12</text>
+  <text x="503" y="544" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">M24</text>
+  <text x="563" y="544" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">M28</text>
+  <text x="684" y="544" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">M36</text>
+
+  <!-- Vertical markers at M24 and M28 -->
+  <line x1="502.7" y1="210" x2="502.7" y2="520" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" />
+  <line x1="563.1" y1="210" x2="563.1" y2="520" stroke="#34d399" stroke-width="1.2" stroke-dasharray="5 4" />
+
+  <!-- Option A (SaaS): M0=(140, 507.6), M24=(502.7, 329.0), M36=(684, 239.8) -->
+  <line x1="140" y1="507.6" x2="684" y2="239.8" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Option B (Custom): M0=(140, 375.3), M24=(502.7, 312.1), M36=(684, 280.5) -->
+  <line x1="140" y1="375.3" x2="684" y2="280.5" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- M24 dots & box -->
+  <circle cx="502.7" cy="329.0" r="5.5" fill="#f59e0b" />
+  <circle cx="502.7" cy="312.1" r="5.5" fill="#34d399" />
+  <rect x="242" y="232" width="244" height="64" rx="8" fill="#171c33" stroke="#475569" stroke-width="1" />
+  <text x="256" y="253" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">Month 24 ($1,640 SaaS advantage)</text>
+  <text x="256" y="272" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">SaaS Total:   $18,480</text>
+  <text x="256" y="288" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Custom Total: $20,120</text>
+
+  <!-- M28 crossing dot & box -->
+  <circle cx="556.0" cy="301.2" r="7" fill="#38bdf8" stroke="#080910" stroke-width="2" />
+  <rect x="514" y="352" width="176" height="52" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="526" y="373" fill="#e0f2fe" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">Crossover: Month 28</text>
+  <text x="526" y="392" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">ceil(12,800 / 465) = 28</text>
+
+  <!-- Legend -->
+  <line x1="92" y1="580" x2="120" y2="580" stroke="#f59e0b" stroke-width="3.2" />
+  <text x="128" y="584" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Subscription SaaS ($27,120 at M36)</text>
+  <line x1="406" y1="580" x2="434" y2="580" stroke="#34d399" stroke-width="3.2" />
+  <text x="442" y="584" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Owned Custom Build ($23,180 at M36)</text>
+
+  <!-- Right Top Card: Full TCO Equation -->
+  <rect x="748" y="114" width="388" height="232" rx="14" fill="#111528" stroke="#6366f1" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="772" y="150" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">UNDISCOUNTED TCO EQUATION</text>
+  <text x="772" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Per-Seat + Workaround Math</text>
+  <rect x="772" y="196" width="340" height="68" rx="8" fill="#0b0e1a" stroke="#2c3359" stroke-width="1" />
+  <text x="784" y="218" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Recurring = Base + (Seats x SeatFee)</text>
+  <text x="784" y="236" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">            + (AdminHours x Rate)</text>
+  <text x="784" y="254" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Total     = Setup + (Months x Recurring)</text>
+  <text x="772" y="292" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Captures CSV re-entry labor &amp; seat growth</text>
+  <text x="772" y="312" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">alongside cloud hosting &amp; monthly care.</text>
+
+  <!-- Right Bottom Card: Multi-Role Ownership -->
+  <rect x="748" y="366" width="388" height="240" rx="14" fill="#0e1f1c" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="772" y="402" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">REAL MULTI-ROLE OWNERSHIP</text>
+  <text x="772" y="432" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Where Zero Seat Fees Compound</text>
+  <text x="772" y="462" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">1. Rise Up Roofing CRM (CA)</text>
+  <text x="788" y="482" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">5-macro / 15-stage Kanban + 53 RBAC permissions</text>
+  <text x="772" y="512" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">2. Telal Al-Bidaya Property ERP (Oman)</text>
+  <text x="788" y="532" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">EN/AR RTL, 3-decimal OMR &amp; 5% VAT ledger</text>
+  <text x="772" y="564" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">100% source code &amp; SQL schema ownership</text>
+</svg>

@@ -54,13 +54,13 @@ export function buildSitemapEntries(): SitemapEntry[] {
     },
     {
       url: `${SITE.url}/solutions`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE.url}/tools`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.6,
     },
@@ -80,7 +80,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
   if (publishedCaseStudies.length > 0) {
     entries.push({
       url: `${SITE.url}/case-studies`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'monthly',
       priority: 0.7,
     });
@@ -105,7 +105,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
   if (publishedPosts.length > 0) {
     entries.push({
       url: `${SITE.url}/blog`,
-      lastModified: SITE_UPDATED_AT,
+      lastModified: '2026-12-01',
       changeFrequency: 'weekly',
       priority: 0.6,
     });

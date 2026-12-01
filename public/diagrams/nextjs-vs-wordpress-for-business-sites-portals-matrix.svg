@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Next.js vs WordPress: Plugin Stack vs Unified App Router Architecture</title>
+  <desc id="desc">Side-by-side architecture diagram comparing a WordPress multi-plugin stack backed by wp_posts and wp_postmeta against a Next.js App Router and PostgreSQL platform for local SEO hubs and customer portals.</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080912" />
+      <stop offset="55%" stop-color="#11162b" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="grid3" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg3)" />
+  <rect width="1200" height="675" fill="url(#grid3)" />
+
+  <!-- Header -->
+  <rect x="64" y="38" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="66" r="6" fill="#f59e0b" />
+  <text x="114" y="72" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Next.js vs WordPress: Editorial CMS Convenience vs Portal &amp; SEO Control</text>
+  <text x="1112" y="71" text-anchor="end" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">24-Month Stack Fit</text>
+
+  <!-- Left: WordPress -->
+  <rect x="64" y="122" width="516" height="332" rx="14" fill="#1f1715" stroke="#f59e0b" stroke-width="1.8" />
+  <text x="90" y="156" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">WORDPRESS (+ PLUGINS) · EDITORIAL FIRST</text>
+  <text x="90" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">PHP Theme + Third-Party Add-Ons</text>
+  <text x="90" y="222" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Best for: daily blog publishing &amp; 5-page brochure sites</text>
+  <text x="90" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Familiar wp-admin editor with zero developer deploy</text>
+  <text x="90" y="282" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Portals require stacking auth, form &amp; role plugins</text>
+  <text x="90" y="310" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Page builders risk duplicate H1s &amp; heavy JS/CSS</text>
+  <text x="90" y="338" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Custom state forced into key-value wp_postmeta rows</text>
+  <rect x="90" y="362" width="464" height="72" rx="10" fill="#16100e" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="108" y="390" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700">Storage: wp_posts + wp_postmeta · Public /wp-login.php</text>
+  <text x="108" y="414" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Ongoing duty: constant plugin CVE patches &amp; hook conflicts</text>
+
+  <!-- Right: Next.js -->
+  <rect x="620" y="122" width="516" height="332" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="646" y="156" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">NEXT.JS APP ROUTER + POSTGRESQL · PRODUCT &amp; SEO</text>
+  <text x="646" y="188" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Typed SSR Templates + Relational Portals</text>
+  <text x="646" y="222" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Best for: local SEO hubs + booking, CRM &amp; client portals</text>
+  <text x="646" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Enforced single-H1 JSX, generateMetadata &amp; JSON-LD</text>
+  <text x="646" y="282" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Relational PostgreSQL tables, ACID locks &amp; RBAC</text>
+  <text x="646" y="310" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Zero third-party plugin sprawl or public PHP admin</text>
+  <text x="646" y="338" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Shared API serves web, Wallet passes &amp; Expo mobile</text>
+  <rect x="646" y="362" width="464" height="72" rx="10" fill="#0b1614" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2" />
+  <text x="664" y="390" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700">Storage: Typed PostgreSQL Schema + MinIO S3 Vault</text>
+  <text x="664" y="414" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Glitz: 80/80 single-H1 pass · 64/69 indexed · 266 clicks (90d)</text>
+
+  <!-- Migration Bridge -->
+  <rect x="64" y="486" width="1072" height="146" rx="14" fill="#121829" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="92" y="518" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SAFE WORDPRESS-TO-NEXT.JS MIGRATION PROTOCOL</text>
+  <text x="92" y="550" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">1. Export GSC URLs  -&gt;  2. Preserve slugs or 1-hop 301s  -&gt;  3. Staging H1 &amp; schema check  -&gt;  4. Daily GSC QA</text>
+  <text x="92" y="580" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Rise Up Roofing proof: 81 canonical Next.js 16.3.3 URLs (68 clicks / 24,081 impr in 34d) + 5-macro / 15-Kanban CRM.</text>
+  <text x="92" y="608" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Never redirect old service pages blindly to Home; map every ranking URL one-to-one.</text>
+</svg>

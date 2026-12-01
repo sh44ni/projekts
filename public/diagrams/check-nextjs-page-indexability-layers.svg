@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Five-Layer Next.js App Router Page Indexability Verification</title>
+  <desc id="desc">Five sequential layers to check Next.js page indexability: HTTP status and redirects, robots directives, raw SSR HTML and Suspense S: hidden divs, canonicals and sitemap parity, and Google Search Console URL Inspection.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080f" />
+      <stop offset="55%" stop-color="#0d0f1c" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <linearGradient id="layerStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.3" />
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="68" y="36" width="1064" height="54" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <circle cx="96" cy="63" r="6" fill="#34d399" />
+  <text x="114" y="69" fill="#f4f4f8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">How to Check Next.js Page Indexability: Five-Layer App Router Gate</text>
+  <text x="1108" y="68" text-anchor="end" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">CURL · SSR · GSC</text>
+
+  <!-- Row 1: Layers 1, 2, 3 -->
+  <!-- Layer 1 -->
+  <rect x="68" y="116" width="332" height="196" rx="14" fill="#111322" stroke="url(#layerStroke)" stroke-width="1.5" />
+  <rect x="88" y="136" width="84" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="130" y="153" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">LAYER 01</text>
+  <text x="88" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17.5" font-weight="700">HTTP Status &amp; 404 Gate</text>
+  <text x="88" y="213" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Valid route returns 200 in 1 hop</text>
+  <text x="88" y="236" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Unknown slug returns real 404</text>
+  <text x="88" y="259" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Catch soft-200 streamed routes</text>
+  <text x="88" y="290" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Trap: notFound() after flush</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 404 214 L 428 214" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="425,208 435,214 425,220" fill="#38bdf8" />
+
+  <!-- Layer 2 -->
+  <rect x="434" y="116" width="332" height="196" rx="14" fill="#111322" stroke="url(#layerStroke)" stroke-width="1.5" />
+  <rect x="454" y="136" width="84" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="496" y="153" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">LAYER 02</text>
+  <text x="454" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17.5" font-weight="700">Robots &amp; Streamed Meta</text>
+  <text x="454" y="213" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Check X-Robots-Tag HTTP header</text>
+  <text x="454" y="236" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Check meta robots &amp; robots.txt</text>
+  <text x="454" y="259" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Scan full HTML for streamed tags</text>
+  <text x="454" y="290" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Trap: staging noindex leak</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 770 214 L 794 214" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="791,208 801,214 791,220" fill="#38bdf8" />
+
+  <!-- Layer 3 -->
+  <rect x="800" y="116" width="332" height="196" rx="14" fill="#111322" stroke="url(#layerStroke)" stroke-width="1.5" />
+  <rect x="820" y="136" width="84" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="862" y="153" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">LAYER 03</text>
+  <text x="820" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17.5" font-weight="700">Raw SSR &amp; Suspense HTML</text>
+  <text x="820" y="213" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Answer &amp; 1 H1 inside main tag</text>
+  <text x="820" y="236" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Zero hidden div id=&quot;S:...&quot; blocks</text>
+  <text x="820" y="259" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Readable with JS disabled</text>
+  <text x="820" y="290" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Trap: dynamic(ssr:false) bailout</text>
+
+  <!-- Row 2: Layers 4 & 5 -->
+  <!-- Layer 4 -->
+  <rect x="68" y="340" width="514" height="198" rx="14" fill="#111827" stroke="#8b5cf6" stroke-opacity="0.6" stroke-width="1.5" />
+  <rect x="88" y="360" width="84" height="24" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1" />
+  <text x="130" y="377" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">LAYER 04</text>
+  <text x="88" y="410" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17.5" font-weight="700">Canonical Inheritance, Links &amp; Sitemap Parity</text>
+  <text x="88" y="438" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Override root layout canonical: &apos;/&apos; on every child route</text>
+  <text x="88" y="462" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Strip UTM params; preserve deep paths on 301/308 host hops</text>
+  <text x="88" y="486" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Match sitemap.ts to 200 indexable URLs + real lastModified</text>
+  <text x="88" y="516" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Rise Up proof: 81 canonical URLs · /careers/[slug] noIndex</text>
+
+  <!-- Arrow 4->5 -->
+  <path d="M 588 439 L 614 439" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="611,433 621,439 611,445" fill="#34d399" />
+
+  <!-- Layer 5 -->
+  <rect x="620" y="340" width="512" height="198" rx="14" fill="#0f1f1c" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5" />
+  <rect x="640" y="360" width="84" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="682" y="377" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">LAYER 05</text>
+  <text x="640" y="410" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17.5" font-weight="700">Search Console URL Inspection &amp; Indexing</text>
+  <text x="640" y="438" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Compare user-declared vs Google-selected canonical URL</text>
+  <text x="640" y="462" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Inspect crawled HTML, referring links, &amp; coverage state</text>
+  <text x="640" y="486" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Separate technical eligibility from Google inclusion choice</text>
+  <text x="640" y="516" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Glitz proof: 64/69 URLs indexed · 266 clicks / 11,851 impr</text>
+
+  <!-- Bottom CLI Summary Strip -->
+  <rect x="68" y="564" width="1064" height="66" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <text x="92" y="592" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">$ curl -sSI https://example.com/page   &amp;&amp;   curl -sS https://example.com/page | grep -E &apos;canonical|robots|id=&quot;S:&apos;</text>
+  <text x="92" y="615" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Always test both one valid published route (expect 200) and one unknown slug (expect 404) against the production build.</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Flutter vs React Native / Expo Shared Backend Architecture</title>
+  <desc id="desc">Comparison of one authoritative PostgreSQL and REST API feeding Next.js web, React Native Expo via shared TypeScript and Zod schemas, Flutter via Dart models and Impeller canvas, and native Apple and Google Wallet passes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080f" />
+      <stop offset="55%" stop-color="#0d0f1c" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <linearGradient id="tsStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="dartStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3" />
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="72" y="38" width="1056" height="54" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <circle cx="100" cy="65" r="6" fill="#38bdf8" />
+  <text x="118" y="71" fill="#f4f4f8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Flutter vs React Native / Expo: Shared Server Ledger &amp; Client Paths</text>
+  <text x="1104" y="70" text-anchor="end" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">API · TS/ZOD · DART</text>
+
+  <!-- Authoritative Server Core -->
+  <rect x="210" y="118" width="780" height="122" rx="14" fill="#101929" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.5" />
+  <rect x="234" y="136" width="142" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="305" y="153" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SERVER TRUTH</text>
+  <text x="234" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">PostgreSQL Ledger + Versioned HTTP API</text>
+  <text x="234" y="213" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Owns auth, RBAC checks, booking locks, pricing math, idempotency keys, &amp; min-client-version gates</text>
+
+  <!-- Connector lines down to 3 client columns -->
+  <path d="M 380 240 L 246 286" stroke="#38bdf8" stroke-width="2" fill="none" />
+  <polygon points="243,280 238,290 250,290" fill="#38bdf8" />
+  <path d="M 600 240 L 600 286" stroke="#a78bfa" stroke-width="2" fill="none" />
+  <polygon points="594,282 600,292 606,282" fill="#a78bfa" />
+  <path d="M 820 240 L 954 286" stroke="#34d399" stroke-width="2" fill="none" />
+  <polygon points="950,290 962,290 957,280" fill="#34d399" />
+
+  <!-- Column 1: React Native / Expo + Next.js -->
+  <rect x="72" y="294" width="336" height="252" rx="14" fill="#111322" stroke="url(#tsStroke)" stroke-width="1.5" />
+  <rect x="94" y="314" width="128" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="158" y="331" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PATH A · TS/ZOD</text>
+  <text x="94" y="366" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">React Native / Expo + Web</text>
+  <text x="94" y="394" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Shares TypeScript &amp; Zod schemas</text>
+  <text x="94" y="418" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  directly with Next.js 16 web</text>
+  <text x="94" y="444" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Native iOS/Android UI via Fabric</text>
+  <text x="94" y="470" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Hermes JS + EAS Build &amp; Update</text>
+  <text x="94" y="502" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Shipped: Expo ~54 · RN 0.81.5</text>
+  <text x="94" y="524" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">com.glitzandglamours.member</text>
+
+  <!-- Column 2: Flutter / Dart -->
+  <rect x="432" y="294" width="336" height="252" rx="14" fill="#111322" stroke="url(#dartStroke)" stroke-width="1.5" />
+  <rect x="454" y="314" width="128" height="24" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1" />
+  <text x="518" y="331" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PATH B · DART</text>
+  <text x="454" y="366" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Flutter Custom Canvas</text>
+  <text x="454" y="394" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Generates Dart models from</text>
+  <text x="454" y="418" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  OpenAPI / JSON Schema specs</text>
+  <text x="454" y="444" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Pixel-identical Impeller canvas</text>
+  <text x="454" y="470" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Platform channels for native APIs</text>
+  <text x="454" y="502" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Fit: custom 2D graphics &amp; Dart</text>
+  <text x="454" y="524" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">mobile-only or desktop targets</text>
+
+  <!-- Column 3: Wallet Pass Shortcut -->
+  <rect x="792" y="294" width="336" height="252" rx="14" fill="#0f1f1c" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5" />
+  <rect x="814" y="314" width="144" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="886" y="331" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PATH C · NO APP</text>
+  <text x="814" y="366" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Web + Native Wallet Passes</text>
+  <text x="814" y="394" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Responsive Next.js web booking</text>
+  <text x="814" y="418" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Signed Apple .pkpass + APNs push</text>
+  <text x="814" y="444" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Google Wallet RS256 JWT + PATCH</text>
+  <text x="814" y="470" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Zero App Store install friction</text>
+  <text x="814" y="502" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Fit: loyalty cards &amp; reminders</text>
+  <text x="814" y="524" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">!booking.stampAwarded guard</text>
+
+  <!-- Footer guardrail strip -->
+  <rect x="72" y="572" width="1056" height="58" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <text x="96" y="607" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600">Non-negotiable handover rules: Client owns Apple ($99/yr) &amp; Play ($25) store accounts · Apple Guideline 5.1.1(v) in-app account deletion</text>
+</svg>

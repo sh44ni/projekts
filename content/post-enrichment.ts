@@ -27,7 +27,7 @@ const references: Record<string,[string,string][]> = {
 };
 
 export function enrichPost(post: BlogPost): BlogPost {
-  if (!answers[post.slug]) return post;
+  if (post.primaryKeyword || !answers[post.slug]) return post;
   const service = post.relatedServiceSlug || 'custom-software-development';
   const group = /wallet/.test(post.slug) ? 'wallet' : /flutter|mobile-app/.test(post.slug) ? 'mobile' : /seo|nextjs/.test(post.slug) ? 'seo' : /google-ads/.test(post.slug) ? 'ads' : /ai-/.test(post.slug) ? 'ai' : /design/.test(post.slug) ? 'design' : 'software';
   let keptBilling = false;

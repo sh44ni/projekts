@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Wallet Loyalty Cost Calculator 24-to-84-Month Model</title>
+  <desc id="desc">Illustrative cost comparison curve between a managed loyalty pass SaaS subscription and a custom Apple PassKit and Google Wallet integration across 84 months, highlighting Month 24 totals and Month 79 crossover.</desc>
+  <defs>
+    <linearGradient id="bgW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080911" />
+      <stop offset="55%" stop-color="#0e1224" />
+      <stop offset="100%" stop-color="#07080f" />
+    </linearGradient>
+    <pattern id="gridW" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgW)" />
+  <rect width="1200" height="675" fill="url(#gridW)" />
+
+  <!-- Header -->
+  <rect x="64" y="38" width="1072" height="54" rx="12" fill="#121629" stroke="#2d345c" stroke-width="1.5" />
+  <circle cx="92" cy="65" r="6" fill="#38bdf8" />
+  <text x="112" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Wallet Loyalty Cost Calculator — Illustrative Pass SaaS vs Custom Build Curve</text>
+  <text x="1112" y="70" text-anchor="end" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">ILLUSTRATIVE MODEL</text>
+
+  <!-- Left Chart Card -->
+  <rect x="64" y="114" width="660" height="492" rx="14" fill="#101322" stroke="#283054" stroke-width="1.5" />
+  <text x="92" y="150" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Cumulative Spend Over 0–84 Months (Undiscounted USD)</text>
+  <text x="92" y="172" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Fictional EXAMPLE_WALLET inputs: Managed ($300 + $170/mo) vs Custom ($5,000 + $110/mo)</text>
+
+  <!-- Plot axes: x = 140..684 (544px for 0..84m => 6.476px/m), y = 520..210 (310px for $0..$16,000 => 0.019375px/$) -->
+  <!-- Horizontal grid lines -->
+  <line x1="140" y1="520" x2="684" y2="520" stroke="#334155" stroke-width="1.5" />
+  <line x1="140" y1="442.5" x2="684" y2="442.5" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="140" y1="365" x2="684" y2="365" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="140" y1="287.5" x2="684" y2="287.5" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="140" y1="210" x2="684" y2="210" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- Y labels -->
+  <text x="128" y="524" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$0</text>
+  <text x="128" y="447" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$4k</text>
+  <text x="128" y="369" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$8k</text>
+  <text x="128" y="292" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$12k</text>
+  <text x="128" y="214" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">$16k</text>
+
+  <!-- X labels: M0=140, M24=295.4, M48=450.9, M79=651.6, M84=684 -->
+  <text x="140" y="544" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">M0</text>
+  <text x="295" y="544" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">M24</text>
+  <text x="451" y="544" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">M48</text>
+  <text x="652" y="544" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">M79</text>
+
+  <!-- Vertical reference lines at M24 and M79 -->
+  <line x1="295.4" y1="210" x2="295.4" y2="520" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" />
+  <line x1="651.6" y1="210" x2="651.6" y2="520" stroke="#34d399" stroke-width="1.2" stroke-dasharray="5 4" />
+
+  <!-- Option A line (Managed SaaS): M0=(140, 514.2), M24=(295.4, 435.1), M84=(684, 237.5) -->
+  <line x1="140" y1="514.2" x2="684" y2="237.5" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Option B line (Custom Wallet): M0=(140, 423.1), M24=(295.4, 372.0), M84=(684, 244.1) -->
+  <line x1="140" y1="423.1" x2="684" y2="244.1" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+
+  <!-- M24 dots & callout -->
+  <circle cx="295.4" cy="435.1" r="5.5" fill="#fbbf24" />
+  <circle cx="295.4" cy="372.0" r="5.5" fill="#38bdf8" />
+  <rect x="172" y="294" width="236" height="62" rx="8" fill="#171c33" stroke="#475569" stroke-width="1" />
+  <text x="186" y="316" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">Month 24 Snapshot ($3,260 gap)</text>
+  <text x="186" y="334" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Managed SaaS: $4,380</text>
+  <text x="186" y="350" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Custom Build: $7,640</text>
+
+  <!-- M79 crossing dot & callout -->
+  <circle cx="651.6" cy="254.4" r="7" fill="#34d399" stroke="#080911" stroke-width="2" />
+  <rect x="444" y="204" width="196" height="46" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="458" y="224" fill="#ecfdf5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">Break-Even: Month 79</text>
+  <text x="458" y="241" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">ceil(4,700 / 60) = 79</text>
+
+  <!-- Legend -->
+  <line x1="92" y1="580" x2="120" y2="580" stroke="#fbbf24" stroke-width="3.2" />
+  <text x="128" y="584" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Option A: Managed Pass SaaS ($14,580 at M84)</text>
+  <line x1="426" y1="580" x2="454" y2="580" stroke="#38bdf8" stroke-width="3.2" />
+  <text x="462" y="584" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Option B: Custom Wallet ($14,240 at M84)</text>
+
+  <!-- Right Column: Formula & Credentials -->
+  <rect x="748" y="114" width="388" height="232" rx="14" fill="#111528" stroke="#6366f1" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="772" y="150" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">TRANSPARENT FORMULA</text>
+  <text x="772" y="180" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Pass Program Cost Equation</text>
+  <rect x="772" y="196" width="340" height="58" rx="8" fill="#0b0e1a" stroke="#2c3359" stroke-width="1" />
+  <text x="786" y="220" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Recurring = Monthly + (AdminHrs x Rate)</text>
+  <text x="786" y="241" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Total = Setup + (Months x Recurring)</text>
+  <text x="772" y="282" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">No per-seat customer fee: Apple Wallet</text>
+  <text x="772" y="302" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">and Google Wallet live natively on phones.</text>
+  <text x="772" y="326" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Include card-volume tiers in Monthly</text>
+
+  <!-- Right Bottom Card: Issuer Credentials & Ops -->
+  <rect x="748" y="366" width="388" height="240" rx="14" fill="#0f1d24" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="772" y="402" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">ISSUER CREDENTIALS &amp; OPS</text>
+  <text x="772" y="432" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">What Custom Ownership Carries</text>
+  <text x="772" y="462" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">1. Apple Developer Program: $99/yr</text>
+  <text x="788" y="482" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Pass Type ID cert + HTTP/2 APNs push</text>
+  <text x="772" y="510" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">2. Google Wallet API: $0 issuer fee</text>
+  <text x="788" y="530" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">RS256 JWT + LoyaltyObject REST PATCH</text>
+  <text x="772" y="558" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">3. POS / Booking Webhook Sync</text>
+  <text x="788" y="578" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Glitz proof: !booking.stampAwarded guard</text>
+</svg>

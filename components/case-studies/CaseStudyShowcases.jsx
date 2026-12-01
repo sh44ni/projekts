@@ -2,27 +2,27 @@
 
 import { useState } from 'react';
 
-const WIZARD_PHASES = [
-  { id: 1, shortLabel: 'Verify & Locale', title: 'Token & Identity Verification', detail: 'Scoped contract link opens EN or ES variant (GGS-SVC-001/002 or 001ES/002ES) with expiration guard.' },
-  { id: 3, shortLabel: 'Retainer Math', title: 'Auto-Computed Pricing & 50% Deposit', detail: 'Automated line-item totals split cleanly into retainer, balance due dates, and optional installment schedule.' },
-  { id: 6, shortLabel: 'Terms & 23 Initials', title: '7 Term Chunks & 23 Tap-to-Initial Clauses', detail: 'Clients read structured bilingual clauses and tap to initial all 23 legally formatted acknowledgments.' },
-  { id: 10, shortLabel: 'E-Sign & PDF', title: 'Canvas E-Signature & Immutable PDF Archive', detail: 'Canvas or 6-font signature commits via /api/contracts/[id]/finalize with MinIO PDF snapshot archival.' },
+const WIZARD_STAGES = [
+  { id: 1, shortLabel: 'Scope & Retainer', title: 'Sections 01–05: Scope & 50% Retainer', detail: 'Scoped /sign/[token] link loads EN or ES template (GGS-SVC-001/002 or 001ES/002ES) with 50% retainer and due dates.' },
+  { id: 3, shortLabel: 'Allergy & Photo', title: 'Sections 11–15: Timeline & Disclosures', detail: 'Captures allergy/skin disclosures and photo-release choice inline alongside timeline and prep acknowledgments.' },
+  { id: 6, shortLabel: '23 Initials', title: 'Sections 26–29: 31 Clauses & 23 Initials', detail: '29 granular mobile steps span all 31 clauses and verify 23 tap-to-initial checkpoints before signing.' },
+  { id: 7, shortLabel: 'Sign & Finalize', title: 'Sections 30–31: E-Sign & Counter-Sign', detail: 'Client signs via /api/contracts/sign/[token]/*; studio countersigns via /api/admin/contracts/[id]/finalize to MinIO PDF.' },
 ];
 
 const AI_CONCIERGE_MODES = [
   {
     id: 'vision',
     label: 'Vision Inspo (<=4 Photos)',
-    summary: 'Clients upload up to 4 nail, hair-color, or glam inspo photos directly inside the Kitty 2.0 drawer. Multimodal analysis maps finish complexity to everyday vs. special-event service tiers before booking.',
+    summary: 'Clients upload up to 4 nail, hair, or glam inspo photos inside the Kitty 2.0 drawer. Multimodal analysis maps style complexity to studio or event service tiers before booking.',
     bullets: [
-      'Validates image uploads to /api/images/uploads/* and passes up to 4 reference frames into the conversation context.',
+      'Validates uploads via /api/upload, streams frames via /api/images/[...path], and passes up to 4 photos into context.',
       'Pairs inspo analysis with interactive slot chips so guests pick open windows with one tap.',
     ],
   },
   {
     id: 'tools',
     label: '10 Live Calendar Tools',
-    summary: 'Kitty executes 10 real database and availability tools in /api/chat — reading live service catalog pricing, querying 15-minute calendar openings, creating confirmed bookings, and logging discovery source attribution.',
+    summary: 'Kitty runs 10 live database and calendar tools in /api/chat—reading service pricing, checking 15-minute slots, creating bookings, and saving discovery attribution.',
     bullets: [
       'Executes get_services, check_availability, create_booking, and save_booking_discovery_source against PostgreSQL.',
       'Strips structured [emote:*] directives server-side and drives animated avatar state transitions cleanly.',
@@ -40,7 +40,7 @@ const AI_CONCIERGE_MODES = [
   {
     id: 'quiz',
     label: '3-Step Quote & Funnel',
-    summary: 'Bridal, quinceanera, and October-December Marine Corps Ball visitors convert through an interactive 3-step Custom Pricing Proposal modal paired with cookieless PageView UTM telemetry.',
+    summary: 'Bridal, quinceanera, and Marine Corps Ball guests convert via a 3-step Custom Pricing Proposal modal paired with cookieless PageView UTM telemetry.',
     bullets: [
       'Captures event type, guest count, on-location venue vs. in-studio preference, and budget range in three taps.',
       'Streams UTM source, referrer host, device mix, and session duration into /admin Executive Telemetry.',
@@ -160,9 +160,7 @@ function GlitzShowcases() {
             aria-labelledby={`wallet-tab-${walletTab}`}
             className="pv-surface-box pv-stack-start"
           >
-            <div
-              className="pv-cs-panel-enter pv-stack-md pv-stack-start"
-            >
+            <div className="pv-cs-panel-enter pv-stack-md pv-stack-start">
               <div hidden={walletTab !== 'pipeline'} className={walletTab === 'pipeline' ? 'pv-stack-md' : undefined}>
                 <span className="pv-work-bp-kicker">Server-side completion trigger</span>
                 <p className="pv-card-p pv-card-p--text pv-card-p--sm">
@@ -196,7 +194,7 @@ function GlitzShowcases() {
               <div hidden={walletTab !== 'before-after'} className={walletTab === 'before-after' ? 'pv-stack-md' : undefined}>
                 <span className="pv-work-bp-kicker">Why we replaced the paid SaaS tool</span>
                 <p className="pv-card-p pv-card-p--text pv-card-p--sm">
-                  Before Launch: monthly fees for a third-party stamp vendor plus manual QR code scanning at checkout. After: first-party loyalty state inside the salon database—zero per-seat SaaS cost and zero missed stamps.
+                  Before: monthly SaaS fees plus manual desk QR scans at checkout. After: first-party loyalty state in PostgreSQL—zero SaaS fees and zero missed stamps.
                 </p>
                 <div className="pv-work-tags">
                   <span className="pv-work-tag">No recurring SaaS vendor</span>
@@ -208,15 +206,15 @@ function GlitzShowcases() {
         </div>
       </section>
 
-      {/* Panel 2: 10-Phase Bilingual Contract Signing Wizard */}
+      {/* Panel 2: 7-Stage (29-Step) Bilingual Contract Signing Wizard */}
       <section className="pv-cs-showcase-panel" aria-labelledby="glitz-contract-showcase-title">
         <div className="pv-banner-row pv-banner-row--gap12">
           <div>
             <span className="pv-work-bp-kicker pv-kicker-mb-4">
-              Legal &amp; operational workflow · 4 templates · 23 tap-to-initial clauses
+              Legal &amp; operational workflow · 4 templates · 31 clauses · 23 initials
             </span>
             <h3 id="glitz-contract-showcase-title" className="pv-card-h pv-card-h--2xl">
-              10-Phase Bilingual Contract Signing Wizard
+              7-Stage (29-Step) Bilingual Contract Signing Wizard
             </h3>
           </div>
           <div className="pv-cs-tab-row" role="group" aria-label="Contract template language">
@@ -237,26 +235,18 @@ function GlitzShowcases() {
           </div>
         </div>
 
-        <p
-          className="pv-cs-panel-enter"
-          hidden={contractLang !== 'en'}
-          className="pv-card-p pv-card-p--sm"
-        >
-          Bridal, special-event, and recurring studio clients move through 10 guided checkpoints—covering automated 50% retainer calculations, 7 structured term chunks, and canvas/font signatures stored as immutable PDFs in MinIO.
+        <p hidden={contractLang !== 'en'} className="pv-cs-panel-enter pv-card-p pv-card-p--sm">
+          Bridal and event clients complete a 7-stage section-group review (29 granular mobile steps) across 31 clauses and 23 tap-to-initial checkpoints. Client signatures submit via /api/contracts/sign/[token]/* and studio countersignature finalizes via /api/admin/contracts/[id]/finalize.
         </p>
-        <p
-          className="pv-cs-panel-enter"
-          hidden={contractLang !== 'es'}
-          className="pv-card-p pv-card-p--sm"
-        >
-          Completamente localizado en español (001ES y 002ES): cálculo automático del 50% de anticipo, 7 bloques de términos y 23 cláusulas interactivas con firma digital archivada en PDF.
+        <p hidden={contractLang !== 'es'} className="pv-cs-panel-enter pv-card-p pv-card-p--sm">
+          En español (001ES y 002ES): revisión en 7 etapas (29 pasos móviles), 31 cláusulas, 23 iniciales interactivas, anticipo del 50% y archivo PDF en MinIO.
         </p>
 
-        <div className="pv-cs-tab-row" role="tablist" aria-label="Contract wizard phases">
-          {WIZARD_PHASES.map((phase, idx) => (
+        <div className="pv-cs-tab-row" role="tablist" aria-label="Contract wizard stages">
+          {WIZARD_STAGES.map((stage, idx) => (
             <button
-              key={phase.id}
-              id={`wizard-tab-${phase.id}`}
+              key={stage.id}
+              id={`wizard-tab-${stage.id}`}
               type="button"
               role="tab"
               aria-selected={wizardStep === idx}
@@ -264,7 +254,7 @@ function GlitzShowcases() {
               className={`pv-cs-tab-btn${wizardStep === idx ? ' is-active' : ''}`}
               onClick={() => setWizardStep(idx)}
             >
-              Phase {phase.id < 10 ? `0${phase.id}` : phase.id}: {phase.shortLabel}
+              Stage 0{stage.id}: {stage.shortLabel}
             </button>
           ))}
         </div>
@@ -272,20 +262,20 @@ function GlitzShowcases() {
         <div
           id="wizard-tab-panel"
           role="tabpanel"
-          aria-labelledby={`wizard-tab-${WIZARD_PHASES[wizardStep].id}`}
+          aria-labelledby={`wizard-tab-${WIZARD_STAGES[wizardStep].id}`}
           className="pv-surface-box"
         >
-          {WIZARD_PHASES.map((phase, idx) => (
+          {WIZARD_STAGES.map((stage, idx) => (
             <div
-              key={phase.id}
+              key={stage.id}
               hidden={wizardStep !== idx}
               className={wizardStep === idx ? 'pv-cs-panel-enter pv-stack-sm' : 'pv-cs-panel-enter'}
             >
               <span className="pv-work-bp-kicker">
-                Phase {phase.id} of 10 · {phase.title}
+                Stage {stage.id} of 7 · {stage.title}
               </span>
               <p className="pv-card-p pv-card-p--text pv-card-p--sm">
-                {phase.detail}
+                {stage.detail}
               </p>
             </div>
           ))}
@@ -296,10 +286,10 @@ function GlitzShowcases() {
       <section className="pv-cs-showcase-panel" aria-labelledby="glitz-seo-showcase-title">
         <div>
           <span className="pv-work-bp-kicker pv-kicker-mb-4">
-            Measured Google Search Console &amp; Screaming Frog audit · May 7 → Nov 12, 2026
+            Measured Google Search Console &amp; Screaming Frog audit · May 7 → Dec 1, 2026
           </span>
           <h3 id="glitz-seo-showcase-title" className="pv-card-h pv-card-h--2xl">
-            Technical SEO transformation from 7 indexed sitemap pages to 75+ indexed URLs
+            Technical SEO growth from 7/45 to 64 of 69 submitted sitemap URLs indexed
           </h3>
         </div>
 
@@ -317,11 +307,11 @@ function GlitzShowcases() {
 
           <div className="pv-surface-box">
             <span className="pv-work-bp-kicker pv-kicker-mb-8">
-              Post-refactor · Nov 9–12, 2026
+              Verified report · Dec 1, 2026
             </span>
             <ul className="pv-check-list">
-              <li>75 indexed URLs across 8 cities, 10 events &amp; full service detail catalog</li>
-              <li>259 clicks &amp; 9,358 impressions (92d window Aug 11 – Nov 10: 2.82 clicks/day, 2.4× lift)</li>
+              <li>64 of 69 submitted sitemap URLs indexed (as of Dec 1, 2026) across 7 /service-areas/[city] pages (+ /service-areas hub), 5 /special-events/[slug] pages, 5 category hubs &amp; 28 services</li>
+              <li>266 clicks &amp; 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, +77.7% impressions &amp; +6.8% clicks vs prior 90d, as of Dec 1, 2026)</li>
               <li>80 / 80 HTML pages verified with clean single H1 &amp; llms.txt discovery</li>
             </ul>
           </div>

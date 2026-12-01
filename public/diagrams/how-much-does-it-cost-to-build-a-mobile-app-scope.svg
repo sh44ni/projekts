@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Cost to Build a Mobile App: Four Delivery Shapes by Engineering Scope</title>
+  <desc id="desc">Scope comparison diagram showing four mobile delivery shapes: Apple and Google Wallet passes with mobile web, an Expo React Native companion app reusing an existing REST API, a greenfield V1 mobile app with new backend and store release, and ongoing OS SDK maintenance.</desc>
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080912" />
+      <stop offset="55%" stop-color="#11162b" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="mgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#mbg)" />
+  <rect width="1200" height="675" fill="url(#mgrid)" />
+
+  <rect x="64" y="40" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="68" r="6" fill="#a78bfa" />
+  <text x="114" y="74" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Cost to Build a Mobile App: Matching Scope to Your Customer Loop</text>
+  <text x="1112" y="73" text-anchor="end" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Zero Hourly Billing</text>
+
+  <!-- Shape 1 -->
+  <rect x="64" y="124" width="336" height="314" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="88" y="156" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHAPE 1 · LEANEST MOBILE SURFACE</text>
+  <text x="88" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Wallet Passes + SSR Web</text>
+  <text x="88" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Apple PassKit (.pkpass) + APNs</text>
+  <text x="88" y="244" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Google Wallet RS256 REST sync</text>
+  <text x="88" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Browser /card &amp; /book fallback</text>
+  <text x="88" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Skips App Store install drop-off</text>
+  <text x="88" y="340" fill="#a7f3d0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Best for: Loyalty stamps, salon</text>
+  <text x="88" y="362" fill="#a7f3d0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">rebooking &amp; event check-ins</text>
+  <text x="88" y="412" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Fixed Project Quote</text>
+
+  <!-- Shape 2 -->
+  <rect x="432" y="124" width="336" height="314" rx="14" fill="#111c2e" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="456" y="156" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHAPE 2 · EXISTING API REUSE</text>
+  <text x="456" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Companion Expo App</text>
+  <text x="456" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Reuses live PostgreSQL REST API</text>
+  <text x="456" y="244" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Expo ~54.0.0 &amp; React Native 0.81</text>
+  <text x="456" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Custom dev builds beyond Expo Go</text>
+  <text x="456" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Shared TypeScript &amp; Zod schemas</text>
+  <text x="456" y="340" fill="#bae6fd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Best for: Repeat photo uploads,</text>
+  <text x="456" y="362" fill="#bae6fd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">AI chat inbox &amp; Face ID login</text>
+  <text x="456" y="412" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Fixed Project Quote</text>
+
+  <!-- Shape 3 -->
+  <rect x="800" y="124" width="336" height="314" rx="14" fill="#17132b" stroke="#c084fc" stroke-width="1.8" />
+  <text x="824" y="156" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHAPE 3 · FULL GREENFIELD BUILD</text>
+  <text x="824" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">V1 Mobile + New Backend</text>
+  <text x="824" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• New DB, auth, roles &amp; admin UI</text>
+  <text x="824" y="244" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Offline queue + idempotency keys</text>
+  <text x="824" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• TestFlight &amp; Play Internal QA</text>
+  <text x="824" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Store privacy &amp; account deletion</text>
+  <text x="824" y="340" fill="#e9d5ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Best for: Field inspection crews</text>
+  <text x="824" y="362" fill="#e9d5ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; phone-first startup MVPs</text>
+  <text x="824" y="412" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Phased Milestone Quote</text>
+
+  <!-- Connectors -->
+  <path d="M 232 438 L 232 478" stroke="#34d399" stroke-width="2.5" />
+  <path d="M 600 438 L 600 478" stroke="#38bdf8" stroke-width="2.5" />
+  <path d="M 968 438 L 968 478" stroke="#c084fc" stroke-width="2.5" />
+
+  <!-- Bottom Lifecycle and Store Bar -->
+  <rect x="64" y="480" width="1072" height="152" rx="14" fill="#121829" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="92" y="512" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHAPE 4 · STORE CUSTODY, OLD-BINARY API GUARDS &amp; ANNUAL OS UPKEEP</text>
+  <text x="92" y="542" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="700">Client-owned Apple ($99/yr) &amp; Google Play ($25 one-time) accounts + API version gates (HTTP 426)</text>
+  <text x="92" y="572" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Shipped proof: Glitz &amp; Glamour Studio runs Wallet passes, Next.js 16.1.1 /card, and com.glitzandglamours.member on one DB.</text>
+  <text x="92" y="602" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Apple Guidelines 4.2 &amp; 5.1.1(v) verified upfront · Optional monthly contract for annual iOS/Android SDK bumps.</text>
+</svg>

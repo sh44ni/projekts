@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Human-in-the-Loop Guardrails Pipeline for AI Workflow Automation</title>
+  <desc id="desc">Interrupt-and-resume AI workflow architecture showing inbound payload normalization, Zod or Pydantic schema validation, risk-tiered routing between low-risk tagging and human approval queues, and idempotent database commits.</desc>
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080911" />
+      <stop offset="50%" stop-color="#101528" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="ggrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#gbg)" />
+  <rect width="1200" height="675" fill="url(#ggrid)" />
+
+  <!-- Header -->
+  <rect x="56" y="38" width="1088" height="54" rx="12" fill="#13182e" stroke="#313d6b" stroke-width="1.5" />
+  <circle cx="86" cy="65" r="6" fill="#34d399" />
+  <text x="106" y="71" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Human-in-the-Loop Guardrails: Interrupt-and-Resume AI Workflow Pipeline</text>
+  <text x="1120" y="70" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">HITL ARCHITECTURE</text>
+
+  <!-- Stage 1: Inbound -->
+  <rect x="56" y="132" width="232" height="364" rx="14" fill="#121629" stroke="#64748b" stroke-width="1.5" />
+  <text x="78" y="166" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 01 · INGRESS</text>
+  <text x="78" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Untrusted Event</text>
+  <rect x="78" y="218" width="188" height="54" rx="8" fill="#192038" />
+  <text x="92" y="242" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Scope / Lead Brief</text>
+  <text x="92" y="260" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Web form, PDF, or photo</text>
+  <rect x="78" y="286" width="188" height="54" rx="8" fill="#192038" />
+  <text x="92" y="310" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Idempotency Key</text>
+  <text x="92" y="328" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Deduplicate webhook retries</text>
+  <rect x="78" y="354" width="188" height="118" rx="8" fill="#1a162b" stroke="#a78bfa" stroke-opacity="0.5" />
+  <text x="92" y="380" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">PROMPT BOUNDARY</text>
+  <text x="92" y="402" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Strip secrets; user text</text>
+  <text x="92" y="421" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">never grants tool or DB</text>
+  <text x="92" y="440" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">execution permissions.</text>
+
+  <path d="M 288 314 L 322 314" stroke="#60a5fa" stroke-width="2" />
+  <polygon points="322,314 314,309 314,319" fill="#60a5fa" />
+
+  <!-- Stage 2: Schema Gate -->
+  <rect x="324" y="132" width="248" height="364" rx="14" fill="#111c2d" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="346" y="166" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 02 · SCHEMA GATE</text>
+  <text x="346" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Typed Proposal Only</text>
+  <text x="346" y="228" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Strict Zod / Pydantic parse</text>
+  <text x="346" y="254" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Known catalog slugs &amp; enums</text>
+  <text x="346" y="280" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Server math (no LLM totals)</text>
+  <text x="346" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Token, cost &amp; timeout caps</text>
+  <rect x="346" y="336" width="204" height="136" rx="10" fill="#162840" />
+  <text x="364" y="362" fill="#fde047" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">PARSE OR POLICY FAIL</text>
+  <text x="364" y="386" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Route raw input + error</text>
+  <text x="364" y="406" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">to manual triage queue.</text>
+  <text x="364" y="426" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Zero unvalidated writes.</text>
+
+  <!-- Split Arrows -->
+  <path d="M 572 232 L 614 232" stroke="#34d399" stroke-width="2" />
+  <polygon points="614,232 606,227 606,237" fill="#34d399" />
+  <path d="M 572 392 L 614 392" stroke="#f59e0b" stroke-width="2" />
+  <polygon points="614,392 606,387 606,397" fill="#f59e0b" />
+
+  <!-- Stage 3A: Low Risk -->
+  <rect x="616" y="132" width="256" height="164" rx="14" fill="#102320" stroke="#34d399" stroke-width="1.5" />
+  <text x="638" y="164" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">LOW RISK · REVERSIBLE</text>
+  <text x="638" y="190" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Bounded Auto-Action</text>
+  <text x="638" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Read-only catalog lookups</text>
+  <text x="638" y="242" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Internal CRM tags &amp; notes</text>
+  <text x="638" y="266" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Async HOTL audit review</text>
+
+  <!-- Stage 3B: High Impact HITL -->
+  <rect x="616" y="314" width="256" height="182" rx="14" fill="#231c12" stroke="#f59e0b" stroke-width="1.8" />
+  <text x="638" y="346" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">HIGH IMPACT · INTERRUPT</text>
+  <text x="638" y="372" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Human Approval Queue</text>
+  <text x="638" y="400" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Persist draft + source files</text>
+  <text x="638" y="424" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Quotes, contracts &amp; outbound</text>
+  <text x="638" y="448" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Staff edit, approve, or take</text>
+  <text x="638" y="468" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">  over thread (isTakenOver)</text>
+
+  <!-- Converge Arrows -->
+  <path d="M 872 214 L 910 260" stroke="#34d399" stroke-width="2" />
+  <path d="M 872 405 L 910 360" stroke="#f59e0b" stroke-width="2" />
+
+  <!-- Stage 4: Resume and Commit -->
+  <rect x="912" y="132" width="232" height="364" rx="14" fill="#13182e" stroke="#818cf8" stroke-width="1.6" />
+  <text x="934" y="166" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">STAGE 04 · COMMIT</text>
+  <text x="934" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Verified Execution</text>
+  <text x="934" y="230" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Check record version (no</text>
+  <text x="934" y="249" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">  stale state overwrite)</text>
+  <text x="934" y="276" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• Respect quiet hours &amp;</text>
+  <text x="934" y="295" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">  customer opt-out lists</text>
+  <text x="934" y="322" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">• ACID PostgreSQL write</text>
+  <rect x="934" y="352" width="188" height="120" rx="10" fill="#1b2240" />
+  <text x="950" y="378" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">AUDIT TRAIL</text>
+  <text x="950" y="402" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Log prompt version, tool</text>
+  <text x="950" y="422" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">args, reviewer ID &amp; diffs</text>
+  <text x="950" y="442" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">for regression evals.</text>
+
+  <!-- Footer -->
+  <rect x="56" y="524" width="1088" height="108" rx="12" fill="#0f1526" stroke="#334155" stroke-width="1.5" />
+  <text x="80" y="558" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Production Principle (OWASP AI Agent Security):</text>
+  <text x="438" y="558" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15">Models propose structured drafts; deterministic server code enforces permissions.</text>
+  <text x="80" y="588" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13">Applied in Rise Up Proposal Studio (13 PDF scenarios / 189 tests) &amp; Glitz Kitty 2.0 (/admin/chats takeover)</text>
+  <text x="80" y="612" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Shadow-test 30+ historical inputs before enabling live writes</text>
+</svg>

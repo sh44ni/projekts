@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Design Systems for Startups: Three-Tier Maturity Progression</title>
+  <desc id="desc">Three-tier startup design system roadmap scaling from 12 semantic tokens and 6 UI primitives in Version 1 to shared domain modules after traction and multi-surface Next.js and Expo sync at scale.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080f" />
+      <stop offset="55%" stop-color="#0d0f1c" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="68" y="38" width="1064" height="54" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <circle cx="96" cy="65" r="6" fill="#34d399" />
+  <text x="114" y="71" fill="#f4f4f8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Design Systems for Startups: Right-Sized UI Investment by Stage</text>
+  <text x="1108" y="70" text-anchor="end" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">V1 · POST-PMF · SCALE</text>
+
+  <!-- Tier 1 -->
+  <rect x="68" y="122" width="332" height="352" rx="14" fill="#111322" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" />
+  <rect x="90" y="142" width="142" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+  <text x="161" y="159" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">TIER 1 · PRE-PMF V1</text>
+  <text x="90" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Lean Token &amp; Primitive Kit</text>
+  <text x="90" y="224" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">1–3 engineers · 1 web app · 48h setup</text>
+  <text x="90" y="258" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• ~12 semantic tokens (surface,</text>
+  <text x="90" y="281" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  text, border, accent, focus ring)</text>
+  <text x="90" y="309" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• 6 core primitives: Button, Input,</text>
+  <text x="90" y="332" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  Card, Modal/Drawer, Badge, Row</text>
+  <text x="90" y="360" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• WCAG 2.2 focus &amp; 24px targets</text>
+  <rect x="90" y="392" width="288" height="60" rx="8" fill="#1a1224" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1" />
+  <text x="104" y="416" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">SKIP IN V1:</text>
+  <text x="104" y="437" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Docs portals, white-label themes</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 404 298 L 428 298" stroke="#818cf8" stroke-width="2.5" />
+  <polygon points="425,292 435,298 425,304" fill="#818cf8" />
+
+  <!-- Tier 2 -->
+  <rect x="434" y="122" width="332" height="352" rx="14" fill="#111322" stroke="#8b5cf6" stroke-opacity="0.65" stroke-width="1.5" />
+  <rect x="456" y="142" width="154" height="24" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1" />
+  <text x="533" y="159" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">TIER 2 · POST-TRACTION</text>
+  <text x="456" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Domain Pattern Library</text>
+  <text x="456" y="224" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">2+ parallel features · 15+ routes</text>
+  <text x="456" y="258" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Promote patterns used 3+ times</text>
+  <text x="456" y="281" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  into shared React/TS modules</text>
+  <text x="456" y="309" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Multi-step wizards, filter bars,</text>
+  <text x="456" y="332" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  RBAC banners &amp; data tables</text>
+  <text x="456" y="360" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Exact Figma-to-React prop names</text>
+  <rect x="456" y="392" width="288" height="60" rx="8" fill="#161b2e" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1" />
+  <text x="470" y="416" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">TRIGGER SIGNAL:</text>
+  <text x="470" y="437" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Rule of 3 repeated UI patterns</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 770 298 L 794 298" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="791,292 801,298 791,304" fill="#34d399" />
+
+  <!-- Tier 3 -->
+  <rect x="800" y="122" width="332" height="352" rx="14" fill="#0f1f1c" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.5" />
+  <rect x="822" y="142" width="156" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="900" y="159" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">TIER 3 · MULTI-SURFACE</text>
+  <text x="822" y="196" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Cross-Platform Token Sync</text>
+  <text x="822" y="224" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Web + iOS/Android + bilingual UI</text>
+  <text x="822" y="258" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• W3C JSON / Figma Variables feed</text>
+  <text x="822" y="281" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  CSS vars &amp; Expo style objects</text>
+  <text x="822" y="309" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Flexible auto-layout for EN/ES</text>
+  <text x="822" y="332" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">  expansion &amp; EN/AR RTL flips</text>
+  <text x="822" y="360" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Native OS controls preserved</text>
+  <rect x="822" y="392" width="288" height="60" rx="8" fill="#063729" stroke="#34d399" stroke-opacity="0.5" stroke-width="1" />
+  <text x="836" y="416" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">GLITZ PROOF:</text>
+  <text x="836" y="437" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Next.js 16 + Quiz + Expo 54 sync</text>
+
+  <!-- Bottom Token Bridge Bar -->
+  <rect x="68" y="504" width="1064" height="128" rx="14" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <text x="94" y="538" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">1:1 Token Bridge: Figma Variables → Production Code Without Drift</text>
+  <text x="94" y="570" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13.5">Figma: color/surface/elevated  →  Next.js CSS: var(--surface-elevated)  →  Expo RN: tokens.surfaceElevated</text>
+  <text x="94" y="600" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Assign one token owner · Review PRs against real 1440px &amp; 390px screens · Delete unused variants instead of hoarding dead components</text>
+</svg>

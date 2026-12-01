@@ -244,10 +244,202 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
       },
     ],
   },
-  '/blog': {},
-  '/solutions': {},
-  '/tools': {},
-  '/case-studies': {},
+  '/blog': {
+    author: 'bilal-ahmed',
+    reviewedBy: 'zeeshan-khan',
+    primaryKeyword: 'software development and SEO guides',
+    secondaryKeywords: [
+      'custom software architecture guides',
+      'Apple and Google Wallet loyalty guides',
+      'AI workflow automation playbooks',
+      'Next.js technical SEO checklists',
+      'custom software cost and MVP guides',
+    ],
+    searchIntent: 'informational',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    ogTitle: '21 Software Development, AI & Technical SEO Guides | Projekts Vision',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'Google Search Central — SEO Starter Guide',
+        url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
+        claim: 'Crawlable HTML links, clear heading hierarchy, and descriptive titles help search engines discover and understand pages.',
+      },
+      {
+        label: 'Apple Developer — Wallet & PassKit Documentation',
+        url: 'https://developer.apple.com/wallet/',
+        claim: 'Apple PassKit signs .pkpass bundles and delivers silent background pass updates through APNs.',
+      },
+      {
+        label: 'Next.js App Router Documentation',
+        url: 'https://nextjs.org/docs/app',
+        claim: 'React Server Components stream and render HTML on the server so primary content is available on initial fetch.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'diagram',
+        ref: '/diagrams/blog-cluster-map.svg',
+        note: 'Cluster architecture map connecting 21 guides across 6 engineering and search tracks to services, solutions, and planning tools.',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Verified Glitz & Glamour Studio Search Console 90-day totals (266 clicks, 11,851 impressions; 64 of 69 sitemap URLs indexed as of Dec 1, 2026).',
+      },
+      {
+        type: 'data',
+        ref: 'content/posts.ts',
+        note: '21 hand-authored software, Wallet, AI, mobile, product design, and SEO guides grouped into 6 topic clusters.',
+      },
+    ],
+  },
+  '/solutions': {
+    author: 'zeeshan-khan',
+    reviewedBy: 'umar-farooq',
+    primaryKeyword: 'business workflow software solutions',
+    secondaryKeywords: [
+      'industry software solutions',
+      'custom booking and loyalty software',
+      'vertical CRM and ERP software',
+      'workflow automation software',
+    ],
+    searchIntent: 'commercial',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    ogTitle: '13 Business Workflow & Industry Software Solutions | Projekts Vision',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'OWASP Application Security Verification Standard (ASVS)',
+        url: 'https://owasp.org/www-project-application-security-verification-standard/',
+        claim: 'Enforcing role-based access control and input validation at every API boundary protects multi-role business workflows.',
+      },
+      {
+        label: 'Apple Developer — Wallet & PassKit Documentation',
+        url: 'https://developer.apple.com/wallet/',
+        claim: 'PassKit web services issue cryptographically signed passes and push field updates to customer lock screens.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'diagram',
+        ref: '/diagrams/solutions-workflow-map.svg',
+        note: 'Architecture map pairing 7 industry platforms and 6 cross-industry workflow systems on one owned SQL data layer.',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Glitz & Glamour Studio San Marcos build with auto-stamped Wallet passes, 7-stage (29-step) EN/ES contracts, and 64/69 indexed URLs (Dec 1, 2026).',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/riseup.md',
+        note: 'Rise Up Roofing 5-macro / 15-Kanban stage CRM + AI Proposal Studio and Oct 11, 2026 Search Console export (68 clicks, 24,081 impressions).',
+      },
+      {
+        type: 'code',
+        ref: '.local-seo/evidence/telal.md',
+        note: 'Telal Al-Bidaya v2 internal ERP on FastAPI and SQLite WAL with EN/AR RTL, 3-decimal OMR, 5% VAT TaxInvoice, and Puppeteer PDFs.',
+      },
+    ],
+  },
+  '/tools': {
+    author: 'christian-lavalle',
+    reviewedBy: 'zeeshan-khan',
+    primaryKeyword: 'software cost calculators',
+    secondaryKeywords: [
+      'custom software TCO calculator',
+      'Wallet loyalty cost calculator',
+      'build vs buy software cost comparison',
+      'software ownership cost planning',
+    ],
+    searchIntent: 'commercial',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    ogTitle: 'Free Software Cost Calculators — Custom TCO & Wallet Loyalty',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'Apple Developer Program — Membership & Pass Signing',
+        url: 'https://developer.apple.com/programs/',
+        claim: 'Apple Developer Program membership ($99/year standard fee) gives businesses direct custody of Pass Type ID certificates.',
+      },
+      {
+        label: 'Google Wallet Developer Documentation',
+        url: 'https://developers.google.com/wallet',
+        claim: 'Google Wallet REST APIs allow businesses to issue and update Loyalty Objects directly without per-member platform fees.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'diagram',
+        ref: '/diagrams/tools-cost-comparison-framework.svg',
+        note: 'Three-step 24-to-36-month cost modeling diagram comparing SaaS seats and workaround drag against owned builds.',
+      },
+      {
+        type: 'code',
+        ref: 'content/tools.ts',
+        note: 'Un-gated Custom Software TCO and Wallet Loyalty Cost calculators with transparent formulas and worked examples.',
+      },
+      {
+        type: 'data',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Glitz & Glamour Studio production case replacing recurring loyalty SaaS subscriptions with owned Wallet pass infrastructure.',
+      },
+    ],
+  },
+  '/case-studies': {
+    author: 'zeeshan-khan',
+    reviewedBy: 'christian-lavalle',
+    primaryKeyword: 'software development case studies',
+    secondaryKeywords: [
+      'custom software case studies',
+      'Wallet loyalty and booking case study',
+      'technical SEO client results',
+      'AI workflow automation case studies',
+    ],
+    searchIntent: 'commercial',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    ogTitle: 'Software Development Case Studies & Verified Client Results',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'Google Search Central — Search Console Performance Report',
+        url: 'https://support.google.com/webmasters/answer/7576553',
+        claim: 'Comparing matched date ranges in Google Search Console measures clicks, impressions, CTR, and position without seasonal distortion.',
+      },
+      {
+        label: 'Apple Developer — Wallet & PassKit Documentation',
+        url: 'https://developer.apple.com/wallet/',
+        claim: 'Apple PassKit signs loyalty passes and pushes lock-screen balance updates over APNs.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'screenshot',
+        ref: '/case-studies/glitz/storefront-hero.webp',
+        note: 'Production Next.js 16 storefront of Glitz & Glamour Studio (glitzandglamours.com) in San Marcos, CA.',
+      },
+      {
+        type: 'screenshot',
+        ref: '/case-studies/glitz/loyalty-wallet-pass.webp',
+        note: 'Production 10-stamp Apple & Google Wallet loyalty card auto-updated on completed bookings.',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Verified Dec 1, 2026 Search Console 90-day report (266 clicks, 11,851 impressions; 64 of 69 sitemap URLs indexed; 80/80 clean H1 crawl).',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/riseup.md',
+        note: 'Rise Up Roofing 5-macro / 15-Kanban CRM + Proposal Studio and Oct 11, 2026 Search Console export (68 clicks, 24,081 impressions).',
+      },
+    ],
+  },
 };
 
 export function getPageMeta(path: string): (SeoFields & { updatedAt?: string }) | undefined {

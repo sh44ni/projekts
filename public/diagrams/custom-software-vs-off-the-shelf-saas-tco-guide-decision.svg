@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Software vs Off-the-Shelf SaaS: 24-Month TCO and Architecture Paths</title>
+  <desc id="desc">Decision diagram comparing three 24-month software paths: keeping off-the-shelf SaaS for commodity workflows, adding an API integration layer when core SaaS states fit, and building owned custom software when seat tiers or missing workflow states tax operations.</desc>
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080912" />
+      <stop offset="55%" stop-color="#10162b" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="tgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#tbg)" />
+  <rect width="1200" height="675" fill="url(#tgrid)" />
+
+  <rect x="64" y="40" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="68" r="6" fill="#fbbf24" />
+  <text x="114" y="74" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Custom Software vs Off-the-Shelf SaaS: Three-Path 24-Month TCO Lens</text>
+  <text x="1112" y="73" text-anchor="end" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">Keep · Bridge · Replace</text>
+
+  <!-- Path A: Keep SaaS -->
+  <rect x="64" y="124" width="336" height="312" rx="14" fill="#111c2e" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="88" y="156" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PATH A · KEEP OFF-THE-SHELF SAAS</text>
+  <text x="88" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Standard Workflow Fit</text>
+  <text x="88" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Payroll, accounting, email &amp; chat</text>
+  <text x="88" y="244" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Small static seat count (&lt; 10–12)</text>
+  <text x="88" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Native exports &amp; permissions fit</text>
+  <text x="88" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Vendor handles backups &amp; patches</text>
+  <text x="88" y="340" fill="#bae6fd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Verdict: Lowest 24-month TCO when</text>
+  <text x="88" y="362" fill="#bae6fd" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">staff need zero manual CSV bridges</text>
+  <text x="88" y="410" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Zero Build Outlay</text>
+
+  <!-- Path B: SaaS + API Integration -->
+  <rect x="432" y="124" width="336" height="312" rx="14" fill="#18142c" stroke="#c084fc" stroke-width="1.8" />
+  <text x="456" y="156" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PATH B · SAAS + API BRIDGE</text>
+  <text x="456" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Integration Gap Only</text>
+  <text x="456" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Core SaaS states fit daily ops</text>
+  <text x="456" y="244" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Tier exposes needed API scopes</text>
+  <text x="456" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Single source of truth per field</text>
+  <text x="456" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Retry queue &amp; conflict handling</text>
+  <text x="456" y="340" fill="#e9d5ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Verdict: Targeted fixed quote stops</text>
+  <text x="456" y="362" fill="#e9d5ff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">re-entry while keeping vendor core</text>
+  <text x="456" y="410" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Targeted Bridge Quote</text>
+
+  <!-- Path C: Owned Custom Build -->
+  <rect x="800" y="124" width="336" height="312" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="824" y="156" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">PATH C · OWNED CUSTOM SOFTWARE</text>
+  <text x="824" y="186" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Core Product Mismatch</text>
+  <text x="824" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Seat &amp; enterprise tiers escalate</text>
+  <text x="824" y="244" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Essential states cannot exist</text>
+  <text x="824" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Bilingual PDF, OMR VAT, or Wallet</text>
+  <text x="824" y="296" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Full DB &amp; repo ownership (PG/WAL)</text>
+  <text x="824" y="340" fill="#a7f3d0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Verdict: Wins 24–36m TCO when seat</text>
+  <text x="824" y="362" fill="#a7f3d0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">creep + manual hours beat build cost</text>
+  <text x="824" y="410" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">100% Owned IP + Hosting</text>
+
+  <!-- Formula Bar -->
+  <rect x="64" y="468" width="1072" height="164" rx="14" fill="#121829" stroke="#fbbf24" stroke-opacity="0.8" stroke-width="1.8" />
+  <text x="90" y="500" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">COMPLETE 24-MONTH TCO EQUATION (MATCHES /tools/custom-software-tco-calculator)</text>
+  <text x="90" y="530" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="700">TCO_24m = Setup_Migration + 24 x (Base_Platform + Seats x Seat_Rate + Hosting_Care + Admin_Hours x Wage)</text>
+  <text x="90" y="562" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Illustrative 12-seat baseline: SaaS = $18,480 vs Custom = $20,120 (SaaS wins by $1,640; Custom crosses below SaaS at 15+ seats).</text>
+  <text x="90" y="592" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Shipped replacements: Glitz (Next.js + PG + Wallet) · Rise Up (5-macro / 15-Kanban CRM) · Telal v2 (FastAPI + SQLite WAL).</text>
+</svg>

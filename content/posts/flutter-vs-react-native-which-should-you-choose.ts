@@ -2,222 +2,320 @@ import type { BlogPost } from '../types';
 
 export const flutterVsRnPost: BlogPost = {
   slug: 'flutter-vs-react-native-which-should-you-choose',
-  title: 'Flutter vs React Native / Expo: Practical trade-offs for product teams',
-  seoTitle: 'Flutter vs React Native / Expo Guide | Projekts Vision',
+  title: 'Flutter vs React Native / Expo: Practical Trade-Offs for Product Teams',
+  seoTitle: 'Flutter vs React Native: Expo, Dart & Shared APIs',
   metaDescription:
-    'Compare Flutter vs React Native / Expo: shared TypeScript and Zod schemas with Next.js, native Wallet passes, performance, and maintenance cost.',
+    'Compare Flutter vs React Native with Expo: shared TypeScript APIs, Impeller vs Fabric UI, store builds, and our live Glitz mobile app. Read the guide.',
+  ogTitle: 'Flutter vs React Native / Expo: Shared APIs, Cost & Shipped Proof',
   excerpt:
-    'How to decide between Flutter and React Native with Expo—comparing TypeScript & Zod schema sharing with Next.js, custom canvas rendering, and honest production proof.',
+    'In Flutter vs React Native decisions, pick React Native with Expo if your web stack uses Next.js and TypeScript so one team shares schemas across web and mobile. Pick Flutter when custom 2D canvas graphics or Dart skills lead your product.',
   category: 'Mobile & AI',
   cluster: 'Mobile',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-11-27',
-  image: '/services/mobile-app-development.webp',
-  ctaLabel: 'Scope your iOS & Android app architecture',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  author: 'umar-farooq',
+  reviewedBy: 'zeeshan-khan',
+  editorId: 'umar-farooq',
+  primaryKeyword: 'Flutter vs React Native',
+  secondaryKeywords: [
+    'React Native Expo vs Flutter',
+    'cross-platform mobile app stack',
+    'shared TypeScript Zod backend',
+    'Impeller vs React Native Fabric',
+    'mobile app vs Wallet pass',
+  ],
+  searchIntent: 'informational',
+  review: 'pending-sme',
+  published: true,
+  image: '/diagrams/flutter-vs-react-native-which-should-you-choose-stack.svg',
+  ctaLabel: 'Scope your iOS & Android app',
   relatedServiceSlug: 'mobile-app-development',
   relatedServiceSlugs: ['mobile-app-development', 'web-application-development', 'mvp-development'],
+  relatedSolutionSlug: 'web-mobile-shared-backend',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'mobile-app-development',
+  sources: [
+    {
+      label: 'React Native Docs — About the New Architecture',
+      url: 'https://reactnative.dev/architecture/landing-page',
+      claim: 'React Native New Architecture uses Fabric and JSI for synchronous native UI rendering and Hermes bytecode execution.',
+    },
+    {
+      label: 'Flutter Docs — Architectural Overview',
+      url: 'https://docs.flutter.dev/resources/architectural-overview',
+      claim: 'Flutter compiles Dart code and draws its own widget tree directly onto a canvas via the Impeller rendering engine.',
+    },
+    {
+      label: 'Expo Docs — Development Builds Introduction',
+      url: 'https://docs.expo.dev/develop/development-builds/introduction/',
+      claim: 'Expo development builds and EAS manage native Swift/Kotlin modules, signing keys, and JavaScript updates from one TypeScript repo.',
+    },
+    {
+      label: 'Apple Developer — App Review Guidelines',
+      url: 'https://developer.apple.com/app-store/review/guidelines/',
+      claim: 'Apps that support account creation must also offer in-app account deletion under Guideline 5.1.1(v).',
+    },
+  ],
+  evidence: [
+    {
+      type: 'diagram',
+      ref: 'public/diagrams/flutter-vs-react-native-which-should-you-choose-stack.svg',
+      note: 'Architecture diagram comparing Next.js + Expo shared TypeScript/Zod schemas, Flutter Dart/Impeller clients, and native Wallet pass paths.',
+    },
+    {
+      type: 'code',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Verified production Expo ~54.0.0 and React Native 0.81.5 app (com.glitzandglamours.member) paired with Next.js 16.1.1, PassKit, and Google Wallet in San Marcos, CA (Suite 101).',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/loyalty-wallet-pass.webp',
+      note: 'Synchronized 10-stamp digital loyalty pass across Apple Wallet, Google Wallet, web /card, and the Expo mobile app.',
+    },
+  ],
   takeaways: [
-    'When your web platform runs Next.js + TypeScript, React Native (Expo) lets one team share Zod schemas and API contracts directly.',
-    'Honest portfolio note: our shipped production mobile apps (such as Glitz’s member client) run React Native / Expo plus native PassKit & Google Wallet—we have no Flutter build to showcase yet.',
-    'Whichever framework fits, keep pricing logic, scheduling locks, and loyalty stamp ledgers strictly on the server.',
+    'When your web app uses Next.js and TypeScript, React Native with Expo lets one team share Zod schemas and API types.',
+    'Portfolio note: our live client mobile app runs on Expo ~54.0.0 and React Native 0.81.5; we do not claim a shipped Flutter client app yet.',
+    'Keep booking locks, pricing math, role checks, and reward balances on your server, never inside phone code.',
   ],
   diagram: {
-    title: 'Shared Backend + Mobile Stack Decision',
+    title: 'Shared Server + Mobile Stack Choice',
     status: 'Mobile architecture',
     steps: [
-      { code: '01', title: 'Audit Web Stack', detail: 'Check if Next.js / TypeScript already exists' },
-      { code: '02', title: 'Shared API Contracts', detail: 'Reuse Zod validation & PostgreSQL REST endpoints' },
-      { code: '03', title: 'Select Mobile Shell', detail: 'React Native / Expo (TS) vs Flutter (custom canvas)' },
-      { code: '04', title: 'Wallet & Push Sync', detail: 'Offload quick loyalty wins to Apple & Google Wallet' },
+      { code: '01', title: 'Audit Web Stack', detail: 'Check if your team already runs Next.js and TypeScript.' },
+      { code: '02', title: 'Lock Server Truth', detail: 'Keep auth, pricing, and bookings in one PostgreSQL API.' },
+      { code: '03', title: 'Pick Mobile Shell', detail: 'Choose Expo for native OS controls or Flutter for 2D canvas.' },
+      { code: '04', title: 'Check Wallet Fit', detail: 'Use Apple and Google Wallet passes when cards beat a full app.' },
     ],
   },
   body: [
     {
+      type: 'p',
+      text: 'In **Flutter vs React Native** decisions, pick React Native with Expo if your web app runs React or Next.js so one team shares TypeScript and Zod schemas. Pick Flutter when identical 2D canvas graphics, desktop builds, or existing Dart engineers lead your roadmap.',
+    },
+    {
+      type: 'p',
+      text: 'Mobile projects rarely miss deadlines over frame rates. Teams stall when they maintain duplicate validation rules, compute prices on phones, or break older app builds during a web deploy. Both frameworks can consume the same HTTP API.',
+    },
+    {
       type: 'callout',
-      tone: 'tip',
-      title: 'Quick verdict decision rule',
-      text: 'Choose React Native with Expo if your business runs (or plans to build) a React / Next.js web application and wants shared TypeScript types and engineers moving fluidly across web and mobile. Consider Flutter when bespoke pixel-level custom canvas UI or an existing Dart-skilled team drives the roadmap.',
-    },
-    {
-      type: 'p',
-      text: 'Debates comparing Flutter against React Native often turn emotional on social media while missing the real reason cross-platform mobile projects run over budget. Startups rarely hit walls because Flutter’s impeller renderer or React Native’s bridge behaved slightly differently at frame sixty. They stall because maintaining two disconnected codebases, mismatched validation rules, and separate developer teams burns twice the coordination effort on every post-launch feature.',
-    },
-    {
-      type: 'p',
-      text: 'At Projekts Vision, we believe in complete technical transparency. **Our shipped mobile builds in production today run on React Native with Expo paired with server-generated Apple Wallet and Google Wallet passes—we do not currently showcase a shipped client Flutter project in our portfolio.** Below is an honest engineering comparison of how our [mobile app development team](/services/mobile-app-development) evaluates both choices alongside your [web application architecture](/services/web-application-development).',
+      tone: 'info',
+      title: 'Upfront portfolio disclosure.',
+      text: 'Our live mobile apps—including Glitz & Glamour Studio—run on React Native with Expo plus Apple and Google Wallet passes. We do not claim a shipped Flutter build in our [client case studies](/case-studies) today. Our [mobile app development services](/services/mobile-app-development) weigh both frameworks against your [web application stack](/services/web-application-development).',
     },
     {
       type: 'h2',
-      id: '12-row-comparison-matrix',
-      text: 'Flutter vs React Native / Expo across 12 practical engineering criteria',
+      id: 'comparison-table',
+      text: 'Flutter vs React Native across 10 practical build criteria',
+    },
+    {
+      type: 'p',
+      text: 'Both stacks closed their old speed gaps. Flutter replaced Skia shader lag with Impeller. React Native replaced its async bridge with Fabric, JSI, and Hermes.',
     },
     {
       type: 'table',
-      caption: 'Production architecture comparison for business & startup apps',
+      caption: 'Engineering trade-offs for product and operations teams.',
       columns: ['Criterion', 'React Native / Expo', 'Flutter'],
       rows: [
-        ['Programming language', 'TypeScript / JavaScript', 'Dart'],
-        ['Code sharing with Next.js web', 'Very high (types, Zod validators, helpers)', 'Low (separate API models required unless generated)'],
-        ['Full-stack team efficiency', 'One TypeScript team handles web + mobile + API', 'Often requires dedicated Dart/Flutter specialists'],
-        ['UI philosophy', 'Bridges real native iOS/Android platform components', 'Renders its own custom widget canvas via Skia/Impeller'],
-        ['Bespoke 60fps graphics & animations', 'Strong via Reanimated / Gesture Handler', 'Strong natively inside custom widget trees'],
-        ['Over-the-air JS bugfix updates', 'Built cleanly into Expo EAS Update for JS changes', 'Requires store binary resubmit or third-party patchers'],
-        ['Apple Wallet / Google Wallet tie-ins', 'Mostly server-side PassKit & RS256 REST regardless', 'Mostly server-side PassKit & RS256 REST regardless'],
-        ['Form & API schema safety', 'Share exact Zod validation schemas client + server', 'Generate or maintain API contracts; validate input on the server'],
-        ['Native hardware bridging', 'Expo Modules API + custom Swift/Kotlin plugins', 'Platform channels + custom Swift/Kotlin code'],
-        ['Initial app download footprint', 'Lean managed builds with Hermes JS runtime', 'Measure a representative release build; size depends on features and assets'],
-        ['Long-term hiring & handover', 'Broad React/TypeScript engineer market globally', 'Focused specialized Flutter developer pool'],
-        ['Best default fit for MVP + Web', 'Evaluate shared React skills and required native integrations', 'Better when mobile-only with heavy custom canvas UI'],
+        ['Core language', 'TypeScript and JavaScript.', 'Dart.'],
+        ['Next.js sharing', 'Imports shared TypeScript and Zod directly.', 'Generates Dart types from OpenAPI specs.'],
+        ['UI rendering', 'Maps to real native iOS and Android views.', 'Draws every pixel on an Impeller canvas.'],
+        ['Default feel', 'Follows native iOS and Android OS controls.', 'Looks identical across every OS version.'],
+        ['Team staffing', 'One TypeScript team covers web, API, and app.', 'Needs dedicated Dart and Flutter engineers.'],
+        ['OTA JS fixes', 'Built into Expo EAS Update for JS edits.', 'Needs a store release or external patcher.'],
+        ['Native plugins', 'Expo Modules API with Swift and Kotlin.', 'Platform channels with Swift and Kotlin.'],
+        ['Wallet passes', 'Signed on the server via PassKit and REST.', 'Signed on the server via PassKit and REST.'],
+        ['Desktop builds', 'Mobile first, plus web via React Native Web.', 'Ships Windows, macOS, and Linux binaries.'],
+        ['Best fit', 'Products pairing a React portal with mobile.', 'Mobile-only apps with custom 2D graphics.'],
       ],
     },
     {
       type: 'h2',
-      id: 'glitz-expo-zod-production-case',
-      text: 'Inside a shipped architecture: how Glitz shares TypeScript contracts across web & Expo mobile',
+      id: 'rendering-engines',
+      text: 'Rendering engines: Flutter Impeller canvas vs React Native Fabric',
     },
     {
       type: 'p',
-      text: 'On [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), the salon already needed a fast public Next.js 16 storefront for local North County San Diego search, bilingual contract signing, and staff admin queues. Shipping the Expo React Native (0.81.5) member application (`com.glitzandglamours.member`) alongside that web platform avoided inventing a second stack.',
+      text: 'The main split sits in how pixels reach glass. Per the [Flutter architectural overview](https://docs.flutter.dev/resources/architectural-overview), Flutter skips native OS buttons and inputs. Its Impeller engine precompiles shaders and paints its own widget tree onto a GPU canvas.',
     },
     {
       type: 'p',
-      text: 'Instead of duplicating booking rules or stamp formulas on customer phones, validation contracts, referral formatting (`GLAM-XXXXXX`), and availability endpoints live centrally on PostgreSQL + Next.js REST routes. The Expo mobile client authenticates cleanly against the exact same API surface powering web `/card` and staff consoles—making every appointment completion stamp update consistently across web, Expo mobile, Apple Wallet, and Google Wallet simultaneously.',
+      text: 'That canvas shines when your brand wants the exact same custom chart or vector dial on every Android and iPhone. The catch appears after major iOS or Android updates. Flutter widgets only match new system sheets or text gestures after you update packages.',
+    },
+    {
+      type: 'p',
+      text: 'React Native works differently. Under the [React Native New Architecture](https://reactnative.dev/architecture/landing-page), Hermes runs bytecode and talks synchronously to native iOS (`UIView`) and Android (`android.view`) views via JSI and Fabric. Booking forms, chat drawers, and queues get native scrolling, native keyboards, and native screen readers right away.',
     },
     {
       type: 'image',
-      src: '/case-studies/glitz/loyalty-wallet-pass.webp',
-      alt: 'Glitz & Glamour 10-stamp digital loyalty pass synchronized across mobile wallets and web',
-      caption:
-        'Shared server state in production: completing an appointment updates web, the Expo mobile app (`com.glitzandglamours.member`), Apple Wallet, and Google Wallet together cleanly.',
-      width: 1440,
-      height: 900,
+      src: '/diagrams/flutter-vs-react-native-which-should-you-choose-stack.svg',
+      alt: 'Flutter vs React Native architecture diagram comparing shared TypeScript APIs and Dart clients',
+      caption: 'One PostgreSQL ledger feeds Next.js + Expo (TypeScript/Zod), Flutter (Dart + Impeller), and native Wallet passes.',
+      width: 1200,
+      height: 675,
     },
     {
       type: 'h2',
-      id: 'shared-zod-example',
-      text: 'How shared TypeScript & Zod schemas cut bugs between web and mobile',
+      id: 'shared-contracts',
+      text: 'Shared TypeScript and Zod contracts across Next.js and Expo',
     },
     {
       type: 'p',
-      text: 'When both your Next.js API backend and Expo mobile application validate payloads from a single shared TypeScript schema package, mobile releases stop breaking silently whenever backend rules evolve:',
+      text: 'When you run a portal or CRM in Next.js, your phone app is just another API client. Sharing one TypeScript and Zod package across Next.js routes and [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/) stops field-drift bugs.',
+    },
+    {
+      type: 'p',
+      text: 'Shared types speed up coding, yet they never replace server checks. A commuter may run a four-month-old app binary. Attackers can hit your API directly. Keep role checks, slot locks, and price math on the server, and check a client build header on every write.',
     },
     {
       type: 'code',
       lang: 'ts',
-      caption: 'Shared booking schema enforced identically on Next.js API routes and Expo UI',
+      caption: 'Shared Zod contract used by Next.js API routes and Expo screens.',
       code: `import { z } from 'zod';
 
-export const BookingRequestSchema = z.object({
+// Shared in packages/contracts/booking.ts.
+export const CreateBookingSchema = z.object({
   serviceId: z.string().min(1),
-  locationSlug: z.enum(['san-marcos', 'vista']),
-  preferredSlotIso: z.string().datetime(),
-  notes: z.string().max(400).optional(),
+  studioCode: z.literal('san-marcos-ste-101'),
+  slotIso: z.string().datetime(),
+  clientRequestId: z.string().uuid(),
 });
 
-export type BookingRequest = z.infer<typeof BookingRequestSchema>;`,
-    },
-    {
-      type: 'h2',
-      id: 'when-we-would-pick-flutter',
-      text: 'When choosing Flutter genuinely makes architectural sense',
+// Server enforces auth, slot locks, and min app build.
+export function assertClientBuild(header: string | null) {
+  if (Number(header ?? 0) < 42) throw new Error('UPGRADE_REQUIRED');
+}`,
     },
     {
       type: 'p',
-      text: 'Even though our TypeScript-centered web + mobile stacks lean heavily toward React Native / Expo, there are clear scenarios where we recommend evaluating Flutter openly during discovery:',
+      text: 'Here `studioCode` and `clientRequestId` live in one shared file. If a rule changes, TypeScript flags both web and mobile before deploy. Meanwhile `assertClientBuild` rejects stale phone binaries cleanly.',
+    },
+    {
+      type: 'h2',
+      id: 'shipped-glitz-proof',
+      text: 'Shipped proof: how Glitz syncs web, Expo mobile, and Wallet passes',
+    },
+    {
+      type: 'p',
+      text: 'You can inspect this setup in our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) in San Marcos, California (`935 W San Marcos Blvd, Suite 101`). The studio runs a `Next.js 16.1.1` storefront (`64 of 69` sitemap URLs indexed; `266 clicks` and `11,851 impressions` over 90 days as of Dec 1, 2026) beside its mobile app (`com.glitzandglamours.member`).',
+    },
+    {
+      type: 'p',
+      text: 'We built the app on `Expo ~54.0.0`, `React Native 0.81.5`, and `Expo Router ~6.0.24`. It ships Apple Sign-In (`usesAppleSignIn: true`), email OTP login, and push token sync. Mobile Google Sign-In stays marked `Coming Soon` until OAuth parity is needed. Bookings, `GLAM-*` referrals, and stamps share one PostgreSQL and Prisma `^6.4.0` database.',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/glitz/loyalty-wallet-pass.webp',
+      alt: 'Glitz & Glamour Studio 10-stamp digital loyalty pass synced with Expo mobile and web',
+      caption: 'Marking a visit COMPLETED checks !booking.stampAwarded and updates PostgreSQL, web /card, Expo, Apple Wallet, and Google Wallet.',
+      width: 1440,
+      height: 900,
+    },
+    {
+      type: 'p',
+      text: 'Stamp rules sit behind an idempotent `!booking.stampAwarded` check on the server. Finishing a visit increments `currentStamps` and `lifetimeStamps` once. The API then pushes signed `.pkpass` updates over HTTP/2 APNs (`@parse/node-apn@^7.1.0`) and Google Wallet REST updates (`jose@^6.1.3`). See our [shared backend for web and mobile](/solutions/web-mobile-shared-backend) page for the full API boundary.',
+    },
+    {
+      type: 'h2',
+      id: 'when-flutter-wins',
+      text: 'When Flutter beats React Native for your product roadmap',
+    },
+    {
+      type: 'p',
+      text: 'Flutter is the stronger pick in three clear cases:',
     },
     {
       type: 'ul',
       items: [
-        '**Graphic-intensive custom interfaces:** Interactive design tools, custom financial/chart canvases, or heavily branded micro-interactions where uniform pixel rendering across Android devices matters more than native OS controls.',
-        '**Pure mobile product without a complex React web portal:** If your website is a tiny static brochure and your product lives 100% inside mobile phones.',
-        '**In-house Dart engineering team:** If the engineers maintaining the repository after handover already specialize in Flutter and Dart rather than React and TypeScript.',
+        '**Canvas-heavy tools:** Photo editors, floor-plan sketchers, or custom 2D dials where Impeller gives uniform GPU output.',
+        '**Mobile-only or desktop apps:** Products with a simple brochure site, or codebases targeting Windows, macOS, iOS, and Android together.',
+        '**In-house Dart teams:** Shops whose engineers already ship Dart and prefer widget trees over React hooks.',
       ],
     },
     {
       type: 'p',
-      text: 'Think carefully about total hiring, onboarding speed, and handover ownership before locking a mobile framework too early. Both frameworks can consume the same backend. Team skill, required native integrations and supported release workflow matter more than a universal claim about cost or engineering velocity.',
+      text: 'Pairing Flutter with FastAPI, Node.js, or Go works well when you export an OpenAPI 3.1 spec. Generate typed Dart models in CI so client types never drift from server routes.',
     },
     {
       type: 'h2',
-      id: 'release-pipelines-and-maintenance',
-      text: 'Store submissions, OS upgrades & 24-month maintenance realities',
+      id: 'store-ops-and-offline',
+      text: 'App Store ops, offline queues, and old-binary compatibility',
     },
     {
       type: 'p',
-      text: 'Choosing a framework affects not just Week 1 Velocity, but Month 12 Operations every time Apple ships a new Xcode/iOS SDK requirement or Google Play bumps its target Android API level. Both React Native (especially with Expo Managed & EAS Build) and Flutter have matured significantly in release automation, yet architectural sprawl punishes neglected dependencies quickly.',
+      text: 'Whichever framework you pick, lock down four release rules before Sprint 1:',
+    },
+    {
+      type: 'ol',
+      items: [
+        '**Owned store accounts:** Open Apple Developer ($99/year) and Google Play ($25 one-time) under your own company D-U-N-S entity.',
+        '**In-app account deletion:** Per [Apple Guideline 5.1.1(v)](https://developer.apple.com/app-store/review/guidelines/), any app with sign-up must offer in-app account deletion.',
+        '**Honest offline states:** Queue offline writes with UUID keys and show *Pending sync* until the server confirms.',
+        '**Lean native SDKs:** Add camera or Bluetooth bridges only when core tasks require them so annual OS upgrades stay smooth.',
+      ],
+    },
+    {
+      type: 'h2',
+      id: 'wallet-vs-binary-app',
+      text: 'Do you need a binary app or Apple and Google Wallet passes first?',
+    },
+    {
+      type: 'p',
+      text: 'Before funding a store build, ask one hard question. Will buyers install a 40 MB app just to check stamps or appointment times? For loyalty cards and tickets, pairing mobile web checkout with [Wallet passes vs a loyalty app](/blog/wallet-passes-vs-loyalty-app) removes download drop-off.',
+    },
+    {
+      type: 'p',
+      text: 'Many teams launch Next.js booking plus [Wallet loyalty cards for business](/blog/apple-google-wallet-loyalty-cards-for-business) first. They add an Expo app later once repeat members want push history and saved profiles. Check our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app) and [fixed project quotes and monthly retainers](/pricing)—every build includes zero hourly billing and 100% code ownership.',
+    },
+    {
+      type: 'h2',
+      id: 'sources',
+      text: 'Sources',
     },
     {
       type: 'ul',
       items: [
-        '**Keep native module dependencies lean:** Every extra third-party native bridge (camera wrappers, obscure chart SDKs, niche auth plug-ins) adds build-chain upgrade risk once iOS and Android release annual OS updates.',
-        '**Isolate business rules outside client binaries:** Keeping discount formulas, retainer calculations, and stamp triggers purely inside server endpoints lets your team roll out business tweaks instantly without waiting days for App Store or Play Store human review.',
-        '**Automate signed TestFlight and Play Internal tracks early:** Shipping build 0.1 to real test phones during milestone two catches keyboard-avoidance bugs, safe-area inset clipping, and sluggish list scrolling far cheaper than a big end-of-project QA crunch.',
-        '**Maintain single store-account custody:** Register Apple Developer and Google Play Console strictly under your company organization so transfer drama never blocks future releases.',
+        '[React Native Docs — About the New Architecture](https://reactnative.dev/architecture/landing-page) — Fabric renderer, JSI calls, and Hermes engine.',
+        '[Flutter Docs — Architectural Overview](https://docs.flutter.dev/resources/architectural-overview) — Dart widgets, Impeller canvas, and platform channels.',
+        '[Expo Docs — Development Builds Introduction](https://docs.expo.dev/develop/development-builds/introduction/) — Native modules, EAS builds, and TypeScript workflows.',
+        '[Apple Developer — App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) — Store rules including §5.1.1(v) account deletion.',
       ],
-    },
-    {
-      type: 'h2',
-      id: 'testing-and-offline-resilience',
-      text: 'Automated QA, push notifications & offline field resilience',
-    },
-    {
-      type: 'p',
-      text: 'Cross-platform mobile apps stay reliable in everyday use when offline caching, background token refresh, and push delivery paths are planned before sprint two. With React Native / Expo, end-to-end validation logic mirrors web unit tests cleanly using TypeScript, while native EAS builds deliver consistent APNs push notifications and deep links into booking or Wallet screens.',
-    },
-    {
-      type: 'p',
-      text: 'When designing field-service tools or apps used inside basements, job sites, or spotty mobile zones, store unsent form records inside explicit local transaction queues marked with client-generated UUID idempotency keys. That way, whether built in Expo or Flutter, intermittent cellular reconnects sync cleanly without creating duplicate customer records or lost uploads.',
-    },
-    {
-      type: 'h2',
-      id: 'wallet-and-cost-comparison',
-      text: 'Mobile cost structure & the Wallet-pass shortcut',
-    },
-    {
-      type: 'p',
-      text: 'Before funding any full App Store and Play Store build—whether React Native or Flutter—ask one crucial question: do customers genuinely need to install a binary app to get value? For studio loyalty cards, appointment reminders, or event passes, building direct Apple Wallet (`.pkpass` + APNs) and Google Wallet passes over a responsive Next.js portal often delivers faster adoption at far smaller scope.',
-    },
-    {
-      type: 'p',
-      text: 'When a dedicated app is justified, we scope focused companion apps and full cross-platform builds individually under a written fixed project quote agreed before development begins—with zero hourly billing. Compare fixed project builds vs ongoing maintenance plans on our [pricing page](/pricing), estimate full scope in our [software cost breakdown](/blog/how-much-does-custom-software-development-cost), or review how one API supports both clients in [one backend for web and mobile products](/solutions/web-mobile-shared-backend).',
     },
     {
       type: 'cta',
-      title: 'Unsure whether web + Wallet or full iOS/Android fits best?',
-      text: 'Share your product loop and existing web stack. Our engineers will tell you honestly whether Expo, Flutter, or Wallet passes fit leanest.',
-      ctaLabel: 'Review mobile architecture options',
+      title: 'Weighing Expo, Flutter, or native Wallet passes for your roadmap?',
+      text: 'Send us your user workflow and current web stack. We will return a written fixed project quote within one business day.',
+      ctaLabel: 'Request a mobile architecture scope',
       href: '/contact?service=mobile-app-development',
     },
   ],
   faqs: [
     {
-      question: 'Have you shipped production apps in React Native / Expo or Flutter?',
+      question: 'Have you shipped production client apps in React Native / Expo or Flutter?',
       answer:
-        'Our live shipped production mobile application (such as Glitz & Glamour Studio’s member app) uses React Native with Expo sharing REST endpoints alongside Next.js, Apple Wallet, and Google Wallet. We evaluate Flutter transparently when custom canvas UI or Dart team skills make it stronger.',
+        'Our live client mobile builds, including Glitz & Glamour Studio (Expo ~54.0.0, React Native 0.81.5), run on React Native with Expo plus Apple and Google Wallet passes. We do not claim a shipped client Flutter app today.',
     },
     {
-      question: 'Can one backend power both our website and iOS/Android mobile apps?',
+      question: 'Is Flutter noticeably faster than React Native for business apps?',
       answer:
-        'Yes—keeping scheduling math, role checks, and PostgreSQL ledgers in one shared API ensures web portals, mobile apps, and Wallet passes never drift out of sync.',
+        'For booking flows, dashboards, chat threads, and portals, React Native with Fabric and Hermes matches Flutter speed in daily use. Flutter leads mainly on custom 2D canvas graphics.',
     },
     {
-      question: 'Is React Native slower than Flutter for everyday business and booking apps?',
+      question: 'Can one backend power our Next.js website and our mobile app together?',
       answer:
-        'For booking flows, dashboards, chat drawers, catalogs, and customer portals, modern React Native with Hermes and native navigation delivers smooth responsive performance indistinguishable to end users.',
+        'Yes. Keeping PostgreSQL tables, auth rules, slot locks, and reward math in one HTTP API keeps web, mobile, and Wallet passes aligned.',
     },
     {
-      question: 'Who owns the Apple Developer and Google Play Console accounts?',
+      question: 'Who owns the Apple App Store and Google Play accounts during development?',
       answer:
-        'Your company creates and owns both store developer accounts cleanly from day one, retaining full custody of bundle IDs, signing keys, and review history.',
+        'Your company opens and owns both developer accounts from day one. You keep full custody of bundle IDs, signing keys, and source code.',
     },
     {
-      question: 'How much does a cross-platform mobile app cost to build?',
+      question: 'Should we launch Apple and Google Wallet passes before building a full app?',
       answer:
-        'Every engagement, from focused scoping modules to complete cross-platform releases, is priced under a written fixed project quote broken into clear milestones, with zero hourly billing and optional monthly maintenance contracts.',
+        'Yes, if your main goal is repeat visits or lock-screen reminders. Wallet passes over a fast web checkout ship quicker and avoid App Store install friction.',
     },
   ],
-  published: true,
 };

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Four-Gate Product Design Process to Dev-Ready Figma UI</title>
+  <desc id="desc">Four-gate product design process moving from actor and permission rules through low-fidelity flows and six operational edge states to WCAG 2.2 Figma Dev Mode handoff.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08080f" />
+      <stop offset="55%" stop-color="#0d0f1c" />
+      <stop offset="100%" stop-color="#07080d" />
+    </linearGradient>
+    <linearGradient id="gateStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3" />
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" />
+
+  <!-- Header -->
+  <rect x="64" y="38" width="1072" height="54" rx="12" fill="#121426" stroke="#2c3154" stroke-width="1.5" />
+  <circle cx="92" cy="65" r="6" fill="#a78bfa" />
+  <text x="110" y="71" fill="#f4f4f8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">Product Design Process: Four Gates From Workflow Notes to Dev-Ready UI</text>
+  <text x="1112" y="70" text-anchor="end" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">UX · WCAG 2.2 · FIGMA</text>
+
+  <!-- Gate 1 -->
+  <rect x="64" y="120" width="246" height="270" rx="14" fill="#111322" stroke="url(#gateStroke)" stroke-width="1.5" />
+  <rect x="84" y="140" width="76" height="24" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="122" y="157" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 01</text>
+  <text x="84" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Roles &amp; Data Rules</text>
+  <text x="84" y="220" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Actor &amp; RBAC access matrix</text>
+  <text x="84" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Server pricing &amp; VAT rules</text>
+  <text x="84" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Record state transitions</text>
+  <text x="84" y="295" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Audit current spreadsheets</text>
+  <text x="84" y="346" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Output: Role/State Spec</text>
+  <text x="84" y="368" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Zero pixels drawn yet</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 314 255 L 334 255" stroke="#818cf8" stroke-width="2.5" />
+  <polygon points="331,249 341,255 331,261" fill="#818cf8" />
+
+  <!-- Gate 2 -->
+  <rect x="342" y="120" width="246" height="270" rx="14" fill="#111322" stroke="url(#gateStroke)" stroke-width="1.5" />
+  <rect x="362" y="140" width="76" height="24" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="400" y="157" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 02</text>
+  <text x="362" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Task Flows &amp; Copy</text>
+  <text x="362" y="220" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Low-fi screen hierarchy</text>
+  <text x="362" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Step counts &amp; form splits</text>
+  <text x="362" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Real EN/ES &amp; EN/AR copy</text>
+  <text x="362" y="295" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Engineer SQL/API check</text>
+  <text x="362" y="346" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Output: Wireframe Flow</text>
+  <text x="362" y="368" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Edits take minutes</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 592 255 L 612 255" stroke="#818cf8" stroke-width="2.5" />
+  <polygon points="609,249 619,255 609,261" fill="#818cf8" />
+
+  <!-- Gate 3 -->
+  <rect x="620" y="120" width="246" height="270" rx="14" fill="#111322" stroke="url(#gateStroke)" stroke-width="1.5" />
+  <rect x="640" y="140" width="76" height="24" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="678" y="157" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 03</text>
+  <text x="640" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">6 UI Edge States</text>
+  <text x="640" y="220" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Empty &amp; skeleton loading</text>
+  <text x="640" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Inline error preservation</text>
+  <text x="640" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Expired / voided recovery</text>
+  <text x="640" y="295" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• 1440px &amp; 390px + PDF print</text>
+  <text x="640" y="346" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Output: State Matrix</text>
+  <text x="640" y="368" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">Double-submit locks</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 870 255 L 890 255" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="887,249 897,255 887,261" fill="#34d399" />
+
+  <!-- Gate 4 -->
+  <rect x="898" y="120" width="238" height="270" rx="14" fill="#0f1f1c" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5" />
+  <rect x="918" y="140" width="76" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+  <text x="956" y="157" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 04</text>
+  <text x="918" y="192" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Dev-Ready Handoff</text>
+  <text x="918" y="220" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• WCAG 2.2 AA contrast</text>
+  <text x="918" y="245" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• 24px CSS / 44pt tap size</text>
+  <text x="918" y="270" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Auto Layout &amp; Variables</text>
+  <text x="918" y="295" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Clickable user validation</text>
+  <text x="918" y="346" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Output: Owned Figma</text>
+  <text x="918" y="368" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">1:1 CSS &amp; React parity</text>
+
+  <!-- Bottom Shipped Production Evidence Band -->
+  <rect x="64" y="422" width="1072" height="212" rx="14" fill="#111827" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="90" y="456" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Shipped Edge-State Proof Across Client Operations</text>
+
+  <rect x="90" y="476" width="326" height="134" rx="10" fill="#0d111d" stroke="#2c3154" stroke-width="1" />
+  <text x="108" y="504" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GLITZ &amp; GLAMOUR · SAN MARCOS, CA</text>
+  <text x="108" y="530" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">7-stage (29-step) EN/ES contract</text>
+  <text x="108" y="552" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">wizard across 31 clauses, 23 tap</text>
+  <text x="108" y="574" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">initials, &amp; /void state recovery</text>
+
+  <rect x="437" y="476" width="326" height="134" rx="10" fill="#0d111d" stroke="#2c3154" stroke-width="1" />
+  <text x="455" y="504" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">RISE UP ROOFING · CALIFORNIA</text>
+  <text x="455" y="530" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">5-macro / 15-Kanban stage CRM</text>
+  <text x="455" y="552" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">with 24h–168h SLA badges &amp; 103</text>
+  <text x="455" y="574" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">verified Letter proposal PDF pages</text>
+
+  <rect x="784" y="476" width="326" height="134" rx="10" fill="#0d111d" stroke="#2c3154" stroke-width="1" />
+  <text x="802" y="504" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">TELAL AL-BIDAYA v2 · MUSCAT, OMAN</text>
+  <text x="802" y="530" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Bilingual EN/AR RTL ERP on SQLite</text>
+  <text x="802" y="552" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">WAL with 3-decimal OMR math, 5%</text>
+  <text x="802" y="574" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">VAT TaxInvoice &amp; Puppeteer PDFs</text>
+</svg>

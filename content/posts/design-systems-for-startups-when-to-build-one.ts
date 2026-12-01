@@ -2,270 +2,306 @@ import type { BlogPost } from '../types';
 
 export const designSystemsStartupsPost: BlogPost = {
   slug: 'design-systems-for-startups-when-to-build-one',
-  title: 'Design systems for startups: when to build one vs stay lean in V1',
-  seoTitle: 'Startup Design Systems: When to Build | Projekts Vision',
+  title: 'Design Systems for Startups: When to Build One vs Stay Lean in V1',
+  seoTitle: 'Design Systems for Startups: Lean V1 Tokens vs Full Kit',
   metaDescription:
-    'When startups need a full design system vs lean UI tokens: avoid premature Figma bloat, cover real edge states early, and hand off clean code to engineers.',
+    'Learn how design systems for startups scale from 12 V1 tokens and 6 primitives to multi-app kits without slowing MVP sprints. Inspect our decision rules.',
+  ogTitle: 'Design Systems for Startups: Token Kits vs Premature Bloat',
   excerpt:
-    'Why early-stage teams stall either by over-engineering massive Figma libraries too soon or by shipping inconsistent UI without shared tokens—and how to hit the practical middle ground.',
+    'In design systems for startups, ship Version 1 with 12 semantic tokens and six core UI primitives in 48 hours—not a 90-part library. Upgrade to a full component system only after live user traction, parallel feature work, or a second mobile client.',
   category: 'Software & MVP',
   cluster: 'Product design',
-  readingTime: '8 min read',
+  readingTime: '9 min read',
   publishedAt: '2026-11-27',
-  updatedAt: '2026-11-27',
-  image: '/services/product-design.webp',
-  ctaLabel: 'Scope a lean UI & token system',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  author: 'zeeshan-khan',
+  reviewedBy: 'christian-lavalle',
+  editorId: 'zeeshan-khan',
+  primaryKeyword: 'design systems for startups',
+  secondaryKeywords: [
+    'when to build a design system',
+    'minimum viable design system',
+    'Figma variables to CSS tokens',
+    'startup UI kit vs design system',
+    'lean V1 component library',
+  ],
+  searchIntent: 'informational',
+  review: 'pending-sme',
+  published: true,
+  image: '/diagrams/design-systems-for-startups-when-to-build-one-maturity.svg',
+  ctaLabel: 'Scope a lean UI & token kit',
   relatedServiceSlug: 'product-design',
-  relatedServiceSlugs: ['product-design', 'mvp-development'],
+  relatedServiceSlugs: ['product-design', 'mvp-development', 'web-application-development'],
+  relatedSolutionSlug: 'web-mobile-shared-backend',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'product-design',
+  sources: [
+    {
+      label: 'Figma Learn — Guide to Variables in Figma',
+      url: 'https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma',
+      claim: 'Figma Variables store reusable color, number, string, and boolean tokens that map cleanly to frontend code.',
+    },
+    {
+      label: 'W3C Design Tokens Community Group — Design Tokens Format Module',
+      url: 'https://tr.designtokens.org/format/',
+      claim: 'Standardized JSON design tokens let web CSS and native mobile platforms consume one shared visual vocabulary.',
+    },
+    {
+      label: 'W3C — WCAG 2.2 Quick Reference',
+      url: 'https://www.w3.org/WAI/WCAG22/quickref/',
+      claim: 'Shared primitive controls can enforce 4.5:1 text contrast, visible keyboard focus rings, and 24 by 24 CSS pixel tap sizes once.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'diagram',
+      ref: 'public/diagrams/design-systems-for-startups-when-to-build-one-maturity.svg',
+      note: 'Three-tier startup UI maturity roadmap scaling from 12 V1 tokens and 6 primitives to domain modules and multi-surface sync.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/special-events-quiz.webp',
+      note: 'Shipped 3-step Special Event Quote Micro-Quiz built from shared semantic tokens and form primitives in San Marcos, CA (Suite 101).',
+    },
+    {
+      type: 'code',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Verified Next.js 16.1.1, Tailwind CSS ^4, and Expo ~54.0.0 (React Native 0.81.5) shared visual tokens across web, contract wizard, and mobile.',
+    },
+  ],
   takeaways: [
-    'Early startups do not need a 90-component enterprise design system; they need semantic color, typography, and spacing tokens paired with core interactive primitives.',
-    'Covering real software states—empty, loading, inline errors, expired links, and 390px mobile stacking—prevents far more rework than polishing decorative variants.',
-    'Design sprints and token kits are scoped under a written fixed project quote with zero hourly billing and full Figma ownership.',
+    'Before product-market fit, cap your UI kit at ~12 semantic tokens and six core controls so you never build a component graveyard.',
+    'Promote a screen pattern into a shared React module only when real product routes use it at least three times.',
+    'Share semantic token names across Next.js CSS and Expo mobile styles without forcing desktop web bars onto native phone views.',
   ],
   diagram: {
-    title: 'Startup UI Maturity Progression',
-    status: 'Design-to-code fit',
+    title: 'Startup UI Maturity Tiers',
+    status: 'Token-to-code scale',
     steps: [
-      { code: '01', title: 'Lean Token Kit', detail: 'Lock surface, type, radius, focus rings & core form controls' },
-      { code: '02', title: 'Edge-State Matrix', detail: 'Design empty, loading, error, void & mobile states upfront' },
-      { code: '03', title: 'Domain Patterns', detail: 'Promote repeated wizards, queues & cards into shared modules' },
-      { code: '04', title: 'Multi-Surface Sync', detail: 'Align web portals & mobile apps around one source of truth' },
+      { code: '01', title: 'Tier 1: V1 Tokens', detail: 'Lock 12 semantic tokens and 6 core controls in 48 hours.' },
+      { code: '02', title: 'Tier 2: Rule of Three', detail: 'Extract tables, wizards, and banners after 3 real uses.' },
+      { code: '03', title: 'Tier 3: Multi-Surface', detail: 'Feed one token file into Next.js CSS and Expo mobile.' },
+      { code: '04', title: 'Lean Governance', detail: 'Name one owner and delete dead variants during PR review.' },
     ],
   },
   body: [
     {
-      type: 'callout',
-      tone: 'tip',
-      title: 'The startup design system rule of thumb',
-      text: 'Build semantic design tokens and six core UI primitives before writing Version 1 frontend code. Wait to build a full documented multi-product component library until your core customer workflow is live, tested with real users, and expanding across multiple teams or platforms.',
+      type: 'p',
+      text: 'Smart **design systems for startups** start with ~12 semantic tokens and six core UI primitives in Version 1, not a 90-part library. You get clean screens in two days, protect MVP speed, and build a larger kit only after live users prove your workflow.',
     },
     {
       type: 'p',
-      text: 'Early-stage founders and product leads usually make one of two expensive mistakes with interface architecture. The first group skips system thinking altogether: every new screen introduces slightly different button heights, ad-hoc gray hex codes, custom modal widths, and missing mobile spacing. Three months after launch, adding one settings drawer feels slow because engineers spend half their energy guessing how controls should behave.',
+      text: 'Early teams fall into two opposite traps. Some skip shared tokens completely, leaving five grays, three button heights, and broken mobile padding across ten routes. Others pause coding for weeks to polish theme toggles and Storybook sites for features buyers drop after launch.',
     },
     {
       type: 'p',
-      text: 'The second group swings too far the other way. Before validating whether twenty real customers will complete their core workflow, they commission weeks of exhaustive Figma documentation—every theoretical badge permutation, dark/light theme toggle, micro-illustration guideline, and documentation site—while real product engineering waits on the sidelines. Through our [product design services](/services/product-design) and [MVP development sprints](/services/mvp-development), we solve this tension with a right-sized **Minimum Viable Design System**.',
+      text: 'In our [product design services](/services/product-design) and [MVP development sprints](/services/mvp-development), we match UI scope strictly to your stage. Our sibling guide walks through the full [product design process](/blog/product-design-process-discovery-to-dev-ready-ui) from discovery to handoff. Here we cover exact timing thresholds and code boundaries for your component kit.',
     },
     {
       type: 'h2',
-      id: 'three-stages-of-startup-ui-maturity',
-      text: 'The three stages of startup design system maturity',
+      id: 'three-maturity-tiers',
+      text: 'Three maturity tiers in design systems for startups',
     },
     {
       type: 'p',
-      text: 'A design system is an engineering multiplier, not an art trophy. Its scope should match how many surfaces your team ships and how stable your domain flows are today. Treating a six-week MVP like an established multi-squad platform creates process drag; treating a scaling web-plus-mobile product like an unstyled prototype creates visual debt.',
+      text: 'A component kit is a delivery tool, not an art trophy. Match its size to your engineer count, your live route count, and whether you ship both web and mobile apps.',
+    },
+    {
+      type: 'image',
+      src: '/diagrams/design-systems-for-startups-when-to-build-one-maturity.svg',
+      alt: 'Three-tier maturity chart of design systems for startups from V1 tokens to multi-app sync',
+      caption: 'Tier 1 ships V1 with 12 tokens and 6 controls. Tier 2 extracts repeated domain modules. Tier 3 syncs web and mobile tokens.',
+      width: 1200,
+      height: 675,
     },
     {
       type: 'table',
-      caption: 'Matching design system depth to product stage and engineering reality',
-      columns: ['Stage', 'Product & team context', 'What lives in Figma & CSS', 'What stays intentionally out of scope', 'Biggest risk if mistimed'],
+      caption: 'Decision matrix for sizing your UI system by startup stage.',
+      columns: ['Tier', 'Team & app footprint', 'What to build now', 'What to skip for later'],
       rows: [
-        [
-          'Stage 1: Lean Token Kit',
-          'Pre-launch MVP or single-portal V1',
-          'Semantic color/type/spacing tokens + buttons, inputs, modals, cards, badges',
-          'Custom theming engines, Storybook docs sites, unused dashboard widgets',
-          'Spending sprint weeks polishing components for flows users later drop',
-        ],
-        [
-          'Stage 2: Domain Component System',
-          'Post-launch product adding roles, wizards & admin queues',
-          'Reusable data tables, multi-step forms, permission banners, status pills & edge matrices',
-          'Cross-brand white-labeling unless explicitly sold to enterprise buyers',
-          'Duplicated front-end CSS and inconsistent validation across new routes',
-        ],
-        [
-          'Stage 3: Multi-Surface System',
-          'Web platform + iOS/Android app + marketing hubs',
-          'Shared token definitions mapped across Next.js CSS variables and React Native / Expo UI',
-          'Pixel-forcing identical native vs web chrome where platform conventions differ',
-          'Drifting UX where mobile clients lag behind web workflows and rules',
-        ],
+        ['Tier 1: V1 Token Kit', '1–3 devs, 1 MVP web app, < 15 routes.', '12 semantic tokens + 6 core accessible primitives.', 'Docs sites, white-label themes, custom chart kits.'],
+        ['Tier 2: Domain Kit', '3–8 devs, parallel PRs, 15–50 routes.', 'Shared wizards, filter bars, RBAC banners, data tables.', 'Cross-brand theme engines nobody pays for yet.'],
+        ['Tier 3: Multi-Surface', 'Next.js web + iOS/Android app + bilingual UI.', 'W3C JSON or Figma Variables feeding CSS and Expo.', 'Forcing desktop web menus onto native mobile screens.'],
       ],
     },
     {
       type: 'h2',
-      id: 'minimum-viable-design-system',
-      text: 'What belongs in a Minimum Viable Design System on day one',
+      id: 'v1-token-kit-and-six-primitives',
+      text: 'What goes into a 48-hour V1 token kit and six core primitives',
     },
     {
       type: 'p',
-      text: 'When scoping an MVP or focused internal operations portal, you can establish clean design consistency in days rather than months by concentrating on four practical building blocks that engineers consume directly.',
-    },
-    {
-      type: 'h3',
-      id: 'semantic-tokens-first',
-      text: '1. Semantic tokens instead of raw palette sprawl',
+      text: 'Before product-market fit, your team can lock visual order in 48 hours. Name tokens by **role** rather than raw shade numbers. A raw list like `slate-100` to `slate-950` still leaves developers guessing which gray fits a card border versus helper text.',
     },
     {
       type: 'p',
-      text: 'Raw hex lists like `gray-100` through `gray-900` leave developers guessing which shade fits a card border versus an inactive input. Naming tokens by **job**—surface, elevated surface, border, primary text, muted text, accent, danger, and focus ring—lets engineers build new views accurately without messaging a designer for every border color.',
+      text: 'Set ~12 role tokens in [Figma Variables](https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma). Cover page background, card surface, modal surface, border, primary text, muted text, brand action, success, warning, danger, radius, and focus ring. Then build six core reusable controls:',
     },
     {
-      type: 'code',
-      lang: 'css',
-      caption: 'Semantic CSS custom properties mapped 1:1 from Figma variables into Next.js',
-      code: `:root {
-  --surface: #0b0d12;
-  --surface-elevated: #141821;
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --text-primary: #f4f6fb;
-  --text-muted: #a4adbf;
-  --accent: #3b82f6;
-  --danger: #ef4444;
-  --radius-card: 14px;
-  --focus-ring: 0 0 0 2px #0b0d12, 0 0 0 4px #3b82f6;
-}`,
-    },
-    {
-      type: 'h3',
-      id: 'six-core-primitives',
-      text: '2. Six high-leverage interactive primitives',
+      type: 'ol',
+      items: [
+        '**Button:** Primary, secondary, ghost, and danger styles with a loading lock so double clicks never fire twice.',
+        '**Field input & select:** Paired with a visible `<label>`, helper note, and inline validation slot.',
+        '**Surface card:** One consistent border, padding scale, and header slot for dashboards and settings.',
+        '**Modal & mobile sheet:** Centered dialog at `1440px` that turns into a bottom sheet on `390px` phones.',
+        '**Status badge:** Color-plus-text pills (`Draft`, `Pending`, `Paid`, `Overdue`, `Void`) that never rely on color alone.',
+        '**Data row / table cell:** Clean text truncation, right-aligned numbers, and safe row action targets.',
+      ],
     },
     {
       type: 'p',
-      text: 'Many startup screens reuse a small set of building blocks: buttons (primary, secondary, destructive, loading), text inputs and selects (with labels, helper text, and inline errors), cards/panels, modals or mobile drawers, status tags, and responsive table/list rows. Defining keyboard focus states, disabled states, and tap spacing on those six primitives reduces repeated visual inconsistencies and makes accessibility review more consistent.',
-    },
-    {
-      type: 'h3',
-      id: 'all-real-software-states',
-      text: '3. Every real software state—not just the happy path',
-    },
-    {
-      type: 'p',
-      text: 'Pitch-deck mockups always show five neat rows of sample data. Real software starts with zero rows, encounters slow cellular connections, expires tokens, and runs on 390px phone screens where virtual keyboards cover bottom submit bars. Specifying empty states, skeleton loaders, inline validation recovery, and role-restricted views upfront saves engineers from inventing awkward fallback UI mid-sprint.',
-    },
-    {
-      type: 'h3',
-      id: 'single-responsive-grid',
-      text: '4. Explicit 1440px desktop and 390px mobile stacking rules',
-    },
-    {
-      type: 'p',
-      text: 'Using Figma Auto Layout configured to mirror CSS Flexbox and Grid keeps desktop and mobile specs honest. Instead of drawing every possible tablet breakpoint, pair a 1440px desktop frame with a 390px mobile frame on critical views so horizontal overflow, truncated headings, and cramped tap targets are caught before code review.',
+      text: 'Bake [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/) rules into those six controls once. Set `:focus-visible` keyboard rings, `4.5:1` text contrast, and `24×24 CSS px` minimum hit sizes so new screens pass baseline checks automatically.',
     },
     {
       type: 'h2',
-      id: 'what-to-defer-until-after-pmf',
-      text: 'What startups should deliberately skip until post-launch traction',
+      id: 'figma-to-css-and-ts',
+      text: 'Mapping Figma Variables directly to CSS and TypeScript props',
     },
     {
       type: 'p',
-      text: 'Protecting launch speed means drawing a hard line between essentials that prevent rework and polish work that only pays off at scale. As explored in our guide on [how to ship a keepable MVP](/blog/what-is-an-mvp-and-how-do-you-build-one), cut scope breadth rather than structural cleanliness:',
+      text: 'Systems break when Figma names a layer `Btn / Brand-2` while code uses `<Button kind="ctaBlue">`. Keep identical names across Figma, CSS variables, and TypeScript props, following the [W3C Design Tokens format](https://tr.designtokens.org/format/).',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      caption: 'One semantic token map powering Next.js CSS variables and React variant props.',
+      code: `// tokens.css matches Figma Variables 1:1.
+// --surface-page, --surface-card, --text-primary, --action-primary.
+
+// Button.tsx matches Figma Variant names 1:1.
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+
+export interface ButtonProps {
+  variant?: ButtonVariant;
+  isLoading?: boolean;
+  children: React.ReactNode;
+}`,
+    },
+    {
+      type: 'p',
+      text: 'Notice how light that setup stays. You do not need a custom token compiler or private npm package in Month 1. One `tokens.css` file and six `.tsx` files inside `components/ui/` keep a small startup aligned.',
+    },
+    {
+      type: 'h2',
+      id: 'what-to-skip-pre-pmf',
+      text: 'Four scope traps startups should skip before product-market fit',
+    },
+    {
+      type: 'p',
+      text: 'Protecting runway means cutting decorative scope without cutting code quality, as shown in our [MVP build guide](/blog/what-is-an-mvp-and-how-do-you-build-one). Defer these four items until paying users prove demand:',
     },
     {
       type: 'ul',
       items: [
-        '**Multi-theme white-labeling:** Designing simultaneous light, dark, and partner-branded palettes doubles QA time across contrast and states before you know if customers care.',
-        '**Heavy standalone documentation portals:** While an early team ships weekly iterations, living Figma component pages paired with shared React/TypeScript components outperform static external docs that go stale within a month.',
-        '**Bespoke charting or calendar widgets:** Unless data visualization is your core product differentiator, adopt well-tested standard primitives and save custom design craft for your primary conversion or workflow loop.',
-        '**Exhaustive speculative variants:** Do not design six sizes of avatars or twelve notification toast styles until an actual user story requires more than two.',
+        '**Public doc portals:** Updating external doc sites steals days from shipping when three devs share one repo.',
+        '**White-label themes:** Partner palettes double contrast QA across every badge and state. Ship one crisp theme first.',
+        '**Custom date pickers:** Style headless accessible primitives (like Radix UI) with your tokens instead of coding ARIA trees from scratch.',
+        '**Early abstraction:** Follow the Rule of Three. Keep a special card local until three real routes need it.',
       ],
     },
     {
       type: 'h2',
-      id: 'glitz-production-design-system-lessons',
-      text: 'Production lessons: bilingual wizards, Wallet passes & mobile alignment',
+      id: 'shipped-glitz-proof',
+      text: 'Shipped proof: shared UI rules across Glitz web, quiz, and Expo',
     },
     {
       type: 'p',
-      text: 'You can see practical design-system discipline inside our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio). Rather than building an isolated art library before launching, product design centered on the high-stakes workflows where visual clarity directly affected revenue and staff time: a bilingual English/Spanish 10-phase Contract Signing Wizard, a 3-step Quote Micro-Quiz, a centralized service catalog, and synchronized digital loyalty cards.',
+      text: 'You can inspect staged token growth across our [client case studies](/case-studies), including [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, California (`935 W San Marcos Blvd, Suite 101`). Instead of pausing launch for a giant style book, our team built tokens around the revenue flows buyers use most.',
     },
     {
       type: 'image',
-      src: '/case-studies/glitz/contract-signing-wizard.webp',
-      alt: 'Glitz & Glamour Studio 10-phase bilingual Contract Signing Wizard computing deposit splits',
-      caption:
-        'Design rules in live production: Glitz’s 10-phase EN/ES Contract Wizard handles longer Spanish labels, 23 tap-to-initial checkpoints, 50% retainer summaries, and recoverable `/void` states from unified UI primitives.',
+      src: '/case-studies/glitz/special-events-quiz.webp',
+      alt: 'Glitz & Glamour Studio 3-step Special Event Quote Micro-Quiz built from shared UI tokens',
+      caption: 'Glitz’s 3-step Special Event Quote Micro-Quiz shares the exact surface, badge, and input primitives used in booking and contracts.',
       width: 1440,
       height: 900,
     },
     {
       type: 'p',
-      text: 'Two real-world constraints shaped those components immediately. First, bilingual EN/ES copy expands button and clause lengths—meaning rigid fixed-width buttons would have clipped Spanish text on mobile. Second, customers moved across the Next.js 16 storefront, web `/card`, native Apple Wallet / Google Wallet passes, and the Expo React Native (`0.81.5`) member client (`com.glitzandglamours.member`). Keeping typography scale, status terminology, and error recovery consistent across those surfaces mattered far more than maintaining decorative style guides.',
-    },
-    {
-      type: 'h2',
-      id: 'when-it-is-time-to-formalize',
-      text: 'Four signals it is time to graduate into a full design system',
+      text: 'Those primitives scaled across four live surfaces. First came the `Next.js 16.1.1` and Tailwind CSS `^4` storefront (`64 of 69` sitemap URLs indexed; `266 clicks` and `11,851 impressions` over 90 days as of Dec 1, 2026) and the 3-step Quote Micro-Quiz.',
     },
     {
       type: 'p',
-      text: 'How do you know your startup has outgrown a lean Version 1 token kit and earned a formal component library? Look for concrete operational friction rather than calendar age:',
+      text: 'Next came the **7-stage section review (29 granular mobile steps) across 31 English/Spanish contract clauses and 23 tap-to-initial checkpoints**, plus the `Expo ~54.0.0` (`React Native 0.81.5`) app (`com.glitzandglamours.member`). Auto Layout buttons handled longer Spanish text cleanly, while native screens kept smooth OS gestures over our [shared backend for web and mobile](/solutions/web-mobile-shared-backend).',
+    },
+    {
+      type: 'h2',
+      id: 'signals-to-upgrade',
+      text: 'Four engineering signals that justify a full component library',
+    },
+    {
+      type: 'p',
+      text: 'Upgrade from Tier 1 to Tier 2 or Tier 3 when your repo shows real friction, not because you raised funding:',
     },
     {
       type: 'ol',
       items: [
-        '**Multiple features ship in parallel:** Two or more engineers or squads build separate workflows simultaneously and keep re-implementing slightly different filter bars, drawers, and confirmation modals.',
-        '**Customer web and mobile diverge:** Your [web application](/services/web-application-development) and [mobile app](/services/mobile-app-development) share backend APIs, yet customers notice mismatched statuses, formatting, or validation behavior.',
-        '**Accessibility or conversion audits fail consistently:** Headings skip levels, focus rings disappear on dark cards, or form error states require manual patching across dozens of routes.',
-        '**Onboarding new developers takes too long:** New hires ask which CSS classes or modal patterns are canonical because legacy overrides outnumber reusable components.',
+        '**Parallel PR collisions:** Two or more devs ship features in the same week and build competing modals, filters, or toasts.',
+        '**Web and mobile drift:** Buyers moving across your [web application](/services/web-application-development), [customer self-service portal](/solutions/customer-self-service-portal), and [mobile app](/services/mobile-app-development) see mismatched statuses.',
+        '**Repeated a11y bugs:** Reviews keep catching missing focus rings, low-contrast pills, or broken `390px` drawers.',
+        '**Slow onboarding:** New hires ask which card or input is current because one-off CSS overrides clutter the repo.',
       ],
     },
     {
       type: 'h2',
-      id: 'figma-to-engineering-handoff',
-      text: 'Keeping Figma and production code aligned without extra meetings',
+      id: 'lightweight-governance',
+      text: 'Lightweight governance to keep Figma and React in sync',
     },
     {
       type: 'p',
-      text: 'Design systems fail most often at the handoff gap—when designers name layers arbitrarily in Figma while engineers invent completely different prop names in TypeScript. Closing that gap takes lightweight shared conventions from week one:',
+      text: 'Even a 20-part Tier 2 kit rots without an owner. Give one frontend lead or designer 30 minutes a week to check UI pull requests, delete dead Figma variants, and block raw hex codes in CSS.',
+    },
+    {
+      type: 'p',
+      text: 'Need help setting up a V1 token kit, auditing a messy UI, or syncing web and mobile components? Check our [fixed project quotes and monthly retainers](/pricing). Every engagement runs on a written fixed project quote with zero hourly billing and 100% ownership of your Figma files and code.',
+    },
+    {
+      type: 'h2',
+      id: 'sources',
+      text: 'Sources',
     },
     {
       type: 'ul',
       items: [
-        '**Match variant names to component props:** If a button supports `primary`, `secondary`, and `ghost` in Figma, use those exact union values in React.',
-        '**Design with real copy and edge lengths:** Test actual customer names, long service titles, currency totals, and bilingual phrasing inside Figma frames before sign-off.',
-        '**Involve senior engineers during wireframes:** Having the builder who owns PostgreSQL schemas and API limits review interactive flows early catches impossible filters or slow queries before high-fidelity polish begins.',
-        '**Audit live staging against Figma before release:** Check keyboard navigation, contrast, loading spinners, and 390px mobile screens in a real browser rather than trusting static PNG exports.',
+        '[Figma Learn — Guide to Variables in Figma](https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma) — Color, spacing, and boolean tokens for UI kits.',
+        '[W3C Design Tokens Community Group — Design Tokens Format Module](https://tr.designtokens.org/format/) — Shared JSON token format across web and native apps.',
+        '[W3C — WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) — Contrast, keyboard focus, and 24×24 CSS px target standards.',
       ],
     },
     {
-      type: 'h2',
-      id: 'pricing-and-scoping-ui-systems',
-      text: 'How design systems and UX audits are scoped at Projekts Vision',
-    },
-    {
-      type: 'p',
-      text: 'Whether you need a targeted UX audit of an existing portal, a clickable Figma prototype for a new MVP, or a tokenized component system ready for engineering, we scope the engagement individually under a written fixed project quote agreed before work begins. We never bill hourly or track open-ended timesheets—see our [pricing policy](/pricing) or review [custom software scoping factors](/blog/how-much-does-custom-software-development-cost). Upon final payment, your company owns the complete Figma workspace, token definitions, and production UI repository.',
-    },
-    {
       type: 'cta',
-      title: 'Need clean UI flows without premature design bloat?',
-      text: 'Share your product stage or messy wireframes. We will recommend either a lean V1 token kit or a full component system under a fixed project quote.',
-      ctaLabel: 'Review product design scope',
+      title: 'Want clean startup UI tokens without weeks of Figma bloat?',
+      text: 'Send us your current product screens or MVP scope. We will scope the right Tier 1 or Tier 2 kit under a fixed project quote within one business day.',
+      ctaLabel: 'Scope your UI token kit',
       href: '/contact?service=product-design',
     },
   ],
   faqs: [
     {
-      question: 'Should a pre-launch startup build a full design system before its MVP?',
+      question: 'Should a pre-seed startup build a full design system before launching V1?',
       answer:
-        'No. Start with a lean semantic token kit (colors, typography, spacing, focus rings) and six core primitives (buttons, inputs, modals, cards, badges, tables) plus real empty, loading, and error states. Expand into a full multi-surface component library once your core customer workflow proves traction.',
+        'No. Spend two days setting up ~12 semantic tokens and six accessible controls (button, input, card, modal, badge, row). Put the rest of your budget into proving your core user flow.',
     },
     {
-      question: 'What is the difference between a UI kit and a production design system?',
+      question: 'How is a lean token kit different from a static Figma UI kit?',
       answer:
-        'A UI kit is a collection of static visual components in Figma. A production design system pairs those Figma components and semantic tokens 1:1 with reusable frontend code, accessibility rules, responsive breakpoints, and documented interaction states.',
+        'A static UI kit is just pictures in Figma. A lean token kit maps Figma Variables 1:1 to CSS custom properties and React props so code and design stay synced.',
     },
     {
-      question: 'Can you audit and clean up an existing inconsistent product UI?',
+      question: 'Can Next.js web and React Native / Expo share the same design system?',
       answer:
-        'Yes. A focused UX and UI audit identifies drop-off friction, broken mobile stacking, missing edge states, and duplicated styles—delivering prioritized Figma fixes and tokenized components your engineers or our team can roll out incrementally.',
+        'Yes, at the token and type layer. Share colors, spacing, type scale, and status labels, while keeping HTML/CSS on web and native gestures on iOS and Android.',
     },
     {
-      question: 'How much does a startup design system or Figma prototype cost?',
+      question: 'How do you clean up an existing startup app that has inconsistent UI?',
       answer:
-        'Focused UX audits, MVP flows, and lean token kits are scoped individually under a written fixed project quote tailored to screen count and state complexity—with zero hourly billing and full Figma ownership.',
+        'Add semantic CSS variables and build the six core primitives first. Swap old screens route-by-route during normal sprints instead of freezing feature work.',
     },
     {
-      question: 'Who owns the Figma files and component code once delivered?',
+      question: 'Who owns the Figma token library and React components you build?',
       answer:
-        'Upon final payment under our standard agreement, your company owns 100% of the Figma workspace, token definitions, and frontend component repositories.',
+        'Your company owns 100% of the Figma workspace, variable collections, and React component code upon final payment under a fixed project quote.',
     },
   ],
-  published: true,
 };

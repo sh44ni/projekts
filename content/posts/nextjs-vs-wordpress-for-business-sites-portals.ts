@@ -2,271 +2,350 @@ import type { BlogPost } from '../types';
 
 export const nextjsVsWordpressPost: BlogPost = {
   slug: 'nextjs-vs-wordpress-for-business-sites-portals',
-  title: 'Next.js vs WordPress for business sites, local SEO hubs, and customer portals',
-  seoTitle: 'Next.js vs WordPress for Business Sites | Projekts Vision',
+  title: 'Next.js vs WordPress for Business Sites, Local SEO & Portals',
+  seoTitle: 'Next.js vs WordPress: Business Sites, SEO & Portals',
   metaDescription:
-    'Next.js vs WordPress comparison for business websites and customer portals: SEO control, plugin security, Core Web Vitals, custom workflows, and pricing.',
+    'Compare Next.js vs WordPress across editorial speed, plugin CVE risk, PostgreSQL portals, single-H1 local SEO, and safe 301 migrations. Pick your stack.',
+  ogTitle: 'Next.js vs WordPress for Business Sites, Local SEO Hubs & Portals',
   excerpt:
-    'An honest engineering comparison between Next.js and WordPress—covering editorial publishing, technical SEO hygiene, plugin debt, custom portals, and long-term ownership.',
+    'Weighing Next.js vs WordPress depends on what your team ships over the next 24 months. WordPress fits pure editorial blogs and simple brochure sites. Next.js with PostgreSQL wins once your business combines local SEO hubs, custom booking or contract rules, role-based portals, and strict speed budgets.',
   category: 'Software & MVP',
   cluster: 'SEO & Ads',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
-  updatedAt: '2026-11-27',
-  image: '/services/search-engine-optimization.webp',
-  ctaLabel: 'Plan your Next.js build or migration',
+  updatedAt: '2026-12-01',
+  lastReviewedAt: '2026-12-01',
+  author: 'zeeshan-khan',
+  reviewedBy: 'bilal-ahmed',
+  editorId: 'zeeshan-khan',
+  primaryKeyword: 'Next.js vs WordPress',
+  secondaryKeywords: [
+    'Next.js vs WordPress for business website',
+    'WordPress vs Next.js SEO and speed',
+    'migrating from WordPress to Next.js',
+    'WordPress plugin bloat vs custom customer portal',
+    'Next.js App Router vs WordPress CMS',
+  ],
+  searchIntent: 'commercial',
+  review: 'pending-sme',
   published: true,
+  image: '/diagrams/nextjs-vs-wordpress-for-business-sites-portals-matrix.svg',
+  ctaLabel: 'Plan your Next.js build or migration',
   relatedServiceSlug: 'web-application-development',
-  relatedServiceSlugs: ['web-application-development', 'search-engine-optimization'],
+  relatedServiceSlugs: ['web-application-development', 'search-engine-optimization', 'nextjs-seo-audit'],
+  relatedSolutionSlug: 'customer-self-service-portal',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'web-application-development',
+  sources: [
+    {
+      label: 'Next.js Documentation — generateMetadata API Reference',
+      url: 'https://nextjs.org/docs/app/api-reference/functions/generate-metadata',
+      claim: 'Next.js App Router computes typed page titles, canonical URLs, and robots rules on the server per route.',
+    },
+    {
+      label: 'WordPress Developer Resources — Managing Post Metadata',
+      url: 'https://developer.wordpress.org/plugins/metadata/managing-post-metadata/',
+      claim: 'WordPress stores custom fields as key-value rows in wp_postmeta attached to post IDs rather than typed domain tables.',
+    },
+    {
+      label: 'Google Search Central — Site Moves with URL Changes',
+      url: 'https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes',
+      claim: 'Preserving organic rankings during a CMS move requires a complete URL map, direct permanent redirects, and Search Console checks.',
+    },
+    {
+      label: 'OWASP Top 10 — A06 Vulnerable and Outdated Components',
+      url: 'https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/',
+      claim: 'Stacking unverified or outdated third-party add-ons expands the server attack surface and maintenance risk.',
+    },
+  ],
+  evidence: [
+    {
+      type: 'diagram',
+      ref: 'public/diagrams/nextjs-vs-wordpress-for-business-sites-portals-matrix.svg',
+      note: 'Side-by-side architecture comparing a multi-plugin WordPress stack (wp_posts / wp_postmeta) against Next.js App Router + PostgreSQL.',
+    },
+    {
+      type: 'screenshot',
+      ref: 'public/case-studies/glitz/special-events-quiz.webp',
+      note: 'Glitz & Glamour Studio 3-step special-event quote quiz running natively inside Next.js alongside local North County SEO hubs.',
+    },
+    {
+      type: 'metric',
+      ref: '.local-seo/evidence/glitz.md',
+      note: 'Verified Glitz & Glamour Studio Next.js 16.1.1 metrics (80/80 single-H1 crawl pass, 64/69 sitemap URLs indexed, 266 clicks and 11,851 impressions in 90 days as of Dec 1, 2026).',
+    },
+  ],
   takeaways: [
-    'WordPress remains practical for simple editorial blogs where marketing teams publish daily without custom application logic or multi-role portals.',
-    'Next.js beats WordPress decisively when you need fast server-rendered local SEO hubs, strict single-H1 control, custom relational workflows, and zero plugin vulnerability sprawl.',
-    'New builds and migrations run on written fixed project quotes with full repository ownership—plus optional monthly contracts for ongoing SEO and care and zero hourly billing.',
+    'Keep WordPress when non-technical writers publish daily articles and your site needs zero custom portals or multi-step workflows.',
+    'Choose Next.js + PostgreSQL when you combine local SEO hubs, strict single-H1 templates, client portals, and zero plugin CVE sprawl.',
+    'Migrate off WordPress safely with a full Search Console URL inventory, direct one-hop 301 maps, and pre-launch staging checks.',
   ],
   diagram: {
     title: 'Next.js vs WordPress Fit Matrix',
-    status: 'Platform selection',
+    status: 'Platform choice',
     steps: [
-      { code: '01', title: 'Evaluate Core Workload', detail: 'Editorial blog vs custom portal, booking & CRM state' },
-      { code: '02', title: 'Audit Plugin Exposure', detail: 'Count third-party forms, SEO, cache & membership add-ons' },
-      { code: '03', title: 'Verify Search Controls', detail: 'Enforce single-H1 templates, canonicals & clean JSON-LD' },
-      { code: '04', title: 'Pick Long-Term Base', detail: 'Avoid rebuilding twice as workflows and traffic scale' },
+      { code: '01', title: 'Score Core Job', detail: 'Editorial blog vs custom booking, CRM, and portal state.' },
+      { code: '02', title: 'Count Plugins', detail: 'Audit third-party forms, roles, cache, and SEO add-ons.' },
+      { code: '03', title: 'Check SEO Control', detail: 'Enforce single-H1 JSX, canonicals, and clean JSON-LD.' },
+      { code: '04', title: 'Map Safe Cutover', detail: 'Preserve slugs or ship 1-hop 301s before DNS switch.' },
     ],
   },
   body: [
     {
-      type: 'callout',
-      tone: 'tip',
-      title: 'No dogma: pick the platform that fits your next 24 months',
-      text: 'WordPress still powers a huge share of the web because small editorial sites can publish articles fast with minimal setup. Yet the moment a business combines high-intent local SEO pages with custom booking logic, client portals, bilingual agreements, or clean performance budgets, WordPress plugin stacks turn fragile—and Next.js delivers a cleaner, safer foundation.',
+      type: 'p',
+      text: 'Comparing **Next.js vs WordPress** comes down to what your site must do over the next 24 months. Pick WordPress when non-technical editors publish blog posts daily and you only need a standard contact form. Pick Next.js with PostgreSQL when you combine local SEO hubs, custom booking or quoting rules, and logged-in buyer portals.',
     },
     {
       type: 'p',
-      text: 'Business owners comparing **Next.js vs WordPress** rarely get an objective answer. WordPress freelancers dismiss custom React builds as overkill for basic marketing sites, while JavaScript developers sometimes ignore how convenient WordPress feels for non-technical editors posting routine updates.',
+      text: 'Buyers rarely hear a balanced take on this choice. Theme freelancers call React overkill for every small business, while app developers forget how fast wp-admin feels for routine blog edits. Across our [web application development](/services/web-application-development), [technical SEO services](/services/search-engine-optimization), and [Next.js SEO audits](/services/nextjs-seo-audit), we match the stack to your daily workflow. See our [web app vs website guide](/blog/web-app-vs-website-which-does-your-business-need) if you are still drawing that boundary.',
     },
     {
-      type: 'p',
-      text: 'In reality, the right decision hinges on three concrete factors: how much **custom state and user authentication** your business needs, how tightly you need to govern **technical SEO templates**, and how much maintenance risk your team is willing to carry across plugins. Across our [web application development](/services/web-application-development) and [technical SEO services](/services/search-engine-optimization), we see the tipping point clearly every week.',
+      type: 'image',
+      src: '/diagrams/nextjs-vs-wordpress-for-business-sites-portals-matrix.svg',
+      alt: 'Architecture comparison of Next.js vs WordPress for business websites, local SEO hubs, and customer portals',
+      caption:
+        'WordPress wins on zero-code editorial setup; Next.js + PostgreSQL wins once custom state, role security, and strict local SEO templates enter scope.',
+      width: 1200,
+      height: 675,
     },
     {
       type: 'h2',
       id: 'head-to-head-comparison-table',
-      text: 'Next.js vs WordPress across seven production criteria',
+      text: 'Next.js vs WordPress across seven real production dimensions',
     },
     {
       type: 'p',
-      text: 'Rather than debating framework hype, compare how each stack behaves once real customers, search crawlers, and staff workflows depend on it daily.',
+      text: 'Skip framework hype and compare how each stack behaves once buyers, Googlebot, and staff rely on it every day.',
     },
     {
       type: 'table',
-      caption: 'Production comparison of WordPress plugin stacks vs custom Next.js + PostgreSQL builds',
-      columns: ['Criterion', 'WordPress (+ plugins)', 'Next.js (App Router + PostgreSQL)'],
+      caption: 'Production comparison of WordPress plugin stacks vs Next.js App Router + PostgreSQL.',
+      columns: ['Dimension', 'WordPress (+ plugins)', 'Next.js (App Router + PostgreSQL)'],
       rows: [
         [
-          'Editorial marketing & basic blog',
-          'Fast setup for non-technical editors via familiar wp-admin',
-          'Structured TypeScript content modules or headless CMS editing',
+          'Editorial blog & simple pages',
+          'Fast setup for non-coders inside wp-admin.',
+          'Typed content files, custom admin, or headless CMS.',
         ],
         [
-          'Custom portals & multi-role auth',
-          'Requires stacking membership, form, and custom-post plugins',
-          'Native server sessions, RBAC checks, and relational PostgreSQL tables',
+          'Portals & multi-role logins',
+          'Stacks membership, form, and role plugins.',
+          'Server sessions, RBAC checks, and relational tables.',
         ],
         [
-          'Technical SEO & template hygiene',
-          'Themes and page builders often inject duplicate H1s and bloated CSS',
-          'Strict single-H1 JSX templates, typed metadata, and linked JSON-LD',
+          'Technical SEO & H1 control',
+          'Page builders often add extra H1s and heavy CSS.',
+          'Strict single-H1 JSX, typed metadata, and JSON-LD.',
         ],
         [
-          'Security & maintenance surface',
-          'Constant plugin updates; third-party add-ons drive frequent CVEs',
-          'Minimal dependency surface, typed APIs, no public PHP admin target',
+          'Security & patch workload',
+          'Frequent plugin updates and public /wp-login.php.',
+          'Small dependency tree, typed APIs, no PHP admin.',
         ],
         [
-          'Core Web Vitals & script weight',
-          'Prone to slow render-blocking plugin JS/CSS without heavy caching',
-          'Server-rendered HTML, route-level code splitting, lean asset delivery',
+          'Mobile Core Web Vitals',
+          'Needs heavy caching to offset plugin JS/CSS weight.',
+          'Server-rendered HTML and route-level code splitting.',
         ],
         [
-          'Programmatic local landing pages',
-          'Duplicating builder layouts risks inconsistent markup or thin clones',
-          'Deterministic dynamic routes gated by published flags and canonicals',
+          'Programmatic local hubs',
+          'Cloned builder pages risk drift or thin copies.',
+          'Typed dynamic routes gated by published flags.',
         ],
         [
-          'Integration with mobile apps & AI',
-          'REST add-ons struggle with strict schemas and streaming tool calls',
-          'Shared typed backend serves web, Expo mobile, and guarded AI tools',
+          'Mobile app & AI sharing',
+          'Plugin REST hooks struggle with shared mobile auth.',
+          'One API serves web, Wallet passes, Expo, and AI tools.',
         ],
       ],
     },
     {
       type: 'h2',
       id: 'where-wordpress-still-makes-sense',
-      text: 'Where WordPress is genuinely the right choice',
+      text: 'When WordPress is still the smarter choice for your team',
     },
     {
       type: 'p',
-      text: 'Choosing custom engineering when a simple publishing site is all you need wastes capital. WordPress remains a practical fit when your requirements stay cleanly inside content publishing:',
+      text: 'Paying engineers to custom-code a simple blog wastes money. Stay on WordPress when your needs sit cleanly inside content publishing:',
     },
     {
       type: 'ul',
       items: [
-        '**Purely editorial publications:** Magazines, newsrooms, and content-heavy teams where multiple non-technical writers draft, schedule, and revise long-form posts every day without custom user portals.',
-        '**Brochure sites with one standard contact form:** Early local businesses that only need five informational pages and email lead alerts while keeping software complexity near zero.',
-        '**Zero bespoke workflow rules:** When no custom pricing calculators, multi-phase contracts, candidate matching, or live availability lookups exist on the roadmap.',
+        '**Pure editorial publishing.** Media sites and content teams win when writers draft, schedule, and update articles daily without developer deploys.',
+        '**Five-page brochure sites.** Early local firms often need only service descriptions, phone click-to-call, and one email lead form.',
+        '**Zero custom state.** WordPress fits roadmaps with no multi-step calculators, bilingual contract wizards, slot locks, or partner dashboards.',
       ],
     },
     {
       type: 'h2',
       id: 'where-wordpress-breaks-down',
-      text: 'Where WordPress plugin stacks break down for growing businesses',
+      text: 'Three places WordPress plugin stacks crack as workflows grow',
     },
     {
       type: 'p',
-      text: 'Problems start when a brochure WordPress site slowly evolves into core business infrastructure. One plugin gets installed for appointment requests, another for bilingual pages, a third for SEO schema, a fourth for page building, and a fifth for caching—creating an interconnected web nobody fully controls.',
+      text: 'Trouble starts when a brochure WordPress site turns into operations software one plugin at a time. Teams add one plugin for bookings, one for translations, one for SEO, one for forms, and a visual builder on top.',
     },
     {
       type: 'h3',
       id: 'plugin-bloat-and-security-drift',
-      text: '1. Plugin conflicts, security patches, and fragile updates',
+      text: '1. Third-party plugin CVEs and update conflicts',
     },
     {
       type: 'p',
-      text: 'Every third-party plugin brings its own PHP hooks, database options, and JavaScript bundles. Updating WooCommerce or a form builder can break layout shortcodes or payment webhooks overnight, while delaying updates exposes well-known admin endpoints to automated scanners.',
+      text: 'Per [OWASP Top 10 A06 (Vulnerable and Outdated Components)](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/), every third-party add-on widens your attack surface. Updating a form or commerce plugin can break layout shortcodes overnight. Delaying patches leaves public PHP endpoints exposed to automated bots.',
     },
     {
       type: 'h3',
       id: 'seo-template-and-h1-defects',
-      text: '2. Hidden heading hierarchy and Core Web Vitals drag',
+      text: '2. Visual builder bloat and duplicate H1 tags',
     },
     {
       type: 'p',
-      text: 'Visual drag-and-drop page builders frequently wrap logos in `<h1>` tags, nest inconsistent heading levels, or inject unused stylesheets across every route. Even with an SEO plugin installed, fixing systemic HTML structure and slow mobile rendering often requires fighting the theme itself rather than editing clean templates.',
+      text: 'Drag-and-drop builders often wrap site logos in H1 tags, skip heading levels, and ship unused CSS and jQuery across every route. Even with Yoast or RankMath active, fixing template-wide HTML structure means fighting theme overrides.',
     },
     {
       type: 'h3',
       id: 'portal-and-relational-data-limits',
-      text: '3. Awkward custom data models inside `wp_postmeta`',
+      text: '3. Forcing relational workflows into wp_postmeta',
     },
     {
       type: 'p',
-      text: 'WordPress stores almost everything as generic posts and key-value meta rows. While fine for blog categories, modeling relational appointment states, lease billing ledgers, visa stage pipelines, or idempotent loyalty stamp logs inside key-value meta tables becomes slow, fragile, and difficult to audit safely.',
+      text: 'Per [WordPress post metadata docs](https://developer.wordpress.org/plugins/metadata/managing-post-metadata/), custom fields live as key-value strings in wp_postmeta. That schema fits blog tags fine. Modeling booking locks, 53-permission RBAC matrices, tax ledgers, or idempotent Wallet stamps inside untyped meta rows gets slow and brittle fast.',
     },
     {
       type: 'h2',
       id: 'why-nextjs-wins-for-seo-and-portals',
-      text: 'Why Next.js wins when search visibility meets real application logic',
+      text: 'Why Next.js wins when local SEO hubs meet customer portals',
     },
     {
       type: 'p',
-      text: 'Next.js solves both sides of a modern business platform inside one TypeScript codebase. Public service pages, city landing hubs, and educational guides render as clean HTML on the server—giving Google immediate crawlable content, deterministic canonical URLs, and connected JSON-LD schema—while authenticated routes connect directly to PostgreSQL without awkward plugin bridges.',
+      text: 'Next.js App Router handles both public search pages and logged-in portals inside one TypeScript repo. Per the [Next.js generateMetadata reference](https://nextjs.org/docs/app/api-reference/functions/generate-metadata), every route validates its own title, canonical URL, and noindex gate on the server before HTML reaches the crawler.',
     },
     {
       type: 'code',
       lang: 'ts',
-      caption: 'Deterministic Next.js App Router template pattern enforcing single-H1 SEO metadata and server data loading',
-      code: `export async function generateMetadata({ params }: Props) {
-  const area = getPublishedServiceArea(params.city);
+      caption: 'Deterministic Next.js App Router pattern locking static params, canonicals, and unknown-slug 404s.',
+      code: `export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return getPublishedAreas().map((area) => ({ city: area.slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { city } = await params;
+  const area = getPublishedAreaBySlug(city);
   if (!area) return { robots: { index: false, follow: false } };
   return {
-    title: area.seoTitle,
-    description: area.metaDescription,
+    title: area.seoTitle, // verified <= 60 chars
+    description: area.metaDescription, // 115-155 chars
     alternates: { canonical: \`https://example.com/service-areas/\${area.slug}\` },
   };
 }`,
     },
     {
       type: 'p',
-      text: 'Just as importantly, the backend APIs powering your Next.js storefront can serve an Expo React Native mobile client, guarded AI workflows, and S3-compatible document archives simultaneously. Read our deeper technical breakdown in the [programmatic local SEO checklist for Next.js](/blog/programmatic-local-seo-nextjs-technical-checklist).',
+      text: 'Better yet, your Next.js server routes talk directly to typed PostgreSQL tables and can feed an Expo mobile app, Apple and Google Wallet cards, and S3 document vaults at once. Dig deeper in our [programmatic local SEO in Next.js checklist](/blog/programmatic-local-seo-nextjs-technical-checklist) and our guide on [how to check Next.js page indexability](/blog/check-nextjs-page-indexability).',
     },
     {
       type: 'h2',
       id: 'proof-from-production-nextjs-platforms',
-      text: 'Real Next.js platforms in production across industries',
+      text: 'Shipped Next.js proof on Glitz & Glamour Studio and Rise Up',
     },
     {
       type: 'image',
       src: '/case-studies/glitz/special-events-quiz.webp',
-      alt: 'Glitz & Glamour Studio interactive 3-step special event quote micro-quiz inside Next.js platform',
+      alt: 'Glitz & Glamour Studio 3-step special event quote quiz built natively in Next.js without WordPress plugins',
       caption:
-        'Custom qualification inside Next.js: Glitz & Glamour Studio’s 3-step special-event quote micro-quiz pairs cleanly with local North County SEO pages and a 10-phase EN/ES contract wizard.',
+        'Custom qualification inside Next.js: Glitz & Glamour Studio pairs a 3-step bridal quote quiz with North County SEO hubs and a 7-stage EN/ES contract wizard.',
       width: 1440,
       height: 900,
     },
     {
       type: 'p',
-      text: 'On [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), unifying public search routes with operational software inside Next.js 16 and PostgreSQL resolved crawl debt and eliminated recurring third-party loyalty tools together. Across 80 crawled HTML routes, 80/80 pass single-H1 validation, indexed sitemap URLs climbed from 7 to 75, and matched daily Search Console run-rates grew 2.4x in organic clicks and 2.7x in impressions—all while powering automated Apple and Google Wallet loyalty passes, Kitty 2.0 vision AI booking, bilingual contracts, and an Expo mobile app.',
+      text: 'Look at how this architecture performs across our [published case studies](/case-studies) and repo-verified Next.js platforms:',
     },
     {
-      type: 'p',
-      text: 'The same architectural discipline scales cleanly across custom business portals—such as Opulique Oman (`opuliqueoman.com`) combining mobile-first commerce with order CRM and Product schema, Rise Up Roofing & Construction (`riseuprac.com`) pairing a four-stage field inspection CRM with California local SEO, Think On Trip (`thinkontrip.com`) connecting visa document pipelines to destination search, and Al Ghawali Manpower Services (`alghawalimanpower.com`) uniting recruitment CRM matching with bilingual Muscat visibility.',
+      type: 'ul',
+      items: [
+        '**[Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) (935 W San Marcos Blvd, Suite 101, San Marcos, CA).** Built on Next.js 16.1.1 and PostgreSQL, **80 of 80** crawled HTML routes pass single-H1 checks. In Google Search Console, **64 of 69** current sitemap URLs are indexed across 28 services, 7 /service-areas/[city] hubs, and 5 /special-events/[slug] pages. Over 90 days (as of Dec 1, 2026), organic search earned **266 clicks** and **11,851 impressions**. The same app runs a [custom booking platform](/solutions/custom-booking-platform), Apple and Google Wallet stamps, Kitty 2.0 vision AI chat, and a 7-stage (29-step) EN/ES contract wizard.',
+        '**Rise Up Roofing & Construction (riseuprac.com).** An **81-URL** canonical Next.js 16.3.3 site earned **68 clicks** and **24,081 impressions** over 34 days (as of Oct 11, 2026). It connects public city hubs to homeowner /proposal/[id] and /warranty/[id] portals. Staff manage deals inside a FastAPI and React 19 CRM with **5 macro stages**, **15 Kanban stages**, and **53 RBAC permissions**.',
+        '**Telal Al-Bidaya v2 (Muscat, Sultanate of Oman).** Built on Next.js 16.3.3, FastAPI, and SQLite WAL, this internal [property management ERP](/solutions/property-management-erp) gates all 12 operational modules behind HttpOnly JWT cookies with zero public SEO routes. Staff run bilingual EN/AR RTL screens, 3-decimal OMR rent ledgers, 5% VAT TaxInvoice records, and Puppeteer PDF contracts on typed SQLAlchemy models.',
+      ],
     },
     {
       type: 'h2',
       id: 'migrating-from-wordpress-to-nextjs-safely',
-      text: 'How to migrate off WordPress without losing Google rankings',
+      text: 'How to migrate from WordPress to Next.js without losing rankings',
     },
     {
       type: 'p',
-      text: 'If your business already runs on WordPress and receives steady organic traffic, replacing it recklessly can drop rankings overnight. A disciplined migration protects existing search equity step by step:',
+      text: 'Replacing a ranking WordPress site carelessly can wipe out years of organic leads. Per [Google Search Central site-move rules](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), follow four strict steps. Grab our full [website migration URL preservation checklist](/blog/website-migration-url-preservation-checklist) before cutover:',
     },
     {
       type: 'ol',
       items: [
-        '**Crawl and inventory every live URL:** Export current indexed URLs, top Search Console landing queries, and canonical rules before designing new routes.',
-        '**Preserve URL slugs or ship exact 301 maps:** Every legacy page that moves receives a direct server-side permanent redirect to its closest commercial match—never blanket redirects to the homepage.',
-        '**Audit headings, schema, and mobile speed pre-launch:** Verify single-H1 structure, connected Organization and Service JSON-LD, and server-rendered metadata on staging prior to DNS cutover.',
-        '**Monitor Search Console daily post-cutover:** Watch index coverage, crawl errors, and normalized daily click trends across equal windows after launch.',
+        '**Export every live URL and query first.** Pull your full Search Console pages report, backlink targets, and current XML sitemap before changing a single route.',
+        '**Keep winning slugs or ship one-hop 301s.** Match existing paths wherever possible. Where slugs change, map direct server 301s to the exact matching page and never dump old URLs onto Home.',
+        '**Verify H1s, canonicals, and 404s on staging.** Keep staging noindex and crawl every template for single-H1 compliance and JSON-LD validity. Confirm bad slugs return real HTTP 404s.',
+        '**Track daily click rates post-cutover.** Submit the new sitemap and inspect top pages in Search Console. Compare clicks/day across matched windows after launch.',
       ],
     },
     {
       type: 'h2',
       id: 'pricing-and-ongoing-care-clarity',
-      text: 'Fixed build pricing and predictable ongoing SEO care',
+      text: 'Scoping a Next.js build or migration on fixed project quotes',
     },
     {
       type: 'p',
-      text: 'Whether you are commissioning a greenfield Next.js platform or migrating off a slow plugin stack, every build is scoped individually under a written fixed project quote agreed before engineering begins—with zero hourly billing or timesheets. You receive full source code and repository ownership upon completion, and can optionally pair launch with ongoing [custom software enhancements](/services/custom-software-development) or technical search compounding on a predictable monthly plan described in our [pricing policy](/pricing).',
+      text: 'Whether you need a greenfield [customer self-service portal](/solutions/customer-self-service-portal), deeper [custom software development](/services/custom-software-development), or a clean WordPress-to-Next.js migration, we scope every build in writing. You get [fixed quotes and monthly contracts](/pricing), zero hourly billing, and 100% Git ownership. Explore more engineering comparisons on our [insights hub](/blog).',
     },
     {
-      type: 'p',
-      text: 'Before requesting a migration or greenfield build quote, gather three quick details: your current sitemap or WordPress plugin list, the workflows staff currently handle manually outside the site, and whether customers need self-service logins or status tracking. Sharing those upfront lets senior engineers separate simple content routes from relational portal states and deliver a tight milestone schedule in one business day.',
+      type: 'h2',
+      id: 'sources',
+      text: 'Sources',
+    },
+    {
+      type: 'ul',
+      items: [
+        '[Next.js Documentation — generateMetadata API Reference](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) — Server-side metadata, canonicals, and robots controls.',
+        '[WordPress Developer Resources — Managing Post Metadata](https://developer.wordpress.org/plugins/metadata/managing-post-metadata/) — Key-value wp_postmeta storage architecture.',
+        '[Google Search Central — Site Moves with URL Changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) — Official 301 redirect and sitemap migration rules.',
+        '[OWASP Top 10 — A06 Vulnerable and Outdated Components](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/) — Security risks of third-party plugin dependencies.',
+      ],
     },
     {
       type: 'cta',
-      title: 'Outgrowing WordPress plugins or planning a fast Next.js site?',
-      text: 'Share your current domain or workflow goals. We will audit migration risks, map the cleanest architecture, and send a written fixed quote in one business day.',
+      title: 'Outgrowing WordPress plugins or planning a Next.js portal?',
+      text: 'Share your current domain and workflow bottlenecks. We will map redirect risks, recommend the cleanest stack, and send a written fixed quote in one business day.',
       ctaLabel: 'Discuss your Next.js architecture',
       href: '/contact?service=web-application-development',
     },
   ],
   faqs: [
     {
-      question: 'Is Next.js always better than WordPress for small businesses?',
+      question: 'Is Next.js always better than WordPress for a small business?',
       answer:
-        'No. If you only publish blog posts and standard informational pages with a simple contact form, WordPress works fine. Next.js pulls decisively ahead once you need custom portals, booking rules, strict technical SEO templates, or zero plugin maintenance bloat.',
+        'No. WordPress works well when non-technical staff publish blog posts daily and only need a basic inquiry form. Next.js wins once you need custom portals, booking rules, strict local SEO templates, or zero plugin patching.',
     },
     {
-      question: 'Can non-technical staff still edit copy and blog posts on a Next.js site?',
+      question: 'How do non-technical staff edit text and blog posts on a Next.js site?',
       answer:
-        'Yes. Copy can live inside clean structured modules for developer-reviewed releases, or connect to a lightweight CMS or internal admin panel tailored strictly to the fields your staff actually updates—without exposing theme layouts to accidental breakage.',
+        'You can connect a focused admin dashboard or lightweight headless CMS scoped strictly to copy, pricing, and blog fields. Editors publish safely without breaking page layouts or H1 tags.',
     },
     {
-      question: 'Will migrating from WordPress to Next.js hurt our existing Google rankings?',
+      question: 'Will moving from WordPress to Next.js drop our Google rankings?',
       answer:
-        'Not when executed with a complete URL inventory, exact 301 redirect mappings, clean single-H1 HTML templates, preserved or improved copy depth, and server-rendered metadata verified in staging before launch.',
+        'Not when you inventory every ranking URL upfront and preserve existing slugs where practical. Ship one-hop 301 redirects for changed paths, and verify server-rendered titles, H1s, and canonicals before DNS cutover.',
     },
     {
-      question: 'Why does Next.js perform better for programmatic local SEO pages?',
+      question: 'Why do custom portals get slow on WordPress as records grow?',
       answer:
-        'Next.js App Router lets engineers enforce one H1 per route, validated canonicals, `published` sitemap gating, and linked JSON-LD schema programmatically in TypeScript—preventing builder markup bloat or accidental draft indexation.',
+        'WordPress plugins often store custom fields in key-value wp_postmeta rows, forcing multi-join string queries. PostgreSQL uses indexed, typed relational tables and ACID transactions instead.',
     },
     {
-      question: 'How does Projekts Vision price a Next.js build or WordPress migration?',
+      question: 'How does Projekts Vision price a WordPress-to-Next.js migration?',
       answer:
-        'Defined builds and migrations are scoped individually under a written fixed project quote, with optional ongoing technical SEO and maintenance handled on a predictable monthly contract—never hourly billing.',
+        'Every migration or new platform is scoped in writing under a fixed project quote with zero hourly billing. Optional monthly contracts cover ongoing SEO or feature releases after launch.',
     },
   ],
 };

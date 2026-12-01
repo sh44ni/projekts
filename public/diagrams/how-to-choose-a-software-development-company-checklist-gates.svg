@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">How to Choose a Software Development Company: Four-Gate Vetting Flow</title>
+  <desc id="desc">Four-gate software partner selection diagram covering Gate 1 Commercial and IP Custody, Gate 2 Backend Security and State Checks, Gate 3 Case Study Math and Denominator Audit, and Gate 4 Staging and Clean Handover.</desc>
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080912" />
+      <stop offset="55%" stop-color="#11162b" />
+      <stop offset="100%" stop-color="#070910" />
+    </linearGradient>
+    <pattern id="grid1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg1)" />
+  <rect width="1200" height="675" fill="url(#grid1)" />
+
+  <!-- Header -->
+  <rect x="64" y="38" width="1072" height="56" rx="12" fill="#131930" stroke="#33416e" stroke-width="1.5" />
+  <circle cx="94" cy="66" r="6" fill="#34d399" />
+  <text x="114" y="72" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">How to Choose a Software Development Company: 4-Gate Buyer Vetting Flow</text>
+  <text x="1112" y="71" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600">15 Checks · 4 Gates</text>
+
+  <!-- Gate 1 -->
+  <rect x="64" y="122" width="250" height="330" rx="14" fill="#10201d" stroke="#34d399" stroke-width="1.8" />
+  <text x="84" y="154" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 01 · POINTS 1-5</text>
+  <text x="84" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Commercial &amp; IP Terms</text>
+  <text x="84" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Written fixed project quote</text>
+  <text x="84" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Zero hourly timesheets</text>
+  <text x="84" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Client Git org from Day 1</text>
+  <text x="84" y="302" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Client cloud, DB &amp; store IDs</text>
+  <text x="84" y="330" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Open stack (Next.js / Postgres)</text>
+  <text x="84" y="374" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Reject: code held hostage</text>
+  <text x="84" y="394" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">on agency servers</text>
+  <text x="84" y="428" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">100% Client IP Custody</text>
+
+  <!-- Gate 2 -->
+  <rect x="338" y="122" width="250" height="330" rx="14" fill="#111c2e" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="358" y="154" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 02 · POINTS 6-10</text>
+  <text x="358" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Server &amp; Security Rigor</text>
+  <text x="358" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Zod / Pydantic validation</text>
+  <text x="358" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Idempotent money &amp; webhooks</text>
+  <text x="358" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Server RBAC on every route</text>
+  <text x="358" y="302" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Immutable PDF &amp; audit logs</text>
+  <text x="358" y="330" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Automated critical-path tests</text>
+  <text x="358" y="374" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Reject: UI-only role hiding</text>
+  <text x="358" y="394" fill="#f87171" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">or unguarded AI writes</text>
+  <text x="358" y="428" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">OWASP AuthZ + ACID Locks</text>
+
+  <!-- Gate 3 -->
+  <rect x="612" y="122" width="250" height="330" rx="14" fill="#1a162e" stroke="#a78bfa" stroke-width="1.8" />
+  <text x="632" y="154" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 03 · CASE AUDIT</text>
+  <text x="632" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Verified Proof &amp; Math</text>
+  <text x="632" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Exact team scope vs inherited</text>
+  <text x="632" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Normalize unequal time windows</text>
+  <text x="632" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Check sitemap denominators</text>
+  <text x="632" y="302" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Client domain vs agency stats</text>
+  <text x="632" y="330" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Honest backlog &amp; LCP caveats</text>
+  <text x="632" y="374" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Math check: 100/20d = 5/day</text>
+  <text x="632" y="394" fill="#fde047" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">vs 300/60d = 5/day (0% lift)</text>
+  <text x="632" y="428" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">GSC Daily Rate Verification</text>
+
+  <!-- Gate 4 -->
+  <rect x="886" y="122" width="250" height="330" rx="14" fill="#1e1b14" stroke="#fbbf24" stroke-width="1.8" />
+  <text x="906" y="154" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">GATE 04 · POINTS 11-15</text>
+  <text x="906" y="184" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Staging &amp; Handover</text>
+  <text x="906" y="218" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Direct access to architects</text>
+  <text x="906" y="246" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Cuts Phase 1 feature bloat</text>
+  <text x="906" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Live staging URL per milestone</text>
+  <text x="906" y="302" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Env, backup &amp; deploy runbooks</text>
+  <text x="906" y="330" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">• Optional monthly care plan</text>
+  <text x="906" y="374" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Exit test: next engineer can</text>
+  <text x="906" y="394" fill="#6ee7b7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">clone &amp; boot without vendor</text>
+  <text x="906" y="428" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">Zero Vendor Lock-In</text>
+
+  <!-- Connectors -->
+  <path d="M 189 452 L 189 488" stroke="#34d399" stroke-width="2.5" />
+  <path d="M 463 452 L 463 488" stroke="#38bdf8" stroke-width="2.5" />
+  <path d="M 737 452 L 737 488" stroke="#a78bfa" stroke-width="2.5" />
+  <path d="M 1011 452 L 1011 488" stroke="#fbbf24" stroke-width="2.5" />
+
+  <!-- Bottom Proof Bar -->
+  <rect x="64" y="490" width="1072" height="142" rx="14" fill="#121829" stroke="#60a5fa" stroke-width="1.8" />
+  <text x="92" y="522" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700">SHIPPED EVIDENCE STANDARD · AUDITED PRODUCTION BENCHMARKS</text>
+  <text x="92" y="554" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16.5" font-weight="700">Glitz &amp; Glamour (San Marcos, CA): 266 clicks / 11,851 impr (90d) · 64/69 URLs indexed · 7-stage contract wizard</text>
+  <text x="92" y="582" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14.5">Rise Up Roofing: 81 canonical Next.js URLs · 68 clicks / 24,081 impr (34d) · 5-macro / 15-Kanban CRM + 53 RBAC permissions.</text>
+  <text x="92" y="610" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">Every claim cites exact time windows, denominators, and open backlog caveats.</text>
+</svg>
