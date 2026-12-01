@@ -1,6 +1,3 @@
-'use client';
-
-import Link from 'next/link';
 import Container from '../shared/Container';
 import { SERVICES_SUMMARY as SERVICES } from '../../content/services-summary';
 import { SITE } from '../../content/site';
@@ -44,17 +41,16 @@ export default function SiteFooter({
       <Container>
         <div className="pv-footer-grid">
           <div className="pv-footer-brand">
-            <Link
+            <a
               className="brand-logo pv-footer-brand-logo"
               href="/"
-              prefetch={false}
               aria-label="Projekts Vision home"
             >
               <svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
                 <use href="#pv-brand-mark" />
               </svg>
               <span>projekts</span>
-            </Link>
+            </a>
 
             <p className="pv-footer-tagline">
               Custom software development, web &amp; mobile products, AI workflow automation,
@@ -71,13 +67,9 @@ export default function SiteFooter({
             <ul className="pv-footer-links">
               {resolvedServices.map(service => (
                 <li key={service.slug}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    prefetch={false}
-                    className="pv-footer-link"
-                  >
+                  <a href={`/services/${service.slug}`} className="pv-footer-link">
                     {service.title}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -88,9 +80,9 @@ export default function SiteFooter({
             <ul className="pv-footer-links">
               {SECTION_LINKS.map(item => (
                 <li key={item.href}>
-                  <Link href={item.href} prefetch={false} className="pv-footer-link">
+                  <a href={item.href} className="pv-footer-link">
                     {item.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -100,19 +92,19 @@ export default function SiteFooter({
             <p className="pv-footer-heading">Company</p>
             <ul className="pv-footer-links">
               <li>
-                <Link href="/about" prefetch={false} className="pv-footer-link">
+                <a href="/about" className="pv-footer-link">
                   About
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/case-studies" prefetch={false} className="pv-footer-link">
+                <a href="/case-studies" className="pv-footer-link">
                   Case studies
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/blog" prefetch={false} className="pv-footer-link">
+                <a href="/blog" className="pv-footer-link">
                   Insights &amp; guides
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -125,14 +117,14 @@ export default function SiteFooter({
 
           <ul className="pv-footer-legal-links">
             <li>
-              <Link href="/privacy" prefetch={false} className="pv-footer-link">
+              <a href="/privacy" className="pv-footer-link">
                 Privacy
-              </Link>
+              </a>
             </li>
             <li>
-              <Link href="/terms" prefetch={false} className="pv-footer-link">
+              <a href="/terms" className="pv-footer-link">
                 Terms
-              </Link>
+              </a>
             </li>
           </ul>
         </div>

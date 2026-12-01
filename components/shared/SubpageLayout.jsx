@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Container from './Container';
-import SiteFooter from '../sections/SiteFooter';
+import SubpageFooter from './SubpageFooter';
 import ScrollSpyAndMotion from './ScrollSpyAndMotion';
 import SubpageHeader from './SubpageHeader';
 
@@ -51,7 +51,7 @@ export default function SubpageLayout({ children, breadcrumbs = [], evidenceCoun
         {children}
       </main>
 
-      <SiteFooter />
+      <SubpageFooter />
       <ScrollSpyAndMotion />
     </>
   );
