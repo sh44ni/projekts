@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Zeeshan Khan full-stack system architecture and four-gate delivery review workflow">
+  <defs>
+    <linearGradient id="zkbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#11101d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#zkbg)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="64" y="78" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">ZEESHAN KHAN · FOUNDER &amp; HEAD OF OPERATIONS · SINCE 2021</text>
+  <text x="64" y="114" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700">Full-Stack Architecture &amp; 100% Client IP Handover Map</text>
+
+  <rect x="64" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="88" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">LAYER 01 · CLIENT INTERFACES</text>
+  <text x="88" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Next.js, Expo &amp; Wallet Passes</text>
+  <text x="88" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Next.js 16 App Router SSR storefronts</text>
+  <text x="88" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Apple PassKit APNs &amp; Google Wallet RS256</text>
+  <text x="88" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Bilingual EN/ES &amp; EN/AR RTL workflows</text>
+  <text x="88" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Glitz &amp; Glamour · Telal Al-Bidaya · Rise Up</text>
+
+  <rect x="432" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="456" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">LAYER 02 · APPLICATION APIS</text>
+  <text x="456" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Python FastAPI &amp; Typed Routes</text>
+  <text x="456" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Pydantic schema &amp; role permission checks</text>
+  <text x="456" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Playwright &amp; Puppeteer contract PDFs</text>
+  <text x="456" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Redis 7 ARQ background workers &amp; SLAs</text>
+  <text x="456" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Zero unverified autonomous writes</text>
+
+  <rect x="800" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="824" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">LAYER 03 · RELATIONAL STORAGE</text>
+  <text x="824" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">PostgreSQL &amp; SQLite WAL</text>
+  <text x="824" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Foreign keys, migrations &amp; audit logs</text>
+  <text x="824" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• 3-decimal OMR &amp; 5% VAT tax ledgers</text>
+  <text x="824" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• MinIO S3 document &amp; PDF archival</text>
+  <text x="824" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">100% client database &amp; repo custody</text>
+
+  <text x="64" y="404" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">OPERATIONS &amp; ARCHITECTURE REVIEW CADENCE</text>
+
+  <rect x="64" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="84" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">STEP 01 · DATA MODEL</text>
+  <text x="84" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Roles &amp; SQL First</text>
+  <text x="84" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Map entities, states, and</text>
+  <text x="84" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">failure rules before any</text>
+  <text x="84" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">interface screens start.</text>
+
+  <rect x="338" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="358" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">STEP 02 · STAGING</text>
+  <text x="358" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Weekly Build Checks</text>
+  <text x="358" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Coordinate Americas, Oman</text>
+  <text x="358" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">&amp; Pakistan hubs against</text>
+  <text x="358" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">testable staging URLs.</text>
+
+  <rect x="612" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="632" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">STEP 03 · SECURITY</text>
+  <text x="632" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Auth &amp; Schema Gate</text>
+  <text x="632" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Verify CSRF, cookies, SQL</text>
+  <text x="632" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">migrations, and SSR SEO</text>
+  <text x="632" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">hygiene pre-release.</text>
+
+  <rect x="886" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="906" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">STEP 04 · CUSTODY</text>
+  <text x="906" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Full Repo Handover</text>
+  <text x="906" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Transfer Git repos, SQL</text>
+  <text x="906" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">schemas, Wallet certs &amp;</text>
+  <text x="906" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">runbooks on final payment.</text>
+</svg>

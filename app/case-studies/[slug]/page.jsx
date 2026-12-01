@@ -4,6 +4,7 @@ import Container from '../../../components/shared/Container';
 import ProboCameo from '../../../components/shared/ProboCameo';
 import Reveal from '../../../components/shared/Reveal';
 import SubpageLayout from '../../../components/shared/SubpageLayout';
+import AuthorByline from '../../../components/shared/AuthorByline';
 import TestimonialBlock from '../../../components/shared/TestimonialBlock';
 import CaseStudyShowcases from '../../../components/case-studies/CaseStudyShowcases';
 import {
@@ -81,6 +82,7 @@ export default async function CaseStudyDetailPage({ params }) {
     publishedAt: study.publishedAt,
     updatedAt: study.updatedAt,
     author: study.author,
+    reviewedBy: study.reviewedBy,
     editorId: study.editorId,
   });
   const faqSchema = Array.isArray(study.faqs) && study.faqs.length ? buildFaqSchema(study.faqs) : null;
@@ -110,7 +112,86 @@ export default async function CaseStudyDetailPage({ params }) {
 
   if (study.kind === 'snapshot') {
     return (
-      <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={study.evidence?.length}>
+      <>
+        <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={study.evidence?.length}>
+          <Container>
+            <header className="pv-subpage-hero-split">
+              <div className="pv-subpage-hero-copy">
+                <ClientMark entry={study} clients={CLIENTS} showLocation />
+                <div className="pv-work-tags">
+                  {study.tags.map((tag) => (
+                    <span key={tag} className="pv-work-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h1 className="pv-subpage-h1">{study.title}</h1>
+                <p className="pv-subpage-lead">{study.headline}</p>
+                <AuthorByline
+                  authorId={study.author}
+                  reviewerId={study.reviewedBy}
+                  editorId={study.editorId}
+                  publishedAt={study.publishedAt}
+                  updatedAt={study.updatedAt}
+                />
+                <div className="pv-subpage-actions">
+                  <Link className="btn-primary" href={contactHref}>
+                    Build something similar
+                  </Link>
+                  <Link className="btn-secondary" href="/case-studies">
+                    All case studies
+                  </Link>
+                </div>
+              </div>
+            </header>
+
+            {factItems.length ? (
+              <Reveal as="section" className="pv-subpage-band" aria-label="Project facts">
+                <div className="pv-three-col-cards">
+                  {factItems.map((fact) => (
+                    <div key={fact.label} className="pv-surface-box">
+                      <span className="pv-work-bp-kicker">{fact.label}</span>
+                      <p className="pv-card-p--sub">{fact.value}</p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            ) : null}
+
+            <Reveal as="section" className="pv-subpage-band" aria-label="Snapshot summary">
+              <div className="pv-three-col-cards">
+                <article className="pv-surface-box">
+                  <span className="pv-work-bp-kicker">Challenge</span>
+                  <p className="pv-card-p--top">{study.problem}</p>
+                </article>
+                <article className="pv-surface-box">
+                  <span className="pv-work-bp-kicker">What we built</span>
+                  <p className="pv-card-p--top">{study.approach}</p>
+                </article>
+                <article className="pv-surface-box">
+                  <span className="pv-work-bp-kicker">Outcome</span>
+                  <p className="pv-card-p--top-text">{study.result}</p>
+                </article>
+              </div>
+            </Reveal>
+
+            <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-label="Next step">
+              <div className="pv-surface-box pv-banner-row">
+                <div className="pv-stack-xs">
+                  <p className="pv-subpage-h2 pv-m-0">
+                    {study.ctaTitle || 'Planning a similar platform?'}
+                  </p>
+                  <p className="pv-card-p">
+                    {study.ctaDescription || 'Request an architecture walkthrough and fixed milestone quote within 1 business day.'}
+                  </p>
+                </div>
+                <Link className="btn-primary" href={contactHref}>
+                  Start a project
+                </Link>
+              </div>
+            </Reveal>
+          </Container>
+        </SubpageLayout>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -119,98 +200,14 @@ export default async function CaseStudyDetailPage({ params }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
-
-        <Container>
-          <header className="pv-subpage-hero-split">
-            <div className="pv-subpage-hero-copy">
-              <ClientMark entry={study} clients={CLIENTS} showLocation />
-              <div className="pv-work-tags">
-                {study.tags.map((tag) => (
-                  <span key={tag} className="pv-work-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h1 className="pv-subpage-h1">{study.title}</h1>
-              <p className="pv-subpage-lead">{study.headline}</p>
-              <div className="pv-subpage-actions">
-                <Link className="btn-primary" href={contactHref}>
-                  Build something similar
-                </Link>
-                <Link className="btn-secondary" href="/case-studies">
-                  All case studies
-                </Link>
-              </div>
-            </div>
-          </header>
-
-          {factItems.length ? (
-            <Reveal as="section" className="pv-subpage-band" aria-label="Project facts">
-              <div className="pv-three-col-cards">
-                {factItems.map((fact) => (
-                  <div key={fact.label} className="pv-surface-box">
-                    <span className="pv-work-bp-kicker">{fact.label}</span>
-                    <p className="pv-card-p--sub">{fact.value}</p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          ) : null}
-
-          <Reveal as="section" className="pv-subpage-band" aria-label="Snapshot summary">
-            <div className="pv-three-col-cards">
-              <article className="pv-surface-box">
-                <span className="pv-work-bp-kicker">Challenge</span>
-                <p className="pv-card-p--top">{study.problem}</p>
-              </article>
-              <article className="pv-surface-box">
-                <span className="pv-work-bp-kicker">What we built</span>
-                <p className="pv-card-p--top">{study.approach}</p>
-              </article>
-              <article className="pv-surface-box">
-                <span className="pv-work-bp-kicker">Outcome</span>
-                <p className="pv-card-p--top-text">{study.result}</p>
-              </article>
-            </div>
-          </Reveal>
-
-          <Reveal as="aside" className="pv-subpage-band pv-subpage-band--last" aria-label="Next step">
-            <div className="pv-surface-box pv-banner-row">
-              <div className="pv-stack-xs">
-                <p className="pv-subpage-h2 pv-m-0">
-                  {study.ctaTitle || 'Planning a similar platform?'}
-                </p>
-                <p className="pv-card-p">
-                  {study.ctaDescription || 'Request an architecture walkthrough and fixed milestone quote within 1 business day.'}
-                </p>
-              </div>
-              <Link className="btn-primary" href={contactHref}>
-                Start a project
-              </Link>
-            </div>
-          </Reveal>
-        </Container>
-      </SubpageLayout>
+      </>
     );
   }
 
   return (
+    <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={study.evidence?.length}>
       <div className="pv-reading-progress" aria-hidden="true" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
 
       <Container>
         <header className="pv-subpage-hero-split">
@@ -227,6 +224,13 @@ export default async function CaseStudyDetailPage({ params }) {
 
             <h1 className="pv-subpage-h1">{study.title}</h1>
             <p className="pv-subpage-lead">{study.headline}</p>
+            <AuthorByline
+              authorId={study.author}
+              reviewerId={study.reviewedBy}
+              editorId={study.editorId}
+              publishedAt={study.publishedAt}
+              updatedAt={study.updatedAt}
+            />
 
             {Array.isArray(study.metrics) && study.metrics.length ? (
               <div className="pv-work-metrics pv-work-metrics--ledger pv-w-full">
@@ -629,5 +633,20 @@ export default async function CaseStudyDetailPage({ params }) {
         </Reveal>
       </Container>
     </SubpageLayout>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+    />
+    {faqSchema ? (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    ) : null}
+    </>
   );
 }

@@ -1,3 +1,7 @@
+import type { LeaderProfile } from './types';
+import { assertSeoFields } from './validate';
+
+export type { LeaderProfile };
 export const FOUNDED_YEAR = 2021;
 
 export interface OperatingHub {
@@ -23,18 +27,6 @@ export const OPERATING_HUBS: OperatingHub[] = [
   },
 ];
 
-export interface LeaderProfile {
-  id: string;
-  code: string;
-  hub: string;
-  name: string;
-  role: string;
-  specialty: string;
-  stack: string[];
-  bio: string;
-  glyph: 'ops' | 'americas' | 'systems' | 'growth';
-}
-
 export const LEADERSHIP_TEAM: LeaderProfile[] = [
   {
     id: 'zeeshan-khan',
@@ -45,6 +37,74 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     specialty: 'Full-Stack Architecture · Python, Next.js & PostgreSQL',
     stack: ['Python', 'Next.js', 'PostgreSQL', 'System Architecture'],
     bio: 'Leads global delivery, Python and Next.js architecture, and SQL data models from scope to handover.',
+    photo: undefined, // BLOCKED-OWNER: real portrait pending owner upload
+    yearsExperience: undefined, // BLOCKED-OWNER: individual career start year pending owner confirmation; founded Projekts Vision in 2021
+    sameAs: [], // BLOCKED-OWNER: verified LinkedIn / GitHub profile URLs pending owner confirmation
+    longBio:
+      'Zeeshan Khan co-founded Projekts Vision in 2021 and serves as Founder and Head of Operations. He leads full-stack design, SQL data models, and global delivery across the Americas, Oman, and Pakistan. You speak with him directly when planning Python, Next.js, and PostgreSQL apps.\n\nBefore your build starts, Zeeshan maps user roles, database tables, and edge cases into a written fixed scope. For Glitz & Glamour Studio in San Marcos, he designed the Next.js 16 and PostgreSQL booking core. That system fires automatic Apple PassKit APNs and Google Wallet updates. It also runs a 29-step bilingual contract wizard on phones. For Rise Up Roofing in California, he shaped the Python FastAPI, PostgreSQL 16, and Redis 7 backend. It runs a 15-stage Kanban CRM, SLA timers, and Playwright Letter PDF proposals.\n\nIn Oman, Zeeshan guided the v2 rebuild of Telal Al-Bidaya on FastAPI and SQLite WAL. That internal property ERP handles English and Arabic RTL screens, 3-decimal OMR rent ledgers, and 5% VAT tax invoices. Across every release, he checks schema keys, access rules, and staging builds. At final sign-off, he hands over every Git repo and cloud key so your team owns 100% of the code.',
+    credentials: [
+      'Co-founded Projekts Vision in 2021 and leads engineering operations across the Americas, Oman, and Pakistan.',
+      'Architected the Next.js 16.1.1, PostgreSQL, Apple PassKit APNs, Google Wallet RS256, and 29-step EN/ES contract platform for Glitz & Glamour Studio.',
+      'Designed the Python FastAPI 0.115.6, PostgreSQL 16, Redis 7, and 15-stage CRM + Playwright Letter PDF Proposal Studio architecture for Rise Up Roofing.',
+      'Led the FastAPI and SQLite WAL v2 property ERP for Telal Al-Bidaya in Muscat with EN/AR RTL views, 3-decimal OMR ledgers, and 5% VAT tax invoices.',
+      'Reviews database constraints, deployment boundaries, and 100% source repository and signing-key transfer on client releases.',
+    ],
+    seoTitle: 'Zeeshan Khan — Founder & Architect | Projekts Vision',
+    ogTitle: 'Zeeshan Khan — Founder & Head of Operations at Projekts Vision',
+    metaDescription:
+      'Meet Zeeshan Khan, Founder & Head of Operations at Projekts Vision since 2021, leading Python, Next.js, PostgreSQL, and Wallet loyalty builds.',
+    primaryKeyword: 'Zeeshan Khan',
+    secondaryKeywords: [
+      'Projekts Vision founder',
+      'Next.js and Python software architect',
+      'Apple and Google Wallet loyalty engineer',
+      'PostgreSQL and FastAPI systems lead',
+    ],
+    searchIntent: 'informational',
+    author: 'zeeshan-khan',
+    reviewedBy: 'umar-farooq',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'Next.js App Router Documentation',
+        url: 'https://nextjs.org/docs/app',
+        claim: 'React Server Components render HTML in document order for fast page loads and clean search indexing.',
+      },
+      {
+        label: 'Apple Developer — Wallet & PassKit Documentation',
+        url: 'https://developer.apple.com/documentation/walletpasses',
+        claim: 'Apple PassKit signs .pkpass files and pushes silent pass updates to iOS devices over APNs.',
+      },
+      {
+        label: 'FastAPI Official Documentation',
+        url: 'https://fastapi.tiangolo.com/',
+        claim: 'Typed Python endpoints and Pydantic schemas validate request and response contracts at API boundaries.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'data',
+        ref: 'content/portfolio.ts',
+        note: 'Verified role as Founder & Head of Operations at Projekts Vision since 2021 across Global Operations.',
+      },
+      {
+        type: 'code',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Shipped Glitz & Glamour Studio platform on Next.js 16.1.1, PostgreSQL, Apple PassKit APNs, Google Wallet RS256, and 7-stage (29-step) EN/ES contracts.',
+      },
+      {
+        type: 'code',
+        ref: '.local-seo/evidence/telal.md',
+        note: 'Shipped Telal Al-Bidaya v2 bilingual EN/AR RTL property ERP on FastAPI, SQLite WAL, 3-decimal OMR ledgers, and 5% Oman VAT tax invoices.',
+      },
+      {
+        type: 'diagram',
+        ref: '/diagrams/team-zeeshan-khan-focus.svg',
+        note: 'Full-stack architecture and four-gate engineering handover diagram for Zeeshan Khan.',
+      },
+    ],
     glyph: 'ops',
   },
   {
@@ -56,6 +116,74 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     specialty: 'Client Strategy & Scoping Across the Americas',
     stack: ['Americas Strategy', 'Fixed Scoping', 'Client Partnerships', 'Milestone Reviews'],
     bio: 'Directs client partnerships, fixed-quote scoping, and milestone reviews for teams across the Americas.',
+    photo: undefined, // BLOCKED-OWNER: real portrait pending owner upload
+    yearsExperience: undefined, // BLOCKED-OWNER: individual career start year pending owner confirmation
+    sameAs: [], // BLOCKED-OWNER: verified LinkedIn profile URL pending owner confirmation
+    longBio:
+      'Christian Lavalle serves as CEO USA at Projekts Vision and leads client strategy across the Americas. He guides fixed-quote scoping, clear contract terms, and weekly milestone checks for startups and service teams. When you share a project brief, Christian turns rough notes into a written scope in one business day.\n\nMost software delays start with vague user roles, surprise vendor fees, or fuzzy sign-off rules. Christian stops scope drift early. He locks features, non-goals, role permissions, and test steps in writing before our engineers start coding. New builds run on fixed milestone quotes. Ongoing SEO, paid ads, and app care run on flat monthly plans with zero hourly billing.\n\nAcross the Americas, Christian led scoping and milestone reviews for Glitz & Glamour Studio in San Marcos, California. That build replaced monthly loyalty SaaS bills with owned booking, Wallet passes, and bilingual event contracts. He also guided scoping for Rise Up Roofing in California across its 15-stage CRM and AI Proposal Studio. At final payment, Christian checks that your team holds 100% custody of every Git repo, domain, Wallet key, and ad account.',
+    credentials: [
+      'Serves as CEO USA at Projekts Vision, leading client partnerships and commercial scoping across the Americas.',
+      'Structures written fixed-price milestone quotes for new software builds and flat monthly plans for ongoing SEO, ads, and care.',
+      'Coordinated Americas discovery, milestone staging reviews, and production sign-off for Glitz & Glamour Studio in San Marcos, CA.',
+      'Guided multi-stage CRM, Proposal Studio, and 81-URL local search scoping for Rise Up Roofing & Construction in California, USA.',
+      'Audits final client custody of Git repositories, Figma design files, Apple and Google Wallet credentials, and ad billing profiles.',
+    ],
+    seoTitle: 'Christian Lavalle — CEO USA | Projekts Vision',
+    ogTitle: 'Christian Lavalle — CEO USA & Americas Strategy at Projekts Vision',
+    metaDescription:
+      'Meet Christian Lavalle, CEO USA at Projekts Vision, leading Americas client strategy, fixed-quote scoping, milestone sign-off, and IP handover.',
+    primaryKeyword: 'Christian Lavalle',
+    secondaryKeywords: [
+      'Projekts Vision CEO USA',
+      'Americas custom software scoping',
+      'fixed quote software delivery',
+      'milestone acceptance governance',
+    ],
+    searchIntent: 'informational',
+    author: 'christian-lavalle',
+    reviewedBy: 'zeeshan-khan',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'OWASP Application Security Verification Standard (ASVS)',
+        url: 'https://owasp.org/www-project-application-security-verification-standard/',
+        claim: 'Documenting user roles, session rules, and permission boundaries during scoping prevents access-control gaps.',
+      },
+      {
+        label: 'W3C Web Content Accessibility Guidelines (WCAG) 2.2',
+        url: 'https://www.w3.org/TR/WCAG22/',
+        claim: 'Clear keyboard navigation, focus states, and form labels improve usability across public web workflows.',
+      },
+      {
+        label: 'Apple Developer Program — Organization Membership',
+        url: 'https://developer.apple.com/programs/',
+        claim: 'Enrolling under the client organization keeps App Store Connect and Wallet pass signing keys in client hands.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'data',
+        ref: 'content/portfolio.ts',
+        note: 'Verified role as CEO USA leading Americas strategy, fixed-quote scoping, and milestone governance at Projekts Vision.',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Americas delivery for Glitz & Glamour Studio in San Marcos, CA (64/69 sitemap URLs indexed; 266 clicks and 11,851 impressions in 90d as of Dec 1, 2026).',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/riseup.md',
+        note: 'Americas scoping and rollout for Rise Up Roofing & Construction in California (5-macro / 15-Kanban stage CRM and 24,081 GSC impressions as of Oct 11, 2026).',
+      },
+      {
+        type: 'diagram',
+        ref: '/diagrams/team-christian-lavalle-focus.svg',
+        note: 'Americas fixed-quote scoping, weekly staging review, and 100% IP transfer workflow led by Christian Lavalle.',
+      },
+    ],
     glyph: 'americas',
   },
   {
@@ -67,6 +195,74 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     specialty: 'Backend Systems · Node.js, PostgreSQL & Custom CRMs',
     stack: ['Node.js', 'PostgreSQL', 'REST APIs', 'CRM Engines'],
     bio: 'Runs our Pakistan hub and builds Node.js and PostgreSQL backends for portals, CRMs, and API sync.',
+    photo: undefined, // BLOCKED-OWNER: real portrait pending owner upload
+    yearsExperience: undefined, // BLOCKED-OWNER: individual career start year pending owner confirmation; co-founded Projekts Vision in 2021
+    sameAs: [], // BLOCKED-OWNER: verified LinkedIn / GitHub profile URLs pending owner confirmation
+    longBio:
+      'Umar Farooq co-founded Projekts Vision in 2021 and serves as Co-Founder and CEO Pakistan. He runs our core build hub in Pakistan and writes Node.js, REST API, and PostgreSQL backends for CRMs and web portals. You work with Umar when moving messy sheets into clean SQL tables or linking web and mobile apps to one API.\n\nBusiness apps break when role checks live only in the browser or when retries write twice. Umar builds server-side role gates, foreign keys, audit logs, and safe webhook checks before launch. On multi-role CRMs like Rise Up Roofing, backend routes enforce 53 permissions across 17 resources. Those routes also track 24-hour to 168-hour stage timers. On Glitz & Glamour Studio, booking completion checks one stamp flag so desk retries never double-award points across web and Expo mobile screens.\n\nAcross Oman and Pakistan, Umar also backs server builds for staffing portals, retail orders, and guard dispatch CRMs. Recent live systems include Al Ghawali Manpower, Opulique Oman, and Himalaya Security. Before handover, he checks SQL migrations, API error paths, backups, and staging tests so your team can run the app with ease.',
+    credentials: [
+      'Co-founded Projekts Vision in 2021 and runs core backend builds from our Pakistan hub.',
+      'Writes Node.js, REST API, and PostgreSQL apps for custom CRMs, client portals, and shared web and mobile backends.',
+      'Checks server role rules and stage timers, including 53-rule CRM setups across 17 data keys.',
+      'Builds one-run stamp and webhook guards so desk clicks and retries never write duplicate rows.',
+      'Backs server builds across Oman and Pakistan for Al Ghawali Manpower, Opulique Oman, and Himalaya Security.',
+    ],
+    seoTitle: 'Umar Farooq — Co-Founder & Backend Lead | Projekts Vision',
+    ogTitle: 'Umar Farooq — Co-Founder & CEO Pakistan at Projekts Vision',
+    metaDescription:
+      'Meet Umar Farooq, Co-Founder & CEO Pakistan at Projekts Vision since 2021, building Node.js, PostgreSQL, REST API, and custom CRM backends.',
+    primaryKeyword: 'Umar Farooq',
+    secondaryKeywords: [
+      'Projekts Vision Co-Founder',
+      'Node.js and PostgreSQL backend architect',
+      'custom CRM and portal engineer',
+      'Pakistan software engineering hub',
+    ],
+    searchIntent: 'informational',
+    author: 'umar-farooq',
+    reviewedBy: 'zeeshan-khan',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'PostgreSQL Current Documentation — Concurrency Control',
+        url: 'https://www.postgresql.org/docs/current/mvcc.html',
+        claim: 'Transactional isolation and relational constraints protect multi-user CRM and ledger integrity under concurrent writes.',
+      },
+      {
+        label: 'OWASP Authorization Cheat Sheet',
+        url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html',
+        claim: 'Every API route must enforce role and record ownership checks on the server rather than trusting client UI state.',
+      },
+      {
+        label: 'Node.js Official API Documentation',
+        url: 'https://nodejs.org/docs/latest/api/',
+        claim: 'Structured async I/O, timeouts, and error boundaries keep REST APIs and background webhook workers predictable.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'data',
+        ref: 'content/portfolio.ts',
+        note: 'Verified role as Co-Founder & CEO Pakistan since 2021, leading Node.js, PostgreSQL, REST API, and CRM engineering.',
+      },
+      {
+        type: 'code',
+        ref: '.local-seo/evidence/riseup.md',
+        note: 'Granular RBAC (53 permissions across 17 resource keys) and 24h–168h stage SLA enforcement shipped in production CRM architecture.',
+      },
+      {
+        type: 'code',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Idempotent stampAwarded completion guard and shared backend API serving web and Expo React Native mobile clients.',
+      },
+      {
+        type: 'diagram',
+        ref: '/diagrams/team-umar-farooq-focus.svg',
+        note: 'Backend API, RBAC permission gate, PostgreSQL ledger, and idempotent webhook sync diagram for Umar Farooq.',
+      },
+    ],
     glyph: 'systems',
   },
   {
@@ -78,11 +274,94 @@ export const LEADERSHIP_TEAM: LeaderProfile[] = [
     specialty: 'Technical SEO, Google & Meta Ads & Guarded AI',
     stack: ['Technical SEO', 'Google & Meta Ads', 'AI Workflows', 'CRM Attribution'],
     bio: 'Leads technical SEO audits, server-tracked Google and Meta Ads, and AI workflows with staff review.',
+    photo: undefined, // BLOCKED-OWNER: real portrait pending owner upload
+    yearsExperience: undefined, // BLOCKED-OWNER: individual career start year pending owner confirmation
+    sameAs: [], // BLOCKED-OWNER: verified LinkedIn profile URL pending owner confirmation
+    longBio:
+      "Bilal Ahmed leads our Search, Paid & AI Lab at Projekts Vision. Working with our team since our 2021 start, he runs technical SEO, Google and Meta Ads, and safe AI workflows. You work with Bilal when fixing Next.js indexing bugs, wiring server ad tracking, or adding AI chat to a live CRM.\n\nSearch growth stalls when pages hide text in client scripts, repeat titles, or ship thin copy. Bilal checks status codes, canonical tags, sitemaps, JSON-LD schema, and page speed right in the code. On Glitz & Glamour Studio, his SEO fixes lifted indexed pages from 7 of 45 in May 2026 to 64 of 69 as of Dec 1, 2026. Search Console also hit 266 clicks and 11,851 impressions over 90 days. On Rise Up Roofing, he built an 81-URL Next.js local sitemap that reached 24,081 impressions as of Oct 11, 2026.\n\nFor paid media and AI, Bilal wires Google Ads and Meta CAPI event matching inside ad accounts you own. He also designs safe AI tools like Glitz's Kitty 2.0 vision chat, using strict tool rules and one-click staff takeover.",
+    credentials: [
+      'Leads the Search, Paid & AI Lab at Projekts Vision across technical SEO, Google and Meta Ads, and guarded AI workflows.',
+      'Executed technical and local SEO for Glitz & Glamour Studio: 64/69 sitemap URLs indexed, 80/80 single-H1 pass, and 11,851 GSC impressions in 90d (as of Dec 1, 2026).',
+      'Structured the 81-URL Next.js local SEO architecture for Rise Up Roofing (68 clicks and 24,081 GSC impressions across Sep 5 – Oct 8, 2026 as of Oct 11, 2026).',
+      'Implements Google Ads and Meta Conversions API (CAPI) browser-plus-server event deduplication linked to qualified CRM stages.',
+      'Designs human-in-the-loop AI guardrails, typed tool definitions, and staff takeover controls such as Kitty 2.0 (4-photo vision + 10 tools + isTakenOver).',
+    ],
+    seoTitle: 'Bilal Ahmed — Technical SEO & AI Lead | Projekts Vision',
+    ogTitle: 'Bilal Ahmed — Technical SEO, Ads & AI Automations at Projekts Vision',
+    metaDescription:
+      'Meet Bilal Ahmed, Technical SEO, Ads & AI Lead at Projekts Vision, shipping Next.js SEO audits, Google & Meta CAPI tracking, and safe AI tools.',
+    primaryKeyword: 'Bilal Ahmed',
+    secondaryKeywords: [
+      'Projekts Vision technical SEO lead',
+      'Next.js SEO audit specialist',
+      'Google Ads and Meta CAPI attribution',
+      'human-in-the-loop AI workflow engineer',
+    ],
+    searchIntent: 'informational',
+    author: 'bilal-ahmed',
+    reviewedBy: 'zeeshan-khan',
+    updatedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-01',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'Google Search Central — Creating Helpful, Reliable, People-First Content',
+        url: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content',
+        claim: 'Clean crawlability, accurate structured data, and first-hand production proof support sustainable organic visibility.',
+      },
+      {
+        label: 'Meta for Developers — Conversions API Deduplication',
+        url: 'https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events',
+        claim: 'Matching event_name and event_id across browser Pixel and server CAPI calls prevents double-counted ad conversions.',
+      },
+      {
+        label: 'OWASP AI Agent Security Cheat Sheet',
+        url: 'https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html',
+        claim: 'Typed tool schemas, read/write separation, and human takeover gates prevent unsafe autonomous writes.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'data',
+        ref: 'content/portfolio.ts',
+        note: 'Verified role leading Technical SEO, Google & Meta Ads, and AI Automations in the Search, Paid & AI Lab.',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/glitz.md',
+        note: 'Glitz & Glamour Studio Dec 1, 2026 GSC metrics (266 clicks, 11,851 impressions in 90d; 64/69 indexed URLs) and Kitty 2.0 10-tool AI concierge.',
+      },
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/riseup.md',
+        note: 'Rise Up Roofing 81-URL Next.js local SEO sitemap and Oct 11, 2026 GSC export (68 clicks, 24,081 impressions across 34 days).',
+      },
+      {
+        type: 'diagram',
+        ref: '/diagrams/team-bilal-ahmed-focus.svg',
+        note: 'Technical SEO indexing, server-side CAPI attribution, and guarded AI takeover workflow led by Bilal Ahmed.',
+      },
+    ],
     glyph: 'growth',
   },
 ];
 
 export const LEADER_IDS = LEADERSHIP_TEAM.map((l) => l.id);
+
+export function getLeadershipTeam(): LeaderProfile[] {
+  for (const leader of LEADERSHIP_TEAM) {
+    assertSeoFields('team', { slug: leader.id, ...leader }, LEADER_IDS);
+  }
+  return LEADERSHIP_TEAM;
+}
+
+export function getLeaderById(slug: string): LeaderProfile | undefined {
+  const leader = LEADERSHIP_TEAM.find((item) => item.id === slug);
+  if (leader) {
+    assertSeoFields('team', { slug: leader.id, ...leader }, LEADER_IDS);
+  }
+  return leader;
+}
 
 export type PortfolioMockupKind =
   | 'construction'

@@ -171,7 +171,10 @@ export default async function ServiceDetailPage({ params }) {
               <InlineText text={service.intro} />
             </p>
             <AuthorByline
-              reviewerId={service.reviewerId}
+              authorId={service.author}
+              reviewerId={service.reviewedBy || service.reviewerId}
+              editorId={service.editorId}
+              publishedAt={service.publishedAt}
               updatedAt={service.updatedAt}
               label="Reviewed by"
             />

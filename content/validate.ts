@@ -47,13 +47,20 @@ export function assertSeoFields(
   }
 
   const needsReviewer =
-    kind === 'service' || kind === 'solution' || kind === 'pillar' || item.isPillar === true;
+    kind === 'service' ||
+    kind === 'solution' ||
+    kind === 'pillar' ||
+    kind === 'team' ||
+    item.isPillar === true;
   if (needsReviewer && (typeof item.reviewedBy !== 'string' || !item.reviewedBy.trim())) {
     throw new Error(`${id} missing reviewedBy`);
   }
   if (item.reviewedBy !== undefined && item.reviewedBy !== null && item.reviewedBy !== '') {
     if (typeof item.reviewedBy !== 'string' || !leaders.has(item.reviewedBy)) {
       throw new Error(`${id} invalid reviewedBy "${String(item.reviewedBy)}"`);
+    }
+    if (kind === 'team' && item.reviewedBy === item.author) {
+      throw new Error(`${id} reviewedBy must be a distinct leader from author`);
     }
   }
 
@@ -109,6 +116,9 @@ export function assertSeoFields(
     if (!isValidIsoDate(item.publishedAt)) {
       throw new Error(`${id} invalid publishedAt "${String(item.publishedAt)}"`);
     }
+  }
+
+  if (kind === 'guide' || kind === 'pillar' || kind === 'team') {
     if (!Array.isArray(item.sources) || item.sources.length < 2) {
       throw new Error(`${id} missing sources (>= 2 entries required)`);
     }

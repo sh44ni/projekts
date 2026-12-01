@@ -108,16 +108,8 @@ export default function AboutPage() {
   });
 
   return (
+    <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/about')?.evidence?.length}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
-      />
-
       <Container>
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
@@ -225,36 +217,39 @@ export default function AboutPage() {
 
         <section className="pv-subpage-band" aria-labelledby="about-editorial-heading">
           <div className="pv-surface-box pv-stack-lg">
-            <span className="pv-work-bp-kicker">Verification &amp; editorial standards</span>
+            <span className="pv-work-bp-kicker">Editorial policy &amp; AI disclosure</span>
             <h2 id="about-editorial-heading" className="pv-subpage-h2 pv-m-0">
-              Editorial, fact-checking &amp; AI review policy
+              How we research, review, and update technical guides
             </h2>
             <p className="pv-card-p pv-card-p--wide">
-              Every guide, cost tool, and case study on this site has a named author and reviewer. We follow{' '}
+              Every guide, service page, workflow blueprint, and case study on this site carries a visible byline naming its human writer and a distinct technical reviewer from our four leads. We check search and content standards against{' '}
               <a
                 href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
                 target="_blank"
                 rel="noopener"
                 className="pv-inline-link"
               >
-                Google Search Central content rules
+                Google Search Central guidance
               </a>{' '}
-              and check app security against{' '}
+              and verify app security rules against{' '}
               <a
                 href="https://owasp.org/www-project-application-security-verification-standard/"
                 target="_blank"
                 rel="noopener"
                 className="pv-inline-link"
               >
-                OWASP ASVS checks
+                OWASP ASVS controls
               </a>
               .
             </p>
             <p className="pv-card-p pv-card-p--wide">
-              When we share client results, we cite exact dates and export files. Glitz &amp; Glamour Studio hit 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026. Rise Up Roofing hit 68 clicks and 24,081 impressions as of Oct 11, 2026. AI tools help us draft outlines, but a human engineer checks every code block and number before launch.
+              All platform facts trace straight to primary vendor docs (Apple PassKit, Google Wallet, Next.js, FastAPI, PostgreSQL) and dated client source repos or Search Console exports. Glitz &amp; Glamour Studio reached 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026. Rise Up Roofing reached 68 clicks and 24,081 impressions as of Oct 11, 2026.
             </p>
             <p className="pv-card-p pv-card-p--wide">
-              Each service page, cost calculator, and technical guide records its author, technical reviewer, and last-reviewed date in source control. When client repositories or Search Console exports change, we update published figures before release.
+              We review pillar guides every quarter and re-check services, solutions, and deep-dive guides every 6 months. If clicks drop 30% or more over 28 days, or average rank slips by 3 spots, we run a full refresh within 2 weeks. Displayed Updated dates change only after a real edit.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              <strong>AI-assistance disclosure:</strong> Our writers and engineers may use AI tools to help draft outlines and summarize research notes. Before any page goes live, the named human author and reviewer check every code block, number, and architecture claim line by line against primary docs and shipped codebases. We never publish unverified AI claims, made-up stats, or fake client quotes.
             </p>
           </div>
         </section>
@@ -323,5 +318,14 @@ export default function AboutPage() {
         </section>
       </Container>
     </SubpageLayout>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
+    />
+    </>
   );
 }

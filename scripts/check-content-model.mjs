@@ -40,10 +40,28 @@ assert.throws(
   /searchIntent/i
 );
 
-// Missing reviewedBy on service/solution/pillar throws
+// Missing reviewedBy on service/solution/pillar/team throws
 assert.throws(
   () => assertSeoFields('service', { ...validGuide, slug: 'test-service' }, LEADERS),
   /reviewedBy/i
+);
+
+// Self-reviewed team profile throws
+assert.throws(
+  () =>
+    assertSeoFields(
+      'team',
+      { ...validGuide, slug: 'zeeshan-khan', author: 'zeeshan-khan', reviewedBy: 'zeeshan-khan' },
+      LEADERS
+    ),
+  /distinct leader/i
+);
+
+// Valid team profile passes
+assertSeoFields(
+  'team',
+  { ...validGuide, slug: 'zeeshan-khan', author: 'zeeshan-khan', reviewedBy: 'umar-farooq' },
+  LEADERS
 );
 
 console.log('Content model SEO validation checks passed.');

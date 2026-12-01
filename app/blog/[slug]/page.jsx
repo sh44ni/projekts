@@ -122,22 +122,9 @@ export default async function BlogPostPage({ params }) {
     .map((b) => ({ ...b, text: getGuideH2Text(b) }));
 
   return (
+    <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={post.evidence?.length}>
       <div className="pv-reading-progress" aria-hidden="true" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
 
       <Container>
         <header className="pv-subpage-hero-split">
@@ -323,5 +310,20 @@ export default async function BlogPostPage({ params }) {
         </Reveal>
       </Container>
     </SubpageLayout>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+    />
+    {faqSchema ? (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    ) : null}
+    </>
   );
 }

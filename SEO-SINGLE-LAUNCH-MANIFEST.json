@@ -4,11 +4,11 @@
   "deploymentMode": "Build and verify entire release on isolated staging; deploy once",
   "excludedProject": "projekts-seo-intellegence",
   "expected": {
-    "indexablePages": 56,
+    "indexablePages": 60,
     "publicNoindexPages": 2,
-    "totalPublicPages": 58,
+    "totalPublicPages": 62,
     "existingIndexableToImprove": 32,
-    "newIndexableToCreateOrComplete": 24,
+    "newIndexableToCreateOrComplete": 28,
     "compilationEntries": 6,
     "excludedStandaloneCases": 6
   },
@@ -45,6 +45,70 @@
       "evidenceGate": "Verified claims and actual contributor review",
       "release": "single-launch",
       "state": "deployed-verified-production"
+    },
+    {
+      "path": "/about/team/zeeshan-khan",
+      "type": "team",
+      "work": "create",
+      "indexable": true,
+      "intent": "Verify Zeeshan Khan's founder role, full-stack architecture credentials, shipped systems, and authored guides",
+      "requiredContent": "Answer-first summary; 180-280 word bio; repo-verified responsibilities; shipped client platforms; auto-listed guides, services, and solutions; specialty diagram; ProfilePage + Person JSON-LD",
+      "linksTo": [
+        "/about",
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified repo facts and contributor review; photo and sameAs marked BLOCKED-OWNER",
+      "release": "single-launch",
+      "state": "local-verified-g4"
+    },
+    {
+      "path": "/about/team/christian-lavalle",
+      "type": "team",
+      "work": "create",
+      "indexable": true,
+      "intent": "Verify Christian Lavalle's CEO USA role, Americas scoping governance, and commercial handover standards",
+      "requiredContent": "Answer-first summary; 180-280 word bio; repo-verified responsibilities; shipped client platforms; auto-listed guides, services, and solutions; specialty diagram; ProfilePage + Person JSON-LD",
+      "linksTo": [
+        "/about",
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified repo facts and contributor review; photo and sameAs marked BLOCKED-OWNER",
+      "release": "single-launch",
+      "state": "local-verified-g4"
+    },
+    {
+      "path": "/about/team/umar-farooq",
+      "type": "team",
+      "work": "create",
+      "indexable": true,
+      "intent": "Verify Umar Farooq's Co-Founder & CEO Pakistan role, Node.js and PostgreSQL CRM architecture, and technical reviews",
+      "requiredContent": "Answer-first summary; 180-280 word bio; repo-verified responsibilities; shipped client platforms; auto-listed guides, services, and solutions; specialty diagram; ProfilePage + Person JSON-LD",
+      "linksTo": [
+        "/about",
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified repo facts and contributor review; photo and sameAs marked BLOCKED-OWNER",
+      "release": "single-launch",
+      "state": "local-verified-g4"
+    },
+    {
+      "path": "/about/team/bilal-ahmed",
+      "type": "team",
+      "work": "create",
+      "indexable": true,
+      "intent": "Verify Bilal Ahmed's Search, Paid & AI Lab role, dated Search Console proof, CAPI attribution, and guarded AI work",
+      "requiredContent": "Answer-first summary; 180-280 word bio; repo-verified responsibilities; shipped client platforms; auto-listed guides, services, and solutions; specialty diagram; ProfilePage + Person JSON-LD",
+      "linksTo": [
+        "/about",
+        "/case-studies",
+        "/contact"
+      ],
+      "evidenceGate": "Verified repo facts and contributor review; photo and sameAs marked BLOCKED-OWNER",
+      "release": "single-launch",
+      "state": "local-verified-g4"
     },
     {
       "path": "/services",

@@ -16,6 +16,13 @@ const HUB_PILL_BY_GLYPH = {
   growth: 'Search & AI Lab',
 };
 
+const PROFILE_LINK_BY_GLYPH = {
+  ops: 'architecture profile',
+  americas: 'scoping profile',
+  systems: 'backend profile',
+  growth: 'SEO & AI profile',
+};
+
 const OMAN_DISPLAY_ORDER = [
   'telal-al-bidaya',
   'opulique-oman',
@@ -275,9 +282,18 @@ export default function LeadershipSection() {
                     aria-label={`${leader.name} focus areas`}
                   >
                     {leader.stack.map((skill) => (
-                      <li key={skill}>{skill}</li>
+                      <li key={skill}>{`${skill}.`}</li>
                     ))}
                   </ul>
+                  <Link
+                    href={`/about/team/${leader.id}`}
+                    className="pv-footprint-cs-link"
+                  >
+                    <span>
+                      {`Explore ${leader.name}'s ${PROFILE_LINK_BY_GLYPH[leader.glyph] || 'engineering profile'}.`}
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
               </article>
             );

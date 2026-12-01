@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Container from '../../../components/shared/Container';
 import SubpageLayout from '../../../components/shared/SubpageLayout';
+import AuthorByline from '../../../components/shared/AuthorByline';
 import BodyBlocks, { renderBodyBlock } from '../../../components/blog/BodyBlocks';
 import { getPublishedSolutions, getSolution } from '../../../content/solutions';
 import { getServiceBySlug } from '../../../content/services';
@@ -44,12 +45,20 @@ export default async function SolutionPage({ params }) {
   const faqSchema = Array.isArray(s.faqs) && s.faqs.length > 0 ? buildFaqSchema(s.faqs) : null;
 
   return (
+    <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={s.evidence?.length}>
       <Container>
         <header className="pv-growth-hero">
           <span className="pv-eyebrow">Business workflow · {service?.title || 'Custom software'}</span>
           <h1 className="pv-subpage-h1">{s.title}</h1>
           <p className="pv-subpage-lead">{s.intro}</p>
+          <AuthorByline
+            authorId={s.author}
+            reviewerId={s.reviewedBy}
+            editorId={s.editorId}
+            publishedAt={s.publishedAt}
+            updatedAt={s.updatedAt}
+          />
           <div className="pv-subpage-actions">
             <Link className="btn-primary" href={`/contact?service=${s.service}`}>
               Discuss this workflow
@@ -228,28 +237,29 @@ export default async function SolutionPage({ params }) {
           </>
         )}
       </Container>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema(breadcrumbs)) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            buildServiceSchema({
-              title: s.title,
-              intro: s.metaDescription ?? s.intro,
-              path: `/solutions/${s.slug}`,
-            })
-          ),
-        }}
-      />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
     </SubpageLayout>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema(breadcrumbs)) }}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(
+          buildServiceSchema({
+            title: s.title,
+            intro: s.metaDescription ?? s.intro,
+            path: `/solutions/${s.slug}`,
+          })
+        ),
+      }}
+    />
+    {faqSchema ? (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    ) : null}
+    </>
   );
 }

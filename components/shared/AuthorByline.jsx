@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import { LEADERSHIP_TEAM } from '../../content/portfolio';
 
+function findLeader(ref) {
+  if (!ref) return null;
+  return LEADERSHIP_TEAM.find((l) => l.id === ref || l.name === ref) || null;
+}
+
 /**
- * Renders author / reviewer attribution from LEADERSHIP_TEAM and/or updated date.
- * Only renders fields that are explicitly confirmed and supplied.
+ * Renders author / reviewer / editor attribution linked to `/about/team/[slug]`
+ * plus published or updated date.
  */
 export default function AuthorByline({
   authorId,
@@ -13,52 +18,77 @@ export default function AuthorByline({
   updatedAt,
   label = 'Reviewed by',
 }) {
-  const author = authorId
-    ? LEADERSHIP_TEAM.find((l) => l.id === authorId || l.name === authorId)
-    : null;
-  const reviewer = reviewerId
-    ? LEADERSHIP_TEAM.find((l) => l.id === reviewerId || l.name === reviewerId)
-    : null;
-  const editor = editorId ? LEADERSHIP_TEAM.find(l => l.id === editorId) : null;
+  const explicitAuthor = findLeader(authorId);
+  const reviewer = findLeader(reviewerId);
+  const editor = findLeader(editorId);
+  const author = explicitAuthor || editor;
+  const distinctEditor =
+    explicitAuthor && editor && editor.id !== explicitAuthor.id && editor.id !== reviewer?.id
+      ? editor
+      : null;
+  const distinctReviewer = reviewer && reviewer.id !== author?.id ? reviewer : null;
 
-  if (!author && !reviewer && !editor && !updatedAt && !publishedAt) {
+  const segments = [];
+
+  if (author) {
+    segments.push(
+      <span key="author">
+        Written by{' '}
+        <Link href={`/about/team/${author.id}`} className="pv-inline-link">
+          {author.name}
+        </Link>
+      </span>
+    );
+  }
+
+  if (distinctReviewer) {
+    segments.push(
+      <span key="reviewer">
+        {label}{' '}
+        <Link href={`/about/team/${distinctReviewer.id}`} className="pv-inline-link">
+          {distinctReviewer.name}
+        </Link>
+      </span>
+    );
+  }
+
+  if (distinctEditor) {
+    segments.push(
+      <span key="editor">
+        Edited by{' '}
+        <Link href={`/about/team/${distinctEditor.id}`} className="pv-inline-link">
+          {distinctEditor.name}
+        </Link>
+      </span>
+    );
+  }
+
+  if (updatedAt) {
+    segments.push(
+      <span key="date">
+        Updated <time dateTime={updatedAt}>{updatedAt}</time>.
+      </span>
+    );
+  } else if (publishedAt) {
+    segments.push(
+      <span key="date">
+        Published <time dateTime={publishedAt}>{publishedAt}</time>.
+      </span>
+    );
+  }
+
+  if (!segments.length) {
     return null;
   }
 
   return (
     <div className="pv-byline-strip">
-      {!author && <span>Projekts Vision engineering notes</span>}
-      {editor && <span> · Technical contact: <Link href={`/about#${editor.id}`} className="pv-inline-link">{editor.name}</Link></span>}
-      {author ? (
-        <span>
-          Written by{' '}
-          <Link href="/about#leadership" className="pv-inline-link">
-            {author.name}
-          </Link>
-          {author.role ? ` (${author.role})` : ''}
+      {segments.map((seg, idx) => (
+        <span key={seg.key}>
+          {idx > 0 ? ' · ' : ''}
+          {seg}
         </span>
-      ) : null}
-      {reviewer ? (
-        <span>
-          {author ? ' · ' : ''}
-          {label}{' '}
-          <Link href="/about#leadership" className="pv-inline-link">
-            {reviewer.name}
-          </Link>
-          {reviewer.role ? ` (${reviewer.role})` : ''}
-        </span>
-      ) : null}
-      {updatedAt ? (
-        <span>
-          {author || reviewer ? ' · ' : ''}
-          Updated <time dateTime={updatedAt}>{updatedAt}</time>
-        </span>
-      ) : publishedAt ? (
-        <span>
-          {author || reviewer ? ' · ' : ''}
-          Published <time dateTime={publishedAt}>{publishedAt}</time>
-        </span>
-      ) : null}
+      ))}
     </div>
   );
 }

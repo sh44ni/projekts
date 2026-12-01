@@ -1,4 +1,5 @@
 import { SITE } from './site';
+import { getLeadershipTeam } from './portfolio';
 import { getPublishedServices } from './services';
 import { getPublishedCaseStudies } from './case-studies';
 import { getPublishedPosts } from './posts';
@@ -66,6 +67,15 @@ export function buildSitemapEntries(): SitemapEntry[] {
     },
     // Public legal policies and private operational routes remain outside the sitemap.
   ];
+
+  for (const leader of getLeadershipTeam()) {
+    entries.push({
+      url: `${SITE.url}/about/team/${leader.id}`,
+      lastModified: leader.updatedAt || '2026-12-01',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    });
+  }
 
   for (const service of getPublishedServices()) {
     entries.push({

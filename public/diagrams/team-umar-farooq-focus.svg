@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Umar Farooq Node.js, PostgreSQL, RBAC permission, and custom CRM backend architecture">
+  <defs>
+    <linearGradient id="ufbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07070b"/>
+      <stop offset="100%" stop-color="#11101d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#ufbg)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="22" fill="#0c0c13" stroke="#262638" stroke-width="1.5"/>
+
+  <text x="64" y="78" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">UMAR FAROOQ · CO-FOUNDER &amp; CEO PAKISTAN · SINCE 2021</text>
+  <text x="64" y="114" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700">Backend API, RBAC Enforcement &amp; Custom CRM Engine Architecture</text>
+
+  <rect x="64" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="88" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">DOMAIN 01 · ACCESS BOUNDARIES</text>
+  <text x="88" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Server-Enforced RBAC</text>
+  <text x="88" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• 53 granular CRM permissions / 17 keys</text>
+  <text x="88" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Scoped user vs API-key principals</text>
+  <text x="88" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• HttpOnly session &amp; CSRF protections</text>
+  <text x="88" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Never trust browser-only hides</text>
+
+  <rect x="432" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="456" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">DOMAIN 02 · STATE &amp; LEDGERS</text>
+  <text x="456" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">PostgreSQL &amp; Node.js APIs</text>
+  <text x="456" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• 15-stage Kanban &amp; 24h–168h SLA timers</text>
+  <text x="456" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Idempotent stamp &amp; webhook guards</text>
+  <text x="456" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Shared REST endpoints for Web + Expo</text>
+  <text x="456" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Zero duplicate retry side effects</text>
+
+  <rect x="800" y="150" width="336" height="205" rx="16" fill="#13131f" stroke="#3a3358" stroke-width="1.5"/>
+  <text x="824" y="184" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">DOMAIN 03 · OPERATIONAL CRMS</text>
+  <text x="824" y="214" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Portals &amp; Dispatch Engines</text>
+  <text x="824" y="244" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Al Ghawali Manpower placement CRM</text>
+  <text x="824" y="270" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Opulique Oman order &amp; buyer workflows</text>
+  <text x="824" y="296" fill="#C4C4D6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">• Himalaya Security corporate SLA intake</text>
+  <text x="824" y="328" fill="#9A9AAE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Pakistan Engineering Hub delivery</text>
+
+  <text x="64" y="404" fill="#EFE6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">REQUEST-TO-COMMIT BACKEND SAFETY PIPELINE</text>
+
+  <rect x="64" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="84" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 01 · AUTHZ</text>
+  <text x="84" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Role &amp; Record Check</text>
+  <text x="84" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Validate principal scope</text>
+  <text x="84" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">and object ownership on</text>
+  <text x="84" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">every API mutation.</text>
+
+  <rect x="338" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="358" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 02 · VALIDATE</text>
+  <text x="358" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Idempotency Guard</text>
+  <text x="358" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Check submission IDs and</text>
+  <text x="358" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">completion flags before</text>
+  <text x="358" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">awarding or billing.</text>
+
+  <rect x="612" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="632" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 03 · COMMIT</text>
+  <text x="632" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">SQL Transaction</text>
+  <text x="632" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Write relational state,</text>
+  <text x="632" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">stage timestamps, and</text>
+  <text x="632" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">append-only audit rows.</text>
+
+  <rect x="886" y="426" width="250" height="176" rx="14" fill="#151324" stroke="#5c4d96" stroke-width="1.5"/>
+  <text x="906" y="458" fill="#B9A6FF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">GATE 04 · DISPATCH</text>
+  <text x="906" y="486" fill="#F4F4F8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">Async Sync &amp; Backups</text>
+  <text x="906" y="514" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">Trigger Wallet push, email</text>
+  <text x="906" y="535" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">notices, and verified SQL</text>
+  <text x="906" y="556" fill="#A9A9BC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">backup snapshots.</text>
+</svg>

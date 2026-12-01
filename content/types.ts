@@ -97,6 +97,26 @@ export interface SeoFields {
   review?: 'pending-sme' | 'approved';
 }
 
+export interface LeaderProfile extends SeoFields {
+  id: string;
+  code: string;
+  hub: string;
+  name: string;
+  role: string;
+  specialty: string;
+  stack: string[];
+  bio: string;
+  longBio: string;
+  credentials: string[];
+  photo?: string;
+  yearsExperience?: number;
+  sameAs: string[];
+  seoTitle?: string;
+  metaDescription?: string;
+  updatedAt?: string;
+  glyph: 'ops' | 'americas' | 'systems' | 'growth';
+}
+
 export interface ServiceItem extends SeoFields {
   slug: string;
   title: string;
