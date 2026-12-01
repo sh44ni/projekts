@@ -1,6 +1,6 @@
 # SEO Implementation & Deploy-Readiness Status (2 Dec 2026)
 
-> **Status:** **READY FOR AUTHORIZED VPS DEPLOYMENT** (`gate-GF` · local-only; nothing deployed to production).
+> **Status:** **DEPLOYED & VERIFIED LIVE AT `https://projektsvision.com`** (`20261202-fc02e32fc3fa` · Linux build `WdJLrsUXZ0Xqr7gUtzH9q` · see [ops/DEPLOYMENT-2026-12-02.md](ops/DEPLOYMENT-2026-12-02.md) & [SEO-DEPLOYMENT-2026-12-02.json](SEO-DEPLOYMENT-2026-12-02.json)).
 > **Verification:** `npm test`, `npm run test:seo`, `npm run check:seo-release`, `node scripts/check-seo-quality.mjs --profile=GF` (**0 errors, 0 warnings** across all 62 indexable pages), `npm run measure:seo-release` (**14/14** Lighthouse `100 / 100 / 100` A11y/BP/SEO), `npm run check:contact-api`, `node scripts/check-release-restart.cjs`, `python scripts/check-sqlite-backup.py`, and `python scripts/package-vps-release.py` **ALL PASS**.
 
 ---

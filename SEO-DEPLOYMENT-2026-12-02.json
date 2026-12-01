@@ -1,0 +1,62 @@
+{
+  "verifiedAt": "2026-12-01T22:16:00.291Z",
+  "deploymentPerformed": true,
+  "deploymentAuthorized": true,
+  "url": "https://projektsvision.com",
+  "releaseId": "20261202-fc02e32fc3fa",
+  "releaseDirectory": "/var/www/projektsvision-releases/20261202-fc02e32fc3fa",
+  "sourceSha256": "fc02e32fc3fa6a1a6615f9430e4d283b5612ce00c7f9b0c4bae32b7ff7d8d362",
+  "archiveSha256": "33cf18e744ba159bc59091f2dd7a8373ed0b3b6f2f3eb8b8c2bb209d3a4c268f",
+  "linuxBuildId": "WdJLrsUXZ0Xqr7gUtzH9q",
+  "previousBuildId": "1kaIj5LW_r-uQ0U0mODrR",
+  "pm2": {
+    "name": "projektsvision-website",
+    "pid": 4072395,
+    "id": 7,
+    "status": "online",
+    "restarts": 0,
+    "bind": "127.0.0.1:3007",
+    "startupPersisted": true
+  },
+  "scope": {
+    "otherProcessCount": 3,
+    "otherProcessesUnchanged": true,
+    "nginxConfigurationUnchanged": true,
+    "unrelatedStartupEntriesPreservedDuringUpdate": true
+  },
+  "data": {
+    "databasePath": "/var/www/projektsvision/data/crm.sqlite",
+    "existingEnquiriesPreserved": true,
+    "uploadsPathPreserved": true,
+    "effectiveProviderAndCrmCredentialsPreserved": true,
+    "environmentAndDatabaseMode": "0600",
+    "backupDirectory": "/var/backups/projektsvision/20261202-fc02e32fc3fa",
+    "preActivationBackup": "/var/backups/projektsvision/20261202-fc02e32fc3fa/pre-activation-1796163248.sqlite",
+    "onlineBackupsIntegrityVerified": true
+  },
+  "checks": {
+    "linuxBuild": true,
+    "regressionTests": true,
+    "seoUnitTests": true,
+    "seoQualityGFZeroErrorsZeroWarnings": true,
+    "publicPages": 64,
+    "indexablePages": 62,
+    "sitemapUrls": 62,
+    "consolidationRedirects308": 30,
+    "negativeRoutes404": 8,
+    "referencedImages": 105,
+    "legacyAssetsRetained": 47,
+    "workerAssetRequests": true,
+    "preferredHostRedirect": true,
+    "crmAuthenticationBoundary": true,
+    "liveCompareZeroRegressions": true,
+    "qaServersStopped": true
+  },
+  "notificationTestSent": false,
+  "rollback": {
+    "previousReleaseDirectory": "/var/www/projektsvision-releases/20261201-8c92d3613c0c",
+    "originalAppDirectory": "/var/www/projektsvision",
+    "command": "node /var/backups/projektsvision/20261202-fc02e32fc3fa/rollback.cjs",
+    "liveRollbackInvoked": false
+  }
+}
