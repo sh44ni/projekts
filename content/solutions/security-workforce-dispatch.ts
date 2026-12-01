@@ -147,7 +147,7 @@ export const securityWorkforceDispatchSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Generic sales CRMs treat a signed deal as live coverage. In contract security, a signed quote without vetted, scheduled guards causes a missed post on day one. Your board must keep sales talks separate from committed boots on site.',
+      text: 'Security workforce dispatch must separate sales quotes from active posts so unstaffed deals never appear on the live guard roster. In contract security, a signed quote without vetted officers causes a missed post on day one. Dispatchers only activate a site after a supervisor locks named guards to every shift.',
     },
     {
       type: 'p',
@@ -206,7 +206,7 @@ export const securityWorkforceDispatchSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Officer files hold sensitive records: national IDs, home addresses, weapon license serials, next-of-kin phones, and pay rates. Opening a site quote must never expose your whole guard list to a sales rep or an external facility buyer.',
+      text: 'Role locks shield private guard HR records by checking user permissions on the server before returning any officer fields. Officer profiles store national IDs, home addresses, weapon license serials, next-of-kin phones, and pay rates. Sales reps and facility buyers see only assigned post coverage, never raw personnel files.',
     },
     {
       type: 'p',
@@ -260,7 +260,7 @@ export const securityWorkforceDispatchSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Replacing sales sheets, dispatch boards, NFC tour tags, and payroll rules in one giant launch stalls most firms. Splitting the build into honest phases gives dispatchers working tools fast without buying field hardware too early.',
+      text: 'Start by shipping the B2B inquiry CRM and conflict-checked shift roster in Phase 1. Add mobile relief swaps and daily incident logs in Phase 2. Connect city SEO hubs, QR check-ins, and payroll exports in Phase 3 so dispatchers get working tools fast without buying field hardware too early.',
     },
     {
       type: 'ol',

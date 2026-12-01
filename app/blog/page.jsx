@@ -435,13 +435,13 @@ export default function BlogIndexPage() {
           </section>
         ))}
 
-        <section className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-services-heading">
+        <aside className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-services-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
             From guide to live code.
           </span>
-          <h2 id="blog-services-heading" className="pv-subpage-h2">
+          <p id="blog-services-heading" className="pv-subpage-h2">
             Need help building one of these software or SEO workflows?
-          </h2>
+          </p>
           <p className="pv-card-p--subwide">
             <InlineText text="Compare all [10 engineering and growth services](/services), check your 24-month numbers in our [free cost calculators](/tools), or send us your brief for a written fixed quote within one business day." />
           </p>
@@ -459,7 +459,7 @@ export default function BlogIndexPage() {
           <Link className="btn-primary" href="/contact">
             Start a project
           </Link>
-        </section>
+        </aside>
       </Container>
     </SubpageLayout>
   );

@@ -534,6 +534,25 @@ export function analyzePage({
     }
   }
 
+  // Question-style H2 direct-answer paragraphs inside <main> (excluding <aside>)
+  const mainNoAside = mainHtml
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|template|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+  const questionH2Answers = [];
+  const h2Re = /<h2\b[^>]*>([\s\S]*?)<\/h2>/gi;
+  let h2Match;
+  while ((h2Match = h2Re.exec(mainNoAside)) !== null) {
+    const heading = stripHtmlToText(h2Match[1]);
+    if (!heading.endsWith('?')) continue;
+    const after = mainNoAside.slice(h2Match.index + h2Match[0].length);
+    const nextHeadingIdx = after.search(/<h[1-6]\b/i);
+    const windowHtml = nextHeadingIdx >= 0 ? after.slice(0, nextHeadingIdx) : after;
+    const firstP = windowHtml.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+    const pText = firstP ? stripHtmlToText(firstP[1]) : '';
+    const words = pText ? pText.split(/\s+/).filter(Boolean).length : 0;
+    questionH2Answers.push({ heading, words });
+  }
+
   // Images in visible HTML
   const images = analyzeVisibleImages(html, ignoredRanges);
 
@@ -560,6 +579,7 @@ export function analyzePage({
     h1Count: h1.length,
     h2,
     h2Count: h2.length,
+    questionH2Answers,
     headingSkipCount,
     mainTextBytes,
     mainWords: readability.mainWords,
@@ -804,6 +824,119 @@ export async function auditOrigin(originInput) {
   };
 }
 
+export function compareCrawls(oldReport, newReport) {
+  const oldPages = new Map((oldReport.pages || []).map((p) => [normalizePath(p.path), p]));
+  const newPages = new Map((newReport.pages || []).map((p) => [normalizePath(p.path), p]));
+  const addedUrls = [...newPages.keys()].filter((p) => !oldPages.has(p)).sort();
+  const removedUrls = [...oldPages.keys()].filter((p) => !newPages.has(p)).sort();
+  const regressions = [];
+  const titleChanges = [];
+
+  for (const [p, cur] of newPages.entries()) {
+    const prev = oldPages.get(p);
+    if (cur.status !== 200 && (!prev || prev.status === 200)) {
+      regressions.push({ path: p, field: 'status', from: prev?.status ?? null, to: cur.status });
+    }
+    if (!cur.canonicalMatchesSelf && (!prev || prev.canonicalMatchesSelf)) {
+      regressions.push({ path: p, field: 'canonical', from: prev?.canonical ?? null, to: cur.canonical });
+    }
+    if (cur.h1Count !== 1 && (!prev || prev.h1Count === 1)) {
+      regressions.push({ path: p, field: 'h1Count', from: prev?.h1Count ?? null, to: cur.h1Count });
+    }
+    if ((!cur.title || cur.titleLength > 60) && (!prev || (prev.title && prev.titleLength <= 60))) {
+      regressions.push({ path: p, field: 'titleLength', from: prev?.titleLength ?? null, to: cur.titleLength });
+    }
+    if (
+      (cur.descriptionLength < 110 || cur.descriptionLength > 160) &&
+      (!prev || (prev.descriptionLength >= 110 && prev.descriptionLength <= 160))
+    ) {
+      regressions.push({
+        path: p,
+        field: 'descriptionLength',
+        from: prev?.descriptionLength ?? null,
+        to: cur.descriptionLength,
+      });
+    }
+    if (cur.hiddenStreamDivCount > 0 && (!prev || prev.hiddenStreamDivCount === 0)) {
+      regressions.push({
+        path: p,
+        field: 'hiddenStreamDivCount',
+        from: prev?.hiddenStreamDivCount ?? 0,
+        to: cur.hiddenStreamDivCount,
+      });
+    }
+    if (!prev) continue;
+
+    if (prev.title !== cur.title) {
+      titleChanges.push({ path: p, from: prev.title, to: cur.title });
+    }
+    if (prev.mainWords >= 300 && cur.mainWords < Math.floor(prev.mainWords * 0.8)) {
+      regressions.push({ path: p, field: 'mainWords', from: prev.mainWords, to: cur.mainWords });
+    }
+    if (prev.inboundInMainCount >= 3 && cur.inboundInMainCount < 3) {
+      regressions.push({
+        path: p,
+        field: 'inboundInMainCount',
+        from: prev.inboundInMainCount,
+        to: cur.inboundInMainCount,
+      });
+    }
+    const prevParseErrs = prev.jsonLdParseErrors?.length || 0;
+    const curParseErrs = cur.jsonLdParseErrors?.length || 0;
+    if (curParseErrs > prevParseErrs) {
+      regressions.push({ path: p, field: 'jsonLdParseErrors', from: prevParseErrs, to: curParseErrs });
+    }
+    if ((prev.articleAuthorTypes || []).includes('Person') && !(cur.articleAuthorTypes || []).includes('Person')) {
+      regressions.push({
+        path: p,
+        field: 'articleAuthorTypes',
+        from: prev.articleAuthorTypes,
+        to: cur.articleAuthorTypes,
+      });
+    }
+  }
+
+  const pickDelta = (key) => ({
+    from: oldReport.summary?.[key] ?? null,
+    to: newReport.summary?.[key] ?? null,
+  });
+
+  return {
+    comparedAt: new Date().toISOString(),
+    passed: regressions.length === 0,
+    counts: {
+      oldUrls: oldPages.size,
+      newUrls: newPages.size,
+      addedUrls: addedUrls.length,
+      removedUrls: removedUrls.length,
+      titleChanges: titleChanges.length,
+      regressions: regressions.length,
+    },
+    summaryDelta: {
+      totalUrls: pickDelta('totalUrls'),
+      titlesOver60Count: pickDelta('titlesOver60Count'),
+      descsOutside110To160Count: pickDelta('descsOutside110To160Count'),
+      hiddenStreamPagesCount: pickDelta('hiddenStreamPagesCount'),
+      pairsOver20PctCount: pickDelta('pairsOver20PctCount'),
+      totalGenericAnchorsInMain: pickDelta('totalGenericAnchorsInMain'),
+      personAuthorPagesCount: pickDelta('personAuthorPagesCount'),
+      uniqueOgImageCount: pickDelta('uniqueOgImageCount'),
+      medianMainWords: {
+        from: oldReport.summary?.median?.mainWords ?? null,
+        to: newReport.summary?.median?.mainWords ?? null,
+      },
+      medianFleschReadingEase: {
+        from: oldReport.summary?.median?.fleschReadingEase ?? null,
+        to: newReport.summary?.median?.fleschReadingEase ?? null,
+      },
+    },
+    addedUrls,
+    removedUrls,
+    titleChanges,
+    regressions,
+  };
+}
+
 function defaultOutPath(origin) {
   const host = new URL(origin).host.replace(/[^a-zA-Z0-9.-]+/g, '-');
   const date = new Date().toISOString().slice(0, 10);
@@ -898,7 +1031,43 @@ function runSelfTest() {
   assert.equal(summary.orgAuthorPagesCount, 1);
   assert.equal(summary.totalGenericAnchorsInMain, 3);
 
-  console.log('self-test OK (3 fixtures, all assertions passed)');
+  // Verify --compare regression detector catches status, canonical, title, words, links, and schema regressions.
+  const baseCrawl = {
+    summary,
+    pages: [{ ...good, mainWords: 1200, inboundInMainCount: 5, descriptionLength: 145 }],
+  };
+  const regressedCrawl = {
+    summary: { ...summary, personAuthorPagesCount: 0 },
+    pages: [
+      {
+        ...good,
+        status: 500,
+        canonicalMatchesSelf: false,
+        title: 'X'.repeat(65),
+        titleLength: 65,
+        descriptionLength: 90,
+        mainWords: 600,
+        inboundInMainCount: 1,
+        articleAuthorTypes: ['Organization'],
+      },
+    ],
+  };
+  const diff = compareCrawls(baseCrawl, regressedCrawl);
+  assert.equal(diff.passed, false);
+  for (const field of [
+    'status',
+    'canonical',
+    'titleLength',
+    'descriptionLength',
+    'mainWords',
+    'inboundInMainCount',
+    'articleAuthorTypes',
+  ]) {
+    assert.ok(diff.regressions.some((r) => r.field === field), `Expected compareCrawls to flag ${field}`);
+  }
+  assert.equal(compareCrawls(baseCrawl, baseCrawl).passed, true);
+
+  console.log('self-test OK (3 fixtures + compareCrawls assertions passed)');
 }
 
 async function main() {
@@ -910,10 +1079,19 @@ async function main() {
 
   let origin = null;
   let outPath = null;
+  let comparePaths = null;
+  let failOnRegression = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--out') {
       outPath = args[++i];
       if (!outPath) throw new Error('--out requires a file path');
+    } else if (args[i] === '--compare') {
+      const oldP = args[++i];
+      const newP = args[++i];
+      if (!oldP || !newP) throw new Error('--compare requires <old.json> <new.json>');
+      comparePaths = [oldP, newP];
+    } else if (args[i] === '--fail-on-regression') {
+      failOnRegression = true;
     } else if (!args[i].startsWith('-')) {
       origin = args[i];
     } else {
@@ -921,8 +1099,24 @@ async function main() {
     }
   }
 
+  if (comparePaths) {
+    const oldReport = JSON.parse(fs.readFileSync(path.resolve(comparePaths[0]), 'utf8'));
+    const newReport = JSON.parse(fs.readFileSync(path.resolve(comparePaths[1]), 'utf8'));
+    const diff = compareCrawls(oldReport, newReport);
+    if (outPath) {
+      const target = path.resolve(outPath);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, JSON.stringify(diff, null, 2));
+    }
+    console.log(JSON.stringify({ ...diff, titleChanges: diff.titleChanges.slice(0, 10) }, null, 2));
+    if (failOnRegression && !diff.passed) process.exitCode = 1;
+    return;
+  }
+
   if (!origin) {
-    console.error('Usage: node scripts/audit-live-seo.mjs <origin> [--out <path>] | --self-test');
+    console.error(
+      'Usage: node scripts/audit-live-seo.mjs <origin> [--out <path>] | --compare <old.json> <new.json> [--out <path>] | --self-test'
+    );
     process.exitCode = 1;
     return;
   }

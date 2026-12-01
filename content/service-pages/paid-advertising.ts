@@ -151,7 +151,7 @@ export const paidAdvertisingService: ServiceItem = {
   comparison: {
     title: 'Google Search Ads vs Meta Ads: which channel fits your offer first?',
     intro:
-      'Picking the wrong first channel burns early test spend. Start where buyer intent already matches how people buy your service.',
+      'Start with Google Search Ads when buyers already type urgent repair, local service, or software quote queries. Start with Meta Ads when your offer is visual, launches a new service, or retargets warm site visitors. Most growing service brands prove lead quality on one channel first before running both together.',
     columns: ['Decision factor', 'Google Search Ads', 'Meta Ads (Facebook & Instagram)'],
     rows: [
       [

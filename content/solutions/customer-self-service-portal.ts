@@ -116,7 +116,7 @@ export const customerSelfServicePortalSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'A safe portal shares one database with your staff CRM while keeping a strict wall between client views and internal controls. Here is how that split works in our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) and wider [shipped software portfolio](/case-studies):',
+      text: 'Live portals separate client views from staff tools by sharing one database while enforcing server ownership checks on every request. Customers see only their own bookings, contracts, or warranties. Internal margin math and staff notes stay private across our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) and [shipped software portfolio](/case-studies):',
     },
     {
       type: 'ul',

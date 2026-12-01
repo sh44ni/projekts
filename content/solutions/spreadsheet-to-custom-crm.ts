@@ -132,7 +132,7 @@ export const spreadsheetToCustomCrmSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Good CRM design never turns every sheet column into a form box. Across the builds in our [shipped software portfolio](/case-studies), we split flat tabs into linked SQL tables backed by [PostgreSQL 16 foreign keys](https://www.postgresql.org/docs/16/ddl-constraints.html) or single-tenant SQLite WAL engines:',
+      text: 'We replace fragile spreadsheets by auditing active workbooks and deduplicating contacts in staging first. Flat sheet tabs then become linked SQL tables with server role locks and append-only audit logs. Across our [shipped software portfolio](/case-studies), live workflows run on [PostgreSQL 16 foreign keys](https://www.postgresql.org/docs/16/ddl-constraints.html) or SQLite WAL engines:',
     },
     {
       type: 'ul',

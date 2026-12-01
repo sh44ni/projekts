@@ -206,7 +206,7 @@ export const travelDocumentWorkflowSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Travel agencies lose trust fast—and invite fee disputes—when portal badges hint at guaranteed visa grants or fixed consulate wait days. Foreign missions and border offices control every grant, refusal, and delay.',
+      text: 'Keep agency prep separate from embassy decisions by labeling every case with the active owner: Traveler, Agency Reviewer, or External Mission. Foreign missions and border offices control every visa grant, refusal, and wait time. Portal badges must show Filed with External Mission rather than implying guaranteed approval dates.',
     },
     {
       type: 'p',

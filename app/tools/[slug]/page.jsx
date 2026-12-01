@@ -50,7 +50,9 @@ export default async function ToolPage({ params }) {
           ) : null}
         </header>
 
-        <CostCalculator mode={tool.mode} />
+        <div id="calculator">
+          <CostCalculator mode={tool.mode} />
+        </div>
 
         {hasRichBody ? (
           <>

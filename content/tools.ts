@@ -186,6 +186,29 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       },
       {
         type: 'h2',
+        id: 'embed-wallet-loyalty-cost-calculator',
+        text: 'Embed or reference this wallet loyalty cost calculator',
+      },
+      {
+        type: 'p',
+        text: 'Salon consultants, POS integrators, and retail bloggers may embed this wallet loyalty cost calculator in planning articles with a visible source link. Paste the HTML snippet below into any CMS block to frame `#calculator` directly:',
+      },
+      {
+        type: 'code',
+        lang: 'html',
+        caption: 'Embed snippet with source attribution for /tools/wallet-loyalty-cost-calculator.',
+        code: `<iframe
+  src="https://projektsvision.com/tools/wallet-loyalty-cost-calculator#calculator"
+  title="Wallet Loyalty Cost Calculator — Projekts Vision"
+  width="100%"
+  height="760"
+  loading="lazy"
+  style="border:1px solid #262626;border-radius:16px;"
+></iframe>
+<p><small>Source: <a href="https://projektsvision.com/tools/wallet-loyalty-cost-calculator">Wallet Loyalty Cost Calculator by Projekts Vision</a></small></p>`,
+      },
+      {
+        type: 'h2',
         id: 'wallet-calculator-sources',
         text: 'Sources',
       },
@@ -387,6 +410,29 @@ Crossover = Math.ceil((Setup_Custom - Setup_SaaS) / (Run_Rate_SaaS - Run_Rate_Cu
       {
         type: 'p',
         text: 'Every calculation stays inside your browser tab; we never send typed budgets to our CRM. Figures are undiscounted in one currency and omit annual vendor price hikes (5%–10%), tax treatment, financing, and faster quoting revenue. Review our [fixed project quotes and retainers](/pricing) when you want a written engineering scope.',
+      },
+      {
+        type: 'h2',
+        id: 'embed-custom-software-tco-calculator',
+        text: 'Embed or cite this custom software TCO calculator',
+      },
+      {
+        type: 'p',
+        text: 'Fractional CTOs, procurement leads, and engineering writers can embed this custom software TCO calculator inside build-versus-buy memos or guides. Copy the responsive HTML block below and keep the source link intact:',
+      },
+      {
+        type: 'code',
+        lang: 'html',
+        caption: 'Responsive iframe snippet for /tools/custom-software-tco-calculator.',
+        code: `<iframe
+  src="https://projektsvision.com/tools/custom-software-tco-calculator#calculator"
+  title="Custom Software TCO Calculator — Projekts Vision"
+  width="100%"
+  height="820"
+  loading="lazy"
+  style="border:1px solid #262626;border-radius:16px;"
+></iframe>
+<p><small>Calculator by <a href="https://projektsvision.com/tools/custom-software-tco-calculator">Projekts Vision — Custom Software TCO Calculator</a></small></p>`,
       },
       {
         type: 'h2',

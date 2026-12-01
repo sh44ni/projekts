@@ -106,7 +106,7 @@ export const mvpPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Project quotes often balloon because teams say "MVP" when they only need a clickable Figma demo for investor calls—or when they expect a two-year enterprise suite inside six weeks. Separating four distinct milestones saves months of wasted budget.',
+      text: 'A Proof of Concept tests one hard technical risk internally, while a clickable Figma prototype tests user flow without backend code. An MVP runs one real paid workflow for live users, and an MLP adds polish in crowded markets. Separating these four milestones protects your Version 1 budget.',
     },
     {
       type: 'table',

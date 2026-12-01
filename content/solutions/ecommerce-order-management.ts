@@ -147,7 +147,7 @@ export const ecommerceOrderManagementSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Basic carts give each purchase one status column: Pending, Paid, Shipped, or Cancelled. Real retail breaks that single badge every week. A shopper can pay in full while one SKU waits for Friday restock, or a parcel can bounce back while the card charge stays captured. One status tag cannot tell the truth to finance, pickers, and support clerks at once.',
+      text: 'Basic carts give each purchase one status column: Pending, Paid, Shipped, or Cancelled. Real retail breaks that single badge every week. A shopper can pay in full while one SKU awaits restock, so four separate state machines keep finance, warehouse pickers, and support clerks aligned without false status tags.',
     },
     {
       type: 'p',
@@ -206,7 +206,7 @@ export const ecommerceOrderManagementSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Bank redirects and wallet checks sometimes clear 20 minutes after a timed cart hold expires—right after another buyer took the last unit. Turning every paid callback into a blind pick slip causes oversold boxes. When stock lock fails at capture time, our flow routes that paid order into a **Late-Callback Hold Queue** so a lead clerk can fill from backup stock or refund fast.',
+      text: 'Bank redirects sometimes clear 20 minutes after a timed cart hold expires and another buyer claims the last unit. Printing a blind pick slip on every paid callback causes oversold boxes. Failed stock locks instead route paid orders into a **Late-Callback Hold Queue** for backup fulfillment or fast refund.',
     },
     {
       type: 'p',
@@ -219,7 +219,7 @@ export const ecommerceOrderManagementSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Search clicks bounce when rich snippets show InStock on sold-out sizes. Serving [Google Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) straight from the same database that tracks reserved and committed stock keeps search prices and availability aligned with checkout.',
+      text: 'Google Product schema, live stock, and buyer CRM records stay aligned when all three read from one relational database. Serving [Google Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) directly from your stock ledger stops sold-out rich snippets. Every checkout, shipment, and RMA return updates the same buyer profile automatically.',
     },
     {
       type: 'p',

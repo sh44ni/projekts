@@ -35,14 +35,15 @@ async function submit(payload) {
   assert.equal(response.status,200);return response.json();
 }
 (async()=>{
-  fs.mkdirSync(candidate,{recursive:true});fs.mkdirSync(path.dirname(database),{recursive:true});
+  fs.mkdirSync(path.join(candidate,'content'),{recursive:true});fs.mkdirSync(path.dirname(database),{recursive:true});
   for(const name of ['.next','public','clients'])fs.cpSync(path.join(root,name),path.join(candidate,name),{recursive:true,filter:file=>path.relative(root,file).split(path.sep).slice(0,2).join('/')!=='public/uploads'});
-  for(const name of ['package.json','next.config.mjs'])fs.copyFileSync(path.join(root,name),path.join(candidate,name));
+  for(const name of ['package.json','next.config.mjs','content/redirects.json'])fs.copyFileSync(path.join(root,name),path.join(candidate,name));
   const payload={submissionId:randomUUID(),name:'Local restart fixture',email:'restart@example.test',projectType:'apple-google-wallet-development',message:'Disposable directory-switch verification'};
   try {
     await start(root);const first=await submit(payload);await stop();
     await start(candidate);
     for(const route of ['/services/apple-google-wallet-development','/clients/glitzandglamour.svg','/sitemap.xml'])assert.equal((await fetch(origin+route)).status,200,route);
+    const redir=await fetch(origin+'/blog/wallet-loyalty-measurement-retention',{redirect:'manual'});assert.equal(redir.status,308);assert.equal(redir.headers.get('location'),'/blog/apple-google-wallet-loyalty-cards-for-business');
     const replay=await submit(payload);assert.equal(replay.leadId,first.leadId);assert.equal(replay.replayed,true);await stop();
     const db=new DatabaseSync(database,{readOnly:true});assert.equal(db.prepare('SELECT count(*) AS count FROM leads').get().count,1);db.close();
     const result={testedAt:new Date().toISOString(),buildId,productionTouched:false,sourceDirectorySwitch:true,sharedDatabasePreserved:true,retryReceiptPreserved:true,uniqueLeads:1,qualification:'Same Windows candidate build restarted from two directories using a disposable shared database; not an old-production-version rollback, Linux, PM2 or Nginx rehearsal.'};

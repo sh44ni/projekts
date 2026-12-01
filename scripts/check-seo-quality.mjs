@@ -404,6 +404,16 @@ export function evaluateQuality({
           'Missing non-empty og:title meta tag'
         );
       }
+      for (const qa of page.questionH2Answers || []) {
+        if (qa.words < 40 || qa.words > 60) {
+          pushFinding(
+            'error',
+            page.path,
+            'question-h2-answer-words',
+            `Question H2 "${qa.heading}" direct <p> has ${qa.words} words (expected 40–60)`
+          );
+        }
+      }
     } else if (page.descriptionLength < 110 || page.descriptionLength > 160) {
       pushFinding(
         g3Severity,
@@ -786,7 +796,8 @@ function runSelfTest() {
   const g5FailHtml = longPassHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${wideShortTitle}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${desc125}" />`)
-    .replace(/<meta property="og:title"[^>]*>\s*/, '');
+    .replace(/<meta property="og:title"[^>]*>\s*/, '')
+    .replace('<h2>Sources</h2>', '<h2>How do Wallet stamps sync?</h2><p>Too short for a snippet answer.</p><h2>Sources</h2>');
   const g5FailSet = makePassSet('2026-11-30', g5FailHtml);
   const g4Allows = evaluateQuality({ ...g5FailSet, profile: 'G4', onlyPath: '/blog/wallet-guide', todayUtc });
   assert.equal(g4Allows.passed, true, `G4 should allow <=60ch wide title, 125ch desc, and missing og:title, got: ${JSON.stringify(g4Allows.errors)}`);
@@ -795,6 +806,7 @@ function runSelfTest() {
   assert.equal(g5Catches.counts.errorsByRule['title-pixel-width'], 1, 'Expected G5 title-pixel-width error');
   assert.equal(g5Catches.counts.errorsByRule['description-length'], 1, 'Expected G5 description-length (< 140) error');
   assert.equal(g5Catches.counts.errorsByRule['og-title'], 1, 'Expected G5 og-title error');
+  assert.equal(g5Catches.counts.errorsByRule['question-h2-answer-words'], 1, 'Expected G5 question-h2-answer-words error');
 
   // 3. Probo fallback alone cannot satisfy G3 content-image requirement.
   const proboOnlyHtml = longPassHtml.replace(/<figure>[\s\S]*?<\/figure>/i, '');
