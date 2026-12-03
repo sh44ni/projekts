@@ -1,65 +1,52 @@
 import type { ProcessStep } from './types';
 
-// CONFIRM: Verify the 5-step delivery process, outcomes, and deliverables against Projekts Vision's actual software, AI automation, SEO, and paid growth workflow.
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    id: 'discover',
-    title: 'Discover',
+    id: 'tell-us',
+    title: 'Tell us about your business',
     outcome:
-      'We audit your workflows, user roles, and search baseline before writing code.',
+      'Share how customers find you today, where your team loses hours, and which monthly tools you already pay for.',
     deliverables: [
-      'Workflow, UX & SEO audit',
-      'Role & search-intent map',
-      'Written fixed milestone quote',
+      'Plain-English business review',
+      'Current workflow and tool check',
+      'Honest keep-or-replace notes',
     ],
     proboExpression: 'curious',
   },
   {
-    id: 'strategize',
-    title: 'Strategize',
+    id: 'recommend',
+    title: 'We recommend what makes sense',
     outcome:
-      'We lock data schemas, API contracts, wireframes, and URL structure up front.',
+      'We show you which affordable tools to keep, which overlapping subscriptions to cut, and a fixed written scope and price.',
     deliverables: [
-      'SQL schema & API contracts',
-      'Clickable Figma flows & URLs',
-      'GA4 & CAPI tracking plan',
+      'Written milestone plan',
+      'Clear fixed project quote',
+      'Transparent ongoing cost breakdown',
     ],
     proboExpression: 'thinking',
   },
   {
-    id: 'create',
-    title: 'Create',
+    id: 'build-launch',
+    title: 'We build and launch',
     outcome:
-      'We build your web, mobile, Wallet, or AI system in weekly staging sprints.',
+      'You review working previews at every milestone, migrate clean customer records, and walk through the system with your staff.',
     deliverables: [
-      'Design tokens & UI screens',
-      'Weekly staging builds',
-      'Schema & AI guardrail tests',
+      'Weekly working staging links',
+      'Clean spreadsheet and data import',
+      'Team walkthrough and full code ownership',
     ],
     proboExpression: 'happy',
   },
   {
-    id: 'launch',
-    title: 'Launch',
+    id: 'support-grow',
+    title: 'We support you as you grow',
     outcome:
-      'We deploy to production, verify tracking, and transfer full code custody.',
+      'You own 100% of your website or custom system from day one, with optional monthly support for local SEO, ads, or new features.',
     deliverables: [
-      'Zero-downtime release & backups',
-      'Verified GA4 & Meta CAPI events',
-      '100% repo, key & account handover',
+      '100% repository and account ownership',
+      'Optional flat monthly care',
+      'Local SEO, ads, and feature updates',
     ],
     proboExpression: 'wave',
-  },
-  {
-    id: 'improve',
-    title: 'Improve',
-    outcome:
-      'We track Search Console data, conversions, and user feedback each month.',
-    deliverables: [
-      'Feature & AI prompt tuning',
-      'Technical SEO & content updates',
-      'Google & Meta Ads testing',
-    ],
-    proboExpression: 'happy',
   },
 ];

@@ -88,7 +88,22 @@ export const NEVER_LIST: string[] = [
   'Hourly billing or per-hour rates.',
   'Timesheets or open-ended time-and-materials contracts.',
   'Surprise invoices or unapproved mid-project overages.',
+  'Markups on your Google Ads, Meta Ads, cloud hosting, or card-processing fees.',
 ];
+
+export const MONTHLY_PARTNERSHIP_BOUNDARIES = {
+  included: [
+    'Agreed monthly slice of website updates, bug fixes, and reliability checks.',
+    'Technical and local SEO improvements shipped directly in your codebase.',
+    'Google Ads and Meta Ads management inside your own ad accounts.',
+    'Iterative software enhancements and AI workflow monitoring with monthly reporting.',
+  ],
+  billedDirectly: [
+    'Paid media and ad spend paid directly to Google and Meta.',
+    'Cloud hosting, domain renewals, and your $99/yr Apple Developer membership.',
+    'AI, SMS, third-party software licenses, and card payment processing fees.',
+  ],
+};
 
 export const PRICING_FAQS: FaqItem[] = [
   {

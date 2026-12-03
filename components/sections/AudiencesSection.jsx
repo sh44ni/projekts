@@ -16,7 +16,7 @@ const DIFFERENTIATORS = [
   },
   {
     num: '03',
-    title: '100% code, key & account custody',
+    title: '100% code, key & account ownership',
     copy: 'You own every Git repo, Figma file, Wallet key, GA4 property, and ad account.',
   },
   {

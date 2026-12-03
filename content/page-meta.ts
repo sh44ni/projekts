@@ -6,18 +6,20 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
   '/': {
     author: 'zeeshan-khan',
     reviewedBy: 'christian-lavalle',
-    primaryKeyword: 'custom software development and AI automation',
+    primaryKeyword: 'custom business software development',
+    expectedTitle: 'Custom Software, Websites & Local SEO | Projekts Vision',
+    expectedH1: 'Grow your business. Simplify your work. Own your technology.',
     secondaryKeywords: [
       'custom software company',
-      'AI workflow automation agency',
-      'Next.js and React Native agency',
-      'technical SEO and software agency',
+      'local SEO services for small business',
+      'website developers for small business',
+      'business automation services',
       'fixed quote software development',
     ],
     searchIntent: 'commercial',
-    updatedAt: '2026-12-01',
-    lastReviewedAt: '2026-12-01',
-    ogTitle: 'Projekts Vision — Custom Software Development & AI Automation',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
+    ogTitle: 'Custom Software, Websites & Local SEO | Projekts Vision',
     review: 'pending-sme',
     sources: [
       {

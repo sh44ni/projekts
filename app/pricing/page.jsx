@@ -3,9 +3,12 @@ import Container from '../../components/shared/Container';
 import ProboCameo from '../../components/shared/ProboCameo';
 import Reveal from '../../components/shared/Reveal';
 import SubpageLayout from '../../components/shared/SubpageLayout';
+import PackageCards from '../../components/ui/PackageCards';
+import ProboContextTrigger from '../../components/ui/ProboContextTrigger';
 import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import InlineText from '../../lib/inline-text';
 import {
+  MONTHLY_PARTNERSHIP_BOUNDARIES,
   NEVER_LIST,
   PRICING_FAQS,
   PRICING_MODEL_COPY,
@@ -25,41 +28,41 @@ export const metadata = buildMetadata({
   title: 'Software Development Pricing & Plans | Projekts Vision',
   ogTitle: getPageMeta('/pricing')?.ogTitle,
   description:
-    'Compare software development pricing across 10 services: written fixed project quotes, flat monthly SEO and ad plans, and 0 hourly billing. Scope yours.',
+    'Compare written fixed project quotes, Monthly Digital Partnership care, and 100% source code ownership with zero hourly billing across 10 services.',
   path: '/pricing',
   published: true,
 });
 
 const PRICING_COMPARISON_ROWS = [
   [
-    'Best fit when.',
-    'Building custom software, web apps, mobile apps, 6-week MVPs, UI/UX, or Next.js SEO audits.',
-    'Running ongoing technical SEO, Google & Meta Ads, AI tuning, or software care.',
+    'Best fit when',
+    'Building a business website, custom software, web or mobile app, 6-week MVP, UI/UX, or Next.js SEO audit.',
+    'Running ongoing technical SEO, Google & Meta Ads, AI tuning, or post-launch software care.',
   ],
   [
-    'Scope definition.',
-    'Written milestones and exclusions locked before design or coding starts.',
-    'Agreed monthly deliverables, report cadence, and priority queue.',
+    'Scope definition',
+    'Written milestones, deliverables, and exclusions locked before design or coding starts.',
+    'Agreed monthly deliverables, priority queue, and clear reporting cadence.',
   ],
   [
-    'Billing model.',
-    'Locked total price paid across completed staging milestones.',
-    'Flat monthly fee with zero ticket surcharges.',
+    'Billing model',
+    'Locked written fixed quote paid across completed staging milestones.',
+    'Flat monthly plan with zero ticket surcharges or unlimited-work illusions.',
   ],
   [
-    'Overrun risk.',
-    'Absorbed by Projekts Vision inside the agreed scope.',
+    'Overrun risk',
+    'Absorbed by Projekts Vision inside the agreed written scope.',
     'Capped at your flat monthly plan. Zero surprise hourly bills.',
   ],
   [
-    'Mid-build changes.',
+    'Mid-build changes',
     'Priced as a separate optional fixed add-on quote before work starts.',
-    'Priorities adjust cleanly month to month within your plan.',
+    'Priorities adjust cleanly month to month inside your agreed monthly slice.',
   ],
   [
-    'Code & ad custody.',
-    '100% Git repo, SQL schema, Figma, and Wallet keys on final payment.',
-    '100% Google Ads, Meta, GA4 & Search Console custody.',
+    'Code & ad custody',
+    '100% Git repo, SQL schema, Figma, and Wallet keys upon final payment.',
+    '100% Google Ads, Meta Business Manager, GA4, and Search Console custody.',
   ],
 ];
 
@@ -68,7 +71,7 @@ const QUOTE_STEPS = [
     code: '01',
     title: 'Free senior scoping call',
     detail:
-      'You map user roles, workflows, APIs, or search baselines directly with senior engineers—never a junior sales script.',
+      'You map user roles, workflows, APIs, or search baselines directly with senior leads—never a junior sales script.',
   },
   {
     code: '02',
@@ -86,7 +89,7 @@ const QUOTE_STEPS = [
     code: '04',
     title: 'Weekly staging & full handover',
     detail:
-      'You test live staging links each week and take 100% custody of repos, schemas, and accounts upon completion.',
+      'You test live staging links each week and take 100% custody of source code, schemas, and accounts upon completion.',
   },
 ];
 
@@ -104,7 +107,7 @@ export default function PricingPage() {
     name: 'Software Development Pricing: Fixed Quotes & Monthly Plans',
     url: `${SITE.url}/pricing`,
     description:
-      'Transparent software development pricing from Projekts Vision: fixed milestone project quotes for new builds and flat monthly plans for SEO, ads, and care.',
+      'Compare written fixed project quotes, Monthly Digital Partnership care, and 100% source code ownership with zero hourly billing across 10 services.',
     isPartOf: { '@id': `${SITE.url}/#website` },
   };
 
@@ -131,18 +134,26 @@ export default function PricingPage() {
               Software development pricing: fixed project quotes and monthly plans
             </h1>
             <p className="pv-subpage-lead">
-              Our software development pricing uses two written models: fixed milestone quotes for new software builds and flat monthly plans for ongoing SEO, paid ads, and product care. You approve the full scope in writing before work starts, with zero hourly billing or timesheets.
+              Every build starts with a written fixed quote or a flat monthly care plan. We never
+              bill hourly rates or open-ended timesheets. You approve exact milestones in writing
+              before work starts, and you own 100% of your code and accounts.
             </p>
             <p className="pv-subpage-intro">
-              <InlineText text="Want to compare 24-month custom ownership against recurring SaaS fees before requesting a quote? Test your numbers in our free [custom software TCO calculator](/tools/custom-software-tco-calculator) or [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)." />
+              <InlineText text="Weighing monthly SaaS tools against an owned build first? Test your numbers in our free [custom software TCO calculator](/tools/custom-software-tco-calculator) or [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
                 Request a fixed quote
               </Link>
               <Link className="btn-secondary" href="/tools/custom-software-tco-calculator">
-                Run 24-month TCO calculator
+                Run multi-subscription TCO calculator
               </Link>
+              <ProboContextTrigger
+                label="Ask Probo which option fits"
+                contextType="pricing"
+                contextId="pricing-hero"
+                promptHint="Help me compare Business Launch, Business Growth, Custom Business Solutions, and Monthly Digital Partnership."
+              />
             </div>
           </div>
 
@@ -158,6 +169,60 @@ export default function PricingPage() {
             />
           </aside>
         </header>
+
+        <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-packages-heading">
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
+            Starting paths &amp; custom scopes
+          </span>
+          <h2 id="pricing-packages-heading" className="pv-subpage-h2">
+            Packages, custom builds, and written fixed quotes
+          </h2>
+          <p className="pv-card-p--intro">
+            Start with Business Launch or Business Growth, or request a Custom Business Solutions
+            scope for portals, CRMs, apps, and Wallet passes. Exact starting figures appear once
+            confirmed in your written quote—never padded by hourly estimates.
+          </p>
+          <PackageCards />
+        </Reveal>
+
+        <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-partnership-heading">
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
+            Optional ongoing care
+          </span>
+          <h2 id="pricing-partnership-heading" className="pv-subpage-h2">
+            Monthly Digital Partnership and ongoing growth terms
+          </h2>
+          <p className="pv-card-p--intro">
+            After launch, keep your site fast with our optional Monthly Digital Partnership. You get
+            an agreed monthly slice of senior SEO, paid ads, and software care on a flat fee. There
+            are zero hourly bills and zero fake unlimited promises.
+          </p>
+          <div className="pv-two-col-cards">
+            <article className="pv-surface-box pv-stack-md pv-stack-start">
+              <span className="pv-work-bp-kicker">Covered in monthly care</span>
+              <h3 className="pv-card-h pv-card-h--lg">
+                Monthly deliverables and priority queue
+              </h3>
+              <ul className="pv-check-list pv-list-md">
+                {MONTHLY_PARTNERSHIP_BOUNDARIES.included.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="pv-surface-box pv-stack-md pv-stack-start">
+              <span className="pv-work-bp-kicker">Paid directly by you</span>
+              <h3 className="pv-card-h pv-card-h--lg">
+                Third-party pass-through costs kept separate
+              </h3>
+              <ul className="pv-check-list pv-list-md">
+                {MONTHLY_PARTNERSHIP_BOUNDARIES.billedDirectly.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-models-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
@@ -269,7 +334,7 @@ export default function PricingPage() {
             What drives a fixed software quote and how changes work
           </h2>
           <p className="pv-card-p--intro">
-            <InlineText text="Real software cost comes from workflow complexity, not arbitrary page counts. Adding a 5-macro / 15-Kanban stage pipeline with SLA timers, bilingual EN/AR RTL tax invoices with 3-decimal OMR math, or auto-stamped Wallet passes takes more engineering than a single-role CRUD portal. Read our [custom software cost breakdown guide](/blog/how-much-does-custom-software-development-cost) and [SaaS vs custom TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide) for concrete examples." />
+            <InlineText text="Real software cost tracks workflow complexity, not page count. A 15-stage CRM pipeline with SLA timers, bilingual EN/AR tax invoices in 3-decimal OMR, or auto-stamped Wallet passes takes more build work than a simple single-role portal. Read our [custom software cost breakdown guide](/blog/how-much-does-custom-software-development-cost) and [SaaS vs custom TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide) for examples." />
           </p>
           <div className="pv-two-col-cards">
             {QUOTE_STEPS.map((step) => (
@@ -290,19 +355,19 @@ export default function PricingPage() {
                 Code custody, ad spend billing &amp; what we never charge
               </h2>
               <p className="pv-card-p">
-                <InlineText text="Hourly billing rewards slow work and leaves buyers guessing what the final invoice will be. When we quote a fixed project price—such as replacing monthly loyalty SaaS fees in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio)—you know the exact deliverables and total cost up front." />
+                <InlineText text="Hourly billing rewards slow work and leaves buyers guessing the final cost. When we quote a fixed project price—as when replacing loyalty SaaS fees in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio)—you know exact deliverables up front. You also get 100% source code ownership on final payment." />
               </p>
               <p className="pv-card-p">
-                Third-party vendor accounts stay in your name too. Your company holds its own{' '}
+                Vendor accounts stay in your name too. Your company holds its own{' '}
                 <a
                   href="https://developer.apple.com/programs/"
                   target="_blank"
                   rel="noopener"
                   className="pv-inline-link"
                 >
-                  Apple Developer Program membership
+                  Apple Developer Program membership ($99/yr)
                 </a>{' '}
-                for PassKit signing keys, and you pay ad budgets directly inside your own{' '}
+                for PassKit signing keys. You also pay ad spend directly inside your own{' '}
                 <a
                   href="https://support.google.com/google-ads/answer/1704418"
                   target="_blank"
@@ -311,7 +376,7 @@ export default function PricingPage() {
                 >
                   Google Ads billing profile
                 </a>{' '}
-                and Meta Business Manager—never marked up through an agency wallet.
+                and Meta Business Manager, with zero agency markup.
               </p>
             </article>
 
@@ -380,6 +445,12 @@ export default function PricingPage() {
                 <Link className="btn-secondary" href="/services">
                   Compare all 10 services
                 </Link>
+                <ProboContextTrigger
+                  label="Review scope with Probo"
+                  contextType="pricing"
+                  contextId="pricing-cta"
+                  promptHint="Walk me through fixed milestone quotes vs Monthly Digital Partnership for my business."
+                />
               </div>
             </div>
             <ProboCameo

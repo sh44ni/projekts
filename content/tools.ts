@@ -9,6 +9,7 @@ export interface Tool extends SeoFields {
   mode: 'tco' | 'wallet';
   updatedAt?: string;
   metaDescription?: string;
+  questionAnswered?: string;
   description: string;
   service: string;
   guide: string;
@@ -24,6 +25,8 @@ export const TOOLS: Tool[] = [
     ogTitle: 'Wallet Loyalty Cost Calculator: Pass SaaS vs Custom Build',
     metaDescription:
       'Use this free wallet loyalty cost calculator to compare 24-month pass SaaS vs custom Apple & Google Wallet setup, $99/yr certs, and break-even.',
+    questionAnswered:
+      'Should we pay a monthly loyalty SaaS fee or build direct Apple Wallet and Google Wallet passes tied to our own bookings?',
     description:
       'This free wallet loyalty cost calculator compares a managed pass SaaS plan against a custom Apple Wallet and Google Wallet build over 1 to 120 months. Enter setup fees, monthly tiers or hosting, and front-desk hours to see total spend and your break-even month.',
     mode: 'wallet',
@@ -250,22 +253,24 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
   },
   {
     slug: 'custom-software-tco-calculator',
-    title: 'Custom Software TCO Calculator (Free) — 24-Month Cost',
-    ogTitle: 'Custom Software TCO Calculator: SaaS Seats vs Owned Build',
+    title: 'Custom Software TCO Calculator (Free) — SaaS vs Build',
+    ogTitle: 'Custom Software TCO Calculator: Multi-Subscription Savings',
     metaDescription:
-      'Run our free custom software TCO calculator to compare 24-month SaaS per-seat licenses and workaround hours against a fixed-quote custom build.',
+      'Run our free multi-subscription custom software TCO calculator to compare SaaS seats, annual tools, and migration costs over 12 to 60 months.',
+    questionAnswered:
+      'Should we keep paying for multiple per-seat software subscriptions or replace part of our stack with an owned custom system?',
     description:
-      'Use this free custom software TCO calculator to compare off-the-shelf SaaS plans against an owned build over 1 to 120 months. Enter onboarding, user seats, monthly workaround labor, cloud hosting, and support to see total cost and your crossover month.',
+      'Use this free multi-subscription custom software TCO calculator to compare existing monthly or annual SaaS plans against an owned build over 12, 24, 36, or 60 months. Flag tools to replace, keep, or mark unknown, separate card-processing fees, and see total cost and break-even month.',
     mode: 'tco',
-    updatedAt: '2026-12-01',
-    lastReviewedAt: '2026-12-01',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
     author: 'christian-lavalle',
     reviewedBy: 'umar-farooq',
     primaryKeyword: 'custom software TCO calculator',
     secondaryKeywords: [
       'build vs buy software calculator',
       'SaaS vs custom software total cost of ownership',
-      '24-month software licensing break-even',
+      'multi-subscription software savings calculator',
       'per-seat SaaS cost vs owned code',
     ],
     searchIntent: 'commercial',
@@ -273,7 +278,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
     service: 'custom-software-development',
     guide: 'custom-software-vs-off-the-shelf-saas-tco-guide',
     example:
-      'Illustrative SaaS stack: 1,200 onboarding + 24 × (100 base + 12 seats × 35 + 8 workaround hours × 25) = 18,480. Illustrative custom build: 14,000 build + 24 × (180 hosting/care + 3 oversight hours × 25) = 20,120 (crossover at month 28).',
+      'Illustrative Spec example: $500/month in replaced software subscriptions vs a $5,000 custom build plus $150/month hosting and care over 36 months equals $18,000 SaaS vs $10,400 custom ($7,600 net savings, Month 15 break-even).',
     sources: [
       {
         label: 'TechFAR Hub (U.S. Digital Service) — Software Acquisition Lifecycle & TCO',
@@ -295,12 +300,12 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       {
         type: 'diagram',
         ref: 'public/diagrams/custom-software-tco-calculator-model.svg',
-        note: '36-month cumulative TCO crossover chart comparing a 12-seat SaaS stack plus workaround hours against an owned custom build.',
+        note: '36-month cumulative TCO crossover chart comparing a SaaS stack against an owned custom build.',
       },
       {
         type: 'code',
         ref: 'lib/cost-models.mjs',
-        note: 'Verified compareCosts() engine and EXAMPLE_TCO 24-month fixture ($18,480 SaaS vs $20,120 custom; month 28 crossover) asserted in scripts/check-cost-models.mjs.',
+        note: 'Integer minor-unit calculateSubscriptionSavings() and compareCosts() models verified by scripts/check-cost-models.mjs (including $7,600 savings / Month 15 break-even and 0.001 OMR precision).',
       },
       {
         type: 'data',
@@ -312,33 +317,33 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       {
         type: 'h2',
         id: 'tco-calculator-equation',
-        text: 'How the custom software TCO calculator compares build vs SaaS',
+        text: 'How the custom software TCO calculator models multi-subscription stacks',
       },
       {
         type: 'p',
-        text: 'Comparing a month-one SaaS bill against a build quote hides two major multi-year costs. Rented tools compound **per-seat fees**, while owned code still needs **cloud hosting and maintenance**. This **custom software TCO calculator** puts both stacks on one timeline so you can weigh [custom software development](/services/custom-software-development) with honest inputs.',
+        text: 'Comparing one month of SaaS against a build quote hides two multi-year facts. Rented stacks combine per-seat plans and annual add-ons, while owned builds require build, migration, training, and hosting. This **custom software TCO calculator** places every tool on one 12 to 60-month timeline so you can weigh [custom software development](/services/custom-software-development) fairly.',
       },
       {
         type: 'p',
-        text: 'Following [TechFAR Hub lifecycle cost rules](https://techfarhub.usds.gov/get-started/acquisition-lifecycle/), each path adds upfront transition spend to monthly run-rates across 1 to 120 months. You can read the exact equation below without JavaScript:',
+        text: 'Following [TechFAR Hub lifecycle cost rules](https://techfarhub.usds.gov/get-started/acquisition-lifecycle/), all math runs in integer minor units (`100` for USD, GBP, EUR, and PKR; `1000` baisa for OMR). Tools marked **keep** stay on both sides. Tools marked **unknown** trigger a warning banner instead of counting as $0 saved. Card-processing fees stay strictly separate.',
       },
       {
         type: 'code',
         lang: 'text',
-        caption: 'Undiscounted TCO equation in lib/cost-models.mjs.',
-        code: `// Combine base platform or hosting, user seats, and staff hours.
-Run_Rate  = Base_Monthly + (Seats * Seat_Fee) + (Workaround_Hours * Hourly_Cost)
-// Sum upfront onboarding or build with recurring run-rate.
-Total_TCO = Upfront_Cost + (Months * Run_Rate)
-// Find the crossover month when owned software costs less monthly.
-Crossover = Math.ceil((Setup_Custom - Setup_SaaS) / (Run_Rate_SaaS - Run_Rate_Custom))`,
+        caption: 'Exact integer minor-unit TCO equation in lib/cost-models.mjs.',
+        code: `// Sum monthlyized spend for tools marked replace or keep (excluding unknown and payment fees).
+Existing_Total = Existing_Setup + (Horizon_Months * (Replaced_Monthly + Retained_Monthly))
+Upfront_Total  = Build_Cost + Migration_Cost + Training_Cost
+Custom_Total   = Upfront_Total + (Horizon_Months * (Retained_Monthly + Custom_Monthly))
+Net_Savings    = Existing_Total - Custom_Total
+Break_Even     = Upfront_Gap <= 0 ? 1 : Math.ceil(Upfront_Gap / (Replaced_Monthly - Custom_Monthly))`,
       },
       {
         type: 'image',
         src: '/diagrams/custom-software-tco-calculator-model.svg',
-        alt: 'Custom software TCO calculator chart showing 12-seat SaaS vs custom build crossover at Month 28',
+        alt: 'Custom software TCO calculator chart comparing multi-year SaaS costs against an owned custom build',
         caption:
-          'Illustrative EXAMPLE_TCO curve: 12-seat SaaS totals $18,480 at Month 24 vs $20,120 for custom ($1,640 SaaS edge). Curves cross at Month 28 ($27,120 vs $23,180 at Month 36).',
+          'Illustrative multi-year TCO crossover curve comparing recurring SaaS licensing and add-ons against fixed-quote build plus monthly cloud care.',
         width: 1200,
         height: 675,
       },
@@ -349,45 +354,44 @@ Crossover = Math.ceil((Setup_Custom - Setup_SaaS) / (Run_Rate_SaaS - Run_Rate_Cu
       },
       {
         type: 'p',
-        text: 'Pull four real numbers from your current bills and staff calendars before trusting any build-versus-buy sheet:',
+        text: 'Gather four real figures from your current billing statements and rollout plan before trusting any build-versus-buy comparison:',
       },
       {
         type: 'ul',
         items: [
-          '**Onboarding & data migration:** Neither path starts free. SaaS needs workspace setup and CSV cleanup. Custom software uses a fixed quote covering schema design, UI, and [spreadsheet-to-custom-crm migration](/solutions/spreadsheet-to-custom-crm).',
-          '**Seat growth & permission gates:** Vendors often lock audit logs or role controls ([OWASP authorization rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)) inside pricey tiers. In our [roofing & construction CRM](/solutions/roofing-construction-crm) for Rise Up Roofing, crews share a 5-macro / 15-Kanban stage pipeline, 24h–168h SLA timers, 53 RBAC permissions, and a Letter PDF Proposal Studio with zero vendor seat fees.',
-          '**Workaround & CSV hours:** Log hours spent re-keying spreadsheets when generic tools reject local rules. For Telal Al-Bidaya in Muscat, our [property management ERP](/solutions/property-management-erp) uses FastAPI and SQLite WAL for English/Arabic RTL views, 3-decimal OMR math, 5% Oman VAT TaxInvoice rows, and Puppeteer PDF contracts.',
-          '**Cloud hosting & monthly care:** Owning code drops seat rent, never server bills ([FinOps cloud framework](https://www.finops.org/framework/)). Always budget VPS hosting, backups, email APIs, and patching on the custom side.',
+          '**Subscription status (Replace, Keep, or Unknown):** Keep off-the-shelf tools like payroll or email in your stack so they are billed on both sides. Mark unclear vendor contracts as **unknown**—the calculator flags an incomplete estimate instead of counting unknown spend as $0 saved.',
+          '**Seat growth & permission gates:** Vendors often lock audit logs or role controls ([OWASP authorization rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)) inside higher per-seat tiers. In our [roofing & construction CRM](/solutions/roofing-construction-crm) for Rise Up Roofing, crews share a 5-macro / 15-Kanban stage pipeline, 24h–168h SLA timers, 53 RBAC permissions, and a Letter PDF Proposal Studio with zero vendor seat fees.',
+          '**Migration, training & bilingual rules:** Include one-time data cleanup and staff onboarding alongside the build quote. For Telal Al-Bidaya in Muscat, our [property management ERP](/solutions/property-management-erp) uses FastAPI and SQLite WAL for English/Arabic RTL views, 3-decimal OMR math, 5% Oman VAT TaxInvoice rows, and Puppeteer PDF contracts.',
+          '**Cloud hosting, care & card processing:** Owning code drops software seat rent, never infrastructure or merchant fees ([FinOps cloud framework](https://www.finops.org/framework/)). Always budget VPS hosting and care on the custom side, and toggle payment-processing rows separately so Stripe or POS card fees are never miscounted as software savings.',
         ],
       },
       {
         type: 'h2',
         id: 'illustrative-tco-walkthrough',
-        text: 'Illustrative 24-month TCO walkthrough: 12-seat SaaS vs owned build',
+        text: 'Illustrative 36-month TCO walkthrough: SaaS stack vs owned build',
       },
       {
         type: 'callout',
         tone: 'info',
-        title: 'Illustrative example — non-quote test scenario',
-        text: 'Clicking Load TCO example loads the EXAMPLE_TCO numbers below. In this unbiased test, SaaS finishes lower at Month 24 before crossing in Year 3.',
+        title: 'Illustrative example — fictional planning figures (not a quote)',
+        text: 'Clicking Load illustrative example fills in a multi-row planning stack (replaced tools, kept payroll, and isolated payment processing). The verified baseline table below shows the clean 36-month $500/month replacement math.',
       },
       {
         type: 'table',
-        caption: 'Illustrative 24-month and 36-month TCO comparison in USD.',
-        columns: ['TCO line', '12-seat SaaS stack (Illustrative)', 'Owned custom build (Illustrative)'],
+        caption: 'Illustrative 36-month TCO comparison in USD ($500/month replaced vs $5,000 build + $150/month custom).',
+        columns: ['TCO line', 'Current SaaS stack (Illustrative)', 'Owned custom build (Illustrative)'],
         rows: [
-          ['Upfront setup or build', '$1,200', '$14,000'],
-          ['Base platform or cloud care', '$100 / mo', '$180 / mo'],
-          ['User seats (12 x $35 vs 0)', '$420 / mo', '$0 / mo'],
-          ['Admin & CSV labor ($25/hr)', '$200 / mo (8h)', '$75 / mo (3h)'],
-          ['Monthly run-rate', '$720 / mo', '$255 / mo'],
-          ['Month 24 TCO', '$18,480 ($1,640 lower)', '$20,120'],
-          ['Month 36 TCO', '$27,120', '$23,180 (crosses M28)'],
+          ['Upfront build & transition', '$0', '$5,000'],
+          ['Replaced software subscriptions', '$500 / mo', '$0 / mo'],
+          ['Cloud hosting & monthly care', '$0 / mo', '$150 / mo'],
+          ['Monthly recurring difference', '$500 / mo', '$150 / mo ($350/mo lower)'],
+          ['Month 36 total', '$18,000', '$10,400 ($7,600 net savings)'],
+          ['Break-even month', '—', 'Month 15 (ceil($5,000 / $350))'],
         ],
       },
       {
         type: 'p',
-        text: 'Check that **Illustrative** result closely. At Month 24, the 12-seat SaaS plan totals **$18,480** vs **$20,120** for custom (**$1,640** less on SaaS). Because custom saves **$465/month** ($720 minus $255) against a **$12,800** upfront gap ($14,000 minus $1,200), the lines cross at ceil(12,800 / 465) = **Month 28**. By Month 36, owned code saves **$3,940**.',
+        text: 'Notice how clear this **Illustrative** table is. Over 36 months, replacing **$500/month** in SaaS fees totals **$18,000**. A **$5,000** build plus **$150/month** in hosting and care totals **$10,400**. That leaves **$7,600** in net savings and hits break-even at **Month 15**. If SaaS costs $100/month while a build costs $10,000, the tool shows negative net savings.',
       },
       {
         type: 'h2',
@@ -400,7 +404,7 @@ Crossover = Math.ceil((Setup_Custom - Setup_SaaS) / (Run_Rate_SaaS - Run_Rate_Cu
       },
       {
         type: 'p',
-        text: 'Build custom software when seat fees penalize field crews, when bilingual contracts or dispatch rules break rented forms (as in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio)), or when you will run the system past your crossover month. To estimate your upfront build input, read [how much custom software costs](/blog/how-much-does-custom-software-development-cost).',
+        text: 'Build custom software when seat fees penalize field crews or rented forms break your workflow (as in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio)). Next, click **Review my software costs with Probo** to open a non-PII summary in chat. You can also read [how much custom software costs](/blog/how-much-does-custom-software-development-cost).',
       },
       {
         type: 'h2',
@@ -409,7 +413,7 @@ Crossover = Math.ceil((Setup_Custom - Setup_SaaS) / (Run_Rate_SaaS - Run_Rate_Cu
       },
       {
         type: 'p',
-        text: 'Every calculation stays inside your browser tab; we never send typed budgets to our CRM. Figures are undiscounted in one currency and omit annual vendor price hikes (5%–10%), tax treatment, financing, and faster quoting revenue. Review our [fixed project quotes and retainers](/pricing) when you want a written engineering scope.',
+        text: 'All math runs locally in your browser with zero email gate. We never send typed amounts to our CRM unless you open Probo or submit a brief. Figures use one currency and omit vendor hikes, taxes, financing, and revenue lift. See our [fixed quotes and Monthly Digital Partnership](/pricing) when you want a written scope.',
       },
       {
         type: 'h2',
@@ -450,28 +454,28 @@ Crossover = Math.ceil((Setup_Custom - Setup_SaaS) / (Run_Rate_SaaS - Run_Rate_Cu
     ],
     faqs: [
       {
-        question: 'Why does the 24-month example show SaaS costing less than custom software?',
-        answer: 'An honest model never rigs the outcome. With 12 seats at $35/month and a $14,000 build, SaaS ($18,480) stays $1,640 below custom ($20,120) at Month 24 before crossing at Month 28. At 20 seats or 36 months ($27,120 vs $23,180), owned code costs less.',
+        question: 'What happens when I mark a subscription row as Unknown?',
+        answer: 'Unknown rows trigger an incomplete-estimate warning banner and are excluded from savings totals. We never treat an unverified tool cost as $0 saved.',
+      },
+      {
+        question: 'Why are card payment processing fees separated from software savings?',
+        answer: 'Merchant card-processing rates (such as Stripe or POS gateway percentages) continue regardless of whether your app is rented or custom-built. Isolating them prevents false software savings.',
       },
       {
         question: 'Should I enter $0 for monthly costs on Owned Custom Software?',
-        answer: 'Never. Even without seat fees, live apps need VPS or cloud hosting, database backups, TLS domains, email credits, and security updates. Include those monthly bills plus oversight hours so your crossover month stays honest.',
+        answer: 'No. Even without per-seat vendor fees, live systems carry cloud hosting, database backups, TLS domains, email or SMS APIs, and optional care. Budget those costs honestly for an accurate break-even month.',
       },
       {
-        question: 'When would a custom build still carry per-seat fees?',
-        answer: 'Your own Next.js, Node.js, or Python code carries zero user license fees, so custom seats default to 0. Use the third-party seat field only if you embed a paid per-agent SDK like a commercial map or call-center dialer.',
+        question: 'How are annual software subscriptions converted to monthly spend?',
+        answer: 'When you select Annual and leave the known monthly override at 0, the engine sums your annual base, seat, and usage fees in integer minor units and divides by 12 rounded to the nearest cent or baisa.',
       },
       {
-        question: 'How should I measure monthly workaround and CSV hours?',
-        answer: 'Time two staff members for one week whenever they export CSVs, fix mismatched IDs across apps, or build manual PDF quotes. Multiply weekly hours by 4.33 for monthly hours, then enter your loaded hourly wage.',
+        question: 'Why did no break-even month appear for my inputs?',
+        answer: 'A break-even month exists only when replaced monthly SaaS spend exceeds your custom monthly hosting and care cost, or when upfront custom costs are lower than remaining SaaS setup fees.',
       },
       {
-        question: 'Why did no TCO crossover month appear for my inputs?',
-        answer: 'A crossover exists only when one stack costs less upfront and the other costs less per month. If SaaS is lower both upfront and monthly, SaaS leads at every month on price alone.',
-      },
-      {
-        question: 'Does this TCO calculator send our numbers to Projekts Vision?',
-        answer: 'No. Values stay in local browser state. Analytics logs only that the tool or example preset ran, never the USD, OMR, GBP, EUR, or PKR figures you type.',
+        question: 'Does this TCO calculator require an email or send numbers to your CRM?',
+        answer: 'No. There is zero email gate and values stay in your browser. Clicking Review my software costs with Probo stores only a non-PII numeric summary in sessionStorage for the local chat panel.',
       },
     ],
   },

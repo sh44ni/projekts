@@ -1,5 +1,6 @@
 import Container from '../shared/Container';
 import Reveal from '../shared/Reveal';
+import ProboContextTrigger from '../ui/ProboContextTrigger';
 import { FAQ_ITEMS } from '../../content/faq';
 import { buildFaqSchema } from '../../lib/seo';
 
@@ -24,18 +25,28 @@ export default function FaqSection({ items = FAQ_ITEMS }) {
               Frequently asked questions
             </h2>
             <p className="pv-section-intro">
-              Clear answers on fixed quotes, timelines, AI guardrails, and code ownership.
+              Plain answers on fixed quotes, code ownership, keeping tools that work, ongoing
+              hosting costs, and timelines.
             </p>
 
             <div className="pv-faq-copilot">
               <div className="pv-faq-copilot-copy">
                 <span className="pv-faq-copilot-kicker">Bottom line</span>
                 <p className="pv-faq-copilot-summary">
-                  You approve a written scope and fixed price before work starts, and you own 100% of your code.
+                  You approve a written scope and fixed price before work starts, and you own 100%
+                  of your website, system, and ad accounts.
                 </p>
-                <a href="#contact" className="pv-faq-copilot-cta">
-                  <span>Ask our team a question →</span>
-                </a>
+                <div className="pv-goal-actions">
+                  <a href="#contact" className="pv-faq-copilot-cta">
+                    <span>Ask our team directly →</span>
+                  </a>
+                  <ProboContextTrigger
+                    label="Ask Probo"
+                    contextType="faq"
+                    contextId="homepage-faq"
+                    promptHint="Answer my question about pricing, timelines, or software ownership."
+                  />
+                </div>
               </div>
             </div>
           </Reveal>

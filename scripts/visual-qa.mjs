@@ -307,7 +307,7 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
     }
 
     if (!shouldSkipDollarCheck(routePath)) {
-      const badDollars = domAudit.copyText.match(/\$\s*(?!500\b|99\s*\/\s*(?:yr|year)\b)\d[\d,]*/gi);
+      const badDollars = domAudit.copyText.match(/\$\s*(?!500\b|99(?:\s*\/\s*(?:yr|year)|\s+(?:per|a)\s+year)\b)\d[\d,]*/gi);
       if (badDollars && badDollars.length > 0) {
         failures.push(`Unexpected dollar amounts: ${badDollars.join(', ')}`);
       }

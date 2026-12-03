@@ -1,31 +1,30 @@
 import Link from 'next/link';
 import Section from '../shared/Section';
-import Reveal from '../shared/Reveal';
-import { PRICING_CANONICAL_LONG } from '../../content/pricing';
+import PackageCards from '../ui/PackageCards';
+import { getPublicCatalog } from '../../lib/catalog-public';
 
-export default function PricingBand() {
+export default function PricingBand({ pricingApproved } = {}) {
+  const catalog = getPublicCatalog({ pricingApproved });
+
   return (
     <Section
       id="pricing"
-      rhythm="compact"
-      heading="Simple software pricing: fixed project quotes or monthly plans"
-      intro={PRICING_CANONICAL_LONG}
+      rhythm="spacious"
+      heading="A clear place to start"
+      intro="Start with a focused website build or request a written fixed quote for a custom portal, CRM, or automation system. Zero hourly billing or surprise timesheets."
       headerAside={
         <Link href="/pricing" prefetch={false} className="pv-section-link">
-          <span>Compare fixed quotes &amp; monthly plans</span>
+          <span>Compare fixed quotes and monthly plans</span>
           <span aria-hidden="true">→</span>
         </Link>
       }
     >
-      <Reveal className="pv-surface-box pv-pricing-banner">
-        <p className="pv-pricing-banner-copy">
-          <strong className="pv-pricing-banner-strong">Zero hourly billing or timesheets.</strong>{' '}
-          Custom software, web apps, mobile apps, MVPs, UI/UX, and Next.js SEO audits use fixed milestone quotes. Ongoing technical SEO, Google and Meta Ads, and post-launch care run on flat monthly plans.
-        </p>
-        <Link href="/contact" prefetch={false} className="btn-secondary">
-          <span>Request a written quote →</span>
-        </Link>
-      </Reveal>
+      <span id="packages" className="pv-anchor-alias" aria-hidden="true" />
+      <PackageCards
+        catalog={catalog}
+        pricingApproved={pricingApproved}
+        showMonthlyBand={false}
+      />
     </Section>
   );
 }
