@@ -4,14 +4,32 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SERVICES_SUMMARY } from '../../content/services-summary';
+import { trackTransformationEvent } from '../../lib/analytics';
 import { PROBO_CONTACT_EMAIL, STARTER_PROMPTS_BY_CONTEXT } from '../../lib/probo-chat-knowledge';
+import ProboAdvisorCards from './ProboAdvisorCards';
+import ProboReportModal from './ProboReportModal';
 import './probo-chat.css';
 
-const STORAGE_KEY = 'pv_probo_chat_v1';
+const IS_V2 = process.env.NEXT_PUBLIC_PROBO_ADVISOR_V2 === 'true';
+
+const STORAGE_KEY_R1 = 'pv_probo_chat_v1';
+const STORAGE_KEY_R2 = 'pv_probo_chat_v2';
+const CALC_SHARE_STORAGE_KEY = 'pv_calc_share_v1';
 const VISITOR_STORAGE_KEY = 'pv_vid';
 const SESSION_STORAGE_KEY = 'pv_sid';
 const ATTR_STORAGE_KEY = 'pv_attr';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const CLIENT_REFERRAL_LABELS = {
+  glitz: 'Glitz & Glamour Studio',
+  'glitz-and-glamour': 'Glitz & Glamour Studio',
+  riseup: 'Rise Up Roofing & Construction',
+  'rise-up': 'Rise Up Roofing & Construction',
+  alghawali: 'Al Ghawali Manpower Services',
+  himalaya: 'Himalaya Security Services',
+  thinkontrip: 'Think On Trip',
+  opulique: 'Opulique Oman',
+};
 
 let memoryVisitorId = '';
 let memorySessionId = '';
@@ -56,6 +74,17 @@ const DEFAULT_FALLBACK_STARTERS = [
   'Can you automate a manual document or ops workflow with human review?',
   'Share real client results from Glitz & Glamour Studio',
   'How do you scope custom software and pricing?',
+];
+
+const V2_DEFAULT_GREETING =
+  "Hi! I'm Probo 👋 I can help you find ways to grow your business, simplify your work or spend less on software. What kind of business do you run?";
+
+const V2_DEFAULT_STARTERS = [
+  'Get my business online',
+  'Attract more customers',
+  'Reduce software costs',
+  'Simplify everyday work',
+  "Explore what you've built",
 ];
 
 const WELCOME_BY_SERVICE = {
@@ -193,6 +222,19 @@ function readClientTelemetry() {
   };
 }
 
+function readCalculatorShareSummary() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage?.getItem(CALC_SHARE_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 function dispatchAnalyticsEvent(detail) {
   if (typeof window === 'undefined') return;
   try {
@@ -247,22 +289,117 @@ function resolveSharedStarters(pathname, fallbackStarters) {
     : fallbackStarters;
 }
 
-function getRouteContext(pathname) {
-  const p = pathname || '/';
-  let welcome = WELCOME_BY_SECTION.home;
-  if (p.startsWith('/services/')) {
-    const slug = p.split('/')[2] || '';
-    if (WELCOME_BY_SERVICE[slug]) welcome = WELCOME_BY_SERVICE[slug];
-  } else if (p.startsWith('/case-studies')) {
-    welcome = WELCOME_BY_SECTION.caseStudies;
-  } else if (p.startsWith('/blog')) {
-    welcome = WELCOME_BY_SECTION.blog;
-  } else if (p.startsWith('/about')) {
-    welcome = WELCOME_BY_SECTION.about;
+function getRouteContext(pathname, utmSource = '', entryContext = null) {
+  if (!IS_V2) {
+    const p = pathname || '/';
+    let welcome = WELCOME_BY_SECTION.home;
+    if (p.startsWith('/services/')) {
+      const slug = p.split('/')[2] || '';
+      if (WELCOME_BY_SERVICE[slug]) welcome = WELCOME_BY_SERVICE[slug];
+    } else if (p.startsWith('/case-studies')) {
+      welcome = WELCOME_BY_SECTION.caseStudies;
+    } else if (p.startsWith('/blog')) {
+      welcome = WELCOME_BY_SECTION.blog;
+    } else if (p.startsWith('/about')) {
+      welcome = WELCOME_BY_SECTION.about;
+    }
+    return {
+      welcome,
+      starters: resolveSharedStarters(p, DEFAULT_FALLBACK_STARTERS),
+    };
   }
+
+  const cleanRef = String(utmSource || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  if (cleanRef && CLIENT_REFERRAL_LABELS[cleanRef]) {
+    const refName = CLIENT_REFERRAL_LABELS[cleanRef];
+    return {
+      welcome: `Hi! I'm Probo 👋 Welcome from ${refName}. We built their custom platform — tell me about your own business, and I can help you explore getting online, attracting customers, or cutting software costs.`,
+      starters: V2_DEFAULT_STARTERS,
+    };
+  }
+
+  const p = pathname || '/';
+  const ctxType = entryContext?.contextType || '';
+
+  if (ctxType === 'package' || p.startsWith('/pricing')) {
+    return {
+      welcome:
+        "Hi! I'm Probo 👋 Tell me what stage your business is at, and I'll help you compare our fixed-scope paths, monthly care, or a custom quote.",
+      starters: [
+        'Which starting path fits a small business website?',
+        'How do fixed project quotes work?',
+        'When should we keep our existing software instead?',
+        "Explore what you've built",
+      ],
+    };
+  }
+  if (ctxType === 'case-study' || p.startsWith('/case-studies')) {
+    return {
+      welcome:
+        "Hi! I'm Probo 👋 Ask how our shipped client systems work in practice — or tell me about your business so I can suggest a practical fit.",
+      starters: [
+        'How did Glitz & Glamour replace loyalty SaaS with Wallet passes?',
+        'How does Rise Up Roofing manage enquiries and proposals?',
+        'How does Telal Al-Bidaya handle bilingual contracts and ledgers?',
+        'Compare this to my business',
+      ],
+    };
+  }
+  if (entryContext?.source === 'calculator' || p.startsWith('/tools')) {
+    return {
+      welcome:
+        "Hi! I'm Probo 👋 Share your current tools or calculator numbers, and I'll give you an honest read on when keeping SaaS beats building custom.",
+      starters: [
+        'Review my software costs',
+        'When is keeping low-cost SaaS smarter?',
+        'What ongoing hosting and cert costs still apply?',
+        'Reduce software costs',
+      ],
+    };
+  }
+  if (
+    p.startsWith('/services/search-engine-optimization') ||
+    p.startsWith('/services/paid-advertising') ||
+    p.startsWith('/services/nextjs-seo-audit')
+  ) {
+    return {
+      welcome:
+        "Hi! I'm Probo 👋 Tell me how customers find you today, and I'll outline practical local SEO, technical fixes, or Google & Meta Ads next steps.",
+      starters: [
+        'Attract more customers',
+        'How do local SEO and Google Ads work together?',
+        'Share real search results from your work',
+        'How do monthly growth plans work?',
+      ],
+    };
+  }
+  if (
+    p.startsWith('/services/custom-software-development') ||
+    p.startsWith('/services/ai-automation') ||
+    p.startsWith('/solutions')
+  ) {
+    return {
+      welcome:
+        "Hi! I'm Probo 👋 Tell me what spreadsheets, manual handoffs, or per-seat tools slow your team down, and I'll map simpler options.",
+      starters: [
+        'Simplify everyday work',
+        'Reduce software costs',
+        'How do AI assistants include staff takeover?',
+        'Who owns the code and data?',
+      ],
+    };
+  }
+  if (p.startsWith('/contact')) {
+    return {
+      welcome:
+        "Hi! I'm Probo 👋 Prefer to talk through options before submitting the form? Tell me what kind of business you run and your top priority.",
+      starters: V2_DEFAULT_STARTERS,
+    };
+  }
+
   return {
-    welcome,
-    starters: resolveSharedStarters(p, DEFAULT_FALLBACK_STARTERS),
+    welcome: V2_DEFAULT_GREETING,
+    starters: V2_DEFAULT_STARTERS,
   };
 }
 
@@ -340,7 +477,7 @@ export function extractCompletedCaptureTag(text) {
 }
 
 const BASE_INLINE_TOKEN_PATTERN =
-  /\[([^\]]+)\]\((\/(?:services|case-studies|blog|about)(?:\/[a-zA-Z0-9-_#?=&]*)?)\)|\*\*([^*]+)\*\*|(?<![\w/])(\/(?:services|case-studies|blog)(?:\/[a-zA-Z0-9-_]+)?|\/about)(?![a-zA-Z0-9-_])/;
+  /\[([^\]]+)\]\((\/(?:services|case-studies|blog|about|solutions|tools|pricing|contact)(?:\/[a-zA-Z0-9-_#?=&]*)?)\)|\*\*([^*]+)\*\*|(?<![\w/])(\/(?:services|case-studies|blog|solutions|tools)(?:\/[a-zA-Z0-9-_]+)?|\/about|\/pricing|\/contact)(?![a-zA-Z0-9-_])/;
 const ESCAPED_CONTACT_EMAIL = PROBO_CONTACT_EMAIL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const INLINE_TOKEN_REGEX = new RegExp(
   `${BASE_INLINE_TOKEN_PATTERN.source}|(${ESCAPED_CONTACT_EMAIL})`,
@@ -472,17 +609,33 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
   const serviceFieldId = useId();
   const briefFieldId = useId();
 
-  const routeContext = useMemo(() => getRouteContext(pathname), [pathname]);
+  const [entryContext, setEntryContext] = useState(() =>
+    initialOpenPayload && typeof initialOpenPayload === 'object' ? initialOpenPayload : null
+  );
+  const [utmSourceState, setUtmSourceState] = useState('');
+
+  const routeContext = useMemo(
+    () => getRouteContext(pathname, utmSourceState, entryContext),
+    [pathname, utmSourceState, entryContext]
+  );
   const defaultServiceForRoute = useMemo(() => inferRouteService(pathname), [pathname]);
 
   const [isOpen, setIsOpen] = useState(Boolean(initialOpenPayload));
   const [introHidden, setIntroHidden] = useState(false);
   const [motionDisabled, setMotionDisabled] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [visualViewportHeight, setVisualViewportHeight] = useState(0);
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [chatSessionId, setChatSessionId] = useState('');
+  const [lastFailedPrompt, setLastFailedPrompt] = useState('');
+  const [completedAnnouncement, setCompletedAnnouncement] = useState('');
+  const [userScrolledUp, setUserScrolledUp] = useState(false);
+
+  const [activeReportId, setActiveReportId] = useState('');
+  const [reportModalOpen, setReportModalOpen] = useState(false);
 
   const [leadOpen, setLeadOpen] = useState(false);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
@@ -495,6 +648,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
   const [leadHoneypot, setLeadHoneypot] = useState('');
   const [leadErrors, setLeadErrors] = useState({});
   const [leadFormError, setLeadFormError] = useState('');
+
+  // R2 explicit consent toggles
+  const [shareReport, setShareReport] = useState(true);
+  const [shareTranscript, setShareTranscript] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [consentConfirmed, setConsentConfirmed] = useState(false);
 
   const launcherRef = useRef(null);
   const composerRef = useRef(null);
@@ -509,6 +668,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
   const handledInitialPayloadRef = useRef(false);
   const wasOpenRef = useRef(false);
   const scopedEventSentRef = useRef(false);
+  const pendingCalcSummaryRef = useRef(null);
 
   const ensureChatSessionId = useCallback(() => {
     if (chatSessionIdRef.current) return chatSessionIdRef.current;
@@ -517,6 +677,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     setChatSessionId(nextId);
     return nextId;
   }, []);
+
+  useEffect(() => {
+    const telemetry = readClientTelemetry();
+    if (telemetry.attribution.utmSource) {
+      setUtmSourceState(telemetry.attribution.utmSource);
+    }
+  }, [pathname]);
 
   // Observe <html> intro classes on '/' so launcher never intrudes during hero intro
   useEffect(() => {
@@ -536,25 +703,40 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     return () => observer.disconnect();
   }, [pathname]);
 
-  // Respect prefers-reduced-motion
+  // Track reduced motion, mobile breakpoint, and visualViewport keyboard height
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const syncMotion = () => {
       setMotionDisabled(Boolean(mq?.matches));
     };
+    const syncViewport = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobileViewport(mobile);
+      if (mobile && window.visualViewport) {
+        setVisualViewportHeight(Math.round(window.visualViewport.height));
+      } else {
+        setVisualViewportHeight(0);
+      }
+    };
     syncMotion();
+    syncViewport();
     mq?.addEventListener?.('change', syncMotion);
+    window.addEventListener('resize', syncViewport);
+    window.visualViewport?.addEventListener?.('resize', syncViewport);
     return () => {
       mq?.removeEventListener?.('change', syncMotion);
+      window.removeEventListener('resize', syncViewport);
+      window.visualViewport?.removeEventListener?.('resize', syncViewport);
     };
   }, []);
 
   // Hydrate persisted session conversation & chatSessionId
   useEffect(() => {
+    const storageKey = IS_V2 ? STORAGE_KEY_R2 : STORAGE_KEY_R1;
     let restoredChatId = '';
     try {
-      const raw = sessionStorage.getItem(STORAGE_KEY);
+      const raw = sessionStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
         restoredChatId = sanitizeStoredChatId(parsed?.chatSessionId);
@@ -572,6 +754,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               id: m.id || `restored-${idx}`,
               role: m.role,
               content: stripLeadTag(m.content, false),
+              cards: Array.isArray(m.cards) ? m.cards.slice(0, 2) : [],
               streaming: false,
             }));
           if (restored.length > 0) {
@@ -580,6 +763,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               scopedEventSentRef.current = true;
             }
           }
+        }
+        if (typeof parsed?.activeReportId === 'string' && parsed.activeReportId) {
+          setActiveReportId(parsed.activeReportId);
         }
         if (parsed?.leadService && VALID_SERVICE_SLUGS.has(parsed.leadService)) {
           setLeadService(parsed.leadService);
@@ -603,13 +789,20 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     setHydrated(true);
   }, []);
 
-  // Emit chat_open analytics event whenever panel transitions closed -> open
+  // Emit open analytics event whenever panel transitions closed -> open
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
       dispatchAnalyticsEvent({ event: 'chat_open', pathname });
+      if (IS_V2) {
+        trackTransformationEvent(
+          'probo_opened',
+          { page: pathname, placement: entryContext?.contextType || 'launcher' },
+          { dedupe: true }
+        );
+      }
     }
     wasOpenRef.current = isOpen;
-  }, [isOpen, pathname]);
+  }, [isOpen, pathname, entryContext]);
 
   // Keep route service synced until visitor or LEAD tag sets a specific track
   useEffect(() => {
@@ -621,16 +814,23 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
   // Persist completed messages, chatSessionId, and lead draft across route navigations
   useEffect(() => {
     if (!hydrated) return;
+    const storageKey = IS_V2 ? STORAGE_KEY_R2 : STORAGE_KEY_R1;
     try {
       const serializableMessages = messages
         .filter(m => !m.streaming && m.content.trim().length > 0)
         .slice(-16)
-        .map(({ id, role, content }) => ({ id, role, content }));
+        .map(({ id, role, content, cards }) => ({
+          id,
+          role,
+          content,
+          ...(IS_V2 && Array.isArray(cards) && cards.length ? { cards: cards.slice(0, 2) } : {}),
+        }));
       sessionStorage.setItem(
-        STORAGE_KEY,
+        storageKey,
         JSON.stringify({
           chatSessionId: chatSessionId || chatSessionIdRef.current || createChatSessionId(),
           messages: serializableMessages,
+          activeReportId,
           leadService,
           leadBrief,
           leadPhone,
@@ -640,7 +840,16 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     } catch {
       // Ignore quota / privacy errors
     }
-  }, [hydrated, chatSessionId, messages, leadService, leadBrief, leadPhone, leadSubmitted]);
+  }, [
+    hydrated,
+    chatSessionId,
+    messages,
+    activeReportId,
+    leadService,
+    leadBrief,
+    leadPhone,
+    leadSubmitted,
+  ]);
 
   // Abort active stream on unmount
   useEffect(() => {
@@ -657,14 +866,22 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         top: el.scrollHeight,
         behavior: forceInstant || motionDisabled ? 'auto' : 'smooth',
       });
+      setUserScrolledUp(false);
     },
     [motionDisabled]
   );
 
+  const handleBodyScroll = useCallback(() => {
+    const el = bodyScrollRef.current;
+    if (!el) return;
+    const distFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    setUserScrolledUp(distFromBottom > 80);
+  }, []);
+
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || userScrolledUp) return;
     scrollToBottom(true);
-  }, [isOpen, messages.length, leadSubmitted, scrollToBottom]);
+  }, [isOpen, messages.length, leadSubmitted, scrollToBottom, userScrolledUp]);
 
   useEffect(() => {
     if (!isOpen || !leadOpen) return;
@@ -686,9 +903,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     });
   }, []);
 
-  // Close on Escape and return focus to launcher
+  // Close on Escape and return focus to launcher (when modal is not open)
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen || reportModalOpen) return undefined;
     const onKeyDown = e => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -697,16 +914,35 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, closePanel]);
+  }, [isOpen, reportModalOpen, closePanel]);
+
+  const handleCancelStream = useCallback(() => {
+    abortControllerRef.current?.abort();
+    setIsStreaming(false);
+    setMessages(prev =>
+      prev.map(m =>
+        m.streaming
+          ? {
+              ...m,
+              content: m.content.trim() || 'Stopped response.',
+              streaming: false,
+            }
+          : m
+      )
+    );
+  }, []);
 
   const sendMessage = useCallback(
-    async rawPrompt => {
+    async (rawPrompt, extraPayload = {}) => {
       const trimmed = typeof rawPrompt === 'string' ? rawPrompt.trim().slice(0, 800) : '';
       if (!trimmed || isStreaming) return;
 
+      setLastFailedPrompt('');
+      setUserScrolledUp(false);
+
       const priorCompleted = messages
         .filter(m => !m.streaming && m.content.trim().length > 0)
-        .slice(-9)
+        .slice(-11)
         .map(m => ({ role: m.role, content: m.content }));
 
       const nextUserTurnCount =
@@ -723,6 +959,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         id: assistantId,
         role: 'assistant',
         content: '',
+        cards: [],
         streaming: true,
       };
 
@@ -741,6 +978,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       if (nextUserTurnCount >= 2 && !scopedEventSentRef.current) {
         scopedEventSentRef.current = true;
         dispatchAnalyticsEvent({ event: 'chat_scoped', turnCount: nextUserTurnCount });
+        if (IS_V2) {
+          trackTransformationEvent('probo_discovery_completed', { page: pathname }, { dedupe: true });
+        }
       }
 
       abortControllerRef.current?.abort();
@@ -749,14 +989,23 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
       const activeChatId = ensureChatSessionId();
       const telemetry = readClientTelemetry();
+      const calcSummary = extraPayload.calcSummary || pendingCalcSummaryRef.current || null;
+      pendingCalcSummaryRef.current = null;
 
       try {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
           body: JSON.stringify({
             messages: [...priorCompleted, { role: 'user', content: trimmed }],
-            pageContext: { pathname },
+            pageContext: {
+              pathname,
+              ...(entryContext?.contextType ? { contextType: entryContext.contextType } : {}),
+              ...(entryContext?.contextId ? { contextId: entryContext.contextId } : {}),
+              ...(calcSummary ? { calcSummary } : {}),
+            },
+            ...(calcSummary ? { calcSummary } : {}),
             chatSessionId: activeChatId,
             visitorId: telemetry.visitorId,
             sessionId: telemetry.sessionId,
@@ -775,19 +1024,107 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           const errPayload = await res.json().catch(() => null);
           const fallbackCopy =
             errPayload?.message ||
-            `I could not connect right now. Share your details below or email ${PROBO_CONTACT_EMAIL} and a senior lead will reply within 1 business day.`;
+            `I could not connect right now. Share your details below or email ${PROBO_CONTACT_EMAIL} and our team will reply within 1 business day.`;
+          setLastFailedPrompt(trimmed);
+          setInputValue(prev => (prev.trim() ? prev : trimmed));
           setMessages(prev =>
             prev.map(m =>
               m.id === assistantId ? { ...m, content: fallbackCopy, streaming: false } : m
             )
           );
-          if (!leadSubmitted) {
+          if (!IS_V2 && !leadSubmitted) {
             setLeadOpen(true);
           }
           setIsStreaming(false);
           return;
         }
 
+        const contentType = (res.headers.get('content-type') || '').toLowerCase();
+        const isNdjsonStream = IS_V2 && contentType.includes('application/x-ndjson');
+
+        if (isNdjsonStream && res.body && typeof res.body.getReader === 'function') {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          let textAcc = '';
+          const cardsAcc = [];
+
+          const applyState = (streamingFlag) => {
+            setMessages(prev =>
+              prev.map(m =>
+                m.id === assistantId
+                  ? {
+                      ...m,
+                      content: textAcc,
+                      cards: cardsAcc.slice(0, 2),
+                      streaming: streamingFlag,
+                    }
+                  : m
+              )
+            );
+            const bodyEl = bodyScrollRef.current;
+            if (bodyEl && !userScrolledUp && bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight < 120) {
+              bodyEl.scrollTop = bodyEl.scrollHeight;
+            }
+          };
+
+          const handleNdjsonLine = (rawLine) => {
+            const line = rawLine.trim();
+            if (!line) return;
+            const jsonStr = line.startsWith('data:') ? line.slice(5).trim() : line;
+            if (!jsonStr || jsonStr === '[DONE]') return;
+            try {
+              const ev = JSON.parse(jsonStr);
+              if (ev?.type === 'text_delta' && typeof ev.delta === 'string') {
+                textAcc += ev.delta;
+                applyState(true);
+              } else if (ev?.type === 'card' && ev.card && cardsAcc.length < 2) {
+                cardsAcc.push(ev.card);
+                if (ev.card.type === 'roadmap' && ev.card.reportId) {
+                  setActiveReportId(ev.card.reportId);
+                  trackTransformationEvent('probo_report_generated', { page: pathname });
+                }
+                applyState(true);
+              } else if (ev?.type === 'done') {
+                if (Array.isArray(ev.cards) && cardsAcc.length === 0) {
+                  for (const c of ev.cards.slice(0, 2)) cardsAcc.push(c);
+                }
+              } else if (ev?.type === 'error' && ev.message) {
+                setLastFailedPrompt(trimmed);
+              }
+            } catch {
+              // Non-JSON line fallback
+              textAcc += `${line}\n`;
+              applyState(true);
+            }
+          };
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (value) {
+              buffer += decoder.decode(value, { stream: true });
+              let nl;
+              while ((nl = buffer.indexOf('\n')) !== -1) {
+                const line = buffer.slice(0, nl);
+                buffer = buffer.slice(nl + 1);
+                handleNdjsonLine(line);
+              }
+            }
+          }
+          buffer += decoder.decode();
+          if (buffer.trim()) handleNdjsonLine(buffer);
+
+          const finalText =
+            textAcc.trim() ||
+            `Here are the next options based on your goals — or click "Talk to our team" if you'd like a written quote.`;
+          textAcc = finalText;
+          applyState(false);
+          setCompletedAnnouncement(`Probo replied: ${finalText.slice(0, 240)}`);
+          return;
+        }
+
+        // R1 plain-text stream (and non-NDJSON fallback)
         let accumulated = '';
 
         if (res.body && typeof res.body.getReader === 'function') {
@@ -805,7 +1142,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                 )
               );
               const bodyEl = bodyScrollRef.current;
-              if (bodyEl && bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight < 120) {
+              if (bodyEl && !userScrolledUp && bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight < 120) {
                 bodyEl.scrollTop = bodyEl.scrollHeight;
               }
             }
@@ -815,8 +1152,8 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           accumulated = await res.text();
         }
 
-        const extractedCapture = extractCompletedCaptureTag(accumulated);
-        const extractedLead = extractCompletedLeadTag(accumulated);
+        const extractedCapture = !IS_V2 ? extractCompletedCaptureTag(accumulated) : null;
+        const extractedLead = !IS_V2 ? extractCompletedLeadTag(accumulated) : null;
         const finalClean =
           stripLeadTag(accumulated, false).trim() ||
           'Share your project scope below and a senior engineering & growth lead will reply within 1 business day.';
@@ -826,10 +1163,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             m.id === assistantId ? { ...m, content: finalClean, streaming: false } : m
           )
         );
+        setCompletedAnnouncement(`Probo replied: ${finalClean.slice(0, 240)}`);
 
         if (extractedCapture) {
-          const resolvedService =
-            extractedCapture.service !== 'other' ? extractedCapture.service : leadService;
           if (!leadServiceTouchedRef.current || leadService === 'other') {
             if (extractedCapture.service !== 'other') {
               setLeadService(extractedCapture.service);
@@ -846,14 +1182,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           }
           if (extractedCapture.phone && !leadPhone.trim()) {
             setLeadPhone(extractedCapture.phone);
-          }
-          if (extractedCapture.email || extractedCapture.phone) {
-            setLeadSubmitted(true);
-            dispatchAnalyticsEvent({
-              event: 'probo_chat_lead_submit',
-              projectType: resolvedService,
-              source: 'probo_chat_inline',
-            });
           }
         } else if (extractedLead) {
           if (!scopedEventSentRef.current) {
@@ -872,19 +1200,20 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         }
       } catch (err) {
         if (err?.name === 'AbortError') return;
+        setLastFailedPrompt(trimmed);
+        setInputValue(prev => (prev.trim() ? prev : trimmed));
         setMessages(prev =>
           prev.map(m =>
             m.id === assistantId
               ? {
                   ...m,
-                  content:
-                    `Connection interrupted — you can request your written scope directly below or email ${PROBO_CONTACT_EMAIL}.`,
+                  content: `Connection interrupted — retry your message or email ${PROBO_CONTACT_EMAIL}.`,
                   streaming: false,
                 }
               : m
           )
         );
-        if (!leadSubmitted) {
+        if (!IS_V2 && !leadSubmitted) {
           setLeadOpen(true);
         }
       } finally {
@@ -895,6 +1224,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     },
     [
       ensureChatSessionId,
+      entryContext,
       isStreaming,
       leadBrief,
       leadEmail,
@@ -904,22 +1234,40 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       leadSubmitted,
       messages,
       pathname,
+      userScrolledUp,
     ]
   );
 
-  // Handle custom window event projekts:open-chat (both deferred mount & runtime dispatches)
+  // Handle both legacy projekts:open-chat and new pv:open-probo events
   const applyExternalOpen = useCallback(
     detail => {
+      const payload = detail && typeof detail === 'object' ? detail : {};
+      setEntryContext(payload);
       setIsOpen(true);
-      if (detail?.service) {
-        const normalized = normalizeLeadSlug(detail.service);
-        setLeadService(normalized);
+      if (payload.service) {
+        setLeadService(normalizeLeadSlug(payload.service));
       }
-      if (detail?.openLead) {
+      if (payload.openLead) {
         setLeadOpen(true);
       }
-      if (typeof detail?.prompt === 'string' && detail.prompt.trim()) {
-        sendMessage(detail.prompt);
+
+      if (payload.source === 'calculator') {
+        const calcSummary = readCalculatorShareSummary();
+        pendingCalcSummaryRef.current = calcSummary;
+        const promptText = calcSummary
+          ? `Review my software costs from the calculator (${calcSummary.horizonMonths} months, ${calcSummary.currency}).`
+          : 'Review my software costs from the calculator.';
+        sendMessage(promptText, { calcSummary });
+        return;
+      }
+
+      const explicitPrompt =
+        (typeof payload.prompt === 'string' && payload.prompt.trim()) ||
+        (typeof payload.promptHint === 'string' && payload.promptHint.trim()) ||
+        '';
+
+      if (explicitPrompt) {
+        sendMessage(explicitPrompt);
       } else {
         requestAnimationFrame(() => {
           if (!window.matchMedia?.('(pointer: coarse)').matches) {
@@ -943,7 +1291,11 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       applyExternalOpen(e?.detail || {});
     };
     window.addEventListener('projekts:open-chat', onOpenEvent);
-    return () => window.removeEventListener('projekts:open-chat', onOpenEvent);
+    window.addEventListener('pv:open-probo', onOpenEvent);
+    return () => {
+      window.removeEventListener('projekts:open-chat', onOpenEvent);
+      window.removeEventListener('pv:open-probo', onOpenEvent);
+    };
   }, [applyExternalOpen]);
 
   const handleTogglePanel = () => {
@@ -968,6 +1320,11 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     setIsStreaming(false);
     setMessages([]);
     setInputValue('');
+    setLastFailedPrompt('');
+    setActiveReportId('');
+    setReportModalOpen(false);
+    setCompletedAnnouncement('');
+    setUserScrolledUp(false);
     if (composerRef.current) {
       composerRef.current.style.height = '';
     }
@@ -975,13 +1332,14 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     setLeadSubmitted(false);
     setLeadErrors({});
     setLeadFormError('');
+    setConsentConfirmed(false);
     leadServiceTouchedRef.current = false;
     leadBriefTouchedRef.current = false;
     setLeadService(defaultServiceForRoute);
     setLeadBrief('');
     setLeadPhone('');
     try {
-      sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(IS_V2 ? STORAGE_KEY_R2 : STORAGE_KEY_R1);
     } catch {
       // Ignore storage restrictions
     }
@@ -998,12 +1356,15 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       setLeadBrief(lastUser);
     }
     setLeadOpen(true);
+    if (IS_V2) {
+      trackTransformationEvent('probo_handoff_started', { page: pathname, placement: 'header' });
+    }
     requestAnimationFrame(() => {
       if (!leadSubmitted && !leadName.trim() && !window.matchMedia?.('(pointer: coarse)').matches) {
         leadNameInputRef.current?.focus();
       }
     });
-  }, [leadBrief, leadName, leadSubmitted, messages]);
+  }, [leadBrief, leadName, leadSubmitted, messages, pathname]);
 
   const handleToggleLeadCard = () => {
     if (leadOpen) {
@@ -1044,6 +1405,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     if (leadBrief.trim().length > 2500) {
       nextErrors.brief = 'Keep your project brief under 2,500 characters.';
     }
+    if (IS_V2 && !consentConfirmed) {
+      nextErrors.consent = 'Confirm that you want to send your details to our team.';
+    }
 
     setLeadErrors(nextErrors);
     setLeadFormError('');
@@ -1060,46 +1424,85 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       .map(m => `${m.role === 'user' ? 'Visitor' : 'Probo'}: ${m.content.trim()}`)
       .join('\n');
 
-    const composedMessage = [
-      `[Via Probo Chat on ${pathname}]`,
-      effectiveBrief ? `Brief: ${effectiveBrief}` : '',
-      recentTranscript ? `Recent chat:\n${recentTranscript}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n\n')
-      .slice(0, 3900);
-
     const activeChatId = ensureChatSessionId();
     const telemetry = readClientTelemetry();
-    const fingerprint = JSON.stringify([trimmedName, trimmedEmail.toLowerCase(), trimmedPhone, selectedService, composedMessage, effectiveBrief, activeChatId]);
+    const fingerprint = JSON.stringify([
+      trimmedName,
+      trimmedEmail.toLowerCase(),
+      trimmedPhone,
+      selectedService,
+      effectiveBrief,
+      activeChatId,
+      IS_V2 ? shareReport : false,
+      IS_V2 ? shareTranscript : false,
+    ]);
     if (leadSubmissionRef.current?.fingerprint !== fingerprint) {
-      leadSubmissionRef.current = { fingerprint, id: window.crypto?.randomUUID?.() || `chat-${Date.now()}-${Math.random().toString(36).slice(2)}` };
+      leadSubmissionRef.current = {
+        fingerprint,
+        id:
+          window.crypto?.randomUUID?.() ||
+          `chat-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      };
     }
 
     try {
-      const res = await fetch('/api/contact', {
+      const endpoint = IS_V2 ? '/api/chat/handoff' : '/api/contact';
+      const payload = IS_V2
+        ? {
+            submissionId: leadSubmissionRef.current.id,
+            chatSessionId: activeChatId,
+            reportId: activeReportId || undefined,
+            name: trimmedName,
+            email: trimmedEmail,
+            phone: trimmedPhone,
+            serviceSlug: selectedService,
+            brief: effectiveBrief,
+            shareReport,
+            shareTranscript,
+            marketingOptIn,
+            consentConfirmed: true,
+            pagePath: pathname,
+            visitorId: telemetry.visitorId,
+            sessionId: telemetry.sessionId,
+            utmSource: telemetry.attribution.utmSource,
+            utmMedium: telemetry.attribution.utmMedium,
+            utmCampaign: telemetry.attribution.utmCampaign,
+            deviceType: telemetry.attribution.deviceType,
+            companyWebsite: leadHoneypot,
+          }
+        : {
+            submissionId: leadSubmissionRef.current.id,
+            name: trimmedName,
+            email: trimmedEmail,
+            phone: trimmedPhone,
+            projectType: selectedService,
+            message: [
+              `[Via Probo Chat on ${pathname}]`,
+              effectiveBrief ? `Brief: ${effectiveBrief}` : '',
+              recentTranscript ? `Recent chat:\n${recentTranscript}` : '',
+            ]
+              .filter(Boolean)
+              .join('\n\n')
+              .slice(0, 3900),
+            requirementsSummary: effectiveBrief,
+            source: 'probo_chat_card',
+            chatSessionId: activeChatId,
+            visitorId: telemetry.visitorId,
+            sessionId: telemetry.sessionId,
+            pagePath: pathname,
+            referrer: telemetry.attribution.referrer,
+            utmSource: telemetry.attribution.utmSource,
+            utmMedium: telemetry.attribution.utmMedium,
+            utmCampaign: telemetry.attribution.utmCampaign,
+            deviceType: telemetry.attribution.deviceType,
+            companyWebsite: leadHoneypot,
+          };
+
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          submissionId: leadSubmissionRef.current.id,
-          name: trimmedName,
-          email: trimmedEmail,
-          phone: trimmedPhone,
-          projectType: selectedService,
-          message: composedMessage,
-          requirementsSummary: effectiveBrief,
-          source: 'probo_chat_card',
-          chatSessionId: activeChatId,
-          visitorId: telemetry.visitorId,
-          sessionId: telemetry.sessionId,
-          pagePath: pathname,
-          referrer: telemetry.attribution.referrer,
-          utmSource: telemetry.attribution.utmSource,
-          utmMedium: telemetry.attribution.utmMedium,
-          utmCampaign: telemetry.attribution.utmCampaign,
-          deviceType: telemetry.attribution.deviceType,
-          companyWebsite: leadHoneypot,
-        }),
+        credentials: 'same-origin',
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -1129,6 +1532,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           projectType: selectedService,
           source: 'probo_chat_card',
         });
+        if (IS_V2) {
+          trackTransformationEvent('lead_submitted', {
+            page: pathname,
+            serviceId: selectedService,
+            consentState: 'granted',
+          });
+        }
       }
     } catch {
       setLeadFormError(
@@ -1148,6 +1558,11 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
   const fullBriefHref = `/contact?service=${encodeURIComponent(leadService || 'other')}`;
 
+  const panelStyle =
+    IS_V2 && isMobileViewport && visualViewportHeight > 0
+      ? { '--pv-probo-vh': `${visualViewportHeight}px` }
+      : undefined;
+
   return (
     <>
       {isOpen ? (
@@ -1155,16 +1570,19 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           id={panelId}
           data-probo-chat-panel=""
           role="dialog"
-          aria-modal="false"
+          aria-modal={IS_V2 && isMobileViewport ? 'true' : 'false'}
           aria-label="Chat with Probo"
-          className="probo-chat-panel"
+          className={`probo-chat-panel${IS_V2 ? ' probo-chat-panel--v2' : ''}`}
+          style={panelStyle}
         >
           <header className="probo-chat-header">
             <div className="probo-chat-identity">
               <ProboAvatar size={40} />
               <div className="probo-chat-identity-copy">
                 <p className="probo-chat-title">Probo</p>
-                <p className="probo-chat-subtitle">Product &amp; Growth Assistant</p>
+                <p className="probo-chat-subtitle">
+                  {IS_V2 ? 'Your digital business advisor' : 'Product & Growth Assistant'}
+                </p>
               </div>
             </div>
 
@@ -1176,7 +1594,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                 aria-expanded={leadOpen}
                 onClick={handleToggleLeadCard}
               >
-                {leadSubmitted ? 'Scope logged' : 'Get scope'}
+                {IS_V2
+                  ? leadSubmitted
+                    ? 'Sent to team'
+                    : 'Talk to our team'
+                  : leadSubmitted
+                    ? 'Scope logged'
+                    : 'Get scope'}
               </button>
 
               <button
@@ -1217,12 +1641,18 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             </div>
           </header>
 
+          {/* Completed-turn aria-live announcer (never announces partial streaming tokens) */}
+          <div className="probo-sr-only" aria-live="polite" aria-atomic="true">
+            {completedAnnouncement}
+          </div>
+
           <div
             ref={bodyScrollRef}
             className="probo-chat-body"
             role="log"
-            aria-live="polite"
+            aria-live={IS_V2 ? 'off' : 'polite'}
             aria-relevant="additions text"
+            onScroll={handleBodyScroll}
           >
             <div className="probo-chat-msg probo-chat-msg--assistant">
               <div className="probo-chat-bubble">
@@ -1266,8 +1696,45 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                     <p className="probo-chat-p">{msg.content}</p>
                   )}
                 </div>
+
+                {IS_V2 &&
+                msg.role === 'assistant' &&
+                Array.isArray(msg.cards) &&
+                msg.cards.length > 0 ? (
+                  <ProboAdvisorCards
+                    cards={msg.cards}
+                    onOpenReport={repId => {
+                      setActiveReportId(repId);
+                      setReportModalOpen(true);
+                    }}
+                    onOpenHandoff={card => {
+                      if (card?.serviceSlug && VALID_SERVICE_SLUGS.has(card.serviceSlug)) {
+                        setLeadService(card.serviceSlug);
+                      }
+                      openLeadCard();
+                    }}
+                    onCardAction={(card, action) => {
+                      trackTransformationEvent('probo_recommendation_clicked', {
+                        page: pathname,
+                        serviceId: card?.packageId || card?.caseId || card?.resourceId || action,
+                      });
+                    }}
+                  />
+                ) : null}
               </div>
             ))}
+
+            {IS_V2 && lastFailedPrompt && !isStreaming ? (
+              <div className="probo-retry-bar">
+                <button
+                  type="button"
+                  className="probo-card-btn probo-card-btn--ghost"
+                  onClick={() => sendMessage(lastFailedPrompt)}
+                >
+                  Retry last message
+                </button>
+              </div>
+            ) : null}
 
             {leadSubmitted && !leadOpen ? (
               <div
@@ -1288,7 +1755,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                   </svg>
                 </span>
                 <span className="probo-chat-captured-copy">
-                  Scope logged for senior review · Direct reply from {PROBO_CONTACT_EMAIL}
+                  Sent for team review · Direct reply from {PROBO_CONTACT_EMAIL}
                 </span>
               </div>
             ) : null}
@@ -1297,7 +1764,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               <section
                 ref={leadCardRef}
                 data-probo-lead-card=""
-                aria-label="Request a written project scope"
+                aria-label="Talk to the Projekts Vision team"
                 className="probo-lead-sheet"
               >
                 {leadSubmitted ? (
@@ -1315,7 +1782,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                         </svg>
                       </span>
                       <p className="probo-lead-success-copy">
-                        {`Scope logged for senior review — a senior lead will reply from ${PROBO_CONTACT_EMAIL} within 1 business day.`}
+                        {`Request sent — a senior lead will reply from ${PROBO_CONTACT_EMAIL} within 1 business day.`}
                       </p>
                     </div>
                     <div className="probo-lead-actions">
@@ -1341,7 +1808,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                   <>
                     <div className="probo-lead-top">
                       <div>
-                        <p className="probo-lead-heading">Get your free milestone scope</p>
+                        <p className="probo-lead-heading">
+                          {IS_V2 ? 'Talk to our team' : 'Get your free milestone scope'}
+                        </p>
                         <p className="probo-lead-sub">
                           Direct reply from {PROBO_CONTACT_EMAIL} within 1 business day.
                         </p>
@@ -1349,7 +1818,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                       <button
                         type="button"
                         className="probo-lead-dismiss"
-                        aria-label="Hide scope form"
+                        aria-label="Hide team request form"
                         onClick={() => setLeadOpen(false)}
                       >
                         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -1491,6 +1960,57 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                         </div>
                       </details>
 
+                      {IS_V2 ? (
+                        <div className="probo-consent-group">
+                          {activeReportId ? (
+                            <label className="probo-consent-check">
+                              <input
+                                type="checkbox"
+                                checked={shareReport}
+                                onChange={e => setShareReport(e.target.checked)}
+                              />
+                              <span>Include my Business Opportunity Report</span>
+                            </label>
+                          ) : null}
+                          <label className="probo-consent-check">
+                            <input
+                              type="checkbox"
+                              checked={shareTranscript}
+                              onChange={e => setShareTranscript(e.target.checked)}
+                            />
+                            <span>Include recent Probo chat notes</span>
+                          </label>
+                          <label className="probo-consent-check">
+                            <input
+                              type="checkbox"
+                              checked={marketingOptIn}
+                              onChange={e => setMarketingOptIn(e.target.checked)}
+                            />
+                            <span>Optional: product &amp; SEO updates</span>
+                          </label>
+                          <label className="probo-consent-check probo-consent-check--required">
+                            <input
+                              type="checkbox"
+                              checked={consentConfirmed}
+                              onChange={e => {
+                                setConsentConfirmed(e.target.checked);
+                                if (leadErrors.consent) {
+                                  setLeadErrors(prev => ({ ...prev, consent: '' }));
+                                }
+                              }}
+                            />
+                            <span>
+                              I confirm sending my contact details and chosen summary to Projekts Vision.
+                            </span>
+                          </label>
+                          {leadErrors.consent ? (
+                            <p role="alert" className="probo-lead-error">
+                              {leadErrors.consent}
+                            </p>
+                          ) : null}
+                        </div>
+                      ) : null}
+
                       <div className="probo-lead-honeypot" aria-hidden="true">
                         <label htmlFor={`${briefFieldId}-hp`}>Company website</label>
                         <input
@@ -1517,7 +2037,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                           disabled={leadSubmitting}
                           aria-busy={leadSubmitting ? 'true' : 'false'}
                         >
-                          <span>{leadSubmitting ? 'Sending...' : 'Send my free scope →'}</span>
+                          <span>
+                            {leadSubmitting
+                              ? 'Sending...'
+                              : IS_V2
+                                ? 'Send to team →'
+                                : 'Send my free scope →'}
+                          </span>
                         </button>
 
                         <a
@@ -1535,7 +2061,17 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             ) : null}
           </div>
 
-          {userTurnCount >= 2 && !leadSubmitted && !leadOpen ? (
+          {IS_V2 && userScrolledUp ? (
+            <button
+              type="button"
+              className="probo-jump-latest"
+              onClick={() => scrollToBottom(false)}
+            >
+              Jump to latest ↓
+            </button>
+          ) : null}
+
+          {!IS_V2 && userTurnCount >= 2 && !leadSubmitted && !leadOpen ? (
             <div className="probo-chat-nudge" data-probo-nudge="">
               <span className="probo-chat-nudge-text">
                 Want this turned into a written milestone scope?
@@ -1555,8 +2091,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               ref={composerRef}
               rows={1}
               maxLength={800}
-              aria-label="Ask Probo about your software or growth project"
-              placeholder="Ask about your project..."
+              aria-label={
+                IS_V2
+                  ? 'Tell Probo about your business'
+                  : 'Ask Probo about your software or growth project'
+              }
+              placeholder={IS_V2 ? 'Tell me about your business…' : 'Ask about your project...'}
               className="probo-chat-input"
               value={inputValue}
               onChange={e => {
@@ -1569,24 +2109,48 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               }}
               onKeyDown={handleComposerKeyDown}
             />
-            <button
-              type="submit"
-              className="probo-chat-send"
-              aria-label="Send message"
-              disabled={isStreaming || !inputValue.trim()}
-            >
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 13V3.5M8 3.5L4 7.5M8 3.5L12 7.5"
-                  stroke="currentColor"
-                  strokeWidth="1.85"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+            {IS_V2 && isStreaming ? (
+              <button
+                type="button"
+                className="probo-chat-cancel"
+                aria-label="Cancel response"
+                onClick={handleCancelStream}
+              >
+                Stop
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className="probo-chat-send"
+                aria-label="Send message"
+                disabled={isStreaming || !inputValue.trim()}
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M8 13V3.5M8 3.5L4 7.5M8 3.5L12 7.5"
+                    stroke="currentColor"
+                    strokeWidth="1.85"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            )}
           </form>
         </div>
+      ) : null}
+
+      {IS_V2 ? (
+        <ProboReportModal
+          isOpen={reportModalOpen}
+          reportId={activeReportId}
+          chatSessionId={chatSessionId}
+          onClose={() => setReportModalOpen(false)}
+          onHandoffSuccess={() => setLeadSubmitted(true)}
+          onTrackEvent={(event, meta) =>
+            trackTransformationEvent(event, { page: pathname, ...meta })
+          }
+        />
       ) : null}
 
       <button
@@ -1596,7 +2160,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={panelId}
-        aria-label={isOpen ? 'Close chat with Probo' : 'Ask Probo — Product and Growth Assistant'}
+        aria-label={
+          isOpen
+            ? 'Close chat with Probo'
+            : IS_V2
+              ? 'Ask Probo — Your digital business advisor'
+              : 'Ask Probo — Product and Growth Assistant'
+        }
         className={`probo-chat-launcher${introHidden ? ' is-intro-hidden' : ''}${
           isOpen ? ' is-panel-open' : ''
         }`}
@@ -1605,7 +2175,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         <ProboAvatar size={40} />
         <span className="probo-chat-launcher-copy">
           <span className="probo-chat-launcher-title">Ask Probo</span>
-          <span className="probo-chat-launcher-sub">Scope &amp; growth</span>
+          <span className="probo-chat-launcher-sub">
+            {IS_V2 ? 'Business advisor' : 'Scope & growth'}
+          </span>
         </span>
         <svg className="probo-chat-launcher-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path

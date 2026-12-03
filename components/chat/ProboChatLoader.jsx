@@ -59,6 +59,7 @@ export default function ProboChatLoader() {
     };
 
     window.addEventListener('projekts:open-chat', onOpenChat);
+    window.addEventListener('pv:open-probo', onOpenChat);
 
     if (window.innerWidth <= 768) {
       listenersAttached = true;
@@ -75,6 +76,7 @@ export default function ProboChatLoader() {
     return () => {
       cancelled = true;
       window.removeEventListener('projekts:open-chat', onOpenChat);
+      window.removeEventListener('pv:open-probo', onOpenChat);
       cleanupTriggers();
     };
   }, []);
