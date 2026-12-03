@@ -3,20 +3,20 @@ import type { ServiceItem } from '../types';
 export const paidAdvertisingService: ServiceItem = {
   slug: 'paid-advertising',
   title: 'Paid Advertising — Google Ads & Meta Ads',
-  h1: 'Paid advertising services for Google Ads & Meta Ads',
-  seoTitle: 'Paid Advertising Services — Google, Meta & Server CAPI',
-  ogTitle: 'Paid Advertising Services: Google Ads, Meta Ads & Server CAPI',
+  h1: 'Google and Meta paid advertising management (PPC)',
+  seoTitle: 'PPC Management Services — Google & Meta | Projekts Vision',
+  ogTitle: 'PPC Management Services: Google Ads, Meta Ads & Server Tracking',
   metaDescription:
-    'Paid advertising services for Google and Meta Ads with fast Next.js landers, server-side CAPI deduplication, and 100% owned ad accounts. Plan campaigns.',
+    'PPC management services for Google Search and Meta Ads with fast landing pages, server-side conversion tracking, and 100% owned ad accounts. Plan yours.',
   author: 'bilal-ahmed',
   reviewedBy: 'christian-lavalle',
   reviewerId: 'christian-lavalle',
-  primaryKeyword: 'paid advertising services',
+  primaryKeyword: 'PPC management services',
   secondaryKeywords: [
+    'paid advertising services',
     'Google Ads management',
     'Meta Ads management',
-    'Meta Conversions API tracking',
-    'Google Ads Enhanced Conversions',
+    'search engine marketing services',
     'landing page conversion tracking',
   ],
   searchIntent: 'commercial',
@@ -65,11 +65,11 @@ export const paidAdvertisingService: ServiceItem = {
   previewCaption:
     'Illustrative Google Search and Meta CAPI conversion funnel; actual lead costs depend on market bids and offer fit.',
   workbenchH2:
-    'Paid advertising services wired to fast pages and server tracking',
+    'PPC management wired to fast landing pages and clean conversion tracking',
   painPointsHeading:
-    'Why paid advertising budgets burn cash without clean tracking',
+    'Why PPC budgets waste spend without fast pages and clean tracking',
   whatWeBuildHeading:
-    'Paid advertising services, landing pages & tracking we manage',
+    'Google Ads, Meta Ads, landing pages & tracking we manage',
   useCasesHeading:
     'Where Google Ads, Meta Ads & server tracking work together',
   heroScene: {
@@ -85,7 +85,7 @@ export const paidAdvertisingService: ServiceItem = {
     'Ad spend scales safely only when GTM, GA4, Google Ads, and Meta CAPI count real accepted leads—never raw button clicks.',
   contactScene: 'ads',
   intro:
-    'Our paid advertising services manage Google Search Ads and Meta Ads alongside fast mobile landing pages and verified server-side tracking. You keep 100% ownership of your ad accounts, pay media spend straight to Google and Meta, and run on a clear monthly plan with zero hourly billing.',
+    'Our PPC management services run Google Search Ads and Meta Ads alongside fast mobile landing pages and verified conversion tracking. You keep 100% ownership of your ad accounts, pay media spend straight to Google and Meta, and work on a clear monthly plan with zero hourly billing.',
   painPoints: [
     {
       title: 'Broken tags count button clicks as real leads',

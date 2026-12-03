@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Container from '../../components/shared/Container';
 import ProboCameo from '../../components/shared/ProboCameo';
 import SubpageLayout from '../../components/shared/SubpageLayout';
+import BlogDirectory from '../../components/blog/BlogDirectory';
+import ProboContextTrigger from '../../components/ui/ProboContextTrigger';
 import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import { getPublishedPosts, getPostReadingTime } from '../../content/posts';
 import { LEADERSHIP_TEAM } from '../../content/portfolio';
@@ -159,11 +161,12 @@ export default function BlogIndexPage() {
       excerpt: post.excerpt,
       category: post.category,
       cluster: post.cluster,
+      guideAudience: post.guideAudience || 'technical',
       readingTime: getPostReadingTime(post),
       publishedAt: post.publishedAt,
       updatedAt: post.updatedAt,
       authorName: author?.name || '',
-      takeaways: post.takeaways?.length ? [post.takeaways[0]] : [],
+      takeaway: post.takeaways?.[0] || '',
       diagramSteps: post.diagram?.steps?.length || 0,
     };
   });
@@ -243,6 +246,12 @@ export default function BlogIndexPage() {
               <Link className="btn-secondary" href="/contact">
                 Start a project
               </Link>
+              <ProboContextTrigger
+                label="Ask Probo which guide fits"
+                contextType="blog"
+                contextId="blog-hub-hero"
+                promptHint="Help me find the right business or technical guide for my question."
+              />
             </div>
           </div>
 
@@ -362,78 +371,14 @@ export default function BlogIndexPage() {
 
         <section className="pv-subpage-band" aria-labelledby="blog-directory-heading">
           <h2 id="blog-directory-heading" className="pv-subpage-h2">
-            Browse all 21 guides by topic cluster.
+            Browse all 21 guides by audience or topic cluster.
           </h2>
           <p className="pv-card-p--subwide">
-            <InlineText text="Every cluster lists its pillar guide first so you can grasp the core build-versus-buy trade-off before diving into code. Our examples draw from the [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio), [custom software builds](/services/custom-software-development), [industry workflow solutions](/solutions), and [written fixed quotes & monthly plans](/pricing)." />
+            <InlineText text="Filter between Business Guides for scoping, costs, and build-vs-buy decisions or Technical Guides for implementation details. Our examples draw from the [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio), [custom software builds](/services/custom-software-development), [industry workflow solutions](/solutions), and [written fixed quotes & monthly plans](/pricing)." />
           </p>
         </section>
 
-        {clusteredSections.map((cluster) => (
-          <section key={cluster.key} className="pv-subpage-band" aria-labelledby={cluster.id}>
-            <span className="pv-work-bp-kicker pv-kicker-mb-8">
-              {cluster.key} · {cluster.posts.length} guides.
-            </span>
-            <h2 id={cluster.id} className="pv-subpage-h2">
-              {cluster.title}
-            </h2>
-            <p className="pv-card-p--subwide">
-              {cluster.intro}
-            </p>
-            <div className="pv-two-col-cards">
-              {cluster.posts.map((post) => {
-                const displayDate = post.updatedAt || post.publishedAt;
-                const isPillar = cluster.pillarSlug === post.slug;
-                return (
-                  <article key={post.slug} className="pv-surface-box pv-stack-lg pv-stack-between">
-                    <div className="pv-stack-md">
-                      <div className="pv-banner-row pv-banner-row--gap12">
-                        <span className="pv-work-bp-kicker">
-                          {isPillar ? `${cluster.key} · Pillar guide.` : `${post.category || cluster.key}.`}
-                        </span>
-                        <span className="pv-card-p pv-card-p--sm">
-                          {post.readingTime}
-                          {displayDate ? ` · ${displayDate}.` : '.'}
-                        </span>
-                      </div>
-
-                      <h3 className="pv-card-h pv-card-h--lg">
-                        <Link
-                          href={`/blog/${post.slug}`}
-                          className="pv-inherit-link"
-                        >
-                          {post.title}.
-                        </Link>
-                      </h3>
-
-                      <p className="pv-card-p pv-card-p--md">
-                        {post.excerpt}
-                      </p>
-
-                      {Array.isArray(post.takeaways) && post.takeaways[0] ? (
-                        <p className="pv-card-note-box">
-                          Key takeaway: {post.takeaways[0]}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="pv-banner-row pv-banner-row--gap12">
-                      <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
-                        <span>Read: {post.title}.</span>
-                        <ArrowRightIcon />
-                      </Link>
-                      {post.authorName ? (
-                        <span className="pv-work-tag">{post.authorName}.</span>
-                      ) : post.diagramSteps ? (
-                        <span className="pv-work-tag">{post.diagramSteps}-step diagram.</span>
-                      ) : null}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        ))}
+        <BlogDirectory clusters={clusteredSections} />
 
         <aside className="pv-subpage-band pv-subpage-band--last" aria-labelledby="blog-services-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">

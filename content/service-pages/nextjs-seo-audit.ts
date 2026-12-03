@@ -4,20 +4,20 @@ export const nextjsSeoService: ServiceItem = {
   slug: 'nextjs-seo-audit',
   title: 'Next.js SEO audit & implementation',
   h1: 'Next.js SEO audit and code implementation',
-  seoTitle: 'Next.js SEO Audit — App Router, SSR & Canonical Fixes',
-  ogTitle: 'Next.js SEO Audit & App Router Fixes — Raw HTML to GSC',
+  seoTitle: 'Next.js SEO Audit & Technical SEO Agency | Projekts Vision',
+  ogTitle: 'Next.js SEO Audit & Technical SEO Agency — Raw HTML to GSC',
   metaDescription:
-    'Commission a Next.js SEO audit with direct PR fixes for App Router streaming, canonicals, sitemaps, and Core Web Vitals—64/69 client URLs indexed.',
+    'Next.js SEO audit and technical SEO agency services: fix App Router SSR, canonicals, sitemaps, and page speed directly in your codebase. Book an audit.',
   author: 'zeeshan-khan',
   reviewedBy: 'bilal-ahmed',
   reviewerId: 'bilal-ahmed',
   primaryKeyword: 'Next.js SEO audit',
   secondaryKeywords: [
+    'technical SEO agency',
     'Next.js App Router SEO',
     'Next.js technical SEO fixes',
     'React server rendering audit',
     'Next.js canonical and sitemap check',
-    'Core Web Vitals Next.js',
   ],
   searchIntent: 'commercial',
   updatedAt: '2026-12-01',
@@ -93,7 +93,7 @@ export const nextjsSeoService: ServiceItem = {
     'Listing a URL in sitemap.ts never proves it returns HTTP 200, clean server HTML, or a matching canonical.',
   contactScene: 'software',
   intro:
-    'A Next.js SEO audit inspects your actual App Router or Pages Router code, raw server HTML, HTTP status codes, canonicals, sitemaps, and Core Web Vitals—then ships the pull requests to fix them. You get reproducible checks under a fixed project quote, with zero hourly billing and no fake ranking promises.',
+    'As a specialized technical SEO agency for Next.js teams, our Next.js SEO audit inspects your App Router or Pages Router code, raw server HTML, HTTP status codes, canonicals, sitemaps, and Core Web Vitals—then ships the pull requests to fix them. You get reproducible checks under a fixed project quote, with zero hourly billing and no fake ranking promises.',
   painPoints: [
     {
       title: 'Suspense wrappers stream copy outside `<main>`',

@@ -24,6 +24,30 @@ import { enrichPost } from './post-enrichment';
 import { LEADER_IDS } from './portfolio';
 import { assertSeoFields } from './validate';
 
+export const GUIDE_AUDIENCE_BY_SLUG: Record<string, 'business' | 'technical'> = {
+  'how-much-does-custom-software-development-cost': 'business',
+  'custom-software-vs-off-the-shelf-saas-tco-guide': 'business',
+  'how-to-choose-a-software-development-company-checklist': 'business',
+  'what-is-an-mvp-and-how-do-you-build-one': 'business',
+  'web-app-vs-website-which-does-your-business-need': 'business',
+  'nextjs-vs-wordpress-for-business-sites-portals': 'business',
+  'how-much-does-it-cost-to-build-a-mobile-app': 'business',
+  'apple-google-wallet-loyalty-cards-for-business': 'business',
+  'wallet-passes-vs-loyalty-app': 'business',
+  'ai-chatbot-for-bookings-lead-qualification-build-vs-buy': 'business',
+  'google-ads-vs-meta-ads-for-service-businesses': 'business',
+  'product-design-process-discovery-to-dev-ready-ui': 'business',
+  'apple-wallet-vs-google-wallet-loyalty-implementation': 'technical',
+  'automatic-loyalty-stamps-after-appointment-completion': 'technical',
+  'ai-workflow-automation-human-in-the-loop-guardrails': 'technical',
+  'flutter-vs-react-native-which-should-you-choose': 'technical',
+  'design-systems-for-startups-when-to-build-one': 'technical',
+  'programmatic-local-seo-nextjs-technical-checklist': 'technical',
+  'check-nextjs-page-indexability': 'technical',
+  'website-migration-url-preservation-checklist': 'technical',
+  'google-ads-meta-capi-server-side-attribution': 'technical',
+};
+
 export const POSTS: BlogPost[] = [
   appleWalletVsGoogleWalletLoyaltyImplementationPost,
   automaticLoyaltyStampsAfterAppointmentCompletionPost,
@@ -46,7 +70,13 @@ export const POSTS: BlogPost[] = [
   aiChatbotPost,
   googleVsMetaAdsPost,
   chooseSoftwareCompanyPost,
-].map(enrichPost);
+].map((post) => {
+  const enriched = enrichPost(post);
+  return {
+    ...enriched,
+    guideAudience: enriched.guideAudience ?? GUIDE_AUDIENCE_BY_SLUG[enriched.slug] ?? 'technical',
+  };
+});
 
 function extractBlockWords(block: unknown): number {
   if (!block) return 0;

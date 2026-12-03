@@ -23,7 +23,7 @@ export const crmLeadQualificationAutomationSolution: Solution = {
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   intro:
-    'CRM lead qualification automation turns raw web forms, ad clicks, and chat threads into clean sales records. Instead of black-box lead scores, we pair typed AI field parsing with strict routing rules and contact dedupe. Your team gets stage SLA timers and a fast human review queue.',
+    'CRM lead qualification automation turns raw web forms, ad clicks, and chat threads into clean, organized sales records. Instead of guesswork lead scores, we pair clear intake checks with automatic routing rules and duplicate detection. Your team gets timely follow-up reminders and a fast staff review queue.',
   service: 'ai-automation',
   study: 'glitz-and-glamour-studio',
   workflow: [

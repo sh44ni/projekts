@@ -3,20 +3,20 @@ import type { ServiceItem } from '../types';
 export const searchEngineOptimizationService: ServiceItem = {
   slug: 'search-engine-optimization',
   title: 'Search Engine Optimization (SEO)',
-  h1: 'Technical SEO services shipped in your codebase',
-  seoTitle: 'Technical SEO Services — Code Fixes, Schema & GSC',
-  ogTitle: 'Technical SEO Services: Codebase Fixes, Schema & Local Search',
+  h1: 'Local SEO and small business search services',
+  seoTitle: 'Local & Small Business SEO Services | Projekts Vision',
+  ogTitle: 'Local & Small Business SEO Services | Projekts Vision',
   metaDescription:
-    'Technical SEO services shipped in code: crawl fixes, JSON-LD schema, and local hubs backed by 11,851 GSC impressions on a monthly plan. Book an audit.',
+    'Local and small business SEO services that help nearby buyers find you on Google—backed by Glitz & Rise Up proof and codebase fixes on a flat monthly plan.',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
   reviewerId: 'zeeshan-khan',
-  primaryKeyword: 'technical SEO services',
+  primaryKeyword: 'local SEO services for small business',
   secondaryKeywords: [
-    'search engine optimization services',
-    'codebase SEO implementation',
-    'local SEO landing architecture',
-    'JSON-LD schema markup',
+    'small business SEO services',
+    'seo services for small business',
+    'technical SEO services',
+    'Google Business local visibility',
     'Search Console indexing fixes',
   ],
   searchIntent: 'commercial',
@@ -64,32 +64,32 @@ export const searchEngineOptimizationService: ServiceItem = {
   ],
   pricingModel: 'monthly',
   shortLine:
-    'Codebase crawl fixes, buyer-intent site structure, and clean JSON-LD schema that grow qualified organic leads.',
-  tags: ['Technical SEO', 'Search intent', 'Schema'],
+    'Help local and national buyers find your business on Google with clean service pages, local structure, and codebase SEO fixes.',
+  tags: ['Local SEO', 'Small business SEO', 'Code fixes'],
   preview: 'seo-discovery',
   previewCaption:
     'Illustrative Search Console indexation and query workflow; rankings and clicks always depend on market competition.',
   workbenchH2:
-    'Technical SEO services shipped in your codebase—never stuck in PDFs',
+    'Local and small business SEO backed by real codebase fixes',
   painPointsHeading:
-    'Signs your site needs technical SEO services instead of more blog posts',
-  whatWeBuildHeading: 'Technical SEO services & search architecture we ship',
+    'Signs your business needs local and small business SEO services',
+  whatWeBuildHeading: 'Local SEO, service pages & technical fixes we ship',
   useCasesHeading:
-    'Where engineering-led technical SEO services compound organic leads',
+    'Where local and small business SEO grows steady enquiries',
   heroScene: {
     src: '/services/search-engine-optimization.webp',
-    alt: 'Technical SEO services storefront showing regional search visibility and crawlable local landing hubs',
-    contextLabel: 'Crawl fixes & buyer search intent',
-    caption: 'Server-rendered HTML, clean canonicals, JSON-LD schema, and local commercial pages.',
+    alt: 'Local SEO and small business search storefront showing regional visibility and crawlable service hubs',
+    contextLabel: 'Local visibility & buyer search intent',
+    caption: 'Clear local service pages paired with fast server HTML, schema, and Google Search Console tracking.',
     width: 1280,
     height: 720,
   },
   proboRole: 'Search Inspector',
   proboTip:
-    'One clear H1 per URL, descriptive internal links, and fast server HTML beat 80-page audit PDFs every time.',
+    'Clear local service pages, one crisp H1 per page, and fast server HTML beat 80-page audit PDFs every time.',
   contactScene: 'seo',
   intro:
-    'Our technical SEO services fix crawl blockers, slow pages, broken canonicals, and thin service routes right inside your codebase. Search leads and full-stack engineers work together in your repo and Google Search Console on a flat monthly plan. You get shipped code fixes, clear metrics, and zero hourly billing.',
+    'Be the business customers find when they search for the services you offer. Our local and small business SEO services pair clear service and city pages with direct codebase fixes for crawl blockers, slow pages, and missing structure. Search specialists and developers work together on a flat monthly plan with zero ranking guarantees and full transparency.',
   painPoints: [
     {
       title: 'High-value pages sit "Crawled — not indexed."',
@@ -183,6 +183,14 @@ export const searchEngineOptimizationService: ServiceItem = {
     ],
   },
   bodySections: [
+    {
+      id: 'local-small-business-seo-foundation',
+      h2: 'How local and small business SEO brings steady customer enquiries',
+      paragraphs: [
+        'Small business buyers rarely search for technical buzzwords. They search for the exact service they need in their city or region. We structure clear service pages, local landing hubs, and Google Business alignment so nearby customers find accurate hours, proof, and a direct booking or quote link.',
+        'Every local page carries genuine service scope, real client proof, and direct enquiry paths rather than thin city-swapped clones. Underneath that plain-language copy, our engineers keep your HTML, canonicals, and schema clean.',
+      ],
+    },
     {
       id: 'technical-seo-audit-checklist',
       h2: 'What our technical SEO audit checks in your code and Search Console',

@@ -23,7 +23,7 @@ export const webMobileSharedBackendSolution: Solution = {
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   intro:
-    'A shared backend for web and mobile keeps your database, role rules, bookings, and reward balances in one server API. Browser pages and iOS or Android apps read from one source of truth. You avoid duplicate business code while still handling phone token storage, offline drops, and older app builds.',
+    'A shared backend for web and mobile keeps your customer records, staff permissions, bookings, and reward balances in one place. Browser portals and iPhone or Android apps read from one source of truth. You avoid rebuilding business rules twice while still supporting offline field work and smooth app updates.',
   service: 'mobile-app-development',
   study: 'glitz-and-glamour-studio',
   workflow: [

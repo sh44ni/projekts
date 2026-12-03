@@ -3,17 +3,17 @@ import type { ServiceItem } from '../types';
 export const mvpDevelopmentService: ServiceItem = {
   slug: 'mvp-development',
   title: 'MVP development for startups',
-  h1: 'MVP development for startups',
-  seoTitle: 'MVP Development for Startups — 6-Week Fixed Quotes',
-  ogTitle: 'MVP Development for Startups — 6-Week Fixed-Quote V1 Builds',
+  h1: 'MVP development for startups: launch your business idea',
+  seoTitle: 'MVP & Startup Software Development | Projekts Vision',
+  ogTitle: 'MVP & Startup Software Development — 6-Week Fixed-Quote V1',
   metaDescription:
-    'MVP development for startups: isolate one revenue workflow and launch a clean Next.js or Expo V1 in 6 weeks. Fixed milestone quotes and 100% IP owned.',
-  primaryKeyword: 'MVP development for startups',
+    'Bespoke MVP and startup software development: launch your core workflow in ~6 weeks on clean Next.js or Expo code. Fixed milestone quotes, 100% IP owned.',
+  primaryKeyword: 'bespoke MVP development company',
   secondaryKeywords: [
-    'startup MVP development company',
+    'MVP development for startups',
+    'custom software development for startups',
     '6-week MVP development',
     'fixed-price MVP software build',
-    'lean SaaS and marketplace MVP',
     'production-ready startup prototype',
   ],
   searchIntent: 'commercial',
@@ -80,7 +80,7 @@ export const mvpDevelopmentService: ServiceItem = {
   proboTip: 'We cut wish-list screens, never login safety, table keys, or clean staging deploys.',
   contactScene: 'listen',
   intro:
-    'MVP development for startups trims your idea down to the one workflow that proves real buyers will use it and pay, then ships it on clean Next.js or Expo code in six weeks. You get a written fixed project quote, solid PostgreSQL tables you keep for Version 2, and 100% code ownership. Skip brittle no-code glue and six-month wish lists. Put a working V1 in front of real users while protecting your runway.',
+    'Our bespoke MVP development process trims your idea down to the one workflow that proves real buyers will use it and pay, then ships it on clean Next.js or Expo code in roughly six weeks. You get a written fixed project quote, solid PostgreSQL tables you keep for Version 2, and 100% code ownership. Skip brittle no-code glue and put a working V1 in front of real users while protecting your runway.',
   painPoints: [
     {
       title: 'Wish-list creep delays your first buyer',

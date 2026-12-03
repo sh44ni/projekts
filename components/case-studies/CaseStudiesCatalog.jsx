@@ -4,29 +4,46 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ClientMark } from '../work/WorkStaticPrimitives';
 import { CLIENTS } from '../../content/clients';
+import { BUYER_GOALS } from '../../content/packages';
 
-export default function CaseStudiesCatalog({ projects = [], services = [], clients = CLIENTS }) {
+const COMPACT_SERVICE_LABELS = {
+  'web-application-development': 'Web application development',
+  'custom-software-development': 'Custom software development',
+  'search-engine-optimization': 'Local and small business SEO',
+};
+
+export default function CaseStudiesCatalog({
+  projects = [],
+  clients = CLIENTS,
+}) {
   const [selectedSector, setSelectedSector] = useState('all');
-  const [selectedService, setSelectedService] = useState('all');
+  const [selectedGoal, setSelectedGoal] = useState('all');
 
   const sectors = Array.from(new Set(projects.map((p) => p.sector).filter(Boolean)));
-  const activeServices = services.filter((svc) =>
-    projects.some((p) => p.serviceParam === svc.slug)
+  const activeGoals = BUYER_GOALS.filter((g) =>
+    projects.some((p) => Array.isArray(p.goals) && p.goals.includes(g.id))
   );
 
   const visibleCount = projects.filter((p) => {
     const sectorOk = selectedSector === 'all' || p.sector === selectedSector;
-    const serviceOk = selectedService === 'all' || p.serviceParam === selectedService;
-    return sectorOk && serviceOk;
+    const goalOk =
+      selectedGoal === 'all' || (Array.isArray(p.goals) && p.goals.includes(selectedGoal));
+    return sectorOk && goalOk;
   }).length;
+
+  const resetFilters = () => {
+    setSelectedSector('all');
+    setSelectedGoal('all');
+  };
 
   return (
     <div className="pv-stack-2xl">
       <div className="pv-stack-lg">
-        <div className="pv-row-wrap" aria-label="Filter by industry">
+        <div className="pv-row-wrap" role="group" aria-label="Filter projects by industry">
           <span className="pv-work-bp-kicker">Industry:</span>
           <button
             type="button"
+            aria-pressed={selectedSector === 'all'}
             className={`pv-filter-pill${selectedSector === 'all' ? ' is-active' : ''}`}
             onClick={() => setSelectedSector('all')}
           >
@@ -36,6 +53,7 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
             <button
               key={sector}
               type="button"
+              aria-pressed={selectedSector === sector}
               className={`pv-filter-pill${selectedSector === sector ? ' is-active' : ''}`}
               onClick={() => setSelectedSector(sector)}
             >
@@ -44,40 +62,41 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
           ))}
         </div>
 
-        <div className="pv-row-wrap" aria-label="Filter by capability">
-          <span className="pv-work-bp-kicker">Primary build:</span>
-          <button
-            type="button"
-            className={`pv-filter-pill${selectedService === 'all' ? ' is-active' : ''}`}
-            onClick={() => setSelectedService('all')}
-          >
-            All capabilities
-          </button>
-          {activeServices.map((svc) => (
+        {activeGoals.length > 0 ? (
+          <div className="pv-row-wrap" role="group" aria-label="Filter projects by business goal">
+            <span className="pv-work-bp-kicker">Business goal:</span>
             <button
-              key={svc.slug}
               type="button"
-              className={`pv-filter-pill${selectedService === svc.slug ? ' is-active' : ''}`}
-              onClick={() => setSelectedService(svc.slug)}
+              aria-pressed={selectedGoal === 'all'}
+              className={`pv-filter-pill${selectedGoal === 'all' ? ' is-active' : ''}`}
+              onClick={() => setSelectedGoal('all')}
             >
-              {svc.title}
+              All business goals
             </button>
-          ))}
-        </div>
+            {activeGoals.map((goal) => (
+              <button
+                key={goal.id}
+                type="button"
+                aria-pressed={selectedGoal === goal.id}
+                className={`pv-filter-pill${selectedGoal === goal.id ? ' is-active' : ''}`}
+                onClick={() => setSelectedGoal(goal.id)}
+              >
+                {goal.title}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       {visibleCount === 0 ? (
-        <div className="pv-surface-box pv-banner-row pv-banner-row--gap12">
+        <div className="pv-surface-box pv-banner-row pv-banner-row--gap12" role="status">
           <p className="pv-card-p">
-            No production platforms match both filters together.
+            No compact client projects match both filters together.
           </p>
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => {
-              setSelectedSector('all');
-              setSelectedService('all');
-            }}
+            onClick={resetFilters}
           >
             Reset filters
           </button>
@@ -88,7 +107,8 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
         {projects.map((project) => {
           const isMatch =
             (selectedSector === 'all' || project.sector === selectedSector) &&
-            (selectedService === 'all' || project.serviceParam === selectedService);
+            (selectedGoal === 'all' ||
+              (Array.isArray(project.goals) && project.goals.includes(selectedGoal)));
 
           const clientEntry = {
             client: project.client,
@@ -96,10 +116,13 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
             location: project.locationLabel,
           };
 
+          const primaryServiceLabel = COMPACT_SERVICE_LABELS[project.serviceParam];
+
           return (
             <article
               key={project.id}
-              id={`portfolio-${project.id}`} className="pv-slim-project-card"
+              id={`portfolio-${project.id}`}
+              className="pv-slim-project-card"
               role="listitem"
               hidden={!isMatch}
             >
@@ -126,18 +149,15 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
               </div>
 
               <h3 className="pv-slim-project-title">{project.headline}</h3>
-              {project.summary && <p className="pv-prose-p">{project.summary}</p>}
-              {project.stack?.length > 0 && <p className="pv-growth-status">Delivered stack: {project.stack.join(" · ")}</p>}
-
-              {Array.isArray(project.externalTags) && project.externalTags.length > 0 ? (
-                <ul className="pv-slim-project-tags" aria-label={`${project.client} deliverables`}>
-                  {project.externalTags.slice(0, 3).map((tag) => (
-                    <li key={tag} className="pv-work-tag">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+              {project.summary ? <p className="pv-prose-p">{project.summary}</p> : null}
+              {project.stack?.length > 0 ? (
+                <p className="pv-growth-status">
+                  {`Delivered capabilities: ${project.stack.join(' · ')}.`}
+                </p>
               ) : null}
+              <p className="pv-growth-status">
+                Capability summary only; verified metrics and standalone write-up await owner confirmation.
+              </p>
 
               <div className="pv-slim-project-foot">
                 {project.domain ? (
@@ -146,17 +166,24 @@ export default function CaseStudiesCatalog({ projects = [], services = [], clien
                     target="_blank"
                     rel="noopener"
                     className="pv-slim-project-domain"
+                    aria-label={`Visit live site ${project.domain} for ${project.client}`}
                   >
                     <span>{project.domain}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  <span className="pv-slim-project-loc-only">{project.locationLabel} · Live system</span>
+                  <span className="pv-slim-project-loc-only">
+                    {`${project.locationLabel} · Live system`}
+                  </span>
                 )}
 
                 {project.published && project.slug ? (
                   <Link className="pv-work-bp-link" href={`/case-studies/${project.slug}`}>
-                    <span>{`Read ${project.client} case study →`}</span>
+                    <span>{`Read the ${project.client} case study`}</span>
+                  </Link>
+                ) : primaryServiceLabel ? (
+                  <Link className="pv-work-bp-link" href={`/services/${project.serviceParam}`}>
+                    <span>{`Explore ${primaryServiceLabel.toLowerCase()}`}</span>
                   </Link>
                 ) : null}
               </div>

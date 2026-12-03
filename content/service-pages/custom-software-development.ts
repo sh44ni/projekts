@@ -3,18 +3,18 @@ import type { ServiceItem } from '../types';
 export const customSoftwareDevelopmentService: ServiceItem = {
   slug: 'custom-software-development',
   title: 'Custom software development',
-  h1: 'Custom software development',
-  seoTitle: 'Custom Software Development Company | Projekts Vision',
-  ogTitle: 'Custom Software Development — Fixed Quotes & Full Code Ownership',
+  h1: 'Custom business software that works the way you do.',
+  seoTitle: 'Custom Business Software Development | Projekts Vision',
+  ogTitle: 'Custom Business Software Development — Fixed Quotes & Full Ownership',
   metaDescription:
-    'Custom software development for CRMs, ERPs, and 2-way APIs—backed by 7 live builds, fixed milestone quotes, and 100% Git code ownership. Scope yours.',
-  primaryKeyword: 'custom software development',
+    'Custom business software development for small business CRMs, ERPs, and integrations—fixed milestone quotes and 100% code ownership. Scope yours today.',
+  primaryKeyword: 'custom business software development',
   secondaryKeywords: [
-    'custom software development company',
-    'custom CRM and ERP development',
-    'internal operations software',
-    'legacy spreadsheet to database migration',
-    'two-way API and webhook integration',
+    'custom software development for small business',
+    'custom software development agency',
+    'custom CRM development',
+    'custom software integration services',
+    'b2b custom software development',
   ],
   searchIntent: 'commercial',
   author: 'zeeshan-khan',
@@ -59,15 +59,15 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   ],
   pricingModel: 'project',
   shortLine:
-    'Owned internal tools, custom CRMs, property ERPs, and two-way API links built for how your team actually works.',
+    'Custom business software, tailored CRMs, and connected systems built around how your team actually works.',
   tags: ['Internal portals', 'Integrations', 'Architecture'],
   preview: 'architecture',
   previewCaption:
     'Illustrative system map showing role checks, approval queues, and retry-safe sync.',
-  workbenchH2: 'Custom software development built for daily work, not generic templates',
-  painPointsHeading: '6 signs your team needs custom software development',
-  whatWeBuildHeading: 'Custom software systems we design and build',
-  useCasesHeading: 'Real workflows solved with custom software development',
+  workbenchH2: 'Custom business software built for daily work, not generic templates',
+  painPointsHeading: '6 signs your team needs custom business software',
+  whatWeBuildHeading: 'Custom software systems and CRM workflows we build',
+  useCasesHeading: 'Real workflows solved with custom business software',
   heroScene: {
     src: '/services/custom-software-development.webp',
     alt: 'Two senior engineers planning custom software development schemas and role queues on dark studio monitors',
@@ -80,7 +80,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   proboTip: 'We lock database tables, role checks, and webhook retries before we draw UI screens.',
   contactScene: 'software',
   intro:
-    'Custom software development gives your company owned internal tools, CRMs, ERPs, and two-way API sync when off-the-shelf apps no longer fit. We build clean databases, strict role rules, and tested workflows on a fixed project quote, and you own 100% of the code. Your staff stops copying rows across sheets, chats, and flat PDFs. Every job runs in one fast, clear place.',
+    'Custom business software gives small and growing companies owned CRMs, internal portals, and tool integrations when off-the-shelf apps or spreadsheets no longer fit. We build reliable systems on a written fixed project quote, and you own 100% of the code. Your staff stops copying rows across sheets, chats, and flat PDFs. Every job runs in one clear place.',
   painPoints: [
     {
       title: 'Core work lives in fragile sheets',
@@ -170,6 +170,14 @@ export const customSoftwareDevelopmentService: ServiceItem = {
     ],
   },
   bodySections: [
+    {
+      id: 'small-business-crm-integrations',
+      h2: 'Custom software for small businesses, CRMs, and tool integrations',
+      paragraphs: [
+        'Small and growing teams rarely need an oversized enterprise suite. They need custom business software that replaces manual quote sheets, tracks every client follow-up in one [custom CRM](/solutions/spreadsheet-to-custom-crm), and connects billing, calendar, and messaging tools cleanly.',
+        'Whether you are connecting an existing accounting app or replacing three overlapping per-seat tools, we scope Phase 1 around the daily bottlenecks costing your staff the most hours.',
+      ],
+    },
     {
       id: 'architecture-migration-integrations',
       h2: 'Custom software tables, data moves, and safe API sync',

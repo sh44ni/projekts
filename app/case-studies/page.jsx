@@ -5,9 +5,10 @@ import SubpageLayout from '../../components/shared/SubpageLayout';
 import ClientsStrip from '../../components/sections/ClientsStrip';
 import { CaseStudiesDirectory } from '../../components/sections/WorkSection';
 import CaseStudiesCatalog from '../../components/case-studies/CaseStudiesCatalog';
+import ProboContextTrigger from '../../components/ui/ProboContextTrigger';
 import { CASE_STUDIES, getPublishedCaseStudies } from '../../content/case-studies';
 import { getPublishedServices } from '../../content/services';
-import { UPCOMING_PORTFOLIO_PROJECTS } from '../../content/portfolio';
+import { COMPACT_PORTFOLIO_PROJECTS } from '../../content/portfolio';
 import { getPageMeta } from '../../content/page-meta';
 import { CLIENTS } from '../../content/clients';
 import InlineText from '../../lib/inline-text';
@@ -25,12 +26,12 @@ const CASE_STUDY_FAQS = [
       'Comparing a 90-day total against a 45-day baseline inflates growth just because one period has twice as many days. We report matched 90-day windows and daily clicks or impressions so search progress stays fair and easy to verify.',
   },
   {
-    question: 'Why do four live client builds appear here as compact overviews alongside three full articles?',
+    question: 'Why do four live client builds appear here as compact summaries alongside three full case studies?',
     answer:
-      'We never invent launch dates, client quotes, or unverified conversion counts. Three systems carry full source-verified breakdowns today, while the other four show their live domains or verified stacks until written client release sign-off is complete.',
+      'We never invent launch dates, client quotes, or unverified conversion counts. Three platforms carry full source-verified breakdowns today, while four additional live builds show capability summaries until written client release sign-off is complete.',
   },
   {
-    question: 'Can our team review a similar database or workflow architecture before signing?',
+    question: 'Can our team review a similar database or workflow setup before signing?',
     answer:
       'Yes. Send a short brief on our contact page, and a senior engineer will walk you through relevant SQL schemas, staff queues, or Next.js SEO setups—under a mutual NDA whenever needed.',
   },
@@ -40,9 +41,9 @@ const CASE_STUDY_FAQS = [
       'Public storefronts like Glitz & Glamour Studio and Rise Up Roofing use live public interface captures verified to contain zero customer data. Internal systems like Telal Al-Bidaya use code-verified SVG architecture diagrams instead of staff screens so private tenant IDs, contracts, and ledgers never appear online.',
   },
   {
-    question: 'What is included when you hand over a custom software or SEO build?',
+    question: 'What ongoing costs remain when a business replaces monthly SaaS subscriptions?',
     answer:
-      'At final sign-off, your company receives 100% custody of the Git repository, SQL migrations, infrastructure scripts, Wallet signing keys, and ad or Search Console accounts. New builds run on fixed milestone quotes, while optional monthly SEO or care plans carry zero hourly billing.',
+      'At final sign-off, your company receives 100% custody of the Git repository, database schemas, and signing keys. Removing monthly third-party tool fees does not mean zero operating cost: standard cloud hosting, domain fees, API usage, and items like the $99/yr Apple Developer membership remain separate.',
   },
 ];
 
@@ -63,16 +64,11 @@ export default function CaseStudiesIndexPage() {
   const featuredStudy = publishedCaseStudies[0] || null;
   const publishedServices = getPublishedServices();
 
-  const serviceSummaries = publishedServices.map((s) => ({
-    slug: s.slug,
-    title: s.title,
-  }));
-
   const caseStudyBySlug = new Map(
     CASE_STUDIES.filter((cs) => !cs.sample).map((cs) => [cs.slug, cs])
   );
 
-  const catalogProjects = UPCOMING_PORTFOLIO_PROJECTS.map((project) => {
+  const compactProjects = COMPACT_PORTFOLIO_PROJECTS.map((project) => {
     const snap = caseStudyBySlug.get(project.id);
     return {
       id: project.id,
@@ -83,12 +79,12 @@ export default function CaseStudiesIndexPage() {
       monogram: project.monogram,
       locationLabel: project.locationLabel,
       sector: project.sector,
+      goals: project.goals || [],
       headline: project.headline,
       summary: project.summary,
       stack: project.deliveredStack,
       domain: project.domain,
       serviceParam: project.serviceParam,
-      externalTags: project.externalTags || [],
     };
   });
 
@@ -127,26 +123,29 @@ export default function CaseStudiesIndexPage() {
       <Container>
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
-            <span className="pv-eyebrow">Selected work · Verified systems</span>
+            <span className="pv-eyebrow">3 full case studies · 4 compact project summaries</span>
             <h1 className="pv-subpage-h1">
               Software development case studies &amp; client results
             </h1>
             <p className="pv-subpage-lead">
-              Our software development case studies pair live client code with dated Google Search Console and crawl proof. You see what each system runs across custom web apps, Apple and Google Wallet passes, AI tools, CRMs, and local SEO. We never publish made-up lift numbers or unverified client quotes.
+              Our software development case studies pair live client systems with dated Google Search Console and crawl proof. Across seven production builds, three include full source-verified breakdowns and four appear as capability summaries pending owner release. We never publish invented lift numbers or unverified client quotes.
             </p>
             <p className="pv-subpage-intro">
-              <InlineText text="Browse our flagship breakdown and six live regional platforms below, or jump straight to our [10 delivery services](/services), [13 workflow solutions](/solutions), and [written fixed-quote pricing](/pricing)." />
+              <InlineText text="Explore our three full case studies and four compact builds below, or jump straight to our [10 business and technical services](/services), [13 workflow solutions](/solutions), and [written fixed-quote pricing](/pricing)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
-                Start a project
+                Let&apos;s talk about your business
               </Link>
               <Link className="btn-secondary" href="/solutions">
                 Explore workflow solutions
               </Link>
-              <Link className="btn-secondary" href="/pricing">
-                Fixed quotes &amp; monthly plans
-              </Link>
+              <ProboContextTrigger
+                label="Ask Probo which build fits your business"
+                contextType="case-studies-hub"
+                contextId="case-studies-hub"
+                promptHint="Help me find which of your 7 client builds matches my business workflow."
+              />
             </div>
           </div>
 
@@ -179,7 +178,7 @@ export default function CaseStudiesIndexPage() {
               >
                 Google Search Console performance exports
               </a>{' '}
-              and Screaming Frog HTML crawls. Wallet pass architecture follows{' '}
+              and Screaming Frog HTML crawls. Wallet pass workflows follow{' '}
               <a
                 href="https://developer.apple.com/wallet/"
                 target="_blank"
@@ -191,17 +190,20 @@ export default function CaseStudiesIndexPage() {
               and Google Wallet specs.
             </p>
             <p className="pv-card-p--wide">
-              <InlineText text="In San Marcos, CA, our [Glitz & Glamour Studio build](/case-studies/glitz-and-glamour-studio) reached 266 clicks and 11,851 impressions over 90 days (as of Dec 1, 2026), with 64 of 69 sitemap URLs indexed, auto-stamped Wallet passes, a 7-stage (29-step) EN/ES contract wizard in [custom software](/services/custom-software-development), and one-click human takeover in [AI automation](/services/ai-automation). In California roofing, [Rise Up Roofing & Construction](/case-studies/rise-up-construction) runs a 5-macro / 15-Kanban stage CRM plus Proposal Studio with 68 clicks and 24,081 impressions (as of Oct 11, 2026). In Oman, [Telal Al-Bidaya](/case-studies/telal-al-bidaya) runs a v2 internal ERP on SQLite WAL with EN/AR RTL views, 3-decimal OMR math, 5% VAT tax invoices, and Puppeteer PDF contracts." />
+              <InlineText text="In San Marcos Suite 101, our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) reached 266 clicks and 11,851 impressions over 90 days (as of Dec 1, 2026), with 64 of 69 sitemap URLs indexed, auto-stamped Wallet passes, a 7-stage (29-step) EN/ES contract wizard in [custom software](/services/custom-software-development), and one-click staff takeover in [AI automation](/services/ai-automation). In California roofing, [Rise Up Roofing & Construction](/case-studies/rise-up-construction) runs an organized 15-stage enquiry-to-job CRM plus Proposal Studio with 68 clicks and 24,081 impressions (exported Oct 11, 2026). In Oman, [Telal Al-Bidaya](/case-studies/telal-al-bidaya) runs an internal ERP on SQLite WAL with EN/AR RTL views, 0.001 OMR ledgers, 5% VAT invoice features, and Puppeteer PDF contracts." />
+            </p>
+            <p className="pv-card-p--wide">
+              Each full case study follows the same twelve-part check. We list the everyday problem before launch, what customers and staff can do now, and a clear workflow diagram. We separate measured search counts from daily operational benefits, and we list remaining hosting or Apple Developer membership fees honestly.
             </p>
           </div>
         </section>
 
         <section className="pv-subpage-band" aria-labelledby="cs-featured-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Published full case studies.
+            3 published full case studies.
           </span>
           <h2 id="cs-featured-heading" className="pv-subpage-h2">
-            Glitz &amp; Glamour, Rise Up Roofing &amp; Telal Al-Bidaya: full software breakdowns.
+            Glitz &amp; Glamour, Rise Up Roofing &amp; Telal Al-Bidaya: full verified breakdowns.
           </h2>
 
           <CaseStudiesDirectory
@@ -217,7 +219,7 @@ export default function CaseStudiesIndexPage() {
                 <div className="pv-work-shot-wrap">
                   <img
                     src="/case-studies/glitz/storefront-hero.webp"
-                    alt="Glitz & Glamour Studio storefront featured in our software development case studies"
+                    alt="Glitz & Glamour Studio storefront in San Marcos Suite 101"
                     width={1440}
                     height={900}
                     loading="lazy"
@@ -226,7 +228,7 @@ export default function CaseStudiesIndexPage() {
                   />
                 </div>
                 <figcaption className="pv-cs-figcaption">
-                  San Marcos, CA Next.js 16 storefront anchoring 7 North County city pages and 64 of 69 indexed sitemap URLs as of Dec 1, 2026.
+                  San Marcos Suite 101 storefront reaching 64 of 69 indexed sitemap URLs as of Dec 1, 2026.
                 </figcaption>
               </figure>
               <figure className="pv-cs-figure">
@@ -242,7 +244,7 @@ export default function CaseStudiesIndexPage() {
                   />
                 </div>
                 <figcaption className="pv-cs-figcaption">
-                  10-stamp Apple &amp; Google Wallet pass auto-updated when visits finish—replacing recurring loyalty SaaS fees.
+                  10-stamp Apple &amp; Google Wallet pass auto-updated when visits finish—removing prior monthly loyalty SaaS fees.
                 </figcaption>
               </figure>
             </div>
@@ -251,30 +253,27 @@ export default function CaseStudiesIndexPage() {
 
         <section className="pv-subpage-band" aria-labelledby="cs-production-directory-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Live deployments by industry &amp; service.
+            4 compact project summaries.
           </span>
           <h2 id="cs-production-directory-heading" className="pv-subpage-h2">
-            Six more live client software platforms in production.
+            Four more live client systems in compact summary.
           </h2>
           <p className="pv-card-p--subwide">
-            Filter our six other live builds across the Americas, Oman, and Pakistan by sector or build type. Standalone articles go live only after each client clears metrics and written release permission.
+            Filter these four additional client platforms in Oman and Pakistan by industry or business goal. Full standalone case study pages publish only after written client sign-off and primary metric exports are cleared. Each entry lists only the verified web portal, CRM, or search work already delivered.
           </p>
 
-          <CaseStudiesCatalog
-            projects={catalogProjects}
-            services={serviceSummaries}
-          />
+          <CaseStudiesCatalog projects={compactProjects} />
         </section>
 
         <section className="pv-subpage-band" aria-labelledby="case-studies-capabilities-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Full capability stack.
+            Related services &amp; tools.
           </span>
           <h2 id="case-studies-capabilities-heading" className="pv-subpage-h2">
-            Software, AI &amp; SEO services behind these launches.
+            Services and cost calculators behind these client launches.
           </h2>
           <p className="pv-card-p--subwide">
-            <InlineText text="Compare all [10 software and growth services](/services), explore sector blueprints on our [solutions hub](/solutions), or model 24-month ownership inside the [custom software TCO calculator](/tools/custom-software-tco-calculator)." />
+            <InlineText text="Compare all [10 software and growth services](/services), explore sector blueprints on our [solutions hub](/solutions), or model 24-month ownership inside the [custom software TCO calculator](/tools/custom-software-tco-calculator) and [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)." />
           </p>
           <div className="pv-work-tags">
             {publishedServices.map((service) => (
@@ -319,17 +318,20 @@ export default function CaseStudiesIndexPage() {
         <section className="pv-subpage-band pv-subpage-band--last" aria-labelledby="case-studies-cta-heading">
           <div className="pv-surface-box pv-stack-xl">
             <h2 id="case-studies-cta-heading" className="pv-subpage-h2 pv-m-0">
-              Plan your custom software, Wallet pass or SEO build.
+              Plan your custom software, Wallet pass, or SEO build.
             </h2>
             <p className="pv-card-p pv-max-64">
               Share what your team wants to ship. New software builds run on a written fixed quote agreed up front, and ongoing SEO, ads, or support run on flat monthly plans with zero hourly billing.
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
-                Start a project
+                Let&apos;s talk about your business
               </Link>
               <Link className="btn-secondary" href="/services">
                 Compare all 10 services
+              </Link>
+              <Link className="btn-secondary" href="/tools/custom-software-tco-calculator">
+                Run multi-subscription TCO calculator
               </Link>
             </div>
           </div>

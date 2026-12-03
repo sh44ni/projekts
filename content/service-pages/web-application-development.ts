@@ -3,15 +3,15 @@ import type { ServiceItem } from '../types';
 export const webApplicationDevelopmentService: ServiceItem = {
   slug: 'web-application-development',
   title: 'Web application development',
-  h1: 'Web application development services',
-  seoTitle: 'Web Application Development Services — Next.js & SQL',
-  ogTitle: 'Web Application Development — Next.js Portals & Owned SQL Code',
+  h1: 'Online platforms and custom web application development',
+  seoTitle: 'Custom Web & Web App Development Services | Projekts',
+  ogTitle: 'Custom Web & Web App Development — Portals & Owned SQL Code',
   metaDescription:
-    'Web application development services for Next.js portals, booking platforms, and 53-rule RBAC consoles—fixed quotes and owned code. Scope your build.',
-  primaryKeyword: 'web application development services',
+    'Custom web development services for fast booking platforms, client portals, and business dashboards—fixed quotes and 100% owned code. Plan your build.',
+  primaryKeyword: 'custom web development services',
   secondaryKeywords: [
-    'custom web application development',
-    'Next.js web application agency',
+    'web application development services',
+    'custom web development company',
     'customer portal development',
     'custom booking platform development',
     'B2B operational dashboard development',
@@ -59,15 +59,15 @@ export const webApplicationDevelopmentService: ServiceItem = {
   ],
   pricingModel: 'project',
   shortLine:
-    'Fast client portals, direct booking apps, and staff admin desks built with Next.js and PostgreSQL.',
+    'Fast online booking platforms, client self-service portals, and staff dashboards built around your daily work.',
   tags: ['Customer portals', 'Web platforms', 'Dashboards'],
   preview: 'web',
   previewCaption:
     'Illustrative browser portal with role checks, server rules, and mobile-first screens.',
-  workbenchH2: 'Web application development services for fast portals and staff desks',
-  painPointsHeading: 'When your team needs web application development services',
-  whatWeBuildHeading: 'Client portals and web apps we build',
-  useCasesHeading: 'Live portals shipped with our web application development services',
+  workbenchH2: 'Custom web development services for fast portals and staff desks',
+  painPointsHeading: 'When your team needs custom web application development',
+  whatWeBuildHeading: 'Online platforms and customer portals we build',
+  useCasesHeading: 'Live portals shipped with our custom web development services',
   heroScene: {
     src: '/services/web-application-development.webp',
     alt: 'Product engineer delivering web application development services on a dark-mode customer portal screen',
@@ -80,7 +80,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
   proboTip: 'Every route checks inputs on the server, guards user rows, and works cleanly by keyboard.',
   contactScene: 'software',
   intro:
-    'Our web application development services turn messy inbox threads and shared sheets into fast browser portals for bookings, file uploads, payments, and staff queues. We build Next.js and PostgreSQL web apps on a written fixed project quote with strict role checks and 100% code ownership. When buyers need to log in, check status, sign forms, or pick open slots on any phone, a plain brochure site hits a wall.',
+    'Our custom web development services turn messy inbox threads and shared sheets into fast browser portals for bookings, file uploads, payments, and staff queues. We build web applications on a written fixed project quote with clear role permissions and 100% code ownership. When buyers need to log in, check status, sign forms, or pick open slots on any phone, a basic brochure site hits a wall.',
   painPoints: [
     {
       title: 'Clients message all day for status checks',

@@ -23,7 +23,7 @@ export const customBookingPlatformSolution: Solution = {
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   intro:
-    'A custom booking platform is owned software built around your real staff, rooms, prep buffers, and deposit rules. Unlike basic calendar links, it locks shared slots in one database step. It also handles late payment webhooks safely and gives your front desk a clear queue.',
+    'A custom booking platform is owned software built around your real staff, rooms, prep buffers, and deposit rules. Unlike basic calendar links, it prevents double bookings in one instant step. It also handles online deposits safely and gives your front desk a clear daily queue.',
   service: 'web-application-development',
   study: 'glitz-and-glamour-studio',
   workflow: [

@@ -3,18 +3,18 @@ import type { ServiceItem } from '../types';
 export const mobileAppDevelopmentService: ServiceItem = {
   slug: 'mobile-app-development',
   title: 'Mobile app development',
-  h1: 'Mobile app development services',
-  seoTitle: 'Mobile App Development Services — iOS, Android & Expo',
-  ogTitle: 'Mobile App Development — iOS, Android, Expo & Wallet Passes',
+  h1: 'Custom mobile app development for customers and teams',
+  seoTitle: 'Custom Mobile App Development Services | Projekts Vision',
+  ogTitle: 'Custom Mobile App Development — iOS, Android, Expo & Wallet Passes',
   metaDescription:
-    'Mobile app development services for iOS, Android, and Wallet passes on 1 shared backend—fixed project quotes and owned store keys. Scope your app.',
-  primaryKeyword: 'mobile app development services',
+    'Custom mobile app development services for iOS, Android, and Wallet passes on one shared backend—fixed project quotes and owned store keys. Scope yours.',
+  primaryKeyword: 'custom mobile app development services',
   secondaryKeywords: [
+    'mobile app development services',
+    'cross-platform mobile app development services',
     'iOS and Android app development',
     'React Native Expo app development',
-    'cross-platform mobile app agency',
     'Apple Wallet and Google Wallet integration',
-    'shared backend mobile app architecture',
   ],
   searchIntent: 'commercial',
   author: 'umar-farooq',
@@ -64,10 +64,10 @@ export const mobileAppDevelopmentService: ServiceItem = {
   preview: 'phone',
   previewCaption:
     'Illustrative phone view wired to a shared REST API and server stamp ledger.',
-  workbenchH2: 'Mobile app development services built on one shared backend',
-  painPointsHeading: '4 signs your product needs mobile app development services',
+  workbenchH2: 'Custom mobile app development built on one shared backend',
+  painPointsHeading: '4 signs your product needs custom mobile app development',
   whatWeBuildHeading: 'iOS, Android, and Wallet apps we build',
-  useCasesHeading: 'Phone workflows shipped with our mobile app development services',
+  useCasesHeading: 'Phone workflows shipped with our custom mobile app development',
   heroScene: {
     src: '/services/mobile-app-development.webp',
     alt: 'Hands testing an iOS and Android build delivered by our mobile app development services in studio',
@@ -80,7 +80,7 @@ export const mobileAppDevelopmentService: ServiceItem = {
   proboTip: 'One shared TypeScript and REST setup keeps iOS, Android, Wallet cards, and staff web desks in step.',
   contactScene: 'mobile',
   intro:
-    'Our mobile app development services deliver fast iOS and Android apps, native Apple and Google Wallet passes, and shared web backends that keep user data in sync. Every build ships on a written fixed project quote with store launch help and client-owned developer accounts. When loyal buyers book slots, get push alerts, or earn stamps each month, we build phone screens that open fast and finish the task in two taps.',
+    'Our custom mobile app development services deliver fast iOS and Android apps, native Apple and Google Wallet passes, and shared web backends that keep customer and team data in sync. Every build ships on a written fixed project quote with store launch help and client-owned developer accounts. When repeat buyers book slots, receive push alerts, or earn stamps each month, we build phone screens that finish the task in two taps.',
   painPoints: [
     {
       title: 'Two native codebases double your spend',

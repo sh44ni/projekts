@@ -3,17 +3,17 @@ import type { ServiceItem } from '../types';
 export const aiAutomationService: ServiceItem = {
   slug: 'ai-automation',
   title: 'AI automation',
-  h1: 'AI workflow automation services',
-  seoTitle: 'AI Workflow Automation Services — Human Guardrails',
-  ogTitle: 'AI Workflow Automation — Guarded Agents & One-Click Takeover',
+  h1: 'AI assistants and business workflow automation',
+  seoTitle: 'Business & AI Workflow Automation Services | Projekts',
+  ogTitle: 'Business & AI Workflow Automation — Guarded Assistants & Takeover',
   metaDescription:
-    'AI workflow automation services for 10-tool booking chats, PDF extraction, and CRM queues—typed schemas, staff takeover, and fixed quotes. Scope yours.',
-  primaryKeyword: 'AI workflow automation services',
+    'Business and AI workflow automation services for booking chats, document intake, and quote queues—human review, staff takeover, and written fixed quotes.',
+  primaryKeyword: 'AI automation services',
   secondaryKeywords: [
+    'business workflow automation',
     'human-in-the-loop AI automation',
     'AI booking and lead qualification concierge',
     'AI document extraction pipeline',
-    'custom AI agent integration',
     'CRM AI workflow automation',
   ],
   searchIntent: 'commercial',
@@ -59,15 +59,15 @@ export const aiAutomationService: ServiceItem = {
   ],
   pricingModel: 'project-plus-monthly',
   shortLine:
-    'Guarded AI booking chats, PDF intake workers, and CRM routing with strict schemas and one-click staff takeover.',
-  tags: ['AI agents', 'Document intake', 'Workflow sync'],
+    'Save staff hours with AI booking assistants, document intake, and quote helpers that always keep humans in control.',
+  tags: ['AI assistants', 'Document intake', 'Workflow sync'],
   preview: 'flow',
   previewCaption:
     'Illustrative AI queue with schema checks, audit logs, and instant human takeover.',
-  workbenchH2: 'AI workflow automation services wired to schemas and staff takeover',
-  painPointsHeading: 'Why raw chatbots fail and where AI workflow automation services help',
-  whatWeBuildHeading: 'Guarded AI agents and document queues we build',
-  useCasesHeading: 'High-return queues for AI workflow automation services',
+  workbenchH2: 'AI assistants and business workflows with clear human control',
+  painPointsHeading: 'Why unchecked chatbots fail and where business automation helps',
+  whatWeBuildHeading: 'Guarded AI assistants and workflow queues we build',
+  useCasesHeading: 'High-return queues for business and AI workflow automation',
   heroScene: {
     src: '/services/ai-automation.webp',
     alt: 'Operations lead reviewing guarded queues built with AI workflow automation services on studio screen',
@@ -80,7 +80,7 @@ export const aiAutomationService: ServiceItem = {
   proboTip: 'Models suggest typed JSON; your server checks roles, prices, and staff sign-off before saving.',
   contactScene: 'software',
   intro:
-    'Our AI workflow automation services replace manual inbox sorting, PDF retyping, and missed night inquiries with schema-checked AI workers and one-click staff takeover. We build Python and TypeScript automations on a written fixed project quote, keeping business rules on your server with optional tuning on a monthly plan. Skip loose homepage bots that guess prices. Wire safe AI steps straight into your live CRM, booking slots, or file queue.',
+    'Our business and AI workflow automation services save your team hours spent sorting inbox requests, retyping PDFs, and answering night booking questions. We build Python and TypeScript automations on a written fixed quote, keeping business rules on your server with one-click staff takeover. Skip loose homepage bots that guess prices, and wire dependable AI assistants straight into your live calendar, CRM, or document queue.',
   painPoints: [
     {
       title: 'Skilled staff lose hours copying intake forms',

@@ -48,15 +48,15 @@ export const SERVICES_SUMMARY: ServiceSummary[] = [
   {
     slug: 'search-engine-optimization',
     title: 'Search Engine Optimization (SEO)',
-    shortLine: 'Server-rendered HTML, clean URLs, JSON-LD schema, and content built to rank.',
-    tags: ['Technical SEO', 'Search intent', 'JSON-LD'],
+    shortLine: 'Local SEO for small businesses, clean site structure, schema, and codebase crawl fixes.',
+    tags: ['Local SEO', 'Technical SEO', 'Schema'],
     preview: 'seo-discovery',
   },
   {
     slug: 'paid-advertising',
     title: 'Paid Advertising — Google Ads & Meta Ads',
-    shortLine: 'Google Search and Meta campaigns paired with fast landing pages and CAPI tracking.',
-    tags: ['Google Ads', 'Meta CAPI', 'Landing UX'],
+    shortLine: 'Google Search and Meta PPC campaigns paired with fast landing pages and clean conversion tracking.',
+    tags: ['Google Ads', 'Meta Ads', 'PPC tracking'],
     preview: 'campaign-lab',
   },
   {

@@ -53,25 +53,25 @@ const GLITZ_VERIFIED_HOME_METRICS = [
   {
     value: 64,
     suffix: '/69',
-    shortLabel: 'Indexed Sitemap URLs',
-    delta: 'Dec 1, 2026 GSC',
-    label: 'Submitted sitemap URLs indexed as of Dec 1, 2026',
+    shortLabel: 'Indexed Sitemap URLs.',
+    delta: 'Dec 1, 2026 GSC.',
+    label: 'Submitted sitemap URLs indexed as of Dec 1, 2026.',
   },
   {
     value: 266,
-    shortLabel: 'Clicks (90d GSC)',
-    delta: 'as of Dec 1, 2026',
-    label: 'Google Search Console clicks over 90 days (as of Dec 1, 2026)',
+    shortLabel: 'Clicks (90d GSC).',
+    delta: 'as of Dec 1, 2026.',
+    label: 'Google Search Console clicks over 90 days (as of Dec 1, 2026).',
   },
   {
     value: 11851,
-    shortLabel: 'Impressions (90d)',
-    delta: '+77.7% vs prior 90d',
-    label: 'Google Search Console impressions over 90 days (as of Dec 1, 2026)',
+    shortLabel: 'Impressions (90d).',
+    delta: '+77.7% vs prior 90d.',
+    label: 'Google Search Console impressions over 90 days (as of Dec 1, 2026).',
   },
 ];
 
-function sanitizeVistaText(str = '') {
+function sanitizeLocationText(str = '') {
   return String(str || '')
     .replace(/\s*&\s*Vista,\s*CA/gi, ', CA')
     .replace(/\s*&\s*Vista/gi, '');
@@ -100,20 +100,22 @@ export function CaseStudiesDirectory({
             {publishedStudies.map((study, idx) => {
               const isGlitz = study.slug === 'glitz-and-glamour-studio';
               const cleanLoc = isGlitz
-                ? 'San Marcos, CA'
-                : sanitizeVistaText(study.location || '');
+                ? 'San Marcos, CA (Suite 101)'
+                : sanitizeLocationText(study.location || '');
               const rawScreens = Array.isArray(study.showcaseScreens)
-                ? (mode === 'home' ? study.showcaseScreens.slice(0, 2) : study.showcaseScreens)
+                ? mode === 'home'
+                  ? study.showcaseScreens.slice(0, 2)
+                  : study.showcaseScreens
                 : [];
               const cleanScreens = rawScreens.map((s) => ({
                 ...s,
-                alt: sanitizeVistaText(s.alt || ''),
-                caption: sanitizeVistaText(s.caption || ''),
+                alt: sanitizeLocationText(s.alt || ''),
+                caption: sanitizeLocationText(s.caption || ''),
               }));
               const cleanHero = study.heroVisual
                 ? {
                     ...study.heroVisual,
-                    alt: sanitizeVistaText(study.heroVisual.alt || ''),
+                    alt: sanitizeLocationText(study.heroVisual.alt || ''),
                   }
                 : undefined;
 
@@ -127,12 +129,10 @@ export function CaseStudiesDirectory({
                 showcaseScreens: cleanScreens,
               };
 
-              const cardTitle = isGlitz
-                ? 'Owned salon booking app, Apple & Google Wallet passes, and local SEO.'
-                : study.cardHeadline || study.headline || study.title;
+              const cardTitle = study.title || study.cardHeadline || study.headline;
               const cardCopy = isGlitz
-                ? 'Built in San Marcos, CA (Suite 101) on Next.js 16 and PostgreSQL. Bookings auto-stamp Wallet cards, Kitty 2.0 vision AI checks live slots with staff takeover, a 7-stage (29-step) EN/ES wizard signs contracts, and Search Console reached 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026.'
-                : sanitizeVistaText(study.cardSummary || study.result || study.problem);
+                ? 'Built for San Marcos Suite 101 on Next.js 16 and PostgreSQL. Bookings auto-stamp Apple & Google Wallet cards, Kitty 2.0 checks live slots with staff takeover, a 7-stage (29-step) EN/ES wizard signs contracts, and Search Console logged 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026.'
+                : sanitizeLocationText(study.cardSummary || study.result || study.problem);
               const displayMetrics = isGlitz ? GLITZ_VERIFIED_HOME_METRICS : study.metrics;
 
               return (
@@ -155,7 +155,11 @@ export function CaseStudiesDirectory({
                       <ClientMark entry={stageEntry} clients={clients} showLocation />
                       {study.featured ? (
                         <span className="pv-work-tag pv-work-tag--core">Verified case study</span>
-                      ) : null}
+                      ) : study.domain ? (
+                        <span className="pv-work-tag">{study.domain}</span>
+                      ) : (
+                        <span className="pv-work-tag">Internal ERP</span>
+                      )}
                     </div>
 
                     <h3 className="pv-work-h3">
@@ -189,7 +193,7 @@ export function CaseStudiesDirectory({
 
                     <div className="pv-work-card-footer">
                       <Link href={`/case-studies/${study.slug}`} prefetch={false} className="pv-work-cta">
-                        <span>{`Read ${study.client} case study`}</span>
+                        <span>{`Read the ${study.client} case study`}</span>
                         <ArrowRightIcon />
                       </Link>
                     </div>
@@ -254,10 +258,10 @@ export function CaseStudiesDirectory({
           <div className="pv-frosted-section-block">
             <Reveal className="pv-frosted-subheader">
               <SubheaderTag className="pv-frosted-subheader-title">
-                Live client systems
+                Compact client project summaries
               </SubheaderTag>
               <p className="pv-frosted-subheader-note">
-                Six additional production platforms across the Americas, Oman, and Pakistan—spanning field CRMs, bilingual ERPs, staffing portals, and commercial SEO.
+                Additional production platforms across Oman and Pakistan whose capability summaries are published while metrics await owner sign-off.
               </p>
             </Reveal>
 
@@ -325,6 +329,7 @@ export default function WorkSection({
   return (
     <section
       id="work"
+      data-featured-work=""
       aria-labelledby="work-heading"
       className="pv-section pv-section--spacious pv-work-section"
     >
@@ -339,13 +344,13 @@ export default function WorkSection({
             </h2>
             <p className="pv-work-subtitle">
               {hasPublished
-                ? 'Seven live client platforms built since 2021 across the Americas, Oman, and Pakistan. Inspect real UI screens, stacks, and Search Console results.'
+                ? 'Seven live client platforms built since 2021 across the Americas, Oman, and Pakistan: three full verified case studies and four compact project summaries.'
                 : 'Delivery tracks spanning web portals, mobile apps, AI workflows, and search growth.'}
             </p>
           </div>
           <div className="pv-work-hero-actions">
             <Link href="/case-studies" prefetch={false} className="btn-secondary">
-              <span>{hasPublished ? 'All case studies' : 'Browse blueprints'}</span>
+              <span>{hasPublished ? 'Browse all case studies' : 'Browse blueprints'}</span>
               <span aria-hidden="true">→</span>
             </Link>
             <a href="#contact" className="pv-work-text-link">

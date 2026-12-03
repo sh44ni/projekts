@@ -5,6 +5,7 @@ import SubpageLayout from '../../components/shared/SubpageLayout';
 import InlineText from '../../lib/inline-text';
 import LeadershipSection from '../../components/about/LeadershipSection';
 import ClientsStrip from '../../components/sections/ClientsStrip';
+import ProboContextTrigger from '../../components/ui/ProboContextTrigger';
 import { CLIENTS } from '../../content/clients';
 import { FOUNDED_YEAR } from '../../content/portfolio';
 import { getPublishedCaseStudies } from '../../content/case-studies';
@@ -30,37 +31,37 @@ const OPERATING_PRINCIPLES = [
     code: '01',
     title: 'Direct Senior Founders & Leads.',
     detail:
-      'You speak straight with the four leads who plan, code, and test your build. We never pass you to account reps.',
+      'You speak straight with the four leads who plan, build, and test your software. We never pass you to account reps.',
   },
   {
     code: '02',
-    title: 'Code, AI & Search Built Together.',
+    title: 'Software, AI & Local Search Built Together.',
     detail:
-      'We build clean HTML, fast pages, schema, GA4, and Meta CAPI tracking into your app from week one.',
+      'We build fast pages, clean structure, local SEO, and reliable conversion tracking into your platform from week one.',
   },
   {
     code: '03',
-    title: '100% Code, Key & Account Custody.',
+    title: '100% Code, Key & Account Ownership.',
     detail:
-      'When you finish final payment, you own every Git repo, SQL schema, Figma file, Wallet key, and ad account.',
+      'When you finish final payment, you own every Git repository, database, Figma file, Wallet key, and ad account.',
   },
   {
     code: '04',
-    title: 'Dated Search & Code Proof.',
+    title: 'Fixed Quotes & Dated Proof.',
     detail:
-      'We share real Search Console dates, crawl pass counts, and exact tech stacks instead of made-up numbers.',
+      'New builds ship under written fixed-scope quotes, and every client metric carries its real measurement date.',
   },
 ];
 
 const DELIVERY_PILLARS = [
   {
     code: '01 · Build',
-    title: 'Custom apps, web portals, mobile & Wallet passes.',
+    title: 'Business websites, portals, mobile & Wallet passes.',
     body:
-      'We build Next.js, Python, Node.js, SQL, and Expo mobile apps on written fixed quotes. You own 100% of the code.',
+      'We build owned web platforms, custom CRMs, mobile apps, and Wallet cards under written fixed quotes. You own 100% of the code.',
     links: [
-      { label: 'Custom software.', href: '/services/custom-software-development' },
-      { label: 'Web apps.', href: '/services/web-application-development' },
+      { label: 'Custom business software.', href: '/services/custom-software-development' },
+      { label: 'Web platforms.', href: '/services/web-application-development' },
       { label: 'Startup MVPs.', href: '/services/mvp-development' },
       { label: 'Mobile apps.', href: '/services/mobile-app-development' },
       { label: 'Wallet passes.', href: '/services/apple-google-wallet-development' },
@@ -71,20 +72,20 @@ const DELIVERY_PILLARS = [
     code: '02 · Automate',
     title: 'Guarded AI workflows with staff takeover.',
     body:
-      'We build vision intake tools, live slot concierges, and proposal helpers. Strict schema checks and one-click staff takeover stop bad writes.',
+      'We build booking assistants, intake helpers, and quote tools. Human review rules and one-click staff takeover keep your team in control.',
     links: [
-      { label: 'AI workflows.', href: '/services/ai-automation' },
+      { label: 'AI workflow automation.', href: '/services/ai-automation' },
       { label: 'See Kitty 2.0 in Glitz.', href: '/case-studies/glitz-and-glamour-studio' },
     ],
   },
   {
     code: '03 · Grow',
-    title: 'Technical SEO, Next.js audits & paid ads.',
+    title: 'Local SEO, Next.js audits & Google or Meta Ads.',
     body:
-      'We ship fast SSR pages, JSON-LD schema, Next.js SEO fixes, and Google and Meta Ads on flat monthly plans.',
+      'We grow local visibility with clear service pages, fast HTML, Next.js SEO audits, and tracked ads on flat monthly plans.',
     links: [
-      { label: 'Technical SEO.', href: '/services/search-engine-optimization' },
-      { label: 'Next.js audits.', href: '/services/nextjs-seo-audit' },
+      { label: 'Local & small business SEO.', href: '/services/search-engine-optimization' },
+      { label: 'Next.js SEO audits.', href: '/services/nextjs-seo-audit' },
       { label: 'Google & Meta Ads.', href: '/services/paid-advertising' },
       { label: 'Fixed quotes & plans.', href: '/pricing' },
     ],
@@ -118,14 +119,14 @@ export default function AboutPage() {
               {`About ${SITE.name} · Est. ${FOUNDED_YEAR}`}
             </span>
             <h1 className="pv-subpage-h1">
-              {`Software development company: inside our software company since ${FOUNDED_YEAR}`}
+              {`A senior software development company built around your business since ${FOUNDED_YEAR}`}
             </h1>
             <p className="pv-subpage-lead">
-              {`Projekts Vision is a software company since ${FOUNDED_YEAR} that builds web apps, mobile apps, AI tools, and search growth. You work straight with our four founders and leads across the Americas, Oman, and Pakistan. New builds use fixed quotes, and ongoing work uses flat monthly plans.`}
+              {`Founded in ${FOUNDED_YEAR}, Projekts Vision is a hands-on digital partner that builds websites, custom business software, AI workflows, and local search growth. You work straight with our four senior leads across the Americas, Oman, and Pakistan under written fixed-scope quotes, flat monthly care plans, and 100% code ownership.`}
             </p>
             <p className="pv-subpage-intro">
               <InlineText
-                text="We help startups and busy teams replace messy sheets and rented SaaS tools with owned [custom software](/services/custom-software-development), [web portals](/services/web-application-development), [mobile apps](/services/mobile-app-development), [AI workflows](/services/ai-automation), and [technical SEO](/services/search-engine-optimization). Today, 7 client builds run live across retail, salon loyalty, roofing, property ERPs, staffing, travel, and security."
+                text="We help business owners replace messy spreadsheets and overlapping SaaS subscriptions with owned [custom business software](/services/custom-software-development), [online portals](/services/web-application-development), [mobile apps](/services/mobile-app-development), [AI workflows](/services/ai-automation), and [local SEO services](/services/search-engine-optimization). Today, 7 live builds run across salons, roofing, property management, staffing, travel, retail, and security."
               />
             </p>
             <div className="pv-subpage-actions">
@@ -135,6 +136,12 @@ export default function AboutPage() {
               <Link className="btn-secondary" href="/case-studies">
                 Browse client case studies
               </Link>
+              <ProboContextTrigger
+                label="Ask Probo how we work"
+                contextType="about"
+                contextId="about-hero"
+                promptHint="Explain how Projekts Vision scopes, builds, and hands over software."
+              />
             </div>
           </div>
 
@@ -144,7 +151,7 @@ export default function AboutPage() {
               sceneKey="discover"
               width={250}
               height={200}
-              caption="Written scopes, weekly staging & 100% IP transfer"
+              caption="Written scopes, weekly previews & 100% code ownership"
               priority
               mobileStatic
             />
@@ -158,7 +165,7 @@ export default function AboutPage() {
             How we operate
           </span>
           <h2 id="about-principles-heading" className="pv-subpage-h2">
-            Engineering, pricing &amp; full IP handover standards
+            How we scope, price &amp; hand over full code ownership
           </h2>
           <div className="pv-two-col-cards">
             {OPERATING_PRINCIPLES.map((item) => (
@@ -311,8 +318,14 @@ export default function AboutPage() {
                   Start a project
                 </Link>
                 <Link className="btn-secondary" href="/blog">
-                  Browse technical guides
+                  Browse guides
                 </Link>
+                <ProboContextTrigger
+                  label="Discuss your goals with Probo"
+                  contextType="about"
+                  contextId="about-cta"
+                  promptHint="Help me figure out the right first step for my business."
+                />
               </div>
             </div>
           </div>

@@ -4,6 +4,7 @@ import Container from '../../../components/shared/Container';
 import SubpageLayout from '../../../components/shared/SubpageLayout';
 import AuthorByline from '../../../components/shared/AuthorByline';
 import BodyBlocks, { renderBodyBlock } from '../../../components/blog/BodyBlocks';
+import ProboContextTrigger from '../../../components/ui/ProboContextTrigger';
 import { getPublishedSolutions, getSolution } from '../../../content/solutions';
 import { getServiceBySlug } from '../../../content/services';
 import { getPublishedCaseStudies } from '../../../content/case-studies';
@@ -84,6 +85,12 @@ export default async function SolutionPage({ params }) {
             <Link className="btn-secondary" href={`/services/${s.service}`}>
               Service and delivery scope
             </Link>
+            <ProboContextTrigger
+              label="Ask Probo about this workflow"
+              contextType="solution"
+              contextId={s.slug}
+              promptHint={`Explain how ${s.title} works for my business and what a first phase costs.`}
+            />
           </div>
         </header>
 

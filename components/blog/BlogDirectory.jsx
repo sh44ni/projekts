@@ -4,101 +4,129 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRightIcon } from '../work/WorkStaticPrimitives';
 
-const CATEGORIES = ['All', 'Software & MVP', 'Mobile & AI', 'SEO & Ads'];
+const AUDIENCE_FILTERS = [
+  { id: 'all', label: 'All Guides' },
+  { id: 'business', label: 'Business Guides' },
+  { id: 'technical', label: 'Technical Guides' },
+];
 
 /**
- * Filterable engineering & growth articles grid mirroring the FAQ pill UX.
+ * Accessible Guides directory with All / Business / Technical filter buttons.
+ * All 21 guide links remain rendered in initial SSR HTML (default All active,
+ * non-matching items hidden client-side via the native `hidden` attribute).
  */
-export default function BlogDirectory({ posts = [] }) {
-  const [activeCategory, setActiveCategory] = useState('All');
+export default function BlogDirectory({ clusters = [] }) {
+  const [activeAudience, setActiveAudience] = useState('all');
 
-  const counts = CATEGORIES.reduce((acc, cat) => {
-    acc[cat] = cat === 'All' ? posts.length : posts.filter((p) => p.category === cat).length;
-    return acc;
-  }, {});
-
-  const visible =
-    activeCategory === 'All' ? posts : posts.filter((post) => post.category === activeCategory);
+  const allPosts = clusters.flatMap((c) => c.posts || []);
+  const counts = {
+    all: allPosts.length,
+    business: allPosts.filter((p) => p.guideAudience === 'business').length,
+    technical: allPosts.filter((p) => p.guideAudience === 'technical').length,
+  };
 
   return (
     <div>
-      <div className="pv-blog-filters" role="tablist" aria-label="Filter articles by topic">
-        {CATEGORIES.map((category) => (
+      <div className="pv-blog-filters" role="group" aria-label="Filter guides by audience">
+        {AUDIENCE_FILTERS.map((filter) => (
           <button
-            key={category}
+            key={filter.id}
             type="button"
-            role="tab"
-            aria-selected={activeCategory === category}
-            className={`pv-filter-pill${activeCategory === category ? ' is-active' : ''}`}
-            onClick={() => setActiveCategory(category)}
+            aria-pressed={activeAudience === filter.id}
+            className={`pv-filter-pill${activeAudience === filter.id ? ' is-active' : ''}`}
+            onClick={() => setActiveAudience(filter.id)}
           >
-            {category} ({counts[category] || 0})
+            {filter.label} ({counts[filter.id] || 0})
           </button>
         ))}
       </div>
 
-      <div key={activeCategory} className="pv-two-col-cards pv-blog-grid-enter">
-        {visible.map((post) => {
-          const displayDate = post.updatedAt || post.publishedAt;
-          return (
-            <article key={post.slug} className="pv-surface-box" style={{ display: 'grid', gap: '12px', alignContent: 'space-between' }}>
-              <div style={{ display: 'grid', gap: '10px' }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <span className="pv-work-bp-kicker">
-                    {post.category || 'Engineering note'}
-                  </span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                    {post.readingTime}
-                    {displayDate ? ` · ${displayDate}` : ''}
-                  </span>
-                </div>
+      {clusters.map((cluster) => {
+        const visibleInCluster = (cluster.posts || []).filter(
+          (p) => activeAudience === 'all' || p.guideAudience === activeAudience
+        );
+        return (
+          <section
+            key={cluster.key}
+            className="pv-subpage-band"
+            aria-labelledby={cluster.id}
+            hidden={visibleInCluster.length === 0}
+          >
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
+              {cluster.key} · {visibleInCluster.length} guides.
+            </span>
+            <h2 id={cluster.id} className="pv-subpage-h2">
+              {cluster.title}
+            </h2>
+            <p className="pv-card-p--subwide">
+              {cluster.intro}
+            </p>
+            <div className="pv-two-col-cards">
+              {(cluster.posts || []).map((post) => {
+                const displayDate = post.updatedAt || post.publishedAt;
+                const isPillar = cluster.pillarSlug === post.slug;
+                const isMatch =
+                  activeAudience === 'all' || post.guideAudience === activeAudience;
+                const audienceLabel =
+                  post.guideAudience === 'business' ? 'Business guide' : 'Technical guide';
 
-                <h3 style={{ margin: 0, fontSize: '1.18rem', lineHeight: 1.32, color: 'var(--text)' }}>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    style={{ color: 'inherit', textDecoration: 'none' }}
+                return (
+                  <article
+                    key={post.slug}
+                    className="pv-surface-box pv-stack-lg pv-stack-between"
+                    hidden={!isMatch}
                   >
-                    {post.title}
-                  </Link>
-                </h3>
+                    <div className="pv-stack-md">
+                      <div className="pv-banner-row pv-banner-row--gap12">
+                        <span className="pv-work-bp-kicker">
+                          {isPillar
+                            ? `${cluster.key} · Pillar guide.`
+                            : `${audienceLabel} · ${post.category || cluster.key}.`}
+                        </span>
+                        <span className="pv-card-p pv-card-p--sm">
+                          {post.readingTime}
+                          {displayDate ? ` · ${displayDate}.` : '.'}
+                        </span>
+                      </div>
 
-                <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.58 }}>
-                  {post.excerpt}
-                </p>
+                      <h3 className="pv-card-h pv-card-h--lg">
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          className="pv-inherit-link"
+                        >
+                          {post.title}.
+                        </Link>
+                      </h3>
 
-                {Array.isArray(post.takeaways) && post.takeaways[0] ? (
-                  <p
-                    style={{
-                      margin: 0,
-                      padding: '10px 12px',
-                      borderRadius: '10px',
-                      background: 'rgba(185, 166, 255, 0.05)',
-                      border: '1px solid rgba(185, 166, 255, 0.14)',
-                      fontSize: '0.82rem',
-                      color: 'var(--lavender)',
-                      lineHeight: 1.48,
-                    }}
-                  >
-                    Key takeaway: {post.takeaways[0]}
-                  </p>
-                ) : null}
-              </div>
+                      <p className="pv-card-p pv-card-p--md">
+                        {post.excerpt}
+                      </p>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px' }}>
-                <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
-                  <span>Read guide: {post.title}</span>
-                  <ArrowRightIcon />
-                </Link>
-                {post.authorName ? (
-                  <span className="pv-work-tag">{post.authorName}</span>
-                ) : post.diagramSteps || post.diagram?.steps?.length ? (
-                  <span className="pv-work-tag">{post.diagramSteps || post.diagram?.steps?.length}-step diagram</span>
-                ) : null}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                      {post.takeaway ? (
+                        <p className="pv-card-note-box">
+                          Key takeaway: {post.takeaway}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="pv-banner-row pv-banner-row--gap12">
+                      <Link className="pv-work-bp-link" href={`/blog/${post.slug}`}>
+                        <span>Read: {post.title}.</span>
+                        <ArrowRightIcon />
+                      </Link>
+                      {post.authorName ? (
+                        <span className="pv-work-tag">{post.authorName}.</span>
+                      ) : post.diagramSteps ? (
+                        <span className="pv-work-tag">{post.diagramSteps}-step diagram.</span>
+                      ) : null}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

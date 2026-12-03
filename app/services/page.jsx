@@ -3,8 +3,10 @@ import Container from '../../components/shared/Container';
 import ProboCameo from '../../components/shared/ProboCameo';
 import Reveal from '../../components/shared/Reveal';
 import SubpageLayout from '../../components/shared/SubpageLayout';
+import ProboContextTrigger from '../../components/ui/ProboContextTrigger';
 import { ArrowRightIcon } from '../../components/work/WorkStaticPrimitives';
 import InlineText from '../../lib/inline-text';
+import { getPublicCatalog } from '../../lib/catalog-public';
 import { getPublishedServices } from '../../content/services';
 import { getPageMeta } from '../../content/page-meta';
 import { FAQ_ITEMS } from '../../content/faq';
@@ -24,111 +26,97 @@ export const metadata = buildMetadata({
   title: 'Software Development Services | Projekts Vision',
   ogTitle: getPageMeta('/services')?.ogTitle,
   description:
-    'Explore 10 software development services, AI automation, Wallet passes, Next.js SEO audits, and paid ads—shipped with fixed quotes and code ownership.',
+    'Compare 10 business software, website, AI automation, Wallet loyalty, and local SEO services—fixed quotes, monthly care, and 100% code ownership.',
   path: '/services',
   published: true,
 });
 
-const SERVICE_GROUPS = [
-  {
-    id: 'build',
-    kicker: '01 · Build',
-    title: 'Product design, custom software, mobile & Wallet pass builds',
-    summary:
-      'You get owned [custom software platforms](/services/custom-software-development), [Next.js web portals](/services/web-application-development), [Expo iOS and Android apps](/services/mobile-app-development), [six-week startup MVPs](/services/mvp-development), [clickable Figma UI systems](/services/product-design), and [Apple & Google Wallet loyalty passes](/services/apple-google-wallet-development) under written fixed project quotes.',
-    slugs: [
-      'custom-software-development',
-      'web-application-development',
-      'mobile-app-development',
-      'mvp-development',
-      'product-design',
-      'apple-google-wallet-development',
-    ],
+const GOAL_HEADINGS = {
+  'get-online': {
+    kicker: 'Goal 01 · Get online',
+    title: 'Websites, customer portals & first product launches',
   },
-  {
-    id: 'automate',
-    kicker: '02 · Automate',
-    title: 'AI workflow automation with schema checks & staff takeover',
-    summary:
-      'Replace manual intake, booking chats, and proposal drafting with [guarded AI automation](/services/ai-automation). Every tool call checks strict schemas and gives your staff one-click human takeover—proven in [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio).',
-    slugs: ['ai-automation'],
+  'grow-online': {
+    kicker: 'Goal 02 · Grow online',
+    title: 'Local SEO, search audits & tracked paid advertising',
   },
-  {
-    id: 'grow',
-    kicker: '03 · Grow',
-    title: 'Technical SEO, Next.js audits & conversion-tracked paid ads',
-    summary:
-      'Pair clean server-rendered HTML with ongoing [technical SEO](/services/search-engine-optimization), code-level [Next.js SEO audits & fixes](/services/nextjs-seo-audit), and [Google Ads & Meta Ads management](/services/paid-advertising) wired to GA4 and Conversions API.',
-    slugs: ['search-engine-optimization', 'nextjs-seo-audit', 'paid-advertising'],
+  'work-smarter': {
+    kicker: 'Goal 03 · Work smarter',
+    title: 'Custom business systems, mobile apps & AI automation',
   },
-];
+  'own-more-spend-less': {
+    kicker: 'Goal 04 · Own more & spend less',
+    title: 'Replace recurring software fees with tools you own',
+  },
+};
 
 const COMPARISON_ROWS = [
   [
-    '[Custom software development](/services/custom-software-development).',
+    '[Custom business software development](/services/custom-software-development).',
     'Replacing fragile sheets, manual quotes, or split CRMs and ERPs.',
     'Fixed project quote.',
-    'Source repo, SQL schemas, APIs & tests.',
+    'Source code, database tables, and tests.',
   ],
   [
-    '[Web application development](/services/web-application-development).',
-    'Booking portals, contract wizards, and role-gated web dashboards.',
+    '[Web application & portal development](/services/web-application-development).',
+    'Booking platforms, contract wizards, and self-service client portals.',
     'Fixed project quote.',
-    'Next.js app, RBAC API & database.',
+    'Web app, user logins, and database.',
   ],
   [
-    '[Mobile app development](/services/mobile-app-development).',
-    'iOS and Android member apps sharing one backend API.',
+    '[Custom mobile app development](/services/mobile-app-development).',
+    'iOS and Android member or field apps sharing one backend.',
     'Fixed project quote.',
-    'Signed App Store & Play builds + repo.',
+    'Signed App Store and Play builds plus repo.',
   ],
   [
-    '[MVP development for startups](/services/mvp-development).',
-    'Testing a core product loop in ~6 weeks on clean owned code.',
+    '[MVP & startup software development](/services/mvp-development).',
+    'Launching a focused first product in ~6 weeks on clean owned code.',
     'Fixed project quote.',
-    'Live web or mobile MVP & clean repo.',
+    'Live web or mobile V1 and clean repo.',
   ],
   [
     '[Product design (UI/UX)](/services/product-design).',
-    'Mapping user flows, edge states, and Figma kits before code.',
+    'Mapping user flows, mobile steps, and Figma prototypes before code.',
     'Fixed project quote.',
-    'Clickable Figma prototype & UI tokens.',
+    'Clickable Figma prototype and UI kit.',
   ],
   [
     '[Apple & Google Wallet development](/services/apple-google-wallet-development).',
-    'Issuing auto-stamped lock-screen loyalty cards tied to bookings.',
+    'Auto-stamped lock-screen loyalty cards tied to visits or POS.',
     'Fixed build + optional care.',
-    'PassKit & Google Wallet issuer code.',
+    'Apple and Google Wallet pass code and ledger.',
   ],
   [
-    '[AI automation](/services/ai-automation).',
-    'Vision intake, live slot concierges, and AI proposal tools.',
+    '[Business & AI workflow automation](/services/ai-automation).',
+    'Booking concierges, PDF intake, and proposal helpers with staff takeover.',
     'Fixed build + optional care.',
-    'Schema-checked pipeline & takeover UI.',
+    'Checked intake flows and staff takeover desk.',
   ],
   [
-    '[Search Engine Optimization (SEO)](/services/search-engine-optimization).',
-    'Growing search clicks across service, city, and guide pages.',
-    'Flat monthly contract.',
-    'SSR fixes, schema & Search Console reports.',
+    '[Local & small business SEO services](/services/search-engine-optimization).',
+    'Attracting local and organic enquiries across service and city pages.',
+    'Flat monthly plan.',
+    'Local search structure, code fixes, and GSC reports.',
   ],
   [
-    '[Next.js SEO audit & implementation](/services/nextjs-seo-audit).',
-    'Fixing streamed hidden divs, canonical bugs, sitemaps, and CWV.',
+    '[Next.js SEO audit & technical SEO](/services/nextjs-seo-audit).',
+    'Fixing streamed hidden blocks, canonical bugs, sitemaps, and speed.',
     'Fixed project quote.',
-    'Code audit report & merged PR fixes.',
+    'Code audit report and merged PR fixes.',
   ],
   [
-    '[Paid Advertising — Google & Meta Ads](/services/paid-advertising).',
-    'Capturing search and social leads with server-side CAPI.',
-    'Flat monthly contract.',
-    'Owned ad accounts, landing UX & tracking.',
+    '[PPC management — Google & Meta Ads](/services/paid-advertising).',
+    'Capturing search and social leads inside ad accounts you own.',
+    'Flat monthly plan.',
+    'Owned ad accounts, landing pages, and tracking.',
   ],
 ];
 
 export default function ServicesHubPage() {
   const services = getPublishedServices();
   const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
+  const { goals, services: catalogServices } = getPublicCatalog();
 
   const breadcrumbs = [
     { label: 'Home', href: '/' },
@@ -172,15 +160,18 @@ export default function ServicesHubPage() {
       <Container>
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
-            <span className="pv-eyebrow">Ten integrated capabilities · Est. 2021</span>
+            <span className="pv-eyebrow">Four buyer goals · Ten services · Est. 2021</span>
             <h1 className="pv-subpage-h1">
-              Software development services, AI automation &amp; search growth
+              Software, websites, AI &amp; local SEO built around your business goals
             </h1>
             <p className="pv-subpage-lead">
-              Projekts Vision delivers 10 integrated software development services, AI workflow automations, and search growth tracks from one senior team. New software builds ship on written fixed project quotes, ongoing SEO and ads run on flat monthly plans, and you own 100% of your code.
+              Start with the business outcome you want most—getting online, growing local demand,
+              simplifying daily work, or replacing recurring software fees. New builds ship on
+              written fixed project quotes, ongoing SEO and ads run on flat monthly plans, and you
+              own 100% of your code.
             </p>
             <p className="pv-subpage-intro">
-              <InlineText text="Looking for vertical blueprints by industry? Browse our [industry & workflow solutions](/solutions) or estimate 24-month budgets inside the [custom software TCO calculator](/tools/custom-software-tco-calculator)." />
+              <InlineText text="Looking for industry workflows right away? Browse our [13 business software solutions](/solutions) or test 12-to-60 month savings in the [custom software TCO calculator](/tools/custom-software-tco-calculator)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
@@ -189,9 +180,12 @@ export default function ServicesHubPage() {
               <Link className="btn-secondary" href="/pricing">
                 Fixed quotes &amp; monthly plans
               </Link>
-              <Link className="btn-secondary" href="/case-studies">
-                Inspect case studies
-              </Link>
+              <ProboContextTrigger
+                label="Not sure what you need? Ask Probo"
+                contextType="services"
+                contextId="services-hub-hero"
+                promptHint="Help me pick which service matches my business goal right now."
+              />
             </div>
           </div>
 
@@ -208,60 +202,115 @@ export default function ServicesHubPage() {
           </aside>
         </header>
 
-        {SERVICE_GROUPS.map((group) => {
-          const groupServices = group.slugs.map((slug) => bySlug[slug]).filter(Boolean);
+        {goals.map((goal) => {
+          const headingMeta = GOAL_HEADINGS[goal.id] || {
+            kicker: goal.title,
+            title: goal.title,
+          };
+          const goalServices = catalogServices.filter((svc) => svc.goals[0] === goal.id);
           return (
             <Reveal
-              key={group.id}
+              key={goal.id}
               as="section"
               className="pv-subpage-band"
-              aria-labelledby={`svc-group-${group.id}`}
+              aria-labelledby={`svc-goal-${goal.id}`}
             >
               <span className="pv-work-bp-kicker pv-kicker-mb-8">
-                {group.kicker}
+                {headingMeta.kicker}
               </span>
-              <h2 id={`svc-group-${group.id}`} className="pv-subpage-h2">
-                {group.title}
+              <h2 id={`svc-goal-${goal.id}`} className="pv-subpage-h2">
+                {headingMeta.title}
               </h2>
               <p className="pv-card-p--subwide">
-                <InlineText text={group.summary} />
+                {goal.summary}
               </p>
 
               <div className="pv-two-col-cards">
-                {groupServices.map((svc) => {
-                  const modelId = SERVICE_PRICING[svc.slug] || 'project';
+                {goalServices.map((catalogSvc) => {
+                  const svc = bySlug[catalogSvc.id];
+                  const modelId = SERVICE_PRICING[catalogSvc.id] || 'project';
                   const modelCopy = PRICING_MODEL_COPY[modelId];
                   return (
-                    <article key={svc.slug} className="pv-surface-box pv-stack-md pv-stack-start">
+                    <article key={catalogSvc.id} className="pv-surface-box pv-stack-md pv-stack-start">
                       <div className="pv-banner-row">
                         <span className="pv-work-bp-kicker">{modelCopy.label}</span>
-                        <div className="pv-work-tags">
-                          {svc.tags.slice(0, 2).map((tag) => (
-                            <span key={tag} className="pv-work-tag">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
+                        {svc?.tags?.length ? (
+                          <div className="pv-work-tags">
+                            {svc.tags.slice(0, 2).map((tag) => (
+                              <span key={tag} className="pv-work-tag">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        ) : null}
                       </div>
                       <h3 className="pv-card-h pv-card-h--lg">
-                        <Link href={`/services/${svc.slug}`} className="pv-inherit-link">
-                          {svc.title}
+                        <Link href={catalogSvc.route} className="pv-inherit-link">
+                          {catalogSvc.buyerTitle}
                         </Link>
                       </h3>
+                      <p className="pv-work-bp-kicker pv-m-0">{catalogSvc.specialistTitle}.</p>
                       <p className="pv-card-p pv-card-p--md">
-                        {svc.shortLine}
+                        {catalogSvc.buyerSummary}
                       </p>
-                      <Link className="pv-work-bp-link" href={`/services/${svc.slug}`}>
-                        <span>Explore {svc.title.toLowerCase()}</span>
+                      <Link className="pv-work-bp-link" href={catalogSvc.route}>
+                        <span>{catalogSvc.ctaLabel} — {catalogSvc.specialistTitle}</span>
                         <ArrowRightIcon />
                       </Link>
                     </article>
                   );
                 })}
+
+                {goal.id === 'own-more-spend-less' ? (
+                  <article className="pv-surface-box pv-stack-md pv-stack-start">
+                    <span className="pv-work-bp-kicker">Free planning tools</span>
+                    <h3 className="pv-card-h pv-card-h--lg">
+                      <Link href="/tools/custom-software-tco-calculator" className="pv-inherit-link">
+                        Compare software ownership vs subscriptions
+                      </Link>
+                    </h3>
+                    <p className="pv-card-p pv-card-p--md">
+                      Test 12-to-60 month subscription totals against an owned custom build or
+                      Wallet pass system with zero email gate.
+                    </p>
+                    <div className="pv-stack-sm">
+                      <Link className="pv-work-bp-link" href="/tools/custom-software-tco-calculator">
+                        <span>Open custom software TCO calculator</span>
+                        <ArrowRightIcon />
+                      </Link>
+                      <Link className="pv-work-bp-link" href="/tools/wallet-loyalty-cost-calculator">
+                        <span>Open Wallet loyalty cost calculator</span>
+                        <ArrowRightIcon />
+                      </Link>
+                    </div>
+                  </article>
+                ) : null}
               </div>
             </Reveal>
           );
         })}
+
+        <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-probo-helper-heading">
+          <div className="pv-surface-box pv-banner-row pv-banner-row--gap20">
+            <div className="pv-stack-sm pv-max-60">
+              <span className="pv-work-bp-kicker">Quick fit check</span>
+              <h2 id="svc-probo-helper-heading" className="pv-subpage-h2 pv-m-0">
+                Not sure which service fits your team best?
+              </h2>
+              <p className="pv-card-p">
+                Tell Probo what slows your business down today, such as manual spreadsheets, low local
+                calls, or high monthly software bills. You get plain-English advice and a clear
+                starting path across our four buyer goals before requesting a fixed quote or call.
+              </p>
+            </div>
+            <ProboContextTrigger
+              label="Not sure what you need? Ask Probo"
+              contextType="services"
+              contextId="services-hub-helper"
+              promptHint="I am not sure which service I need yet. Ask me about my business goal and suggest the right starting path."
+            />
+          </div>
+        </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="svc-compare-heading">
           <span className="pv-work-bp-kicker pv-kicker-mb-8">
@@ -416,6 +465,12 @@ export default function ServicesHubPage() {
                 <Link className="btn-secondary" href="/solutions">
                   Browse industry solutions
                 </Link>
+                <ProboContextTrigger
+                  label="Ask Probo which service fits"
+                  contextType="services"
+                  contextId="services-hub-cta"
+                  promptHint="Help me decide which service to start with based on my goals."
+                />
               </div>
             </div>
             <ProboCameo

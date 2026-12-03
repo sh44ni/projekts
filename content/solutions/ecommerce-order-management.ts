@@ -9,7 +9,7 @@ export const ecommerceOrderManagementSolution: Solution = {
   ogTitle: 'Custom Ecommerce Order Management & Buyer Fulfillment CRM',
   group: 'industry',
   intro:
-    'Custom ecommerce order management software tracks locked cart snapshots, payment webhooks, stock holds, and parcel dispatch as four distinct states. Your staff handle split boxes, late bank callbacks, and returns without duplicate orders while you own the store and buyer CRM with zero per-order fees.',
+    'Custom ecommerce order management software keeps product orders, online payments, stock holds, and parcel dispatch organized in one place. Your staff handle split shipments, delayed payment confirmations, and returns without duplicate orders while you own the store and customer CRM with zero per-order fees.',
   service: 'web-application-development',
   study: 'opulique-oman',
   author: 'umar-farooq',

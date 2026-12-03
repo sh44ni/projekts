@@ -9,7 +9,7 @@ export const spreadsheetToCustomCrmSolution: Solution = {
   ogTitle: 'Spreadsheet to Custom CRM — Dry-Run Cutover & Audit Trails',
   group: 'workflow',
   intro:
-    'A spreadsheet to custom CRM migration replaces fragile Excel and Google Sheets tabs with relational records, role permissions, and an audit trail. We map your live process, rehearse imports in staging, and reconcile row counts and money totals before cutover. Your team keeps every record without broken formulas.',
+    'A spreadsheet to custom CRM migration replaces fragile Excel and Google Sheets tabs with linked customer records, staff permissions, and clear change history. We map your live process, test imports safely before launch, and check every row count and money total before cutover. Your team keeps every record without broken formulas.',
   service: 'custom-software-development',
   study: 'rise-up-construction',
   author: 'umar-farooq',
@@ -202,6 +202,23 @@ export const spreadsheetToCustomCrmSolution: Solution = {
     },
     {
       type: 'h2',
+      id: 'custom-crm-sales-service-process',
+      text: 'Custom CRM systems built around your sales and service process',
+    },
+    {
+      type: 'p',
+      text: 'Moving off spreadsheets only pays off when the new CRM matches how your team sells and delivers work. Generic CRMs force field estimators, intake coordinators, and office billing teams into rigid sales-funnel stages that hide real handoffs. In a custom CRM development project, every stage, checklist, and approval gate follows your live operating steps.',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**Lead intake to quote handoff:** New enquiries, inspection photos, and service notes flow directly into estimating queues without retyping.',
+        '**Department-specific permissions:** Sales reps see active leads and schedules, while managers control pricing margins, payouts, and bulk exports.',
+        '**Connected delivery stages:** Once a quote is approved, the same client record carries into job dispatch, client updates, and final billing.',
+      ],
+    },
+    {
+      type: 'h2',
       id: 'custom-crm-vs-saas-vs-lowcode',
       text: 'Custom CRM vs per-seat SaaS vs Airtable grids',
     },
@@ -241,8 +258,8 @@ export const spreadsheetToCustomCrmSolution: Solution = {
         [
           'Seat fees',
           'Part of office suite.',
-          '$20-$45+ per user each month.',
-          '$0 per-seat fees; you own the code.',
+          'Tiered per-user monthly fees.',
+          'No per-user seat fees; you own the code.',
         ],
       ],
     },

@@ -26,7 +26,9 @@ import {
   SERVICE_PRICING,
 } from '../../../content/pricing';
 import InlineText from '../../../lib/inline-text';
+import { getPublicCatalog } from '../../../lib/catalog-public';
 import RelatedSolutions from '../../../components/shared/RelatedSolutions';
+import ProboContextTrigger from '../../../components/ui/ProboContextTrigger';
 import {
   buildMetadata,
   buildServiceSchema,
@@ -65,14 +67,16 @@ export async function generateMetadata({ params }) {
 }
 
 const SERVICE_CTA_LABELS = {
-  'custom-software-development': 'custom software',
+  'custom-software-development': 'custom business software',
   'web-application-development': 'web application',
   'mobile-app-development': 'mobile app',
   'mvp-development': 'startup MVP',
   'ai-automation': 'AI automation',
   'product-design': 'product design',
-  'search-engine-optimization': 'technical SEO',
+  'search-engine-optimization': 'local & small business SEO',
   'paid-advertising': 'Google & Meta Ads',
+  'apple-google-wallet-development': 'Wallet loyalty',
+  'nextjs-seo-audit': 'Next.js SEO audit',
 };
 
 export default async function ServiceDetailPage({ params }) {
@@ -164,6 +168,8 @@ export default async function ServiceDetailPage({ params }) {
 
   const hasProofSection = Boolean(relatedCaseStudy || matchedPortfolio.length > 0);
   const afterContactSteps = PROCESS_STEPS.slice(0, 3);
+  const { services: catalogServices } = getPublicCatalog();
+  const catalogMeta = catalogServices.find((item) => item.id === service.slug) || null;
 
   return (
     <>
@@ -203,6 +209,12 @@ export default async function ServiceDetailPage({ params }) {
               <Link className="btn-secondary" href="/services">
                 All services
               </Link>
+              <ProboContextTrigger
+                label="Ask Probo if this fits"
+                contextType="service"
+                contextId={service.slug}
+                promptHint={`Is ${service.title} the right fit for my business right now?`}
+              />
             </div>
           </div>
 
@@ -265,7 +277,7 @@ export default async function ServiceDetailPage({ params }) {
 
               <div className="pv-service-probo-copy">
                 <h2 id="interactive-workbench-heading" className="pv-service-workbench-h2">
-                  {service.workbenchH2 || 'Engineered around real operations, not generic templates'}
+                  {service.workbenchH2 || 'Built around real business operations, not generic templates'}
                 </h2>
                 <p className="pv-service-workbench-tip">
                   {service.proboTip ||
@@ -283,7 +295,7 @@ export default async function ServiceDetailPage({ params }) {
         {Array.isArray(service.painPoints) && service.painPoints.length > 0 ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-pain-heading">
             <span className="pv-work-bp-kicker pv-kicker-mb-8">
-              When it is time
+              Is this for you?
             </span>
             <h2 id="service-pain-heading" className="pv-subpage-h2">
               {service.painPointsHeading ||
@@ -299,6 +311,18 @@ export default async function ServiceDetailPage({ params }) {
                 </article>
               ))}
             </div>
+            {catalogMeta?.relevantIndustries?.length ? (
+              <div className="pv-surface-box pv-mt-20 pv-stack-sm">
+                <span className="pv-work-bp-kicker">Best-fit teams and industries</span>
+                <div className="pv-work-tags">
+                  {catalogMeta.relevantIndustries.map((industry) => (
+                    <span key={industry} className="pv-work-tag">
+                      {industry}.
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </Reveal>
         ) : null}
 
@@ -332,6 +356,16 @@ export default async function ServiceDetailPage({ params }) {
               </ul>
             </div>
           </div>
+          {catalogMeta?.exclusions?.length ? (
+            <div className="pv-surface-box pv-mt-20 pv-stack-sm">
+              <h3 className="pv-card-h">What stays outside scope or is billed separately</h3>
+              <ul className="pv-check-list">
+                {catalogMeta.exclusions.map((item) => (
+                  <li key={item}>{item.endsWith('.') ? item : `${item}.`}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </Reveal>
 
         {Array.isArray(service.useCases) && service.useCases.length > 0 ? (
@@ -395,110 +429,6 @@ export default async function ServiceDetailPage({ params }) {
             </div>
           </Reveal>
         ) : null}
-
-        <RelatedSolutions serviceSlug={service.slug} />
-        {Array.isArray(service.bodySections) && service.bodySections.length > 0
-          ? service.bodySections.map((sec, sIdx) => (
-              <Reveal
-                key={sec.id || sec.h2}
-                as="section"
-                className="pv-subpage-band"
-                aria-labelledby={`svc-body-${sIdx}`}
-              >
-                <h2 id={`svc-body-${sIdx}`} className="pv-subpage-h2">
-                  {sec.h2}
-                </h2>
-                <div className="pv-prose-stack">
-                  {sec.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx} className="pv-prose-p">
-                      <InlineText text={p} />
-                    </p>
-                  ))}
-                </div>
-                {Array.isArray(sec.h3s) && sec.h3s.length > 0 ? (
-                  <div className="pv-two-col-cards pv-mt-18">
-                    {sec.h3s.map((sub) => (
-                      <article key={sub.title} className="pv-surface-box pv-stack-xs">
-                        <h3 className="pv-card-h">{sub.title}</h3>
-                        <p className="pv-card-p pv-card-p--md">
-                          <InlineText text={sub.text} />
-                        </p>
-                      </article>
-                    ))}
-                  </div>
-                ) : null}
-              </Reveal>
-            ))
-          : null}
-
-        {Array.isArray(service.stack) && service.stack.length > 0 ? (
-          <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-stack-heading">
-            <span className="pv-work-bp-kicker pv-kicker-mb-8">
-              Technology choices
-            </span>
-            <h2 id="service-stack-heading" className="pv-subpage-h2">
-              {`Architecture & stack for ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()}`}
-            </h2>
-            <div className="pv-two-col-cards">
-              {service.stack.map((item) => (
-                <article key={item.name} className="pv-surface-box pv-stack-xs">
-                  <h3 className="pv-card-h">{item.name}</h3>
-                  <p className="pv-card-p">
-                    <InlineText text={item.why} />
-                  </p>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-        ) : null}
-
-        {Array.isArray(service.timeline) && service.timeline.length > 0 ? (
-          <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-timeline-heading">
-            <span className="pv-work-bp-kicker pv-kicker-mb-8">
-              Cadence &amp; milestones
-            </span>
-            <h2 id="service-timeline-heading" className="pv-subpage-h2">
-              {`Phase-by-phase ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} rollout`}
-            </h2>
-            <div className="pv-two-col-cards">
-              {service.timeline.map((step) => (
-                <article key={step.label + step.title} className="pv-surface-box pv-stack-xs">
-                  <span className="pv-work-bp-kicker">{step.label}</span>
-                  <h3 className="pv-card-h">{step.title}</h3>
-                  <p className="pv-card-p">
-                    <InlineText text={step.body} />
-                  </p>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-        ) : null}
-
-        {service.costDrivers ? (
-          <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-cost-drivers-heading">
-            <h2 id="service-cost-drivers-heading" className="pv-subpage-h2">
-              {service.costDrivers.heading || `What shapes ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} scope and budget`}
-            </h2>
-            <BlogDiagramCard diagram={service.costDrivers} />
-          </Reveal>
-        ) : null}
-
-        <Reveal as="section" className="pv-subpage-band" aria-labelledby="process-summary-heading">
-          <h2 id="process-summary-heading" className="pv-subpage-h2">
-            How we deliver {SERVICE_CTA_LABELS[service.slug] || service.title}
-          </h2>
-          <ol className="pv-work-bp-flow pv-m-0">
-            {service.processSummary.map((step) => (
-              <li key={step} className="pv-work-bp-step">
-                <div
-                  className="pv-work-bp-node pv-bp-node-lg"
-                >
-                  <span>{step}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
 
         {hasProofSection ? (
           <Reveal as="section" className="pv-subpage-band" aria-labelledby="related-case-study-heading">
@@ -663,7 +593,7 @@ export default async function ServiceDetailPage({ params }) {
 
             <div className="pv-surface-box pv-mt-20 pv-banner-row pv-banner-row--gap14">
               <p className="pv-card-p">
-                Want an architecture walkthrough of a system like this for your team?
+                Want a walkthrough of how a system like this could work for your team?
               </p>
               <Link className="btn-primary" href={contactHref}>
                 Request a scope &amp; walkthrough
@@ -695,6 +625,115 @@ export default async function ServiceDetailPage({ params }) {
               </details>
             ))}
           </div>
+        </Reveal>
+
+        <RelatedSolutions serviceSlug={service.slug} />
+        {Array.isArray(service.bodySections) && service.bodySections.length > 0
+          ? service.bodySections.map((sec, sIdx) => (
+              <Reveal
+                key={sec.id || sec.h2}
+                as="section"
+                className="pv-subpage-band"
+                aria-labelledby={`svc-body-${sIdx}`}
+              >
+                {sIdx === 0 ? (
+                  <span className="pv-work-bp-kicker pv-kicker-mb-8">
+                    Technical architecture &amp; methodology
+                  </span>
+                ) : null}
+                <h2 id={`svc-body-${sIdx}`} className="pv-subpage-h2">
+                  {sec.h2}
+                </h2>
+                <div className="pv-prose-stack">
+                  {sec.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="pv-prose-p">
+                      <InlineText text={p} />
+                    </p>
+                  ))}
+                </div>
+                {Array.isArray(sec.h3s) && sec.h3s.length > 0 ? (
+                  <div className="pv-two-col-cards pv-mt-18">
+                    {sec.h3s.map((sub) => (
+                      <article key={sub.title} className="pv-surface-box pv-stack-xs">
+                        <h3 className="pv-card-h">{sub.title}</h3>
+                        <p className="pv-card-p pv-card-p--md">
+                          <InlineText text={sub.text} />
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                ) : null}
+              </Reveal>
+            ))
+          : null}
+
+        {Array.isArray(service.stack) && service.stack.length > 0 ? (
+          <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-stack-heading">
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
+              Technology choices
+            </span>
+            <h2 id="service-stack-heading" className="pv-subpage-h2">
+              {`Architecture & stack for ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()}`}
+            </h2>
+            <div className="pv-two-col-cards">
+              {service.stack.map((item) => (
+                <article key={item.name} className="pv-surface-box pv-stack-xs">
+                  <h3 className="pv-card-h">{item.name}</h3>
+                  <p className="pv-card-p">
+                    <InlineText text={item.why} />
+                  </p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
+
+        {Array.isArray(service.timeline) && service.timeline.length > 0 ? (
+          <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-timeline-heading">
+            <span className="pv-work-bp-kicker pv-kicker-mb-8">
+              Cadence &amp; milestones
+            </span>
+            <h2 id="service-timeline-heading" className="pv-subpage-h2">
+              {`Phase-by-phase ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} rollout`}
+            </h2>
+            <div className="pv-two-col-cards">
+              {service.timeline.map((step) => (
+                <article key={step.label + step.title} className="pv-surface-box pv-stack-xs">
+                  <span className="pv-work-bp-kicker">{step.label}</span>
+                  <h3 className="pv-card-h">{step.title}</h3>
+                  <p className="pv-card-p">
+                    <InlineText text={step.body} />
+                  </p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
+
+        {service.costDrivers ? (
+          <Reveal as="section" className="pv-subpage-band" aria-labelledby="service-cost-drivers-heading">
+            <h2 id="service-cost-drivers-heading" className="pv-subpage-h2">
+              {service.costDrivers.heading || `What shapes ${SERVICE_CTA_LABELS[service.slug] || service.title.toLowerCase()} scope and budget`}
+            </h2>
+            <BlogDiagramCard diagram={service.costDrivers} />
+          </Reveal>
+        ) : null}
+
+        <Reveal as="section" className="pv-subpage-band" aria-labelledby="process-summary-heading">
+          <h2 id="process-summary-heading" className="pv-subpage-h2">
+            How we deliver {SERVICE_CTA_LABELS[service.slug] || service.title}
+          </h2>
+          <ol className="pv-work-bp-flow pv-m-0">
+            {service.processSummary.map((step) => (
+              <li key={step} className="pv-work-bp-step">
+                <div
+                  className="pv-work-bp-node pv-bp-node-lg"
+                >
+                  <span>{step}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Reveal>
 
         <Reveal as="aside" className="pv-subpage-band" aria-labelledby="related-capabilities-heading">
@@ -795,6 +834,12 @@ export default async function ServiceDetailPage({ params }) {
                 <Link className="btn-secondary" href="/case-studies">
                   See our work
                 </Link>
+                <ProboContextTrigger
+                  label="Review scope with Probo"
+                  contextType="service"
+                  contextId={`${service.slug}-cta`}
+                  promptHint={`Help me scope ${service.title} for my business.`}
+                />
               </div>
             </div>
 

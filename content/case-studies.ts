@@ -7,17 +7,61 @@ export type CaseStudyWithMeta = CaseStudy & {
   updatedAt?: string;
   author?: string;
   editorId?: string;
+  claimIds?: string[];
+  atAGlance?: {
+    liveStatus: string;
+    externalUrlLabel?: string;
+    deliveredSummary: string;
+  };
+  whatWeBuilt?: {
+    title: string;
+    intro: string;
+    modules: {
+      audience: string;
+      title: string;
+      summary: string;
+      bullets: string[];
+      statusNote?: string;
+    }[];
+  };
+  workflowDiagram?: {
+    title: string;
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption: string;
+    steps: { label: string; detail: string }[];
+  };
+  businessImpact?: {
+    title: string;
+    measuredTitle: string;
+    measuredBullets: string[];
+    enablementTitle: string;
+    enablementBullets: string[];
+    scopeNote: string;
+  };
+  ownershipCost?: {
+    title: string;
+    removedTitle: string;
+    removedBullets: string[];
+    ongoingTitle: string;
+    ongoingBullets: string[];
+  };
+  relatedSolutions?: { slug: string; label: string }[];
+  relatedTools?: { slug: string; label: string }[];
+  serviceAnchors?: Record<string, string>;
 };
 
 export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'glitz-and-glamour-studio',
     kind: 'full',
-    title: 'Glitz & Glamour Studio: custom salon booking platform with Apple & Google Wallet loyalty',
-    seoTitle: 'Glitz & Glamour: 64/69 URLs with Custom Salon Booking',
+    title: 'Helping a salon attract, book and retain customers with one custom platform.',
+    seoTitle: 'Glitz & Glamour: 64/69 URLs & Owned Salon Platform',
     metaDescription:
-      'See how Glitz & Glamour Studio replaced loyalty SaaS with a custom salon booking platform, Wallet passes, and 11,851 Google impressions in 90 days.',
-    ogTitle: 'Glitz & Glamour: 64/69 Indexed URLs with Booking & Wallet',
+      'How Glitz & Glamour Studio in San Marcos launched an owned booking site, Apple & Google Wallet loyalty passes, and reached 11,851 Google impressions.',
+    ogTitle: 'Glitz & Glamour Studio: Booking, Wallet Loyalty & Local SEO',
     author: 'zeeshan-khan',
     reviewedBy: 'bilal-ahmed',
     primaryKeyword: 'custom salon booking platform',
@@ -28,8 +72,14 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'local salon SEO Next.js case study',
     ],
     searchIntent: 'commercial',
-    lastReviewedAt: '2026-12-01',
+    lastReviewedAt: '2026-12-03',
     review: 'pending-sme',
+    claimIds: [
+      'glitz-gsc-90d-clicks-impr',
+      'glitz-gsc-indexed-urls',
+      'glitz-single-h1-crawl',
+      'glitz-wallet-loyalty-saas-removal',
+    ],
     sources: [
       {
         label: 'Apple Developer — PassKit Package Format & Web Service Reference',
@@ -61,7 +111,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         type: 'screenshot',
         ref: '/case-studies/glitz/storefront-hero.webp',
-        note: 'Production San Marcos storefront (glitzandglamours.com) and 7 North County city pages.',
+        note: 'Production San Marcos Suite 101 storefront (glitzandglamours.com) and local North County pages.',
       },
       {
         type: 'screenshot',
@@ -70,13 +120,13 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     headline:
-      'Glitz & Glamour Studio replaced monthly loyalty SaaS and flat PDFs with one custom salon booking platform on Next.js 16. Completed visits auto-stamp Apple and Google Wallet passes. Brides sign 7-stage (29-step) bilingual contracts on phones, and Google Search Console reached 11,851 impressions in 90 days.',
+      'Glitz & Glamour Studio in San Marcos (Suite 101) replaced a monthly loyalty subscription and static event PDFs with one custom booking platform. Guests save stamp cards straight to Apple Wallet or Google Wallet, book with an AI style assistant backed by staff takeover, and sign bilingual English or Spanish contracts on any phone.',
     cardHeadline:
-      'Owned booking platform, automated Wallet loyalty & local search — replacing paid SaaS.',
+      'Owned booking platform, automated Wallet loyalty & local search — replacing paid loyalty SaaS.',
     cardSummary:
-      'Custom Next.js 16 storefront in San Marcos, CA with automatic Apple & Google Wallet stamps, Kitty 2.0 vision AI, and a 7-stage (29-step) EN/ES contract wizard.',
+      'San Marcos Suite 101 salon platform on Next.js 16 and PostgreSQL with auto-stamped Wallet passes, Kitty 2.0 vision AI, and a 7-stage (29-step) EN/ES contract wizard.',
     industry: 'Beauty & Salon Studio',
-    location: 'San Marcos, CA',
+    location: 'San Marcos, CA (Suite 101)',
     client: 'Glitz & Glamour Studio',
     clientLogoFile: 'glitzandglamour.svg',
     domain: 'glitzandglamours.com',
@@ -84,55 +134,175 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'custom-software-development',
       'web-application-development',
       'mobile-app-development',
-      'mvp-development',
       'ai-automation',
-      'product-design',
       'search-engine-optimization',
     ],
-    tags: [
-      'Custom Software',
-      'Apple & Google Wallet',
-      'AI Vision Concierge',
-      'Technical SEO',
-      'Bilingual Contracts',
-      'Expo Mobile',
+    serviceAnchors: {
+      'custom-software-development': 'Explore custom booking and business software',
+      'web-application-development': 'See customer portal and web app development',
+      'mobile-app-development': 'Read about Expo iOS and Android companion apps',
+      'ai-automation': 'Explore AI assistants with staff takeover',
+      'search-engine-optimization': 'Review local and small business SEO services',
+    },
+    relatedSolutions: [
+      { slug: 'salon-loyalty-software', label: 'Read the salon loyalty software blueprint' },
+      { slug: 'bilingual-contract-signing', label: 'See bilingual event contract signing flows' },
     ],
+    relatedTools: [
+      { slug: 'wallet-loyalty-cost-calculator', label: 'Model Apple and Google Wallet loyalty costs' },
+      { slug: 'custom-software-tco-calculator', label: 'Compare software subscriptions vs owned builds' },
+    ],
+    tags: [
+      'Booking Platform',
+      'Apple & Google Wallet',
+      'AI Style Assistant',
+      'Local SEO',
+      'Bilingual Contracts',
+      'Member Mobile App',
+    ],
+    atAGlance: {
+      liveStatus: 'Live in daily studio use at 935 W San Marcos Blvd, Suite 101.',
+      externalUrlLabel: 'Visit glitzandglamours.com',
+      deliveredSummary:
+        'Appointment booking site, automatic Apple and Google Wallet stamps, Kitty 2.0 vision chat with staff takeover, 7-stage (29-step) EN/ES bridal contracts, Expo app, and local SEO.',
+    },
     problem:
-      'Glitz & Glamour Studio paid a monthly loyalty app fee, yet front-desk staff still had to scan QR codes by hand at checkout. Search lagged nearby salons: only 7 of 45 sitemap URLs were indexed on Google in May 2026. Bilingual bridal agreements also ran on flat PDFs with manual deposit math.',
+      'Glitz & Glamour Studio paid a monthly loyalty app fee while desk staff still scanned QR codes by hand. Only 7 of 45 sitemap URLs were indexed in May 2026, and bilingual bridal forms used flat PDFs.',
     approach:
-      'We built one owned [web application](/services/web-application-development) on Next.js 16, PostgreSQL, and MinIO, paired with an Expo [mobile app](/services/mobile-app-development) and [salon loyalty blueprint](/solutions/salon-loyalty-software). Marked-complete visits auto-stamp Apple and Google Wallet cards. [AI automation](/services/ai-automation) reads up to 4 style photos to suggest open slots, and [custom software](/services/custom-software-development) runs EN/ES contracts.',
+      'We unified booking, [web portals](/services/web-application-development), an Expo [mobile app](/services/mobile-app-development), and [salon loyalty software](/solutions/salon-loyalty-software) in PostgreSQL. Finished visits auto-stamp Wallet passes. [Guarded AI](/services/ai-automation) inspects style photos against live slots, and [custom software](/services/custom-software-development) runs EN/ES contracts.',
     result:
-      'In Google Search Console (as of Dec 1, 2026), Glitz hit 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, +77.7% impressions vs prior 90d; 612 clicks and 21,755 impressions Mar 20 – Nov 29). That rose from 53 clicks and 1,730 impressions in May. Today 64 of 69 sitemap URLs are indexed, 80/80 pages pass single-H1 checks, and SaaS loyalty fees are $0.',
+      'In Google Search Console (Dec 1, 2026), Glitz hit 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, +77.7% impressions vs prior 90d). Sitemap indexing reached 64 of 69 URLs, 80/80 pages pass single-H1 checks, and the monthly loyalty SaaS fee was removed.',
     beforeDayCopy: {
-      title: 'Front-desk work before our custom salon booking platform',
+      title: 'Before: front-desk friction and low local visibility',
       paragraphs: [
-        'At the San Marcos studio (935 W San Marcos Blvd, Suite 101), every service runs by appointment, yet desk staff juggled split admin chores. Guests asked why stamps lagged when a busy cashier missed scanning a separate QR app. When a bride or quinceanera family asked for Spanish terms, staff emailed flat PDFs, texted 50% deposit math, and waited days for scans.',
-        'Meanwhile, North County San Diego buyers searching for nail art, balayage, or bridal hair rarely saw local pages. Most site URLs missed Google’s index. Moving bookings, agreements, Wallet passes, and [technical SEO](/services/search-engine-optimization) onto one owned system put desk work in one place.',
+        'At the San Marcos studio (Suite 101), every service runs by appointment. Before launch, desk staff juggled split tools. Guests noticed missing stamps when a busy stylist missed scanning a separate QR app at checkout.',
+        'Bridal and quinceanera bookings took days over email. Staff sent flat English PDFs, texted 50% deposit math, and waited for scans. Meanwhile, only 7 of 45 sitemap URLs appeared on Google in May 2026, holding back local North County search clicks.',
+      ],
+    },
+    whatWeBuilt: {
+      title: 'What we built for salon guests and studio staff',
+      intro:
+        'One shared schedule and customer record powers online booking, Wallet stamps, bilingual contracts, and reception tools.',
+      modules: [
+        {
+          audience: 'For salon guests',
+          title: 'Online booking and Kitty 2.0 style assistant',
+          summary:
+            'Visitors browse 28 services and pick open 15-minute slots from any phone.',
+          bullets: [
+            'Guests upload up to 4 inspiration photos in Kitty 2.0 while 10 live database tools verify Pacific-time slots.',
+            'Bridal and quinceanera clients submit event requests through a 3-step quote quiz.',
+          ],
+        },
+        {
+          audience: 'For returning members',
+          title: 'Automatic Apple and Google Wallet loyalty stamps',
+          summary:
+            'Stamp cards sit inside Apple Wallet and Google Wallet with zero extra app downloads.',
+          bullets: [
+            'Completed visits award one stamp automatically across Apple Wallet, Google Wallet, web /card, and mobile with a !booking.stampAwarded guard.',
+            'Members track 10th-visit rewards, birthday spins, and personal GLAM referral codes.',
+          ],
+        },
+        {
+          audience: 'For bridal clients and staff',
+          title: '7-stage (29-step) bilingual EN/ES contract wizard',
+          summary:
+            'Event clients read terms in English or Spanish and sign on phones instead of zooming flat PDFs.',
+          bullets: [
+            'Four active templates (GGS-SVC-001, 002, 001ES, 002ES) walk signers across 31 clauses and 23 initial checkpoints while calculating 50% retainers.',
+            'Studio countersignature saves signed PDFs to private MinIO S3 storage with audit logs.',
+          ],
+        },
+        {
+          audience: 'For studio management',
+          title: 'Admin queue, human chat takeover, and Expo mobile app',
+          summary:
+            'Staff manage daily appointments, client intake forms, and live AI threads from one console.',
+          bullets: [
+            'Receptionists monitor Kitty 2.0 threads in /admin/chats and toggle isTakenOver to take over live conversations.',
+            'The Expo iOS and Android member app shares booking and loyalty APIs alongside cookieless page metrics.',
+          ],
+          statusNote:
+            'Scope honesty: Apple Sign-In and email OTP are live in mobile; native mobile Google Sign-In stays marked Coming Soon.',
+        },
+      ],
+    },
+    workflowDiagram: {
+      title: 'How booking, Wallet stamps, contracts, and staff takeover work together',
+      src: '/diagrams/salon-loyalty-software-workflow.svg',
+      alt: 'Workflow diagram showing Glitz & Glamour guest booking, Kitty AI with staff takeover, visit completion, and automatic Apple and Google Wallet stamp updates',
+      width: 1200,
+      height: 675,
+      caption:
+        'A single PostgreSQL record links online search discovery, Kitty 2.0 booking, visit completion, and Wallet updates.',
+      steps: [
+        {
+          label: '1. Search landing & booking',
+          detail: 'Guests find San Marcos service pages and pick slots or upload style photos to Kitty 2.0.',
+        },
+        {
+          label: '2. EN/ES event signing',
+          detail: 'Event clients complete the 7-stage (29-step) wizard with 23 initials and 50% retainer math.',
+        },
+        {
+          label: '3. Staff queue & takeover',
+          detail: 'Desk staff run daily appointments and step into any AI thread in one click.',
+        },
+        {
+          label: '4. Auto Wallet stamp',
+          detail: 'Finished visits push silent Apple PassKit APNs and Google Wallet balance updates.',
+        },
+      ],
+    },
+    businessImpact: {
+      title: 'Business impact: measured search coverage vs daily studio enablement',
+      measuredTitle: 'Measured Search Console & crawl outcomes',
+      measuredBullets: [
+        '266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, reported Dec 1) — +77.7% impressions and +6.8% clicks vs prior 90d (249 clicks, 6,670 impressions); all-history Mar 20 – Nov 29 logged 612 clicks and 21,755 impressions (98.5% US clicks).',
+        '64 of 69 submitted sitemap URLs indexed as of Dec 1, 2026, vs 7 of 45 on May 7, 2026 (sitemap denominator changed after Nov 28 URL consolidation).',
+        '80 of 80 indexable HTML pages passed Screaming Frog single-H1 checks on Nov 12, 2026.',
+      ],
+      enablementTitle: 'Qualitative operational enablement in daily work',
+      enablementBullets: [
+        'Desk staff stop scanning QR loyalty apps because completed visits stamp Apple and Google Wallets automatically.',
+        'Spanish-speaking bridal clients initial 23 checkpoints and confirm 50% retainers directly on phones.',
+        'Staff step into AI booking threads via /admin/chats while service menus and Expo mobile read one database.',
+      ],
+      scopeNote:
+        'Measurement note: we report verified Search Console and crawl metrics alongside built features. Internal booking counts and revenue totals are not published.',
+    },
+    ownershipCost: {
+      title: 'Ownership and ongoing cost implications',
+      removedTitle: 'Removed monthly fees and manual steps',
+      removedBullets: [
+        'Removed the prior monthly third-party loyalty software subscription via owned PassKit and Google Wallet cards.',
+        'Stopped manual desk QR scanning so guests keep stamps consistently across code, database, keys, and Search Console owned by the studio.',
+      ],
+      ongoingTitle: 'Remaining ongoing operating costs',
+      ongoingBullets: [
+        'Apple Developer Program membership ($99/yr) stays required for PassKit certificates and iOS app signing.',
+        'Cloud VPS hosting, database backups, MinIO storage, and metered Kitty 2.0 AI / messaging usage remain ongoing bills.',
       ],
     },
     saasComparison: {
-      title: 'Why build a custom salon booking platform instead of stacking SaaS',
-      columns: ['Area.', 'Split third-party SaaS.', 'Owned Glitz Next.js & Wallet build.'],
+      title: 'Why build a custom salon platform instead of stacking separate subscriptions',
+      columns: ['Area.', 'Split third-party subscriptions.', 'Owned Glitz Next.js & Wallet platform.'],
       rows: [
         [
           'Loyalty & checkout.',
-          'Monthly SaaS bill plus manual QR scans at the desk.',
+          'Monthly loyalty SaaS fee plus manual QR scans at the desk.',
           'Direct Apple PassKit & Google Wallet cards auto-stamped on visit completion.',
         ],
         [
           'Bilingual contracts.',
           'Flat English PDFs chased over email and text threads.',
-          '7-stage (29-step) EN/ES [product-designed](/services/product-design) wizard computing 50% retainers & saving PDFs.',
+          '7-stage (29-step) EN/ES [product-designed](/services/product-design) wizard computing 50% retainers & archiving PDFs.',
         ],
         [
           'After-hours booking.',
           'Missed DMs or plain forms with no live slot lookup.',
           'Kitty 2.0 vision AI reads up to 4 photos, checks slots, and supports staff takeover.',
-        ],
-        [
-          'Local search.',
-          '7/45 sitemap URLs indexed; missing or duplicate H1 tags.',
-          '64 of 69 sitemap URLs indexed (Dec 1, 2026), 80/80 clean H1s, 7 city hubs & 5 event pages.',
         ],
       ],
     },
@@ -165,18 +335,18 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     stack: [
-      'Next.js 16',
-      'PostgreSQL',
-      'Prisma',
+      'Next.js 16.1.1 & React 19.2.3',
+      'PostgreSQL & Prisma 6',
       'Apple PassKit & APNs',
       'Google Wallet REST (RS256)',
-      'Expo React Native',
+      'Expo ~54 & React Native 0.81',
       'MinIO S3 Storage',
+      'Claude Vision AI (10 Tools)',
       'Technical SEO & JSON-LD',
     ],
     heroVisual: {
       src: '/case-studies/glitz/storefront-hero.webp',
-      alt: 'Glitz & Glamour Studio custom salon booking platform storefront in San Marcos, CA',
+      alt: 'Glitz & Glamour Studio custom salon booking platform storefront in San Marcos Suite 101',
       width: 1440,
       height: 900,
       captionTitle: 'glitzandglamours.com',
@@ -194,8 +364,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         label: 'Storefront',
         route: 'glitzandglamours.com',
         src: '/case-studies/glitz/storefront-hero.webp',
-        alt: 'Glitz & Glamour Studio custom salon booking platform storefront in San Marcos, CA',
-        caption: 'San Marcos salon storefront anchoring 7 North County city pages and the /service-areas hub.',
+        alt: 'Glitz & Glamour Studio custom salon booking platform storefront in San Marcos Suite 101',
+        caption: 'San Marcos Suite 101 salon storefront anchoring North County service areas and 28 booking services.',
         width: 1440,
         height: 900,
       },
@@ -233,58 +403,51 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     pillars: [
       {
         id: 'wallet-loyalty',
-        kicker: 'Pillar 01 · Owned Digital Loyalty.',
-        title: 'Apple & Google Wallet Passes with Auto Stamps.',
+        kicker: 'Module 01 · PassKit & Google Wallet Architecture.',
+        title: 'Cryptographic .pkpass Signing, APNs Push & RS256 Google JWTs.',
         summary:
-          'We replaced monthly loyalty SaaS and desk QR scans with direct Apple and Google Wallet cards tied to finished visits.',
+          'Direct pass signing replaces third-party loyalty software while keeping idempotent stamps inside PostgreSQL.',
         highlights: [
-          'First-party [Apple PassKit](https://developer.apple.com/documentation/walletpasses) (/api/apple-wallet/v1/*) signs .pkpass cards and pushes silent HTTP/2 APNs refreshes.',
-          '[Google Wallet Loyalty API](https://developers.google.com/wallet/retail/loyalty-cards) signs RS256 tokens (jose) so Android cards update in place.',
-          'An idempotent check (!booking.stampAwarded) adds one stamp per finished visit across /card, Expo, and phone Wallets.',
-          'Stores 10-stamp VIP cycles, birthday spin flags, and GLAM-XXXXXX referral rewards in PostgreSQL.',
+          '[Apple PassKit](https://developer.apple.com/documentation/walletpasses) routes (/api/apple-wallet/v1/*) sign .pkpass cards via passkit-generator@^3.5.7 and push APNs updates via @parse/node-apn@^7.1.0.',
+          '[Google Wallet Loyalty API](https://developers.google.com/wallet/retail/loyalty-cards) signs RS256 JWTs via jose@^6.1.3 while PATCH /api/admin/bookings enforces !booking.stampAwarded before incrementing stamps (% 10), spinAvailable, and GLAM referrals.',
         ],
       },
       {
         id: 'seo-visibility',
-        kicker: 'Pillar 02 · Matched-Window Search Growth.',
-        title: 'Google Search Indexing & Local City Pages.',
+        kicker: 'Module 02 · Next.js 16.1.1 Indexation & Crawl Remediation.',
+        title: 'URL Consolidation, Single-H1 Fixes & Structured Local Hubs.',
         summary:
-          'We fixed crawl and heading bugs found in May 2026 and launched local North County San Diego landing hubs.',
+          'Server metadata, canonical cleanup, and Nov 28 URL consolidation fixed May 2026 indexation gaps.',
         highlights: [
-          'Live [Google URL Inspection](https://support.google.com/webmasters/answer/9012289) rose from 7 of 45 URLs (May 7) to 64 of 69 sitemap URLs indexed as of Dec 1, 2026 — see our [local SEO checklist](/blog/programmatic-local-seo-nextjs-technical-checklist).',
-          'Search Console reached 266 clicks and 11,851 impressions in 90 days (Sep 1 – Nov 29, 2026, +77.7% impressions vs prior 90d; 612 clicks and 21,755 impressions since Mar 20).',
-          'Fixed 2 missing-H1 and 8 duplicate-H1 bugs so 80/80 HTML pages pass Screaming Frog single-H1 checks.',
-          'Consolidated routes to /service-areas, 7 /service-areas/[city] pages, 5 /special-events/[slug] pages, 5 hubs, and 28 services.',
+          'Live [Google URL Inspection](https://support.google.com/webmasters/answer/9012289) rose from 7/45 URLs (May 7) to 64/69 sitemap URLs indexed as of Dec 1, 2026 — see our [local SEO checklist](/blog/programmatic-local-seo-nextjs-technical-checklist).',
+          'Matched 90d GSC (Sep 1 – Nov 29) hit 266 clicks and 11,851 impressions (+77.7% impressions vs prior 90d), with 80/80 single-H1 pages clean on Nov 12.',
         ],
         guardrailNote:
-          'Lab honesty: an Aug 17 PageSpeed crawl logged 7.0s mobile LCP before SSR fixes. Metadata now renders on the server while image compression continues.',
+          'Measurement honesty: Aug 17 PageSpeed logged 7.0s mobile LCP before SSR fixes; 5 service URLs remain pending as of Dec 1.',
       },
       {
         id: 'contract-wizard',
-        kicker: 'Pillar 03 · Bilingual Event Contracts.',
-        title: '7-Stage (29-Step) EN/ES Contract Signing Wizard.',
+        kicker: 'Module 03 · Bilingual Event Contract State Machine.',
+        title: '7-Stage (29-Step) EN/ES Wizard with Server Retainer Math.',
         summary:
-          'We moved bridal and quinceanera agreements from flat PDF attachments into a mobile signing flow in English and Spanish.',
+          'Structured steps and Prisma audit logs replace flat bridal PDFs with mobile signing.',
         highlights: [
-          'Four live templates (GGS-SVC-001, 002, 001ES, 002ES) render exact event package rules in one clean wizard.',
-          'Server math computes the 50% retainer, remaining balance, and due dates before the client signs.',
-          'Clients step through 7 section groups (29 mobile steps) across 31 clauses and 23 tap-to-initial checks before signing.',
-          'Signed contracts save final PDFs to private MinIO S3 storage with full audit logs and void/archive controls.',
+          'Templates (GGS-SVC-001, 002, 001ES, 002ES) run 7 stages / 29 steps across 31 clauses and 23 SPECIAL_EVENT_INIT_IDS checks.',
+          'Server routes compute 50% retainers (/api/contracts/sign/[token]/*) and archive signed PDFs to private MinIO S3.',
         ],
       },
       {
         id: 'crm-mobile',
-        kicker: 'Pillar 04 · AI Concierge & Expo App.',
-        title: 'Kitty 2.0 Vision AI, Staff Takeover & Expo Mobile.',
+        kicker: 'Module 04 · Guarded Vision AI & Expo Companion Stack.',
+        title: 'Kitty 2.0 (4 Photos, 10 Tools, isTakenOver) & Expo Member App.',
         summary:
-          'We linked after-hours AI booking help, event quote quizzes, one-click staff takeover, and an Expo app to one SQL backend.',
+          'Claude tool calls inspect MinIO photos against PostgreSQL slots with one-click staff takeover.',
         highlights: [
-          'Kitty 2.0 reads up to 4 uploaded style photos, runs 10 live calendar tools, and pairs with a 3-step Event Quote Quiz.',
-          'Staff watch live threads in /admin/chats and flip human takeover (isTakenOver) in one click — see our [AI guardrails guide](/blog/ai-workflow-automation-human-in-the-loop-guardrails).',
-          'The Expo (~54.0.0, React Native 0.81.5) app (com.glitzandglamours.member) shares the same APIs — see [React Native vs Flutter](/blog/flutter-vs-react-native-which-should-you-choose).',
+          'Kitty 2.0 inspects up to 4 MinIO photos and runs 10 typed tools against Booking, BlockedDate, and ManualBlock tables.',
+          'Staff toggle ChatConversation.isTakenOver in /admin/chats per our [AI guardrails guide](/blog/ai-workflow-automation-human-in-the-loop-guardrails); Expo (~54.0.0) member app shares APIs.',
         ],
         guardrailNote:
-          'Scope honesty: mobile Google Sign-In stays marked Coming Soon until needed; unused review-token and bulk email helpers stay outside claimed automation.',
+          'Audit note: PageTracker waits 12s or interaction; native mobile Google Sign-In remains Coming Soon.',
       },
     ],
     gallery: [
@@ -292,7 +455,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         id: 'services-catalog',
         src: '/case-studies/glitz/services-catalog.webp',
         alt: 'Glitz & Glamour Studio service catalog and pricing cards',
-        caption: 'One service catalog powers SEO category hubs, web booking, and Expo mobile menus.',
+        caption: 'Shared service catalog for SEO hubs, web booking, and Expo mobile.',
         width: 1440,
         height: 900,
       },
@@ -300,15 +463,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         id: 'special-events-quiz',
         src: '/case-studies/glitz/special-events-quiz.webp',
         alt: '3-step special-event custom pricing quiz modal',
-        caption: '3-step Event Proposal quiz qualifies bridal, quinceanera, and group inquiries fast.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'seo-service-areas',
-        src: '/case-studies/glitz/seo-service-areas.webp',
-        alt: 'North County San Diego local SEO service-areas hub',
-        caption: 'North County San Diego landing hub (/service-areas + 7 city pages) with breadcrumb schema.',
+        caption: '3-step Event Proposal quiz for bridal, quinceanera, and group inquiries.',
         width: 1440,
         height: 900,
       },
@@ -316,15 +471,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         id: 'booking-pipeline',
         src: '/case-studies/glitz/booking-pipeline.webp',
         alt: 'Glitz & Glamour admin console booking schedule and queue',
-        caption: 'Front-desk queue tracks visit status and fires automatic Wallet stamp updates.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'admin-analytics',
-        src: '/case-studies/glitz/admin-analytics.webp',
-        alt: 'First-party cookieless traffic dashboard in salon admin panel',
-        caption: 'Cookieless PageView dashboard logs sessions, dwell time, and UTM sources.',
+        caption: 'Desk queue tracking visit completion and automatic Wallet stamps.',
         width: 1440,
         height: 900,
       },
@@ -332,56 +479,40 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         id: 'admin-ai-chats',
         src: '/case-studies/glitz/admin-ai-chats.webp',
         alt: 'Admin AI chat monitor with one-click staff takeover toggle',
-        caption: 'Live /admin/chats console lets staff inspect AI threads or take over in one click.',
+        caption: 'Live /admin/chats monitor for AI threads and one-click staff takeover.',
         width: 1440,
         height: 900,
       },
     ],
     nextStepsBacklog: [
-      'Compress large hero images and trim font load to cut mobile LCP down from the Aug 17 7.0s baseline.',
-      'Turn on native Google Sign-In in the Expo app if members ask for it alongside Apple Sign-In and email OTP.',
-      'Index the last 5 service pages in Search Console and wire review SMS links when staff want them.',
+      'Lower mobile LCP from the Aug 17 7.0s baseline and index the remaining 5 service URLs.',
+      'Add native mobile Google Sign-In in Expo alongside Apple Sign-In and email OTP if requested.',
     ],
-    idealFor: [
-      'Hair, nail, and beauty studios replacing monthly booking or loyalty SaaS fees.',
-      'Bridal, event, and med-spa teams needing EN/ES contracts and 50% deposit math.',
-      'Local service brands competing for city-level Google search clicks.',
-      'Desk teams wanting after-hours AI booking paired with one-click human takeover.',
-    ],
+    idealFor: [],
     faqs: [
       {
         question: 'Do guests need an app to collect Glitz loyalty stamps?',
         answer:
-          'No. Cards live in Apple Wallet and Google Wallet. They update via PassKit APNs and RS256 tokens when a visit finishes. Members can also check stamps on /card or the Expo app.',
+          'No. Cards live in Apple Wallet and Google Wallet and update via PassKit APNs and RS256 tokens when a visit finishes.',
       },
       {
         question: 'How do you compare Search Console growth fairly?',
         answer:
-          'We compare equal 90-day windows. As of Dec 1, 2026, Glitz logged 266 clicks and 11,851 impressions (Sep 1 – Nov 29) vs 249 clicks and 6,670 impressions in the prior 90d (+77.7% impr, +6.8% clicks), up from 53 clicks in May.',
+          'We compare matched 90-day windows: 266 clicks and 11,851 impressions (Sep 1 – Nov 29) vs 249 clicks and 6,670 impressions prior (+77.7% impressions, +6.8% clicks).',
       },
       {
-        question: 'What happens when Kitty 2.0 hits a hard bridal question?',
+        question: 'What ongoing costs remain after removing the loyalty SaaS app?',
         answer:
-          'Staff watch live threads in /admin/chats and flip manual takeover (isTakenOver) anytime. That mutes AI replies right away and keeps full chat history in one view.',
-      },
-      {
-        question: 'Why use a 7-stage (29-step) contract wizard instead of a PDF?',
-        answer:
-          'Flat PDFs break on phones and miss initials. Our EN/ES wizard guides brides through 31 clauses and 23 tap-to-initial checks, computes 50% retainers, and saves signed PDFs to MinIO S3.',
-      },
-      {
-        question: 'How do you price a custom booking, Wallet, and SEO build?',
-        answer:
-          'New builds ship under a written fixed quote agreed up front. Optional SEO or care runs on a flat [monthly plan](/pricing) with zero hourly billing. See our [software cost guide](/blog/how-much-does-custom-software-development-cost).',
+          'Monthly loyalty SaaS fees were removed, while cloud hosting, AI and SMS usage, and the $99/yr Apple Developer membership remain separate. See our [software cost guide](/blog/how-much-does-custom-software-development-cost).',
       },
     ],
     verificationNotes: [
-      'Search metrics reflect Dec 1, 2026 GSC exports (Sep 1 – Nov 29 90d window + URL Inspection) and the Nov 12 Screaming Frog crawl.',
-      'Wallet push, !booking.stampAwarded checks, and 7-stage (29-step) contract routes match glitzandglamourmvp source code.',
-      'Deferred helpers (mobile Google Sign-In and unused review/email scripts) stay outside claimed live automation.',
+      'Location confirmed as San Marcos Suite 101 (935 W San Marcos Blvd) per studioPolicies.ts and public/llms.txt.',
+      'Search metrics reflect Dec 1, 2026 GSC exports (Sep 1 – Nov 29 90d + post-Nov 28 URL Inspection) and Nov 12 Screaming Frog crawl.',
+      'Wallet push, !booking.stampAwarded, 7-stage (29-step) wizard, and Kitty 2.0 takeover trace to glitzandglamourmvp source.',
     ],
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-03',
     editorId: 'zeeshan-khan',
     featured: true,
     sample: false,
@@ -390,25 +521,31 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'rise-up-construction',
     kind: 'full',
-    title: 'Rise Up Roofing & Construction: roofing and construction CRM, Proposal Studio & local SEO',
-    seoTitle: 'Rise Up: 24,081 Impressions with Custom Roofing CRM',
+    title: 'Connecting customer enquiries, roofing estimates and job management in one system.',
+    seoTitle: 'Rise Up Roofing: Custom CRM, Estimates & 24,081 Impr',
     metaDescription:
-      'See how Rise Up shipped a custom roofing and construction CRM with 15 Kanban stages, Proposal Studio PDFs, and 24,081 Google impressions. View the build.',
-    ogTitle: 'Rise Up Roofing: 24,081 Impressions with 15-Stage Custom CRM',
+      'See how Rise Up Roofing connected 32 California city pages, a 15-stage enquiry-to-job CRM, and Proposal Studio PDFs with 24,081 Google impressions.',
+    ogTitle: 'Rise Up Roofing: Enquiries, Estimates & Job CRM Case Study',
     author: 'umar-farooq',
     reviewedBy: 'zeeshan-khan',
     primaryKeyword: 'roofing and construction CRM',
     secondaryKeywords: [
       'custom roofing CRM case study',
-      '15-stage Kanban roofing pipeline',
+      '15-stage enquiry to job pipeline',
       'AI roofing proposal PDF software',
       'California roofing local SEO case study',
     ],
     searchIntent: 'commercial',
     publishedAt: '2026-12-01',
-    updatedAt: '2026-12-01',
-    lastReviewedAt: '2026-12-01',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
     review: 'pending-sme',
+    claimIds: [
+      'riseup-gsc-oct11',
+      'riseup-sitemap-81-urls',
+      'riseup-crm-pipeline',
+      'riseup-proposal-studio',
+    ],
     sources: [
       {
         label: 'OWASP Authorization Cheat Sheet',
@@ -430,17 +567,17 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         type: 'metric',
         ref: 'A:\\Riseup Roofing Main Dir\\search_console_reports\\11-oct-2026\\Chart.csv',
-        note: '68 clicks and 24,081 impressions across Sep 5 – Oct 8, 2026 (as of Oct 11, 2026) plus 81 canonical URLs in website/app/sitemap.ts.',
+        note: '68 clicks and 24,081 impressions across Sep 5 – Oct 8, 2026 (exported Oct 11, 2026) plus 81 canonical URLs in website/app/sitemap.ts.',
       },
       {
         type: 'code',
         ref: 'A:\\Riseup Roofing Main Dir\\backend\\app\\api\\admin\\pipeline.py#L81-L101',
-        note: '5-macro / 15-Kanban STAGE_TO_MACRO pipeline paired with 24h–168h SLA timers in backend/app/services/sla.py#L5-L11.',
+        note: '5-macro / 15-stage enquiry-to-job pipeline paired with 24h–168h SLA timers in backend/app/services/sla.py#L5-L11.',
       },
       {
         type: 'code',
         ref: 'A:\\Riseup Roofing Main Dir\\backend\\app\\core\\rbac_seed.py#L9-L78',
-        note: '53 granular RBAC permissions across 17 resource keys, 3 default roles, and 30% default margin_pct clamped 5%–60% in calculator.py#L140-L148.',
+        note: '53 granular RBAC permissions across 17 resource keys, 3 default roles, and 30% default margin_pct clamped 5%–60% in calculator.py.',
       },
       {
         type: 'data',
@@ -450,20 +587,20 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         type: 'screenshot',
         ref: '/case-studies/riseup/storefront-hero.webp',
-        note: 'Public riseuprac.com San Diego roofing storefront and 10-second ballpark range bar.',
+        note: 'Public riseuprac.com California roofing website and 10-second ballpark range bar.',
       },
       {
         type: 'diagram',
-        ref: '/diagrams/case-study-riseup-pipeline.svg',
-        note: 'Architecture diagram of the 5-macro / 15-Kanban pipeline, SLA clocks, and 53-permission RBAC matrix.',
+        ref: '/diagrams/roofing-construction-crm-pipeline.svg',
+        note: 'Enquiry-to-job workflow diagram connecting local search pages, estimates, contracts, and crew scheduling.',
       },
     ],
     headline:
-      'Rise Up Roofing & Construction runs one custom roofing and construction CRM across California. Built on Python FastAPI, PostgreSQL 16, React 19, and Next.js 16.3.3, it links 15 Kanban stages, Proposal Studio Letter PDFs, and 7-page digital contracts. Its 81-URL search site logged 24,081 Google impressions as of Oct 11, 2026.',
+      'Rise Up Roofing & Construction unified its California customer website, organized 15-stage enquiry-to-job CRM, and digital contracts into one platform. Homeowners explore local roofing pages, book drone roof audits, and review proposals online while office teams track every enquiry with automated response clocks.',
     cardHeadline:
-      '5-macro / 15-Kanban roofing CRM, AI Proposal Studio PDFs, digital contracts & 81-URL local SEO.',
+      'Organized enquiry-to-job roofing CRM, Proposal Studio PDFs, digital contracts & 81-URL local SEO.',
     cardSummary:
-      'Unified California roofing monorepo on FastAPI, PostgreSQL 16, React 19, and Next.js 16.3.3. Ships 53 RBAC permissions, 103-page tested PDF parity, and 24,081 GSC impressions (as of Oct 11, 2026).',
+      'Unified California roofing platform connecting an 81-URL local search site (24,081 impressions as of Oct 11, 2026) with a 15-stage enquiry-to-job CRM and tested Proposal Studio PDFs.',
     industry: 'Construction & Roofing',
     location: 'California, USA',
     team: ['Umar Farooq', 'Zeeshan Khan', 'Christian Lavalle', 'Bilal Ahmed'],
@@ -471,49 +608,182 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     clientLogoFile: 'logo.svg',
     domain: 'riseuprac.com',
     services: ['custom-software-development', 'ai-automation', 'search-engine-optimization'],
-    tags: [
-      '15-Stage Kanban CRM.',
-      'Proposal Studio PDF.',
-      '53 RBAC Permissions.',
-      '7-Page Digital Contracts.',
-      '81-URL Local SEO.',
+    serviceAnchors: {
+      'custom-software-development': 'Explore custom CRM and contractor software development',
+      'ai-automation': 'See guarded AI document and estimating automation',
+      'search-engine-optimization': 'Review local SEO for regional service businesses',
+    },
+    relatedSolutions: [
+      { slug: 'roofing-construction-crm', label: 'Explore the roofing and construction CRM blueprint' },
+      { slug: 'spreadsheet-to-custom-crm', label: 'See how teams move from spreadsheets to custom CRM' },
+      { slug: 'crm-lead-qualification-automation', label: 'Review automated CRM enquiry routing and SLAs' },
     ],
+    relatedTools: [
+      { slug: 'custom-software-tco-calculator', label: 'Compare per-seat CRM fees vs owned software' },
+    ],
+    tags: [
+      'Enquiry-to-Job CRM',
+      'Proposal Studio PDF',
+      'Role-Locked Margins',
+      'Digital Contracts',
+      'Local City SEO',
+    ],
+    atAGlance: {
+      liveStatus: 'Live website and core CRM in production; Proposal Studio Phase 10 verified for rollout.',
+      externalUrlLabel: 'Visit riseuprac.com',
+      deliveredSummary:
+        'Public 81-URL California roofing site, organized 15-stage enquiry-to-job CRM with automated follow-up clocks, Proposal Studio multi-page PDF quotes, 7-page e-sign contracts, and warranty portals.',
+    },
     problem:
-      'High-ticket roof replacements, solar detach-and-reset jobs, and ADU scopes in Southern California outgrew loose sheets and four-column boards. Field photos sat apart from pricing math, and reps lacked clear response clocks. Company margins needed strict role locks while local city pages needed clean Google indexing.',
+      'Roof replacements, solar detach-and-reset scopes, and ADU builds across Southern California involve long multi-step sales cycles. When enquiries, drone photos, pricing baselines, and contracts live in separate tools, follow-ups slow down and cost margins become hard to protect.',
     approach:
-      'Through [custom software development](/services/custom-software-development), we shipped one monorepo. It unites a React 19 staff app, a FastAPI 0.115.6 + PostgreSQL 16 + Redis 7 backend, and an 81-URL Next.js 16.3.3 site. It enforces a 5-macro / 15-Kanban pipeline, 53 RBAC permissions, [guarded AI](/services/ai-automation) Proposal Studio PDFs, and [technical SEO](/services/search-engine-optimization).',
+      'Through [custom software development](/services/custom-software-development), we connected the public Next.js website directly to a private FastAPI and PostgreSQL CRM. Leads enter an organized enquiry-to-job pipeline with automated response clocks, role-protected pricing rules, [AI-assisted proposal drafting](/services/ai-automation), and [local city search hubs](/services/search-engine-optimization).',
     result:
-      'In Google Search Console (as of Oct 11, 2026), riseuprac.com earned 68 clicks and 24,081 impressions from Sep 5 to Oct 8, 2026 across 56 ranking pages and 81 canonical URLs. Proposal Studio passed Phase 10 QA across 13 scenarios (103 Letter pages). All 145 backend and 44 frontend tests pass with $0 per-seat SaaS fees.',
+      'In Google Search Console (Sep 5 – Oct 8, 2026, exported Oct 11, 2026), riseuprac.com recorded 24,081 impressions and 68 clicks across 56 ranking pages and 81 canonical URLs. The CRM organizes 5 macro and 15 Kanban stages, and Proposal Studio passed Phase 10 QA (13 scenarios, 145 backend and 44 frontend tests) with no per-seat software fees.',
     beforeDayCopy: {
-      title: 'Field-to-office gaps before our roofing and construction CRM',
+      title: 'Before: fragmented lead handoffs and unprotected estimate math',
       paragraphs: [
-        'Roofing sales rarely move in a straight line from web form to crew truck. A coastal homeowner in Carlsbad or Oceanside may book a 21-point drone scan first. Next, they compare concrete tile against standing seam metal, add solar detach-and-reset work, and check 60-month payment math. When leads, attic photos, and Word quotes live in separate apps, deals stall.',
-        'Sharing one admin login also exposes company cost baselines and profit margins to every seasonal rep. Moving web lead capture, SLA timers, role-locked pricing math, Letter proposals, and crew dispatch into one [roofing CRM blueprint](/solutions/roofing-construction-crm) gave staff one source of truth.',
+        'Roofing jobs rarely follow a straight line. A homeowner may book a drone scan first, compare tile against metal, add solar detach work, and check 60-month payment options. When call notes, roof photos, and quotes sit in separate tools, follow-ups slow down.',
+        'Sharing broad admin logins also exposes wholesale material costs and profit margins. Rise Up needed one [roofing CRM workflow](/solutions/roofing-construction-crm) where web leads arrive spam-checked, response clocks stay visible, margins stay locked, and homeowners open quotes without passwords.',
+      ],
+    },
+    whatWeBuilt: {
+      title: 'What we built for homeowners and roofing staff',
+      intro:
+        'We separated live public site and CRM tools from gated Proposal Studio rollout items so every team works in clear stages.',
+      modules: [
+        {
+          audience: 'Live public site & homeowner portals',
+          title: 'Local city pages, ballpark check, and token portals',
+          summary:
+            'California homeowners find city roofing pages and open inspections or warranties online.',
+          bullets: [
+            'The Next.js site publishes 81 canonical pages across 32 California city hubs and 16 service verticals.',
+            'Public forms use Cloudflare Turnstile spam checks before routing enquiries straight into Lead Gen.',
+            'Homeowners open inspections (/inspection/[id]), quotes (/proposal/[id]), and warranties (/warranty/[id]) via private links.',
+          ],
+        },
+        {
+          audience: 'Live staff CRM pipeline',
+          title: 'Organized 15-stage enquiry-to-job pipeline with response clocks',
+          summary:
+            'Office managers and estimators track every job across 5 clear phases and 15 stages.',
+          bullets: [
+            'Automated timers (24h, 48h, 72h, 48h, 168h) display green, warning, or overdue badges on cards.',
+            'Field crews log 4K drone scans, thermal checks, permits, and coastal weather delays.',
+            'Closing creates a 7-page digital contract with client e-signature and company countersignature.',
+          ],
+        },
+        {
+          audience: 'Protected estimating & margins',
+          title: 'Role-based pricing rules that lock company margins',
+          summary:
+            'Sales reps build multi-material roof estimates without seeing private cost baselines.',
+          bullets: [
+            'Prices shingle, concrete tile, clay tile, 60-mil TPO, and standing seam metal across pitch and stories.',
+            'Applies a 30% default margin (clamped 5%–60% on the server) plus 60-month payment math.',
+            'Only owner and finance roles edit cost tables or view net margins.',
+          ],
+        },
+        {
+          audience: 'Proposal Studio (Phase 10 QA verified)',
+          title: 'AI-assisted and manual multi-page Letter proposals',
+          summary:
+            'Estimators author Letter-format roofing proposals with roof photos and annotated maps.',
+          bullets: [
+            'Pairs optional OpenAI drafting with manual page editing and versioned price catalogs.',
+            'Issued homeowner links stay locked so newer drafts never alter an accepted quote.',
+            'Passed Phase 10 Estimates-only QA across 13 scenarios with 145 backend and 44 frontend tests.',
+          ],
+          statusNote:
+            'Rollout separation: Proposal Studio passed Phase 10 QA (Estimates-only scope) and stays feature-flagged until migration rollout.',
+        },
+      ],
+    },
+    workflowDiagram: {
+      title: 'How customer enquiries move through estimates, contracts, and job delivery',
+      src: '/diagrams/roofing-construction-crm-pipeline.svg',
+      alt: 'Workflow diagram showing Rise Up Roofing customer enquiry capture, 15-stage CRM pipeline, Proposal Studio quoting, and job dispatch',
+      width: 1200,
+      height: 675,
+      caption:
+        'Public local pages route enquiries into the 15-stage CRM, linking inspections, quotes, contracts, and crew dispatch.',
+      steps: [
+        {
+          label: '1. City page & intake',
+          detail: 'Homeowners submit spam-checked enquiries into Lead Gen with a 24-hour response clock.',
+        },
+        {
+          label: '2. Contact & drone scan',
+          detail: 'Reps claim leads within 48 hours, run 21-point drone checks, and upload roof photos.',
+        },
+        {
+          label: '3. Quote & Proposal Studio',
+          detail: 'Estimators build margin-protected quotes and Letter proposals inside the 72-hour window.',
+        },
+        {
+          label: '4. Contract & crew job',
+          detail: 'Signed 7-page contracts launch permit tracking, crew dispatch, and 30/10-year warranties.',
+        },
+      ],
+    },
+    businessImpact: {
+      title: 'Business impact: measured search coverage vs CRM enablement',
+      measuredTitle: 'Measured Search Console & coverage facts',
+      measuredBullets: [
+        '24,081 impressions and 68 clicks over 34 days (Sep 5 – Oct 8, 2026, exported Oct 11) across 56 ranking pages.',
+        '91.2% of clicks (62 of 68) and 95.3% of impressions (22,960 of 24,081) came from US searches.',
+        '81 canonical URLs live in sitemap.ts, including 32 California city hubs and 16 service verticals.',
+        'Proposal Studio passed Phase 10 QA across 13 test scenarios with 145 backend and 44 frontend tests green.',
+      ],
+      enablementTitle: 'Qualitative operational enablement for staff',
+      enablementBullets: [
+        'Every enquiry carries a live timer so leads do not stall between inspection, quoting, and signing.',
+        'Reps quote multi-option roofs while wholesale cost baselines stay behind server role checks.',
+        'Homeowners open inspections, quotes, contracts, and warranties without password friction.',
+        'Google Business Profile and Yelp syncs keep verified reviews linked to the platform.',
+      ],
+      scopeNote:
+        'Measurement note: search figures reflect the Oct 11, 2026 GSC export. Private job amounts, lead counts, and client quotes stay withheld pending owner release.',
+    },
+    ownershipCost: {
+      title: 'Ownership and ongoing cost implications',
+      removedTitle: 'Avoided per-seat limits and tool sprawl',
+      removedBullets: [
+        'Avoided per-user seat fees across estimators, office managers, crew leads, and warranty staff.',
+        'Removed per-document proposal surcharges by rendering Letter PDFs inside the company backend.',
+        'Rise Up holds full ownership of customer data, pricing formulas, and local city pages.',
+      ],
+      ongoingTitle: 'Remaining ongoing operating costs',
+      ongoingBullets: [
+        'Cloud hosting for PostgreSQL, Redis workers, FastAPI, and MinIO photo storage stays monthly.',
+        'OpenAI token usage applies when estimators use AI drafting inside Proposal Studio.',
+        'Domain renewal, email delivery, and any optional SEO or ad campaigns remain separate.',
       ],
     },
     saasComparison: {
-      title: 'Why build an owned roofing and construction CRM instead of per-seat SaaS',
-      columns: ['Operational area.', 'Per-seat contractor SaaS.', 'Owned Rise Up FastAPI & Next.js build.'],
+      title: 'Why build an owned roofing CRM instead of per-seat contractor templates',
+      columns: ['Operational area.', 'Generic per-seat SaaS.', 'Owned Rise Up FastAPI & Next.js build.'],
       rows: [
         [
-          'Pipeline & SLA tracking.',
-          'Rigid four-column boards with weak follow-up alerts.',
-          '5-macro / 15-Kanban pipeline with 24h–168h SLA clocks and ok, warning, or breached badges.',
+          'Pipeline & follow-ups.',
+          'Fixed four-column boards with limited follow-up alerts.',
+          '5-macro / 15-stage pipeline with 24h–168h SLA clocks and ok, warning, or breached badges.',
         ],
         [
           'Pricing & margin locks.',
-          'Broad admin toggles or manual spreadsheet math.',
-          '30% default margin_pct (clamped 5%–60%) locked behind estimator_settings.edit and finances.view.',
+          'Coarse admin toggles or offline spreadsheet math.',
+          'Server-enforced 30% default margin (5%–60% bounds) locked behind finance and estimator roles.',
         ],
         [
           'Proposals & contracts.',
           'Per-report fees or web previews that break in print.',
-          'OpenAI + Playwright Proposal Studio (13 scenarios, 103 Letter pages) plus 7-page digital contracts.',
+          'OpenAI + Playwright Letter PDF Proposal Studio (13 QA scenarios) plus 7-page digital contracts.',
         ],
         [
           'Search lead capture.',
-          'Disconnected WordPress forms and webhook glue.',
-          '81 canonical Next.js 16.3.3 URLs (24,081 GSC impressions as of Oct 11, 2026) with Turnstile spam checks.',
+          'Disconnected landing pages and third-party form glue.',
+          '81 canonical Next.js URLs (24,081 GSC impressions as of Oct 11, 2026) with Turnstile spam checks.',
         ],
       ],
     },
@@ -522,7 +792,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         value: 24081,
         shortLabel: 'GSC Impressions (34d).',
         delta: 'Sep 5 – Oct 8, 2026.',
-        label: 'Google Search Console impressions across Sep 5 – Oct 8, 2026 (as of Oct 11, 2026; 68 clicks).',
+        label: 'Google Search Console impressions across Sep 5 – Oct 8, 2026 (exported Oct 11, 2026; 68 clicks).',
       },
       {
         value: 81,
@@ -532,9 +802,9 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
       {
         value: 15,
-        shortLabel: 'Kanban Stages.',
+        shortLabel: 'Pipeline Stages.',
         delta: '5 macro · 24h–168h SLA.',
-        label: 'Granular Kanban CRM stages mapped across 5 macro stages with automated SLA timers.',
+        label: 'Organized enquiry-to-job Kanban stages mapped across 5 macro stages with automated SLA timers.',
       },
       {
         value: 53,
@@ -562,7 +832,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       status: 'Production',
       nodes: [
         { code: 'SEO', title: '81-URL Local Search', meta: '68 clicks · 24,081 impr (Oct 11)' },
-        { code: 'CRM', title: '5-Macro / 15-Kanban', meta: '24h–168h SLA · 53 RBAC keys' },
+        { code: 'CRM', title: '5-Macro / 15-Stage CRM', meta: '24h–168h SLA · 53 RBAC keys' },
         { code: 'PDF', title: 'Proposal Studio', meta: '13 scenarios · 103 Letter pages' },
         { code: 'OPS', title: 'Contracts & Warranties', meta: '7-page e-sign · 30/10-yr portal' },
       ],
@@ -612,56 +882,48 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     pillars: [
       {
         id: 'pipeline-sla',
-        kicker: 'Pillar 01 · Stage Gates & SLA Timers.',
+        kicker: 'Appendix 01 · Stage Mapping & SLA Enforcement.',
         title: '5-Macro / 15-Kanban Pipeline with Automated Response Clocks.',
         summary:
-          'We modeled how roofing deals really move in STAGE_TO_MACRO (pipeline.py#L81-L101). Every macro stage runs its own live SLA clock in sla.py.',
+          'Every Kanban transition maps through STAGE_TO_MACRO (pipeline.py) with stage SLA limits enforced in sla.py.',
         highlights: [
-          'Macro 01 Lead Gen (24h SLA) holds cold_lead and closed_lost. Reps claim web inquiries via leads.claim, or managers route them with leads.reassign.',
-          'Macro 02 Initial Contact (48h SLA) tracks initial_call. It raises an amber warning at 12 hours left and a rose breach alert past 48 hours.',
-          'Macro 03 Site Visit & Estimate (72h SLA) steps deals across inspection_scheduled, estimate_scheduled, inspection_completed, estimate_building, and estimate_sent.',
-          'Macro 04 Closing (48h SLA) governs follow_up, future_followup, contract_sent, and contract_signed. Macro 05 Completion (168h SLA) runs active_jobs, closed_won, and completed.',
+          'Macro 01 Lead Gen (24h SLA) and Macro 02 Initial Contact (48h SLA) track claims and raise warning/breached badges.',
+          'Macro 03 Site Visit (72h SLA), Macro 04 Closing (48h SLA), and Macro 05 Completion (168h SLA) guide jobs end to end.',
         ],
       },
       {
         id: 'rbac-pricing',
-        kicker: 'Pillar 02 · Role Security & Margin Math.',
-        title: '53 Granular RBAC Permissions & Protected 30% Margin Calculator.',
+        kicker: 'Appendix 02 · 53 RBAC Permissions & Margin Protection.',
+        title: '53 Granular RBAC Permissions Across 17 Resources & 30% Margin Math.',
         summary:
-          'Every FastAPI route checks database roles on the server per [OWASP authorization rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). That keeps company profit math private.',
+          'Every FastAPI route checks role scopes on the server per [OWASP authorization rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) to lock margins.',
         highlights: [
-          'rbac_seed.py#L9-L78 seeds 53 permissions across 17 resource keys: leads, clients, pipeline, estimates, contracts, jobs, calendar, tasks, inspections, finances, reports, warranties, estimator_settings, roles, users, settings, and activity.',
-          'Ships 3 default roles—Owner, Administrator, and Warranty Issuer—plus custom roles. It also enforces strict kind="user" vs kind="api_key" principal separation.',
-          'calculator.py prices shingle, concrete tile, Spanish clay tile, 60-mil TPO, and standing seam metal. It factors 4:12–10:12+ pitch, 1–3 stories, tear-off layers, and 8 JSONB add-ons.',
-          'Estimates default to a 30% margin_pct (server_default="30.00" in estimate.py, clamped 5%–60% in calculator.py) with 60-month payment math. Only estimator_settings.edit and finances.view control cost baselines and margins.',
+          'rbac_seed.py seeds 53 granular RBAC permissions across 17 resource keys and 3 system roles (Owner, Administrator, Warranty Issuer) plus principal separation.',
+          'calculator.py prices shingle, tile, TPO, and metal roofs using 30% default margin_pct (clamped 5%–60%) locked behind estimator_settings.edit and finances.view.',
         ],
       },
       {
         id: 'proposal-contracts',
-        kicker: 'Pillar 03 · Proposal Studio & Token Portals.',
-        title: 'OpenAI + Playwright Letter PDFs, 7-Page Contracts & Warranties.',
+        kicker: 'Appendix 03 · Proposal Studio 103-Page PDF Parity & Contracts.',
+        title: 'Playwright Letter PDFs (13 Scenarios / 103 Pages), 7-Page Contracts & Warranties.',
         summary:
-          'We built Proposal Studio for fast multi-option roof quotes. Token-gated homeowner portals let clients review and sign with zero app downloads.',
+          'Proposal Studio combines OpenAI drafting with Playwright Letter PDF rendering verified across 103 pages in Phase 10 QA.',
         highlights: [
-          'Estimators draft scopes manually or with the OpenAI Responses API. Each draft pins catalog versions, private roof photos, and annotated map uploads.',
-          'Playwright renders Letter PDFs verified in phase-10-report.md across 13 scenarios and 103 Letter pages. All 145 backend and 44 frontend tests pass with zero overflow.',
-          'Homeowners open token links—like our [customer self-service portals](/solutions/customer-self-service-portal)—at /inspection/[id] and /proposal/[id]. Accepting an issued quote never overwrites newer unshared drafts.',
-          'Closing routes generate a 7-page digital roofing contract with client e-signature and admin countersignature. Completed jobs issue 30/10-year warranties at /warranty/[id].',
+          'Phase 10 QA (qa/proposal-studio/phase-10-report.md) verified 13 scenarios across 103 Letter PDF pages plus 145 backend and 44 frontend tests.',
+          'Token portals (/inspection/[id], /proposal/[id], /warranty/[id])—like our [customer portals](/solutions/customer-self-service-portal)—pair with 7-page e-sign contracts.',
         ],
         guardrailNote:
-          'Scope boundary: Proposal Studio Phase 10 covers Estimates only. The 7-page contracts, invoices, and job dispatch run on dedicated CRM modules, and the Studio flag stays gated until migration rollout.',
+          'Scope boundary: Proposal Studio Phase 10 QA verified Estimates-only scope and stays gated until migration rollout.',
       },
       {
         id: 'local-seo-field',
-        kicker: 'Pillar 04 · Local Search & Field Operations.',
-        title: '81-URL Next.js 16.3.3 Sitemap, Drone Audits & Crew Dispatch.',
+        kicker: 'Appendix 04 · 81-URL Sitemap, Security & Field Ops.',
+        title: 'Next.js 16.3.3 Sitemap, Turnstile Spam Shield & Field Safety.',
         summary:
-          'The public site turns San Diego County search demand into CRM leads. Field routes track crews, permits, and coastal weather.',
+          'The public Next.js frontend routes California search demand into FastAPI with CSP, CSRF, and Turnstile protections.',
         highlights: [
-          'website/app/sitemap.ts lists 81 canonical URLs: 13 static pages, 16 service verticals, 32 city pages (10 primary cities at 0.8 priority), 9 guides, and 11 projects (/careers/[slug] uses noIndex).',
-          'As of Oct 11, 2026 ([Search Console export](https://support.google.com/webmasters/answer/7576553) for Sep 5 – Oct 8, 2026), riseuprac.com logged 68 clicks and 24,081 impressions. US searchers drove 62 clicks and 22,960 impressions.',
-          'Cloudflare Turnstile blocks bot spam on ballpark and inspection forms. Google Business Profile OAuth2 and ARQ Yelp workers sync verified reviews.',
-          'Field ops (field.py, weather.py, and /team/safety) log 4K DJI drone, FLIR thermal, and Tramex moisture checks. Crews also track permits, coastal weather delays, and 6-month / 1-year check-ins.',
+          'website/app/sitemap.ts lists 81 canonical URLs (32 city hubs, 16 services, 13 static pages, 9 guides, 11 projects; /careers/[slug] noIndex).',
+          'Oct 11 [Search Console export](https://support.google.com/webmasters/answer/7576553) logged 68 clicks and 24,081 impressions; field.py tracks 4K drone, FLIR, and Tramex checks.',
         ],
       },
     ],
@@ -700,52 +962,36 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     nextStepsBacklog: [
-      'Lift click-through rates on high-impression commercial (3,910 impr) and industrial roofing (3,601 impr) pages with sharper meta titles and project proof.',
-      'Complete production database migration and live S3 / email rollout so the Proposal Studio creation flag can turn on for all estimators.',
-      'Add queued offline photo caching if field inspectors expand into inland mountain zones with weak cellular coverage.',
+      'Improve click-through rates on commercial (3,910 impr) and industrial roofing (3,601 impr) pages.',
+      'Complete production database migration so Proposal Studio creation can turn on for all estimators.',
     ],
-    idealFor: [
-      'Roofing, solar, and exterior contractors outgrowing spreadsheets or per-seat SaaS fees — see [spreadsheet to custom CRM](/solutions/spreadsheet-to-custom-crm).',
-      'Sales teams needing automated [CRM lead qualification](/solutions/crm-lead-qualification-automation) and strict 24h–168h stage SLA clocks.',
-      'Multi-crew builders who must lock cost baselines and profit margins behind granular server RBAC.',
-      'Regional home-service brands pairing city-hub local SEO with direct CRM intake.',
-    ],
+    idealFor: [],
     faqs: [
       {
-        question: 'How does the 5-macro and 15-Kanban stage pipeline keep roofing leads from stalling?',
+        question: 'How does the 15-stage enquiry-to-job pipeline keep roofing leads from stalling?',
         answer:
-          'Every granular stage maps to one of five macro stages in pipeline.py with its own SLA timer in sla.py: 24h for Lead Gen, 48h for Initial Contact, 72h for Site Visit & Estimate, 48h for Closing, and 168h for Completion. Deal cards display live ok, warning, and breached badges automatically.',
+          'Every stage maps to one of five macro phases in pipeline.py with sla.py timers (24h, 48h, 72h, 48h, 168h) showing live ok, warning, or breached badges.',
       },
       {
         question: 'How does Rise Up protect company profit margins when reps build estimates?',
         answer:
-          'calculator.py applies a 30% default margin_pct (server_default="30.00", clamped between 5% and 60%) on top of square, pitch, story, tear-off, and JSONB add-on costs. Sales reps can create and send quotes, while only roles granted estimator_settings.edit and finances.view can edit cost baselines or view company margins.',
+          'calculator.py applies a 30% default margin (clamped 5%–60%). Reps create quotes while only estimator_settings.edit and finances.view roles edit cost tables or view margins.',
       },
       {
         question: 'How was Proposal Studio PDF formatting tested before release?',
         answer:
-          'Playwright renders the shared HTML proposal layout directly into Letter PDFs. In Phase 10 QA (Nov 30, 2026), we verified 13 scenarios spanning 103 Letter pages—including multi-service continuations, annotated roof maps, and large dollar figures—alongside 145 backend and 44 frontend tests.',
+          'Phase 10 QA (Nov 30, 2026) verified Playwright Letter PDFs across 13 scenarios and 103 pages alongside 145 backend and 44 frontend tests.',
       },
       {
         question: 'Do homeowners need a login password to view roof photos or sign contracts?',
         answer:
-          'No. Homeowners receive unique token links for /inspection/[id], /proposal/[id], a 7-page digital contract signing screen, and /warranty/[id]. Issued proposals stay immutable so editing a new internal draft never changes the PDF a client already opened.',
-      },
-      {
-        question: 'What Search Console results has riseuprac.com recorded so far?',
-        answer:
-          'Across the 34-day Google Search Console export from Sep 5 to Oct 8, 2026 (as of Oct 11, 2026), riseuprac.com logged 68 clicks and 24,081 impressions across 56 ranking pages, backed by 81 canonical sitemap URLs.',
-      },
-      {
-        question: 'How do you price a custom contractor CRM and local SEO engagement?',
-        answer:
-          'New CRM, portal, and website builds run on a written [fixed project quote](/pricing) tied to staging milestones, while ongoing SEO runs on a flat monthly plan. Read our [custom software cost guide](/blog/how-much-does-custom-software-development-cost) for scoping details.',
+          'No. Homeowners open unique token links for /inspection/[id], /proposal/[id], 7-page digital contracts, and /warranty/[id], and accepted quotes stay locked.',
       },
     ],
     verificationNotes: [
-      'Search metrics trace to A:\\Riseup Roofing Main Dir\\search_console_reports\\11-oct-2026\\Chart.csv and Pages.csv (Sep 5 – Oct 8, 2026, as of Oct 11, 2026). Sitemap counts match the 81 canonical URLs in website/app/sitemap.ts.',
+      'Search metrics trace to A:\\Riseup Roofing Main Dir\\search_console_reports\\11-oct-2026\\Chart.csv and Pages.csv (Sep 5 – Oct 8, 2026, exported Oct 11, 2026). Sitemap counts match 81 canonical URLs in website/app/sitemap.ts.',
       'Pipeline stages, 24h–168h SLAs, 53 RBAC permissions across 17 resources, and 30% default margin_pct (clamped 5%–60%) trace to pipeline.py, sla.py, rbac_seed.py, estimate.py, and calculator.py.',
-      'Proposal Studio Phase 10 PASS (13 scenarios, 103 Letter pages, Estimates-only scope) traces to qa/proposal-studio/phase-10-report.md. Named owner quote and internal CRM lead counts remain pending owner sign-off (BLOCKED-OWNER).',
+      'Proposal Studio Phase 10 PASS (13 scenarios, 103 Letter pages, Estimates-only scope) traces to qa/proposal-studio/phase-10-report.md. Private job values, named owner quote, and internal CRM lead counts stay withheld pending owner sign-off (BLOCKED-OWNER).',
     ],
     editorId: 'umar-farooq',
     featured: false,
@@ -755,11 +1001,11 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'telal-al-bidaya',
     kind: 'full',
-    title: 'Telal Al-Bidaya: bilingual property management ERP with OMR ledgers, 5% VAT & PDF contracts',
-    seoTitle: 'Telal Al-Bidaya: 0.001 OMR & 5% VAT with Property ERP',
+    title: 'Bringing property contracts, rental records and invoicing into one business system.',
+    seoTitle: 'Telal Al-Bidaya: Bilingual Property ERP & 5% VAT',
     metaDescription:
-      'Explore how Telal Al-Bidaya rebuilt its v2 bilingual property management ERP in Oman on FastAPI and SQLite WAL with 3-decimal OMR and 5% VAT ledgers.',
-    ogTitle: 'Telal Al-Bidaya: Bilingual EN/AR Property ERP & 5% Oman VAT',
+      'See how Telal Al-Bidaya in Muscat moved rental records, bilingual EN/AR contracts, 0.001 OMR ledgers, and 5% VAT invoicing into one owned system.',
+    ogTitle: 'Telal Al-Bidaya: EN/AR Property ERP, OMR Ledgers & 5% VAT',
     author: 'zeeshan-khan',
     reviewedBy: 'umar-farooq',
     primaryKeyword: 'bilingual property management ERP',
@@ -771,9 +1017,14 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     ],
     searchIntent: 'commercial',
     publishedAt: '2026-12-01',
-    updatedAt: '2026-12-01',
-    lastReviewedAt: '2026-12-01',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
     review: 'pending-sme',
+    claimIds: [
+      'telal-v2-fastapi-sqlite',
+      'telal-en-ar-rtl-omr-vat',
+      'telal-puppeteer-pdf-contracts',
+    ],
     sources: [
       {
         label: 'SQLite Official Documentation — Write-Ahead Logging (WAL)',
@@ -815,43 +1066,173 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         type: 'diagram',
         ref: '/diagrams/case-study-telal-architecture.svg',
-        note: 'Four 1200x675 architecture and workflow SVG diagrams documenting v2 modules without exposing internal tenant records.',
+        note: 'Sanitized 1200x675 architecture and workflow SVG diagrams documenting v2 modules without exposing internal tenant records.',
       },
     ],
     headline:
-      'Telal Al-Bidaya runs a custom v2 bilingual property management ERP in Muscat, Sultanate of Oman. Built on Next.js 16.3.3, Python FastAPI, and SQLite WAL, the internal platform handles English and Arabic RTL workflows, 3-decimal OMR (0.001 baisa) rent ledgers, 5% Oman VAT tax invoices, and Puppeteer PDF rental and installment sale contracts.',
+      'Telal Al-Bidaya in Muscat moved away from spreadsheets and Word templates into one English and Arabic property system. Staff set up multi-unit buildings fast, track rent due dates, generate bilingual rental and sale PDFs, and run 0.001 OMR ledgers with 5% VAT invoice math.',
     cardHeadline:
       'Bilingual EN/AR RTL property ERP, 3-decimal OMR ledger, 5% Oman VAT & Puppeteer PDF contracts.',
     cardSummary:
-      'Internal Muscat real estate ERP rebuilt on Next.js 16.3.3, FastAPI, and SQLite WAL with 5-section rental and 7-section sale contract wizards, 5% VAT invoices, and a 25 MB hardened file vault.',
+      'Internal Muscat property ERP on Next.js, FastAPI, and SQLite WAL with 5-section rental and 7-section sale contract tools, 5% VAT invoice math, and a secure file vault.',
     industry: 'Property Management ERP',
     location: 'Muscat, Sultanate of Oman',
     team: ['Zeeshan Khan', 'Umar Farooq'],
     client: 'Telal Al-Bidaya',
     clientLogoFile: 'telalalbidaya.svg',
     services: ['custom-software-development', 'web-application-development'],
-    tags: [
-      'Bilingual EN/AR RTL.',
-      'FastAPI & SQLite WAL.',
-      '3-Decimal OMR & 5% VAT.',
-      'Puppeteer PDF Contracts.',
-      'Hardened 25 MB Vault.',
+    serviceAnchors: {
+      'custom-software-development': 'Explore custom business ERP and ledger software',
+      'web-application-development': 'See bilingual web portal and internal tool development',
+    },
+    relatedSolutions: [
+      { slug: 'property-management-erp', label: 'Read the property management ERP blueprint' },
+      { slug: 'bilingual-contract-signing', label: 'Explore bilingual EN/AR contract workflows' },
     ],
+    relatedTools: [
+      { slug: 'custom-software-tco-calculator', label: 'Model per-unit SaaS fees vs owned ERP software' },
+    ],
+    tags: [
+      'Bilingual EN/AR RTL',
+      'Rent & Lease Ledgers',
+      '3-Decimal OMR & 5% VAT',
+      'Rental & Sale PDFs',
+      'Secure Document Vault',
+    ],
+    atAGlance: {
+      liveStatus: 'Internal staff ERP in Muscat (portal link kept private pending owner sign-off).',
+      deliveredSummary:
+        'Bilingual EN/AR RTL portal, bulk building setup, 14-day overdue rent tracker, 5-section rental & 7-section sale PDF contracts, 0.001 OMR ledgers, 5% VAT math, and a 25 MB file vault.',
+    },
     problem:
-      'Managing multi-floor apartment blocks, villa leases, installment unit sales, landlord fees, and Omani contracts across Excel tabs and Word files caused re-entry mistakes. Western property SaaS charged per unit, rounded 3-decimal OMR figures poorly, and lacked Arabic RTL contract output.',
+      'Running villa leases, apartment blocks, installment sales, owner payouts, and bilingual contracts in Excel and Word caused re-entry errors. Western property tools charged per unit, rounded Omani Rials to two decimals, and missed Arabic RTL layouts.',
     approach:
-      'Through [custom software development](/services/custom-software-development) and [web application engineering](/services/web-application-development), we rebuilt v2 on Next.js 16.3.3, Python FastAPI (12 router groups), and SQLite WAL. We paired a [property ERP ledger](/solutions/property-management-erp) with [bilingual contract signing](/solutions/bilingual-contract-signing) and a path-confined file vault.',
+      'Through [custom software](/services/custom-software-development) and [web apps](/services/web-application-development), we built the v2 staff system on Next.js, FastAPI, and SQLite WAL. It joins a [property ledger](/solutions/property-management-erp) with [bilingual contract tools](/solutions/bilingual-contract-signing) and a locked file vault.',
     result:
-      'Staff in Muscat now add multi-unit buildings in one pass and track 14-day lease overdue states. They issue 5% Oman VAT TaxInvoice rows to 0.001 OMR precision, render EN/AR Puppeteer PDFs, and export SheetJS (.xlsx) owner statements with $0 per-unit SaaS fees.',
+      'Muscat staff now add whole buildings in one step and watch 14-day overdue lease flags. Built-in ledger tools run 0.001 OMR math and 5% VAT TaxInvoice records with void logs, render bilingual PDFs, and export Excel owner payouts with no per-unit fees.',
     beforeDayCopy: {
-      title: 'Spreadsheet bottlenecks before our bilingual property management ERP',
+      title: 'Before: spreadsheet re-entry, Word files, and OMR rounding errors',
       paragraphs: [
-        'Real estate teams in Muscat run recurring rent rolls beside milestone unit sales. When staff track units in sheets and type Arabic and English contracts in Word, one typo in a Civil ID, CR number, or baisa figure breaks receipts and owner statements.',
-        'Staff also collect iPhone .heic scans of passports, labour cards, and deeds. Those files must stay behind logged-in sessions instead of open folders. Putting all 12 domains into one owned bilingual property management ERP stopped double typing and per-unit fees.',
+        'Property teams in Muscat manage monthly rent rolls beside multi-year unit sales. When staff update spreadsheets and retype Arabic and English Word contracts by hand, one wrong digit in a Civil ID, CR number, or baisa total breaks receipts and owner statements.',
+        'Staff also collect iPhone .heic scans of passports, labour cards, and deeds that must stay behind staff logins. Moving units, contracts, rent ledgers, and scans into one bilingual tool cut out double typing and per-unit fees.',
+      ],
+    },
+    whatWeBuilt: {
+      title: 'What we built for Muscat property staff and managers',
+      intro:
+        'Every internal screen sits behind staff login sessions so tenant IDs, leases, and owner payouts stay private.',
+      modules: [
+        {
+          audience: 'For leasing staff',
+          title: 'English & Arabic RTL workspace with bulk building setup',
+          summary:
+            'Staff flip cleanly between English and Arabic RTL views across units, tenants, owners, and leases.',
+          bullets: [
+            'The Register Building form adds a whole multi-floor block and creates individual units in one step.',
+            'Leases sort into paid, pending (up to 14 days), overdue (past 14 days), and ended states.',
+            'Staff send one-click bilingual rent reminder emails via Resend or open WhatsApp notice links.',
+          ],
+        },
+        {
+          audience: 'For contract prep',
+          title: '5-section rental and 7-section installment sale PDF tools',
+          summary:
+            'Staff enter tenant, buyer, and unit fields once to create clean English and Arabic PDF contracts.',
+          bullets: [
+            'The 5-section rental dialog (RNT-YYYY-XXXX) records landlord CR/Civil ID, tenant IDs, unit terms, and signatures.',
+            'The 7-section sale dialog (SLE-YYYY-XXXX) tracks Wilaya/plot data, installment rows, and witness fields.',
+            'Built-in Arabic text math converts OMR rial and baisa totals into Arabic words automatically.',
+          ],
+        },
+        {
+          audience: 'For accounts & payouts',
+          title: '0.001 OMR ledgers, owner payouts, and 5% VAT invoice math',
+          summary:
+            'Ledger tools handle 3-decimal OMR sums and keep permanent audit logs for every change.',
+          bullets: [
+            'Built-in invoice rules compute owner commission splits and 5% Oman VAT TaxInvoice (INV-YYXXXX) totals.',
+            'Voiding a mistake keeps the row with a required reason and drops it from active sums.',
+            'Period reports export occupancy, building income, unit status, and expiring leases to Excel (.xlsx) and PDF.',
+          ],
+          statusNote:
+            'Scope note: 5% VAT and TaxInvoice math are built software tools, not tax or legal compliance advice.',
+        },
+        {
+          audience: 'For tenant & deed files',
+          title: 'Locked 25 MB file vault supporting iPhone .heic scans',
+          summary:
+            'ID scans, sponsor cards, and deeds sit inside a path-locked vault open only to logged-in staff.',
+          bullets: [
+            'Takes iPhone .heic and .heif photos directly alongside PDFs, images, and Office files up to 25 MB.',
+            'Blocks script files like .svg, .html, and .js while forcing safe file headers.',
+            'Every staff route checks login cookies with rate limits on sign-in calls.',
+          ],
+        },
+      ],
+    },
+    workflowDiagram: {
+      title: 'How building setup, bilingual contracts, rent tracking, and VAT math connect',
+      src: '/diagrams/property-management-erp-ledger.svg',
+      alt: 'Workflow diagram showing Telal Al-Bidaya building setup, 5-section rental and 7-section sale contracts, 0.001 OMR rent ledger, and 5% VAT invoicing',
+      width: 1200,
+      height: 675,
+      caption:
+        'Clean workflow showing how Muscat staff run buildings, leases, bilingual PDFs, and 0.001 OMR ledgers in one tool.',
+      steps: [
+        {
+          label: '1. Add building & units',
+          detail: 'Staff set up multi-unit buildings in one pass and attach owner fee rates and ID scans.',
+        },
+        {
+          label: '2. Create EN/AR PDF contract',
+          detail: 'Staff fill the 5-section rental or 7-section sale form with Arabic words and Puppeteer PDF output.',
+        },
+        {
+          label: '3. Track rent & due dates',
+          detail: 'New leases mark units rented and flag paid, 14-day pending, and overdue rent with alerts.',
+        },
+        {
+          label: '4. Log 0.001 OMR & 5% VAT',
+          detail: 'Payments update 3-decimal ledgers, owner payouts, void logs, and Excel/PDF reports.',
+        },
+      ],
+    },
+    businessImpact: {
+      title: 'Business impact: built ERP features vs scope limits',
+      measuredTitle: 'Verified built system & workflow scope',
+      measuredBullets: [
+        '12 FastAPI /api/v1/ modules run on SQLite WAL across properties, owners, leases, contracts, accounts, files, and reports.',
+        'Money math runs to 3-decimal OMR (0.001 OMR) with Arabic word conversion and TaxInvoice (INV-YYXXXX) numbering.',
+        'Both 5-section rental contracts and 7-section sale contracts output EN/AR PDFs and period Excel (.xlsx) sheets.',
+        'Lease checks sort paid, <=14-day pending, >14-day overdue, and ended units cleanly.',
+      ],
+      enablementTitle: 'Daily operational wins for Muscat staff',
+      enablementBullets: [
+        'Staff type tenant, owner, and unit facts once instead of copying numbers across Excel tabs and Word files.',
+        'English and Arabic RTL views let bilingual staff work in either language on the same live records.',
+        'Direct iPhone .heic uploads remove manual image conversion steps at the desk.',
+        'Soft-cancel logs keep clear history whenever an entry needs a fix.',
+      ],
+      scopeNote:
+        'Privacy & scope note: Telal Al-Bidaya is a staff-only ERP with no public site or repair-ticket queue. Unit counts, revenue figures, screens, and domain links stay private pending owner sign-off.',
+    },
+    ownershipCost: {
+      title: 'Ownership and ongoing cost implications',
+      removedTitle: 'Avoided per-unit fees and manual prep',
+      removedBullets: [
+        'Avoided Western per-unit SaaS fees that climb as new buildings and flats are added.',
+        'Removed external PDF contract add-ons and manual Arabic Word formatting workarounds.',
+        'Company owns the source code, SQLite database file, and tenant document archive.',
+      ],
+      ongoingTitle: 'Remaining ongoing operating costs',
+      ongoingBullets: [
+        'Single-node Linux VPS hosting and encrypted database backups stay monthly operating tasks.',
+        'Resend email notices carry metered API usage above free tiers.',
+        'Future role splits or feature updates are scoped cleanly only when needed.',
       ],
     },
     saasComparison: {
-      title: 'Why build an owned bilingual property management ERP instead of per-unit SaaS',
+      title: 'Why build an owned bilingual property ERP instead of per-unit SaaS',
       columns: ['ERP capability.', 'Western per-unit SaaS.', 'Owned Telal v2 FastAPI & SQLite WAL build.'],
       rows: [
         [
@@ -862,7 +1243,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         [
           'Currency & Oman VAT.',
           '2-decimal USD/EUR defaults and manual tax workarounds.',
-          'Exact 3-decimal OMR (0.001 baisa) math, commission splits, and 5% VAT INV-YYXXXX TaxInvoice rows.',
+          'Exact 3-decimal OMR (0.001 baisa) math, commission splits, and 5% VAT INV-YYXXXX TaxInvoice features.',
         ],
         [
           'Contract workflows.',
@@ -893,9 +1274,9 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       {
         value: 5,
         suffix: '%',
-        shortLabel: 'Oman VAT Ledger.',
+        shortLabel: 'Oman VAT Feature.',
         delta: 'INV-YYXXXX invoices.',
-        label: 'Automated 5% Oman VAT TaxInvoice calculation with net-before-tax, VAT, and soft-cancel audit trails.',
+        label: 'Implemented 5% Oman VAT TaxInvoice calculation with net-before-tax, VAT, and soft-cancel audit trails.',
       },
       {
         value: 25,
@@ -974,140 +1355,82 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     pillars: [
       {
         id: 'fastapi-sqlite-wal',
-        kicker: 'Pillar 01 · Single-Tenant ERP Core.',
+        kicker: 'Appendix 01 · Single-Tenant ERP Core.',
         title: 'Next.js 16.3.3, FastAPI & SQLite WAL Across 12 Modules.',
         summary:
-          'We rebuilt the active v2 platform from an earlier prototype onto a lean Python FastAPI and [SQLite WAL](https://www.sqlite.org/wal.html) core tailored for internal Muscat staff.',
+          'We rebuilt v2 onto Python FastAPI and [SQLite WAL](https://www.sqlite.org/wal.html) for internal Muscat staff.',
         highlights: [
-          'database.py#L28-L37 pins relative SQLite paths to BASE_DIR with a 30-second busy timeout and enforces PRAGMA journal_mode=WAL, PRAGMA synchronous=NORMAL, and PRAGMA foreign_keys=ON on every connection.',
-          'Twelve /api/v1/ router groups power auth, dashboard, projects, owners, storage, documents, properties, customers, rentals, transactions, contracts, and reports.',
-          'Sequential helpers (commit_with_code_retry) issue collision-safe codes: PRP-YYXXXX, RNT-YYXXXX, TRX-YYXXXX, INV-YYXXXX, RNT-YYYY-XXXX, and SLE-YYYY-XXXX.',
-          'POST /api/v1/properties/register-building (Register Building) creates an entire multi-floor building and auto-generates individual unit records across Villa, Apartment, Shop, Office, and Land types.',
+          'database.py sets PRAGMA journal_mode=WAL, synchronous=NORMAL, and foreign_keys=ON across 12 /api/v1/ router groups.',
+          'commit_with_code_retry issues PRP-YYXXXX, RNT-YYXXXX, TRX-YYXXXX, INV-YYXXXX, RNT-YYYY-XXXX, and SLE-YYYY-XXXX codes; register-building generates unit records in one pass.',
         ],
         guardrailNote:
-          'Architecture honesty: active v2 runs SQLite WAL as an auth-gated internal ERP (middleware.ts redirects unauthenticated traffic to /login). It has no public SEO site and no maintenance-ticket queue—only a Property.maintenance text field and a "maintenance" expense category.',
+          'Architecture honesty: v2 is an auth-gated internal ERP with no public SEO site and no repair-ticket queue.',
       },
       {
         id: 'omr-vat-accounting',
-        kicker: 'Pillar 02 · GCC Precision Finance.',
-        title: '3-Decimal OMR Baisa Math, Owner Settlements & 5% Oman VAT.',
+        kicker: 'Appendix 02 · GCC Precision Finance.',
+        title: '3-Decimal OMR Baisa Math, Owner Settlements & 5% Oman VAT Feature.',
         summary:
-          'Every sum respects Oman’s 1,000-baisa currency format and keeps a permanent audit trail.',
+          'Every sum respects Oman’s 1,000-baisa format and keeps permanent void logs.',
         highlights: [
-          'Computes exact 3-decimal OMR (0.001 OMR) amounts across rent rolls, JSON misc_items bills, cash/card/bank/cheque receipts, and 6-month Recharts cash-flow views.',
-          'Owner payout rows apply each landlord’s commission_rate, compute commission_amount and net_amount, and link straight to owner_id and property_id.',
-          'Taxable rows issue sequential INV-YYXXXX 5% Oman VAT TaxInvoice records. Each invoice stores tax_rate (5.0%), net_before_tax, vat_amount, net_after_tax, owner_tax_no, and tenant_tax_no.',
-          'Voiding a mistake never deletes the row. It sets status = "cancelled", stamps cancelled_at, requires a typed cancel_reason, and removes the row from active totals.',
+          'Computes 0.001 OMR amounts, owner commission_rate splits, and sequential INV-YYXXXX 5% VAT TaxInvoice fields (software math, not tax advice).',
+          'Cancelling an entry sets status = "cancelled" with a mandatory cancel_reason and excludes it from active totals.',
         ],
       },
       {
         id: 'bilingual-pdf-wizards',
-        kicker: 'Pillar 03 · Bilingual Legal Documents.',
+        kicker: 'Appendix 03 · Bilingual Legal Documents.',
         title: '5-Section Rental Wizard vs 7-Section Installment Sale Wizard.',
         summary:
-          'Staff fill out English and Arabic ([W3C RTL](https://www.w3.org/International/questions/qa-html-dir)) forms once and render clean PDFs via Puppeteer Core.',
+          'Staff fill English and Arabic ([W3C RTL](https://www.w3.org/International/questions/qa-html-dir)) forms once and export Puppeteer PDFs.',
         highlights: [
-          'The 5-section RentalContractDialog (RNT-YYYY-XXXX) records Landlord CR/PO Box/Civil ID, Tenant Passport/Labour Card/Sponsor, unit details, lease timing, and party signatures.',
-          'The 7-section SaleContractDialog (SLE-YYYY-XXXX) covers subtype and project, seller, buyer, Wilaya/Governorate/Phase/Plot, financial totals, dynamic SaleContractInstallment rows, and construction dates plus signatory names and attestation details.',
-          'src/lib/arabicWords.ts (numberToArabicWords) turns OMR integers and 0–999 baisa decimals into Arabic legal words as staff type price, deposit, balance, or milestone sums.',
-          'Puppeteer routes (/api/generate-rental-pdf and /api/generate-sale-pdf) render bilingual PDFs. Resend routes (/api/send-contract-email and /api/send-reminder-email) send EN/AR notices.',
+          'RentalContractDialog (5 sections) and SaleContractDialog (7 sections) capture CR/Civil ID, Passport, Wilaya/plot, and installment rows.',
+          'numberToArabicWords() turns rials and baisa into Arabic legal prose before Puppeteer renders bilingual PDFs.',
         ],
       },
       {
         id: 'storage-lease-security',
-        kicker: 'Pillar 04 · Lease State & File Vault Hardening.',
+        kicker: 'Appendix 04 · Lease State & File Vault Hardening.',
         title: '14-Day Overdue Engine, 4-in-1 Reports & Path-Confined Storage.',
         summary:
-          'Daily lease checks keep rent follow-ups on track while strict file rules guard Civil IDs, passports, and deeds per [OWASP upload guidelines](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).',
+          'Lease checks track due dates while strict upload checks guard IDs per [OWASP upload rules](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).',
         highlights: [
-          '_calculate_rental_status() in rentals.py sorts leases into paid (paid_until >= today), pending (<= 14 days late), overdue (> 14 days late), or terminated. Creating a lease marks the unit Rented.',
-          '/api/v1/storage streams uploads in 1 MB chunks up to a 25 MB cap with atomic file swap and Path.is_relative_to(upload_root) path confinement.',
-          'The vault allowlists iPhone .heic and .heif scans as-is (zero server HEIC-to-JPEG transcoding) alongside PDFs, images, and Office docs.',
-          'Blocks .svg, .html, .js, php, and executable MIME types, sends X-Content-Type-Options: nosniff behind HS256 HttpOnly JWT cookies (15m/7d, 10 req/60s login cap), and exports SheetJS (.xlsx) reports.',
+          '_calculate_rental_status() sorts paid, <=14d pending, >14d overdue, and terminated leases while setting Property.status = "Rented".',
+          '/api/v1/storage caps uploads at 25 MB inside upload_root, allows .heic/.heif, sends nosniff, and blocks .svg/.html/.js behind HS256 JWT cookies.',
         ],
       },
     ],
-    gallery: [
-      {
-        id: 'telal-omr-vat-diagram',
-        src: '/diagrams/case-study-telal-omr-vat-ledger.svg',
-        alt: 'Diagram of Telal Al-Bidaya 3-decimal OMR ledger, landlord commission payouts, and 5% Oman VAT TaxInvoice',
-        caption: '3-decimal OMR (0.001 baisa) transaction engine with landlord commission splits, 5% Oman VAT TaxInvoice numbering, and mandatory cancel_reason audit logs.',
-        width: 1200,
-        height: 675,
-      },
-      {
-        id: 'telal-contracts-diagram',
-        src: '/diagrams/case-study-telal-bilingual-contracts.svg',
-        alt: 'Diagram comparing the 5-section RentalContractDialog and 7-section SaleContractDialog installment wizard',
-        caption: 'Side-by-side breakdown of the 5-section RentalContractDialog and 7-section SaleContractDialog with numberToArabicWords() and Puppeteer PDF output.',
-        width: 1200,
-        height: 675,
-      },
-      {
-        id: 'telal-storage-ops-diagram',
-        src: '/diagrams/case-study-telal-storage-lease-ops.svg',
-        alt: 'Diagram of bulk building registration, 14-day lease overdue tracking, and 25 MB hardened file storage vault',
-        caption: 'Bulk multi-floor unit creation, 14-day overdue rent state evaluation, and the 25 MB nosniff file vault allowlisting .heic/.heif uploads.',
-        width: 1200,
-        height: 675,
-      },
-      {
-        id: 'telal-system-arch-diagram',
-        src: '/diagrams/case-study-telal-architecture.svg',
-        alt: 'System diagram of Telal Al-Bidaya Next.js 16.3.3, 12 FastAPI router groups, and SQLite WAL database',
-        caption: 'End-to-end v2 stack uniting Next.js 16.3.3 EN/AR RTL screens, 12 FastAPI router groups, SQLite WAL, and 4-in-1 executive reporting.',
-        width: 1200,
-        height: 675,
-      },
-    ],
     nextStepsBacklog: [
-      'Add granular role scopes if Telal expands beyond a unified internal admin team to external accountants or building supervisors.',
-      'Introduce optional scoped owner or tenant read-only portals—built on our [customer self-service portal](/solutions/customer-self-service-portal) pattern—once external access is requested.',
-      'Add automated off-site encrypted backups of telal.db WAL snapshots alongside document vault archives.',
+      'Add granular role scopes if Telal expands beyond a unified internal staff team.',
+      'Add automated off-site encrypted backups of telal.db WAL snapshots and document archives.',
     ],
-    idealFor: [
-      'GCC real estate developers and property managers handling 3-decimal currencies (OMR, BHD, KWD) and local VAT.',
-      'Portfolios outgrowing Excel rent rolls — see our [spreadsheet to custom CRM](/solutions/spreadsheet-to-custom-crm) migration approach.',
-      'Leasing and off-plan sales teams needing Arabic/English RTL contracts with automatic legal amount-in-words math.',
-      'Operations leaders wanting zero per-unit SaaS fees and full custody of sensitive tenant ID and deed vaults.',
-    ],
+    idealFor: [],
     faqs: [
       {
         question: 'Why does Telal Al-Bidaya v2 use SQLite WAL instead of a multi-node database cluster?',
         answer:
-          'Telal v2 is an internal staff ERP deployed on a single VPS. Enabling PRAGMA journal_mode=WAL, synchronous=NORMAL, and foreign_keys=ON in SQLite gives fast concurrent reads during rent writes, simple single-file backups, and zero database server overhead—while SQLAlchemy 2.0 keeps future SQL migration straightforward.',
+          'Telal v2 is an internal single-VPS ERP. SQLite WAL gives fast concurrent reads, simple file backups, and low overhead while SQLAlchemy keeps future SQL migration open.',
       },
       {
         question: 'How do the 5-section rental dialog and 7-section sale contract wizard differ?',
         answer:
-          'RentalContractDialog (5 sections) captures Landlord CR/Civil ID, Tenant Passport/Labour Card/Sponsor, unit details, lease frequency, and signatures for recurring leases. SaleContractDialog (7 sections) adds project subtypes, Wilaya/plot data, total/deposit/remaining OMR in Arabic words, dynamic SaleContractInstallment rows, and construction dates with signatory and attestation details.',
+          'RentalContractDialog (5 sections) covers recurring leases, while SaleContractDialog (7 sections) adds project subtypes, Wilaya/plot fields, Arabic legal totals, and installment milestones.',
       },
       {
         question: 'How does the ERP handle 3-decimal OMR amounts and 5% Oman VAT?',
         answer:
-          'All monetary views format Omani Rial to 3 decimals (0.001 OMR = 1 baisa), and numberToArabicWords() converts both rials and baisa into Arabic legal prose. Taxable transactions generate sequential INV-YYXXXX 5% VAT TaxInvoice records tracking net_before_tax, vat_amount, and net_after_tax.',
+          'Values format to 0.001 OMR with Arabic legal text conversion, and taxable entries issue sequential INV-YYXXXX 5% VAT TaxInvoice records as built software features.',
       },
       {
         question: 'How are uploaded iPhone .heic ID scans and PDF deeds secured?',
         answer:
-          '/api/v1/storage requires a valid HS256 JWT session, confines paths inside upload_root via Path.is_relative_to(), caps uploads at 25 MB, allowlists .heic and .heif directly without server transcoding, sends X-Content-Type-Options: nosniff, and blocks .svg, .html, and .js files.',
-      },
-      {
-        question: 'Does Telal v2 include a tenant maintenance ticket portal or public property SEO?',
-        answer:
-          'No. We document exact code scope: v2 is an authentication-gated internal ERP with no public listing SEO and no maintenance ticketing queue. Unit repair notes live in a Property.maintenance text field, and repair bills post under the "maintenance" expense category in transactions.',
-      },
-      {
-        question: 'How is a custom bilingual ERP scoped and priced?',
-        answer:
-          'Every ERP ships under a written [fixed project quote](/pricing) with milestone staging reviews and 100% source code ownership. Compare 24-month ownership against per-unit software in our [custom software vs SaaS TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide).',
+          '/api/v1/storage requires HS256 JWT login, confines paths to upload_root, caps files at 25 MB, allows .heic/.heif directly, sends nosniff, and blocks scripts.',
       },
     ],
     verificationNotes: [
       'Stack, 12 FastAPI router groups, and SQLite WAL pragmas trace to A:\\PROJEKTS\\telal\\propertymanagement-v2\\backend\\app\\core\\database.py and frontend/package.json (Next.js 16.3.3).',
-      '3-decimal OMR math, 5% VAT TaxInvoice fields, 5-section RentalContractDialog, 7-section SaleContractDialog, and .heic/.heif nosniff storage rules trace to transaction.py, RentalContractDialog.tsx, SaleContractDialog.tsx, arabicWords.ts, and storage.py.',
-      'Public domain linking, portal UI screenshots, internal unit/revenue counts, and client quote stay withheld pending written owner release sign-off (BLOCKED-OWNER). All 4 visuals are architecture SVG diagrams.',
+      '3-decimal OMR math, 5% VAT TaxInvoice fields (software calculation features, not tax compliance assurance), 5-section RentalContractDialog, 7-section SaleContractDialog, and .heic/.heif nosniff storage rules trace to transaction.py, RentalContractDialog.tsx, SaleContractDialog.tsx, arabicWords.ts, and storage.py.',
+      'Public domain linking, portal UI screenshots, internal unit/revenue counts, and client quote stay withheld pending written owner release sign-off (BLOCKED-OWNER). All visuals are sanitized architecture SVG diagrams.',
     ],
     editorId: 'zeeshan-khan',
     featured: false,

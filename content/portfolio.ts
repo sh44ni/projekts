@@ -1,4 +1,4 @@
-import type { LeaderProfile } from './types';
+import type { BuyerGoalId, LeaderProfile } from './types';
 import { assertSeoFields } from './validate';
 
 export type { LeaderProfile };
@@ -387,6 +387,7 @@ export interface UpcomingPortfolioProject {
   monogram: string;
   featuredOnHome: boolean;
   serviceParam: string;
+  goals: BuyerGoalId[];
   mockupKind: PortfolioMockupKind;
   routeLabel: string;
   headline: string;
@@ -408,11 +409,12 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     monogram: 'RU',
     featuredOnHome: true,
     serviceParam: 'custom-software-development',
+    goals: ['work-smarter', 'grow-online'],
     mockupKind: 'construction',
-    routeLabel: 'riseuprac.com · 15-Stage CRM + Proposal Studio + Local SEO',
-    headline: '5-macro / 15-Kanban stage roofing CRM, AI Proposal Studio & 81-URL local SEO.',
+    routeLabel: 'riseuprac.com · Enquiry-to-Job CRM + Proposal Studio + Local SEO',
+    headline: 'Connecting customer enquiries, roofing estimates and job management in one system.',
     summary:
-      'Roofing platform uniting a 5-macro / 15-Kanban stage FastAPI CRM, AI Proposal Studio PDFs, crew dispatch, and local SEO (68 clicks and 24,081 impressions as of Oct 11, 2026).',
+      'Roofing platform uniting an organized 15-stage enquiry-to-job CRM, Proposal Studio Letter PDFs, digital contracts, and 81 canonical URLs (68 clicks and 24,081 impressions as of Oct 11, 2026).',
     deliveredStack: ['15-Stage CRM', 'Proposal Studio', 'FastAPI & Next.js', 'Technical SEO'],
     telemetryKpis: [
       { label: 'CRM Pipeline', value: '5 Macro / 15 Stages' },
@@ -432,9 +434,10 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     monogram: 'TB',
     featuredOnHome: true,
     serviceParam: 'custom-software-development',
+    goals: ['work-smarter', 'own-more-spend-less'],
     mockupKind: 'property-erp',
     routeLabel: 'Telal Al-Bidaya · Bilingual EN/AR Property ERP · Oman',
-    headline: 'Bilingual EN/AR RTL property ERP, 5% VAT tax invoices & Puppeteer PDF contracts.',
+    headline: 'Bringing property contracts, rental records and invoicing into one business system.',
     summary:
       'Internal Muscat property ERP on FastAPI and SQLite WAL. It runs EN/AR RTL views, 3-decimal OMR rent ledgers, 5% Oman VAT tax invoices, and Puppeteer PDF contracts.',
     deliveredStack: ['EN/AR RTL ERP', 'SQLite WAL & FastAPI', '5% VAT TaxInvoice', 'Puppeteer PDF'],
@@ -456,9 +459,10 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     monogram: 'AG',
     featuredOnHome: true,
     serviceParam: 'web-application-development',
+    goals: ['get-online', 'work-smarter'],
     mockupKind: 'manpower-crm',
     routeLabel: 'alghawalimanpower.com · Placement CRM + Search SEO',
-    headline: 'Recruitment portal, candidate placement CRM & bilingual search visibility in Muscat.',
+    headline: 'Recruitment web portal, candidate placement CRM and bilingual search visibility in Muscat.',
     summary:
       'Staffing web portal pairing candidate vetting, sponsor selection, document and visa stage CRM workflows, and bilingual technical SEO in Muscat.',
     deliveredStack: ['Placement CRM', 'Candidate Portal', 'Technical SEO', 'Workflow Tracking'],
@@ -480,9 +484,10 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     monogram: 'HS',
     featuredOnHome: true,
     serviceParam: 'search-engine-optimization',
+    goals: ['grow-online', 'work-smarter'],
     mockupKind: 'security-ops',
     routeLabel: 'himalayasecurity.com · Corporate Inquiry CRM + National SEO',
-    headline: 'Corporate security web platform, guard deployment CRM & multi-city technical SEO.',
+    headline: 'Corporate security web platform, guard deployment CRM and multi-city technical SEO.',
     summary:
       'Corporate security platform and SLA inquiry CRM routing guard deployment briefs across major cities in Pakistan, paired with multi-city commercial SEO.',
     deliveredStack: ['Lead & Dispatch CRM', 'Technical SEO', 'City Landing Hubs', 'Web Platform'],
@@ -504,9 +509,10 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     monogram: 'TT',
     featuredOnHome: false,
     serviceParam: 'web-application-development',
+    goals: ['get-online', 'work-smarter'],
     mockupKind: 'travel-visa',
     routeLabel: 'thinkontrip.com · Visa & Booking Pipeline CRM + SEO',
-    headline: 'Travel booking & multi-entry visa portal with embassy stage CRM and destination SEO.',
+    headline: 'Travel booking and multi-entry visa portal with embassy stage CRM and destination SEO.',
     summary:
       'Travel and visa portal managing tourist and family visit visa documents, embassy stage CRM status, and destination search pages in Oman.',
     deliveredStack: ['Visa Pipeline CRM', 'Travel Portal', 'Technical SEO', 'Document Intake'],
@@ -528,6 +534,7 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     monogram: 'OP',
     featuredOnHome: false,
     serviceParam: 'web-application-development',
+    goals: ['get-online', 'grow-online'],
     mockupKind: 'ecommerce-crm',
     routeLabel: 'opuliqueoman.com · Storefront, Order CRM & Product SEO',
     headline: 'Mobile-first e-commerce storefront with order fulfillment CRM and Product schema SEO.',
@@ -542,3 +549,9 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
     pipelineStages: ['Search Landing', 'Fast Cart & Checkout', 'Fulfillment CRM', 'Retention Loop'],
   },
 ];
+
+// Four compact capability summaries displayed separately from the 3 published full case studies.
+export const COMPACT_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] =
+  UPCOMING_PORTFOLIO_PROJECTS.filter((project) =>
+    ['al-ghawali-manpower', 'himalaya-security', 'think-on-trip', 'opulique-oman'].includes(project.id)
+  );

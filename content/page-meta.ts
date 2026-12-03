@@ -65,6 +65,8 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     author: 'zeeshan-khan',
     reviewedBy: 'umar-farooq',
     primaryKeyword: 'software company since 2021',
+    expectedTitle: 'About Us | Software Company Since 2021 | Projekts Vision',
+    expectedH1: 'A senior software development company built around your business since 2021',
     secondaryKeywords: [
       'software development company',
       'custom software engineering team',
@@ -72,9 +74,9 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
       'Americas Oman Pakistan software team',
     ],
     searchIntent: 'commercial',
-    updatedAt: '2026-12-01',
-    lastReviewedAt: '2026-12-01',
-    ogTitle: 'About Projekts Vision — Software Company Since 2021',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
+    ogTitle: 'About Us | Software Company Since 2021 | Projekts Vision',
     review: 'pending-sme',
     sources: [
       {
@@ -200,6 +202,8 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     author: 'zeeshan-khan',
     reviewedBy: 'bilal-ahmed',
     primaryKeyword: 'software development services',
+    expectedTitle: 'Software Development Services | Projekts Vision',
+    expectedH1: 'Software, websites, AI & local SEO built around your business goals',
     secondaryKeywords: [
       'custom web and mobile app services',
       'AI workflow automation services',
@@ -243,6 +247,42 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
         type: 'code',
         ref: '.local-seo/evidence/telal.md',
         note: 'Telal Al-Bidaya v2 bilingual EN/AR RTL property ERP on FastAPI + SQLite WAL with 5% VAT TaxInvoice and Puppeteer PDF contracts.',
+      },
+    ],
+  },
+  '/services/custom-software-development': {
+    author: 'zeeshan-khan',
+    reviewedBy: 'christian-lavalle',
+    primaryKeyword: 'custom business software development',
+    expectedTitle: 'Custom Business Software Development | Projekts Vision',
+    expectedH1: 'Custom business software that works the way you do.',
+    secondaryKeywords: [
+      'custom CRM development',
+      'custom business software',
+      'custom software development for small business',
+    ],
+    searchIntent: 'commercial',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
+    ogTitle: 'Custom Business Software Development | Projekts Vision',
+    review: 'pending-sme',
+    sources: [
+      {
+        label: 'OWASP Application Security Verification Standard (ASVS)',
+        url: 'https://owasp.org/www-project-application-security-verification-standard/',
+        claim: 'Role-based access control and server-side validation belong at every operational portal boundary.',
+      },
+    ],
+    evidence: [
+      {
+        type: 'metric',
+        ref: '.local-seo/evidence/riseup.md',
+        note: 'Rise Up Roofing 15-stage CRM pipeline, Proposal Studio, and 81 canonical URLs.',
+      },
+      {
+        type: 'code',
+        ref: '.local-seo/evidence/telal.md',
+        note: 'Telal Al-Bidaya bilingual EN/AR RTL property ERP on FastAPI and SQLite WAL.',
       },
     ],
   },

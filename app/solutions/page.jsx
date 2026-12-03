@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Container from '../../components/shared/Container';
 import SubpageLayout from '../../components/shared/SubpageLayout';
+import ProboContextTrigger from '../../components/ui/ProboContextTrigger';
 import InlineText from '../../lib/inline-text';
 import { getPublishedSolutions } from '../../content/solutions';
 import { getPageMeta } from '../../content/page-meta';
@@ -44,11 +45,22 @@ export default function SolutionsPage() {
             Business workflow software solutions by industry and team role
           </h1>
           <p className="pv-subpage-lead">
-            Business workflow software solutions replace split spreadsheets, chat threads, and per-seat SaaS bills with one system your team owns. You map your real records, staff roles, approvals, and edge cases first. Then we build the exact web portal, CRM, ERP, or Wallet pass around the work your staff runs every day.
+            Business workflow software solutions replace split spreadsheets, chat threads, and per-seat SaaS bills with one system your team owns. You map your real records, staff roles, approvals, and everyday rules first. Then we build the exact web portal, custom CRM, ERP, or Wallet pass around the work your staff runs daily.
           </p>
           <p>
-            <InlineText text="Each blueprint below pairs clear scope boundaries with real client proof where cleared—such as our [Glitz & Glamour Studio platform](/case-studies/glitz-and-glamour-studio)—and links to our [10 delivery services](/services), [free software cost calculators](/tools), and [written fixed quotes](/pricing)." />
+            <InlineText text="Each blueprint below pairs clear scope boundaries with verified client proof where cleared—such as our [Glitz & Glamour Studio platform](/case-studies/glitz-and-glamour-studio)—and links to our [10 delivery services](/services), [free software cost calculators](/tools), and [written fixed quotes](/pricing)." />
           </p>
+          <div className="pv-subpage-actions">
+            <Link className="btn-primary" href="/contact">
+              Discuss your workflow
+            </Link>
+            <ProboContextTrigger
+              label="Ask Probo which workflow fits"
+              contextType="solutions"
+              contextId="solutions-hub-hero"
+              promptHint="Help me choose which business workflow solution fits our daily operations."
+            />
+          </div>
         </header>
 
         <section className="pv-subpage-band" aria-labelledby="solutions-overview-heading">
@@ -132,6 +144,12 @@ export default function SolutionsPage() {
             <Link className="btn-primary" href="/contact">
               Discuss your workflow
             </Link>
+            <ProboContextTrigger
+              label="Review your workflow with Probo"
+              contextType="solutions"
+              contextId="solutions-hub-cta"
+              promptHint="Ask me about my current workflow bottlenecks and suggest the closest solution blueprint."
+            />
           </div>
         </section>
       </Container>
