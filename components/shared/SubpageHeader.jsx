@@ -41,7 +41,7 @@ export default function SubpageHeader() {
 
           <div className="nav-actions">
             <Link className="btn-nav" href="/contact">
-              Get started
+              Let&apos;s talk
             </Link>
           </div>
 
@@ -71,7 +71,7 @@ export default function SubpageHeader() {
       >
         <PrimaryLinks mobile />
         <Link className="mobile-sheet-cta" href="/contact" data-sheet-link>
-          Get started
+          Let&apos;s talk
         </Link>
       </div>
     </>

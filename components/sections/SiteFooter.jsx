@@ -13,20 +13,25 @@ const GROWTH_FALLBACK_SERVICES = [
   },
 ];
 
-const SECTION_LINKS = [
+const SOLUTION_AND_PRICING_LINKS = [
   { label: 'All services', href: '/services' },
   { label: 'Business solutions', href: '/solutions' },
-  { label: 'Planning tools', href: '/tools' },
-  { label: 'Pricing policy', href: '/pricing' },
-  { label: 'Start a project', href: '/contact' },
+  { label: 'Our work & case studies', href: '/case-studies' },
+  { label: 'Packages & pricing', href: '/pricing' },
+  { label: "Let's talk", href: '/contact' },
 ];
 
-export default function SiteFooter({
-  services = SERVICES,
-}) {
+const RESOURCE_AND_COMPANY_LINKS = [
+  { label: 'Guides & articles', href: '/blog' },
+  { label: 'Tools & calculators', href: '/tools' },
+  { label: 'Software ownership calculator', href: '/tools/custom-software-tco-calculator' },
+  { label: 'About Projekts Vision', href: '/about' },
+];
+
+export default function SiteFooter({ services = SERVICES }) {
   const base =
     Array.isArray(services) && services.length > 0 ? [...services] : [...SERVICES];
-  const slugs = new Set(base.map(s => s.slug));
+  const slugs = new Set(base.map((s) => s.slug));
   for (const extra of GROWTH_FALLBACK_SERVICES) {
     if (!slugs.has(extra.slug)) {
       base.push(extra);
@@ -37,7 +42,6 @@ export default function SiteFooter({
 
   return (
     <footer className="pv-footer" role="contentinfo">
-
       <Container>
         <div className="pv-footer-grid">
           <div className="pv-footer-brand">
@@ -53,8 +57,8 @@ export default function SiteFooter({
             </a>
 
             <p className="pv-footer-tagline">
-              Custom software development, web &amp; mobile products, AI workflow automation,
-              technical SEO, and Google &amp; Meta Ads.
+              Custom business websites, local SEO, Google &amp; Meta Ads, and owned software
+              systems built around the way your team works.
             </p>
 
             <a href={`mailto:${SITE.email}`} className="pv-footer-email">
@@ -65,7 +69,7 @@ export default function SiteFooter({
           <div className="pv-footer-col">
             <p className="pv-footer-heading">Services</p>
             <ul className="pv-footer-links">
-              {resolvedServices.map(service => (
+              {resolvedServices.map((service) => (
                 <li key={service.slug}>
                   <a href={`/services/${service.slug}`} className="pv-footer-link">
                     {service.title}
@@ -76,9 +80,9 @@ export default function SiteFooter({
           </div>
 
           <div className="pv-footer-col">
-            <p className="pv-footer-heading">Explore</p>
+            <p className="pv-footer-heading">Solutions, Work &amp; Pricing</p>
             <ul className="pv-footer-links">
-              {SECTION_LINKS.map(item => (
+              {SOLUTION_AND_PRICING_LINKS.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="pv-footer-link">
                     {item.label}
@@ -89,23 +93,15 @@ export default function SiteFooter({
           </div>
 
           <div className="pv-footer-col">
-            <p className="pv-footer-heading">Company</p>
+            <p className="pv-footer-heading">Resources &amp; Company</p>
             <ul className="pv-footer-links">
-              <li>
-                <a href="/about" className="pv-footer-link">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="/case-studies" className="pv-footer-link">
-                  Case studies
-                </a>
-              </li>
-              <li>
-                <a href="/blog" className="pv-footer-link">
-                  Insights &amp; guides
-                </a>
-              </li>
+              {RESOURCE_AND_COMPANY_LINKS.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="pv-footer-link">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -115,7 +111,7 @@ export default function SiteFooter({
             &copy; {currentYear} {SITE.legalName || SITE.name}
           </p>
 
-          <ul className="pv-footer-legal-links">
+          <ul className="pv-footer-legal-links" aria-label="Legal">
             <li>
               <a href="/privacy" className="pv-footer-link">
                 Privacy

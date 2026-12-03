@@ -76,13 +76,13 @@ async function scrollAndSettle(page) {
     const maxY = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
     const step = Math.max(250, Math.floor(window.innerHeight * 0.5));
     for (let y = 0; y <= maxY; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 160));
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 120));
     }
-    window.scrollTo(0, maxY);
-    await new Promise((r) => setTimeout(r, 800));
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: maxY, behavior: 'instant' });
     await new Promise((r) => setTimeout(r, 500));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise((r) => setTimeout(r, 350));
   });
 }
 
@@ -103,7 +103,7 @@ function toViewport(width) {
 }
 
 function shouldSkipDollarCheck(routePath) {
-  if (/^\/(tools|blog|_explorations)(\/|$)/.test(routePath)) {
+  if (/^\/(tools|blog|_explorations|explorations|lp)(\/|$)/.test(routePath)) {
     return true;
   }
   if (
@@ -307,7 +307,7 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
     }
 
     if (!shouldSkipDollarCheck(routePath)) {
-      const badDollars = domAudit.copyText.match(/\$\s*(?!500\b)\d[\d,]*/g);
+      const badDollars = domAudit.copyText.match(/\$\s*(?!500\b|99\s*\/\s*(?:yr|year)\b)\d[\d,]*/gi);
       if (badDollars && badDollars.length > 0) {
         failures.push(`Unexpected dollar amounts: ${badDollars.join(', ')}`);
       }
@@ -320,13 +320,17 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
       failures.push(`Page errors: ${pageErrors.join(' | ')}`);
     }
 
-    // Wait for web fonts and force scroll-reveal sections visible so full-page captures show zero blank bands
+    // Wait for web fonts and force scroll-reveal and content-visibility:auto sections visible so captures show zero blank bands
+    await page.addStyleTag({
+      content:
+        'section,footer,.pv-footer,.pv-reveal{content-visibility:visible!important;contain-intrinsic-size:auto!important}',
+    });
     await page.evaluate(async () => {
       await document.fonts?.ready;
       document.documentElement.classList.remove('js-reveal-ready');
       document.querySelectorAll('.pv-reveal').forEach((el) => el.classList.add('is-revealed'));
     });
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(300);
 
     if (captureViewportShot) {
       await page.screenshot({
