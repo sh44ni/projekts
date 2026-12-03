@@ -1,0 +1,1122 @@
+{
+  "generatedAt": "2026-12-03",
+  "specReference": "BUSINESS-TRANSFORMATION-SPEC-2026-12-03.md (§1, §4.1, §4.2, §5.3)",
+  "sources": {
+    "manifest": "SEO-SINGLE-LAUNCH-MANIFEST.json",
+    "redirects": "content/redirects.json"
+  },
+  "summary": {
+    "manifestRouteCount": 68,
+    "indexableRouteCount": 62,
+    "nonIndexableRouteCount": 6,
+    "redirectCount": 30,
+    "countsByType": {
+      "core": 9,
+      "team": 4,
+      "service": 10,
+      "solution": 13,
+      "guide": 21,
+      "case-study": 7,
+      "tool": 2,
+      "legal": 2
+    },
+    "countsByTreatment": {
+      "restructure": 20,
+      "improve-intro": 17,
+      "preserve": 31
+    }
+  },
+  "manifestRoutes": [
+    {
+      "path": "/",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "multi-goal",
+      "intent": "Understand the company and choose a relevant service"
+    },
+    {
+      "path": "/about",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "multi-goal",
+      "intent": "Verify the team and delivery experience"
+    },
+    {
+      "path": "/about/team/zeeshan-khan",
+      "type": "team",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "local-verified-g4",
+      "treatment": "preserve",
+      "primaryGoal": "multi-goal",
+      "intent": "Verify Zeeshan Khan's founder role, full-stack architecture credentials, shipped systems, and authored guides"
+    },
+    {
+      "path": "/about/team/christian-lavalle",
+      "type": "team",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "local-verified-g4",
+      "treatment": "preserve",
+      "primaryGoal": "multi-goal",
+      "intent": "Verify Christian Lavalle's CEO USA role, Americas scoping governance, and commercial handover standards"
+    },
+    {
+      "path": "/about/team/umar-farooq",
+      "type": "team",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "local-verified-g4",
+      "treatment": "preserve",
+      "primaryGoal": "multi-goal",
+      "intent": "Verify Umar Farooq's Co-Founder & CEO Pakistan role, Node.js and PostgreSQL CRM architecture, and technical reviews"
+    },
+    {
+      "path": "/about/team/bilal-ahmed",
+      "type": "team",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "local-verified-g4",
+      "treatment": "preserve",
+      "primaryGoal": "multi-goal",
+      "intent": "Verify Bilal Ahmed's Search, Paid & AI Lab role, dated Search Console proof, CAPI attribution, and guarded AI work"
+    },
+    {
+      "path": "/services",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "multi-goal",
+      "intent": "Compare available development and growth services"
+    },
+    {
+      "path": "/pricing",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Understand pricing and request an informed scope"
+    },
+    {
+      "path": "/contact",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "multi-goal",
+      "intent": "Submit a qualified project enquiry"
+    },
+    {
+      "path": "/blog",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "multi-goal",
+      "intent": "Find a relevant implementation or buying guide"
+    },
+    {
+      "path": "/case-studies",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "multi-goal",
+      "intent": "Inspect delivery evidence by workflow"
+    },
+    {
+      "path": "/solutions",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "multi-goal",
+      "intent": "Find software by business workflow or industry"
+    },
+    {
+      "path": "/tools",
+      "type": "core",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Choose a useful planning calculator"
+    },
+    {
+      "path": "/services/custom-software-development",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "work-smarter",
+      "intent": "Commission owned operational software"
+    },
+    {
+      "path": "/services/web-application-development",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "get-online",
+      "intent": "Commission a transactional web platform"
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "work-smarter",
+      "intent": "Commission an iOS or Android product"
+    },
+    {
+      "path": "/services/mvp-development",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "get-online",
+      "intent": "Scope and build a first useful product"
+    },
+    {
+      "path": "/services/ai-automation",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "work-smarter",
+      "intent": "Automate a defined business workflow"
+    },
+    {
+      "path": "/services/product-design",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "get-online",
+      "intent": "Commission usable product design"
+    },
+    {
+      "path": "/services/search-engine-optimization",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "grow-online",
+      "intent": "Commission technical SEO and content improvements"
+    },
+    {
+      "path": "/services/paid-advertising",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "grow-online",
+      "intent": "Commission Google or Meta campaign management"
+    },
+    {
+      "path": "/services/apple-google-wallet-development",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Commission Wallet pass and loyalty integration"
+    },
+    {
+      "path": "/services/nextjs-seo-audit",
+      "type": "service",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "grow-online",
+      "intent": "Commission a Next.js SEO audit and implementation"
+    },
+    {
+      "path": "/solutions/salon-loyalty-software",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Booking-linked salon loyalty"
+    },
+    {
+      "path": "/solutions/custom-booking-platform",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Owned booking and deposit operations"
+    },
+    {
+      "path": "/solutions/crm-lead-qualification-automation",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Structured lead intake and CRM routing"
+    },
+    {
+      "path": "/solutions/roofing-construction-crm",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Inspection to estimate and dispatch workflow"
+    },
+    {
+      "path": "/solutions/property-management-erp",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Tenant lease billing and maintenance operations"
+    },
+    {
+      "path": "/solutions/recruitment-agency-portal",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Candidate intake and placement operations"
+    },
+    {
+      "path": "/solutions/spreadsheet-to-custom-crm",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Replace a defined spreadsheet business workflow"
+    },
+    {
+      "path": "/solutions/bilingual-contract-signing",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Multilingual service agreement workflow"
+    },
+    {
+      "path": "/solutions/customer-self-service-portal",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "get-online",
+      "intent": "Customer access to records and documents"
+    },
+    {
+      "path": "/solutions/security-workforce-dispatch",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Security inquiry and workforce dispatch operations"
+    },
+    {
+      "path": "/solutions/travel-document-workflow",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Travel document intake and progress tracking"
+    },
+    {
+      "path": "/solutions/ecommerce-order-management",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "get-online",
+      "intent": "Order and fulfilment operations"
+    },
+    {
+      "path": "/solutions/web-mobile-shared-backend",
+      "type": "solution",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "improve-intro",
+      "primaryGoal": "work-smarter",
+      "intent": "Shared business state across web and mobile"
+    },
+    {
+      "path": "/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "AI chatbot for bookings & lead qualification: Build vs buy guide"
+    },
+    {
+      "path": "/blog/ai-workflow-automation-human-in-the-loop-guardrails",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "AI workflow automation with human-in-the-loop guardrails"
+    },
+    {
+      "path": "/blog/apple-google-wallet-loyalty-cards-for-business",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Apple & Google Wallet loyalty cards for business: Build vs SaaS"
+    },
+    {
+      "path": "/blog/custom-software-vs-off-the-shelf-saas-tco-guide",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Custom software vs off-the-shelf SaaS: a 24-month TCO decision guide"
+    },
+    {
+      "path": "/blog/design-systems-for-startups-when-to-build-one",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "get-online",
+      "intent": "Design systems for startups: when to build one vs stay lean in V1"
+    },
+    {
+      "path": "/blog/flutter-vs-react-native-which-should-you-choose",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "Flutter vs React Native / Expo: Practical trade-offs for product teams"
+    },
+    {
+      "path": "/blog/google-ads-meta-capi-server-side-attribution",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "grow-online",
+      "intent": "Google Ads & Meta Conversions API: Clean attribution & landing page speed"
+    },
+    {
+      "path": "/blog/google-ads-vs-meta-ads-for-service-businesses",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "grow-online",
+      "intent": "Google Ads vs Meta Ads for service businesses: Strategy & tracking"
+    },
+    {
+      "path": "/blog/how-much-does-custom-software-development-cost",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "How much does custom software development cost? (Practical scoping breakdown)"
+    },
+    {
+      "path": "/blog/how-much-does-it-cost-to-build-a-mobile-app",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "How much does it cost to build a mobile app? (Scope & pricing guide)"
+    },
+    {
+      "path": "/blog/how-to-choose-a-software-development-company-checklist",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "How to choose a software development company: 15-point buyer checklist"
+    },
+    {
+      "path": "/blog/nextjs-vs-wordpress-for-business-sites-portals",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "get-online",
+      "intent": "Next.js vs WordPress for business sites, local SEO hubs, and customer portals"
+    },
+    {
+      "path": "/blog/product-design-process-discovery-to-dev-ready-ui",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "get-online",
+      "intent": "Product design process: turning rough workflow notes into dev-ready Figma UI"
+    },
+    {
+      "path": "/blog/programmatic-local-seo-nextjs-technical-checklist",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "grow-online",
+      "intent": "Programmatic local SEO in Next.js: Technical architecture & indexing checklist"
+    },
+    {
+      "path": "/blog/web-app-vs-website-which-does-your-business-need",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "get-online",
+      "intent": "Web app vs website: which architecture does your business actually need?"
+    },
+    {
+      "path": "/blog/what-is-an-mvp-and-how-do-you-build-one",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "get-online",
+      "intent": "What is an MVP—and how to ship one on a codebase you will not throw away"
+    },
+    {
+      "path": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Apple versus Google Wallet implementation"
+    },
+    {
+      "path": "/blog/automatic-loyalty-stamps-after-appointment-completion",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Automatic appointment loyalty stamps"
+    },
+    {
+      "path": "/blog/wallet-passes-vs-loyalty-app",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Wallet passes versus a loyalty app"
+    },
+    {
+      "path": "/blog/check-nextjs-page-indexability",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "grow-online",
+      "intent": "Check Next.js indexability"
+    },
+    {
+      "path": "/blog/website-migration-url-preservation-checklist",
+      "type": "guide",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "grow-online",
+      "intent": "Preserve useful URLs during migration"
+    },
+    {
+      "path": "/case-studies/glitz-and-glamour-studio",
+      "type": "case-study",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "grow-online",
+      "intent": "Booking, Wallet loyalty, bilingual agreement and search delivery"
+    },
+    {
+      "path": "/case-studies/rise-up-construction",
+      "type": "case-study",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "work-smarter",
+      "intent": "Roofing inspection to estimate CRM, Proposal Studio PDFs, and local SEO"
+    },
+    {
+      "path": "/case-studies/telal-al-bidaya",
+      "type": "case-study",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Bilingual EN/AR property management ERP, 3-decimal OMR & 5% VAT ledger, and PDF contracts"
+    },
+    {
+      "path": "/case-studies/al-ghawali-manpower",
+      "type": "case-study",
+      "indexable": false,
+      "release": "excluded-standalone",
+      "work": "retain-compilation",
+      "state": "compilation-only",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "Recruitment portal and placement CRM"
+    },
+    {
+      "path": "/case-studies/himalaya-security",
+      "type": "case-study",
+      "indexable": false,
+      "release": "excluded-standalone",
+      "work": "retain-compilation",
+      "state": "compilation-only",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "Security inquiries and dispatch"
+    },
+    {
+      "path": "/case-studies/think-on-trip",
+      "type": "case-study",
+      "indexable": false,
+      "release": "excluded-standalone",
+      "work": "retain-compilation",
+      "state": "compilation-only",
+      "treatment": "preserve",
+      "primaryGoal": "work-smarter",
+      "intent": "Travel and document workflow"
+    },
+    {
+      "path": "/case-studies/opulique-oman",
+      "type": "case-study",
+      "indexable": false,
+      "release": "excluded-standalone",
+      "work": "retain-compilation",
+      "state": "compilation-only",
+      "treatment": "preserve",
+      "primaryGoal": "get-online",
+      "intent": "Ecommerce and order operations"
+    },
+    {
+      "path": "/tools/wallet-loyalty-cost-calculator",
+      "type": "tool",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Compare Wallet programme setup and operating costs"
+    },
+    {
+      "path": "/tools/custom-software-tco-calculator",
+      "type": "tool",
+      "indexable": true,
+      "release": "single-launch",
+      "work": "create",
+      "state": "deployed-verified-production",
+      "treatment": "restructure",
+      "primaryGoal": "own-more-spend-less",
+      "intent": "Compare total cost of software options"
+    },
+    {
+      "path": "/privacy",
+      "type": "legal",
+      "indexable": false,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "compliance",
+      "intent": "Understand actual website data handling"
+    },
+    {
+      "path": "/terms",
+      "type": "legal",
+      "indexable": false,
+      "release": "single-launch",
+      "work": "improve",
+      "state": "deployed-verified-production",
+      "treatment": "preserve",
+      "primaryGoal": "compliance",
+      "intent": "Understand actual website use and engagement boundaries"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/wallet-loyalty-measurement-retention",
+      "destination": "/blog/apple-google-wallet-loyalty-cards-for-business",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/google-wallet-loyalty-class-object-architecture",
+      "destination": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/apple-wallet-pass-updates-certificates",
+      "destination": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/mobile-companion-app-vs-wallet-only-launch",
+      "destination": "/blog/wallet-passes-vs-loyalty-app",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/loyalty-redemption-duplicate-event-prevention",
+      "destination": "/blog/automatic-loyalty-stamps-after-appointment-completion",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/wallet-loyalty-system-development-cost",
+      "destination": "/services/apple-google-wallet-development",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/booking-chatbot-human-takeover-workflow",
+      "destination": "/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/booking-chatbot-privacy-retention-design",
+      "destination": "/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/ai-appointment-booking-calendar-integrations",
+      "destination": "/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/booking-double-booking-prevention",
+      "destination": "/solutions/custom-booking-platform",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/booking-platform-development-cost",
+      "destination": "/solutions/custom-booking-platform",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/booking-software-ownership-total-cost",
+      "destination": "/solutions/custom-booking-platform",
+      "statusCode": 308
+    },
+    {
+      "source": "/solutions/ai-appointment-booking",
+      "destination": "/solutions/custom-booking-platform",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/ai-lead-qualification-rules-staff-review",
+      "destination": "/solutions/crm-lead-qualification-automation",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/roofing-crm-requirements-inspection-to-estimate",
+      "destination": "/solutions/roofing-construction-crm",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/property-erp-lease-billing-maintenance-requirements",
+      "destination": "/solutions/property-management-erp",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/recruitment-portal-candidate-placement-workflow",
+      "destination": "/solutions/recruitment-agency-portal",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/travel-agency-document-approval-workflow",
+      "destination": "/solutions/travel-document-workflow",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/security-workforce-dispatch-crm-workflow",
+      "destination": "/solutions/security-workforce-dispatch",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/bilingual-contract-signing-workflow",
+      "destination": "/solutions/bilingual-contract-signing",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/ecommerce-order-management-integration-planning",
+      "destination": "/solutions/ecommerce-order-management",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/customer-portal-requirements-permissions-documents",
+      "destination": "/solutions/customer-self-service-portal",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/customer-portal-integration-cost-phases",
+      "destination": "/solutions/customer-self-service-portal",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/spreadsheet-to-crm-migration-checklist",
+      "destination": "/solutions/spreadsheet-to-custom-crm",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/custom-crm-reporting-audit-trail-requirements",
+      "destination": "/solutions/spreadsheet-to-custom-crm",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/shared-web-mobile-backend-architecture",
+      "destination": "/solutions/web-mobile-shared-backend",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/nextjs-canonical-sitemap-troubleshooting",
+      "destination": "/blog/check-nextjs-page-indexability",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/nextjs-rendering-search-troubleshooting-example",
+      "destination": "/blog/check-nextjs-page-indexability",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/saas-integration-vs-custom-replacement-example",
+      "destination": "/blog/custom-software-vs-off-the-shelf-saas-tco-guide",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/software-agency-case-study-evidence-checklist",
+      "destination": "/blog/how-to-choose-a-software-development-company-checklist",
+      "statusCode": 308
+    }
+  ],
+  "provisionalAndDeferredRoutes": [
+    {
+      "path": "/services/business-website-development",
+      "type": "service",
+      "indexable": true,
+      "release": "R1-G1-gated",
+      "treatment": "propose-new-gated",
+      "primaryGoal": "get-online",
+      "gate": "G0.5 + G1 (#4)",
+      "intent": "Turnkey small business website development packages"
+    },
+    {
+      "path": "/solutions/software-subscription-replacement",
+      "type": "solution",
+      "indexable": true,
+      "release": "R1-G1-gated",
+      "treatment": "propose-new-gated",
+      "primaryGoal": "own-more-spend-less",
+      "gate": "G0.5 + G1",
+      "intent": "Consolidate overlapping SaaS subscriptions into owned custom systems"
+    },
+    {
+      "path": "/solutions/custom-crm-development",
+      "type": "solution",
+      "indexable": true,
+      "release": "R1-G1-gated",
+      "treatment": "propose-new-gated",
+      "primaryGoal": "work-smarter",
+      "gate": "G0.5 + G1 (#12)",
+      "intent": "Conditional dedicated custom CRM development blueprint if <= 0.20 Jaccard verified"
+    },
+    {
+      "path": "/lp/[slug]",
+      "type": "campaign-landing",
+      "indexable": false,
+      "release": "R1",
+      "treatment": "propose-new-gated",
+      "primaryGoal": "multi-goal",
+      "gate": "G9",
+      "intent": "Paid campaign landing pages (noindex, follow; excluded from sitemap.xml)"
+    },
+    {
+      "path": "/alternatives/[slug]",
+      "type": "saas-displacement",
+      "indexable": true,
+      "release": "R1.5-R3-pilot",
+      "treatment": "deferred",
+      "primaryGoal": "own-more-spend-less",
+      "gate": "G0.5 + #13",
+      "intent": "Selective post-R1 SaaS displacement pilot (max 2-3 pages: Square Appointments/Loyalty, Fresha, JobNimbus)"
+    }
+  ],
+  "operationalAndApiRoutes": [
+    {
+      "path": "/api/chat",
+      "sourceFile": "app/api/chat/route.js",
+      "methods": [
+        "POST"
+      ],
+      "indexable": false,
+      "treatment": "preserve-and-harden",
+      "notes": "R1 hotfix: disable silent extractInlineLeadDetails() auto-lead insertion; R2: typed ProboCard v1 + tool registry"
+    },
+    {
+      "path": "/api/contact",
+      "sourceFile": "app/api/contact/route.js",
+      "methods": [
+        "POST"
+      ],
+      "indexable": false,
+      "treatment": "preserve-and-harden",
+      "notes": "R1 Phase 9: replace body?.website honeypot collision with businessWebsite visitor URL field; keep companyWebsite as hidden trap"
+    },
+    {
+      "path": "/api/analytics/collect",
+      "sourceFile": "app/api/analytics/collect/route.js",
+      "methods": [
+        "POST"
+      ],
+      "indexable": false,
+      "treatment": "preserve-and-extend",
+      "notes": "13-event non-PII analytics dictionary (R1)"
+    },
+    {
+      "path": "/api/crm/**",
+      "sourceFiles": [
+        "app/api/crm/auth/route.js",
+        "app/api/crm/overview/route.js",
+        "app/api/crm/leads/route.js",
+        "app/api/crm/leads/[id]/route.js",
+        "app/api/crm/leads/export/route.js",
+        "app/api/crm/chats/route.js",
+        "app/api/crm/chats/[id]/route.js"
+      ],
+      "indexable": false,
+      "treatment": "preserve",
+      "notes": "Authenticated internal CRM endpoints; protected by session auth and never cached publicly"
+    },
+    {
+      "path": "/crm",
+      "sourceFile": "app/crm/page.jsx",
+      "indexable": false,
+      "robotsDirective": "noindex, nofollow (disallowed in content/robots.ts)",
+      "treatment": "preserve",
+      "notes": "Internal CRM UI; CSS isolated from public pages (verified by scripts/check-hero.mjs)"
+    },
+    {
+      "path": "/clients/[file]",
+      "sourceFile": "app/clients/[file]/route.js",
+      "methods": [
+        "GET"
+      ],
+      "indexable": false,
+      "treatment": "preserve",
+      "notes": "Serves verified client logo assets for SSR #clients grid"
+    },
+    {
+      "path": "/brand-logo-512.png",
+      "sourceFile": "app/brand-logo-512.png/route.js",
+      "methods": [
+        "GET"
+      ],
+      "indexable": false,
+      "treatment": "preserve",
+      "notes": "Brand PNG asset route for schema/manifest usage"
+    },
+    {
+      "path": "/sitemap.xml",
+      "sourceFile": "app/sitemap.js",
+      "methods": [
+        "GET"
+      ],
+      "indexable": false,
+      "treatment": "preserve",
+      "notes": "Dynamic XML sitemap covering indexable public routes only (excludes /privacy, /terms, /crm, /lp/*, unpublished drafts)"
+    },
+    {
+      "path": "/robots.txt",
+      "sourceFile": "app/robots.js",
+      "methods": [
+        "GET"
+      ],
+      "indexable": false,
+      "treatment": "preserve",
+      "notes": "Disallows /crm and /api/; references /sitemap.xml"
+    }
+  ],
+  "protectedAssetRegistry": {
+    "rule": "No Phase 1-12 edit may replace, degrade, or introduce regressions in these assets.",
+    "componentsAndScripts": [
+      "components/HeroSection.jsx",
+      "lib/probo.js",
+      "lib/probo-hero.js",
+      "lib/probo-worker.js",
+      "lib/probo-render.worker.js",
+      "lib/probo-scenes.js",
+      "lib/probo-stage.js",
+      "lib/probo-stage-worker.js",
+      "lib/probo-stage-render.worker.js",
+      "lib/probo-worker-version.js",
+      "lib/three-probo-core.js",
+      "lib/three-probo-scenes.js"
+    ],
+    "mediaAndFonts": [
+      {
+        "path": "public/probo-avatar.webp",
+        "constraint": "< 40 KB"
+      },
+      {
+        "path": "public/probo-hero-mobile.webp",
+        "constraint": "< 35 KB"
+      },
+      {
+        "path": "public/probo-poster.png",
+        "constraint": "OG/JSON-LD only; never shown inside [data-probo-btn]"
+      },
+      {
+        "path": "public/fonts/outfit-latin.woff2",
+        "constraint": "Primary Outfit webfont preserved"
+      }
+    ],
+    "svgBrandMarks": [
+      {
+        "id": "#pv-brand-mark",
+        "locations": [
+          "app/page.jsx",
+          "components/shared/SubpageHeader.jsx"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,699 @@
+{
+  "generatedAt": "2026-12-03",
+  "specReference": "BUSINESS-TRANSFORMATION-SPEC-2026-12-03.md (§4.4.1–§4.4.5)",
+  "gate": "G0.5",
+  "gateStatus": "PLANNED — NOT EXECUTED",
+  "rules": {
+    "noSummedVariantVolumes": true,
+    "maxTitleChars": 60,
+    "maxTitlePx": 580,
+    "maxPairwise5GramJaccard": 0.2,
+    "preserveUnknowns": "Missing metrics stay 'unknown' or 'unverified'; pasted-seed retains founder-supplied Vol/KD with Intent: unknown, CPC: unknown."
+  },
+  "accessDisclosures": {
+    "inspectedAt": "2026-12-03",
+    "primarySemrushGapExport": {
+      "file": "c:\\Users\\imzee\\Downloads\\keyword_gap_projektsvision.com (1).csv",
+      "label": "csv(1)",
+      "rows": 10000,
+      "sizeBytes": 827352,
+      "mtime": "2026-12-03T01:29:34Z",
+      "competitors": [
+        "sphereinc.com/...",
+        "americaneagle.com",
+        "buildableworks.com",
+        "binary-studio.com"
+      ],
+      "projektsvisionRankAcrossAllRows": 0,
+      "limitations": [
+        "Contains no embedded geography column (US English is intended market, not asserted as CSV metadata).",
+        "Contains no embedded export-date column.",
+        "Contains no Personal KD (PKD%) column.",
+        "Several Intent cells are blank (\"\")."
+      ]
+    },
+    "secondarySemrushGapExport": {
+      "file": "c:\\Users\\imzee\\Downloads\\keyword_gap_projektsvision.com.csv",
+      "label": "csv(0)-2026-11-07",
+      "rows": 10000,
+      "sizeBytes": 841754,
+      "mtime": "2026-11-07T14:14:03Z",
+      "competitors": [
+        "mubbits.com",
+        "appicoders.com",
+        "marceldigital.com",
+        "tekrevol.com"
+      ],
+      "usagePolicy": "Used solely as secondary cross-reference when a term is absent from keyword_gap_projektsvision.com (1).csv (e.g., custom software development, ai automation services)."
+    },
+    "liveSiteBaseline": {
+      "sources": [
+        ".local-seo/crawl-projektsvision.com-2026-12-02-live.json",
+        ".local-seo/ctr-tests.md"
+      ],
+      "verifiedLiveIndexablePages": 62,
+      "limitations": [
+        "Pre-28d GSC metrics in .local-seo/ctr-tests.md remain _Pending GSC_."
+      ]
+    },
+    "usSerpOverlapChecks": {
+      "inspectedAt": "2026-12-03",
+      "checkedPairs": [
+        "local SEO services for small business vs SEO services for small business",
+        "custom CRM development vs custom CRM builder",
+        "website developers for small business vs custom web development services",
+        "Square Appointments alternatives & JobNimbus alternatives"
+      ],
+      "limitations": [
+        "Live Google US SERPs for all remaining unverified clusters and SaaS brands were not fetched; marked provisional until Gate G0.5 live check."
+      ]
+    },
+    "unavailableInputs": [
+      "Google Search Console (sc-domain:projektsvision.com) query/page export is missing locally.",
+      "Live Semrush Keyword Magic/Overview API access is unavailable."
+    ]
+  },
+  "excludedCsvNoise": {
+    "rule": "Filter strictly for services Projekts Vision delivers and plausible buyers.",
+    "categories": [
+      {
+        "category": "competitor_or_third_party_navigational_leakage",
+        "source": "csv(1)",
+        "terms": [
+          { "keyword": "american eagle careers", "volume": 12100 },
+          { "keyword": "ae.com", "volume": 6600 },
+          { "keyword": "american eagle.com", "volume": 8100 },
+          { "keyword": "americaneagle.com", "volume": 2400 },
+          { "keyword": "shopify", "volume": 1220000 },
+          { "keyword": "wordpress", "volume": 450000 },
+          { "keyword": "bigcommerce", "volume": 74000 },
+          { "keyword": "thoroughbred diesel kentucky", "volume": 18100 },
+          { "keyword": "huron gastro", "volume": 5400 },
+          { "keyword": "village of bellwood", "volume": 5400 },
+          { "keyword": "algolia", "volume": 8100 }
+        ]
+      },
+      {
+        "category": "job_or_hiring_queries",
+        "terms": [
+          { "keyword": "full stack developer", "volume": 6600 },
+          { "keyword": "american eagle hiring", "volume": 2400 }
+        ]
+      },
+      {
+        "category": "pure_informational_dev_or_news_queries",
+        "terms": [
+          { "keyword": "what is a sitemap", "volume": 74000 },
+          { "keyword": "what is metadata", "volume": 33100 },
+          { "keyword": "http status codes", "volume": 18100 },
+          { "keyword": "ga4 news", "volume": 12100 },
+          { "keyword": "ssrf", "volume": 3600 },
+          { "keyword": "devops automation services", "volume": 480 }
+        ]
+      },
+      {
+        "category": "unsubstantiated_local_office_or_city_proximity_queries",
+        "note": "Offering Local SEO services to US small businesses remotely is valid and evidenced by Glitz & Rise Up; local physical office claims are excluded.",
+        "terms": [
+          { "keyword": "website design company near me", "volume": 2900 },
+          { "keyword": "app development orlando fl", "volume": 2400 },
+          { "keyword": "business web design dc", "volume": 2400 },
+          { "keyword": "chicago web designers for small businesses", "volume": 880 }
+        ]
+      },
+      {
+        "category": "un_evidenced_regulated_verticals",
+        "terms": [
+          {
+            "keyword": "custom healthcare software development",
+            "volume": 2900,
+            "source": "csv(1)",
+            "reason": "Excluded unless verified healthcare client compliance proof exists."
+          }
+        ]
+      },
+      {
+        "category": "product_low_code_or_free_tool_intent_mismatches",
+        "terms": [
+          {
+            "keyword": "custom crm builder",
+            "volume": 110,
+            "kdPct": 10,
+            "cpcUsd": 25.13,
+            "reason": "Skews toward low-code SaaS products (Retool, Bubble, Appsmith) rather than bespoke CRM development."
+          },
+          {
+            "keyword": "Square Appointments alternatives",
+            "reason": "Broad [brand] alternatives skews toward SaaS directory roundups (G2, Software Advice, Cal.com) unless qualified by 'vs custom software' or 'without per user fees'."
+          },
+          {
+            "keyword": "JobNimbus alternatives",
+            "reason": "Broad [brand] alternatives skews toward SaaS directory roundups (G2, Software Advice, Cal.com) unless qualified by 'vs custom software' or 'without per user fees'."
+          }
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "clusterId": 1,
+      "name": "Custom software + Small business software",
+      "primaryCandidate": {
+        "keyword": "custom business software development",
+        "volume": 720,
+        "kdPct": 20,
+        "intent": "I",
+        "cpcUsd": 60.14,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "custom business software", "volume": 590, "kdPct": 15, "intent": "I", "cpcUsd": 29.91, "source": "csv(1)" },
+        { "keyword": "custom software development agency", "volume": 1900, "kdPct": 32, "intent": "C", "cpcUsd": 31.37, "source": "csv(1)" },
+        { "keyword": "custom software services", "volume": 880, "kdPct": 31, "intent": "I", "cpcUsd": 27.36, "source": "csv(1)" },
+        { "keyword": "custom software integration services", "volume": 140, "kdPct": 1, "intent": "C", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "b2b custom software development", "volume": 110, "kdPct": 0, "intent": "C,I", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "custom software development for small business", "volume": 170, "kdPct": 7, "intent": "C,I", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "custom software for small business", "volume": 170, "kdPct": 11, "intent": "I", "cpcUsd": 17.33, "source": "csv(1)" },
+        { "keyword": "custom software development", "volume": 9900, "kdPct": 50, "intent": "C", "cpcUsd": 26.05, "source": "csv(0)-2026-11-07" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. US SERPs group small-business & B2B custom software agency buyers under capability-led service pages (buildableworks #1, sphereinc #31).",
+      "primaryDestinationUrl": "/services/custom-software-development",
+      "competingUrlRemediation": "Existing route. Merge small-business cluster here (do not split). Keep /blog/how-much-does-custom-software-development-cost for cost research intent.",
+      "goals": ["work-smarter", "own-more-spend-less"],
+      "proofIds": ["Glitz", "Rise Up", "Telal"],
+      "proposedTitle": {
+        "text": "Custom Business Software Development | Projekts Vision",
+        "chars": 54,
+        "px": 515
+      },
+      "proposedH1": "Custom business software that works the way you do.",
+      "copyPlacement": "Lead + small-business & integration H2s",
+      "cta": "Discuss your workflow",
+      "priority": "P1",
+      "release": "R1",
+      "status": "Proposed (G0.5/G1)",
+      "rationale": "High commercial fit ($60.14 CPC), achievable KD (7–20), zero cannibalization with cost guide."
+    },
+    {
+      "clusterId": 2,
+      "name": "CRM",
+      "primaryCandidate": {
+        "keyword": "custom crm development",
+        "volume": 880,
+        "kdPct": 36,
+        "intent": "I",
+        "cpcUsd": 18.47,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "custom crm software development", "volume": 480, "kdPct": 32, "intent": "I", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "custom crm system", "volume": 390, "kdPct": 36, "intent": "I", "cpcUsd": 23.84, "source": "csv(1)" },
+        { "keyword": "bespoke crm development", "volume": 90, "kdPct": 8, "intent": "I", "cpcUsd": 0, "source": "csv(1)" }
+      ],
+      "excludedOrQualifiedCandidates": [
+        { "keyword": "custom crm builder", "volume": 110, "kdPct": 10, "intent": "I", "cpcUsd": 25.13, "source": "csv(1)", "note": "Exclude/qualify: US SERPs return Retool/Bubble SaaS" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. US SERP check (2026-12-03) shows custom CRM development returns bespoke agency pages vs custom CRM builder returning Retool/Bubble SaaS.",
+      "primaryDestinationUrl": "/services/custom-software-development",
+      "secondarySupportingUrls": [
+        "/solutions/spreadsheet-to-custom-crm",
+        "/solutions/roofing-construction-crm"
+      ],
+      "conditionalNewUrl": "/solutions/custom-crm-development",
+      "competingUrlRemediation": "Default R1: Merge into /services/custom-software-development (CRM section) + /solutions/spreadsheet-to-custom-crm + /solutions/roofing-construction-crm. Conditional G1★: /solutions/custom-crm-development if distinct 1,200w+ blueprint passes <= 0.20 Jaccard check.",
+      "goals": ["work-smarter", "own-more-spend-less"],
+      "proofIds": ["Rise Up (15-stage CRM)", "Al Ghawali"],
+      "proposedTitle": {
+        "text": "Custom CRM Development | Tailored Sales & Ops Systems",
+        "chars": 53,
+        "px": 533,
+        "appliesTo": "Conditional /solutions/custom-crm-development"
+      },
+      "proposedH1": "Custom CRM development built around your business.",
+      "copyPlacement": "CRM section on /services/custom-software-development, H2 on /solutions/spreadsheet-to-custom-crm, or conditional /solutions/custom-crm-development",
+      "cta": "Let's talk",
+      "priority": "P1",
+      "release": "R1 (merge) / G1★ (new)",
+      "status": "Proposed (merge default) / G1★ (#12)",
+      "rationale": "Rise Up proves CRM delivery; avoids low-code builder intent mismatch and protects existing /solutions/spreadsheet-to-custom-crm."
+    },
+    {
+      "clusterId": 3,
+      "name": "Web applications & custom web dev",
+      "primaryCandidate": {
+        "keyword": "custom web development services",
+        "volume": 2900,
+        "kdPct": 6,
+        "intent": "I",
+        "cpcUsd": 11.74,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "custom web development company", "volume": 1900, "kdPct": 27, "intent": "C", "cpcUsd": 19.71, "source": "csv(1)" },
+        { "keyword": "custom web development solutions", "volume": 320, "kdPct": 12, "intent": "C", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "web application development services", "volume": 2400, "kdPct": 30, "intent": "I", "cpcUsd": 14.94, "source": "csv(1)" },
+        { "keyword": "web application development company", "volume": 2400, "kdPct": 42, "intent": "C", "cpcUsd": 22.04, "source": "csv(1)" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. US SERP check (2026-12-03) shows bespoke portal/app engineering pages (americaneagle #24–25) vs SMB site packages.",
+      "primaryDestinationUrl": "/services/web-application-development",
+      "competingUrlRemediation": "Existing route. Differentiate clearly from SMB brochure sites (Cluster 4) and /blog/web-app-vs-website-which-does-your-business-need.",
+      "goals": ["get-online", "work-smarter"],
+      "proofIds": ["Glitz storefront + booking portal"],
+      "proposedTitle": {
+        "text": "Custom Web & Web App Development Services | Projekts",
+        "chars": 52,
+        "px": 520
+      },
+      "proposedH1": "Online platforms and custom web application development",
+      "copyPlacement": "Lead + customer portal/booking H2s",
+      "cta": "Start a conversation",
+      "priority": "P1",
+      "release": "R1",
+      "status": "Proposed (G0.5/G1)",
+      "rationale": "Exceptional 2,900 vol at KD 6 in csv(1); aligns directly with existing route."
+    },
+    {
+      "clusterId": 4,
+      "name": "Business websites",
+      "primaryCandidate": {
+        "keyword": "website developers for small business",
+        "volume": 1000,
+        "kdPct": 43,
+        "intent": "unknown",
+        "cpcUsd": "unknown",
+        "source": "pasted-seed"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "website design and seo company", "volume": 880, "kdPct": 35, "intent": "C", "cpcUsd": 12.96, "source": "csv(1)" },
+        { "keyword": "website development for small business", "volume": 390, "kdPct": 60, "intent": "unknown", "cpcUsd": "unknown", "source": "pasted-seed" },
+        { "keyword": "website development for small businesses", "volume": 260, "kdPct": 62, "intent": "unknown", "cpcUsd": "unknown", "source": "pasted-seed" },
+        { "keyword": "best website developers for small business", "volume": 110, "kdPct": 38, "intent": "unknown", "cpcUsd": "unknown", "source": "pasted-seed" },
+        { "keyword": "website development company", "volume": 8100, "kdPct": 43, "intent": "C", "cpcUsd": 15.98, "source": "csv(1)", "note": "long-term secondary" }
+      ],
+      "existingRankAndSerpEvidence": "Absent from csv(1) except website design and seo company (rank 0). US SERP check (2026-12-03) shows turnkey SMB packages, pricing transparency & basic SEO vs complex web apps.",
+      "primaryDestinationUrl": "/services/business-website-development",
+      "competingUrlRemediation": "Proposed new (G1★). If deferred at G1, map temporarily to / + /pricing (Business Launch / Business Growth) + /services/web-application-development.",
+      "goals": ["get-online"],
+      "proofIds": ["Glitz", "Rise Up public sites", "Business Launch package"],
+      "proposedTitle": {
+        "text": "Small Business Website Development | Projekts Vision",
+        "chars": 52,
+        "px": 490
+      },
+      "proposedH1": "Professional website development for small businesses.",
+      "copyPlacement": "Intro + packages link",
+      "cta": "Start online",
+      "priority": "P1",
+      "release": "R1-G1★",
+      "status": "BLOCKED-OWNER (#4)",
+      "rationale": "Justified by distinct SMB package SERP intent & R1 Business Launch ($1,500 draft) offer; zero overlap with portals if <= 0.20 Jaccard verified."
+    },
+    {
+      "clusterId": 5,
+      "name": "SEO & Local SEO (Unified)",
+      "primaryCandidate": {
+        "keyword": "seo services for small business",
+        "volume": 3600,
+        "kdPct": 31,
+        "intent": "C,I",
+        "cpcUsd": 27.17,
+        "source": "csv(1)"
+      },
+      "coPrimaryCandidate": {
+        "keyword": "local seo services for small business",
+        "volume": 1900,
+        "kdPct": 39,
+        "intent": "unknown",
+        "cpcUsd": "unknown",
+        "source": "pasted-seed"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "small business seo services", "volume": 5400, "kdPct": 43, "intent": "C", "cpcUsd": 35.09, "source": "csv(1)" },
+        { "keyword": "seo service for small business", "volume": 1600, "kdPct": 33, "intent": "C", "cpcUsd": 38.12, "source": "csv(1)" },
+        { "keyword": "search engine optimization services for small business", "volume": 1900, "kdPct": 39, "intent": "C,I", "cpcUsd": 35.09, "source": "csv(1)" },
+        { "keyword": "local seo services for small businesses", "volume": 320, "kdPct": 39, "intent": "blank", "cpcUsd": 21.17, "source": "csv(1)" },
+        { "keyword": "best local seo services for small businesses", "volume": 90, "kdPct": 38, "intent": "C", "cpcUsd": 9.87, "source": "csv(1)" },
+        { "keyword": "seo services", "volume": 49500, "kdPct": 52, "intent": "C", "cpcUsd": 16.35, "source": "csv(1)" },
+        { "keyword": "local seo services", "volume": 27100, "kdPct": 45, "intent": "blank", "cpcUsd": 18.81, "source": "csv(1)" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. US SERP check (2026-12-03) shows map/GBP emphasis for local SEO vs broader site growth for small business SEO, but keeping one unified page in R1 prevents cannibalizing /services/search-engine-optimization.",
+      "primaryDestinationUrl": "/services/search-engine-optimization",
+      "competingUrlRemediation": "Existing — unified; do not create separate local SEO page in R1. Retain /services/nextjs-seo-audit for specialist code audits and /blog/programmatic-local-seo-nextjs-technical-checklist for dev guides.",
+      "goals": ["grow-online"],
+      "proofIds": [
+        "Glitz (266 clicks, 11,851 impr, 64/69 URLs Dec 1)",
+        "Rise Up (24,081 impr Oct 11)"
+      ],
+      "proposedTitle": {
+        "text": "Small Business & Local SEO Services | Projekts Vision",
+        "chars": 53,
+        "px": 494
+      },
+      "proposedH1": "Local and small business SEO services",
+      "copyPlacement": "Supporting H2s for Google Business/local visibility + sitewide technical SEO",
+      "cta": "Let's talk",
+      "priority": "P1",
+      "release": "R1-G1★",
+      "status": "BLOCKED-OWNER (#11)",
+      "rationale": "Pivots generic Technical SEO wording toward higher-intent SMB/Local SEO (KD 31–43) while keeping technical proof intact; requires founder approval (#11) due to H1/title shift."
+    },
+    {
+      "clusterId": 6,
+      "name": "Technical & Next.js SEO",
+      "primaryCandidate": {
+        "keyword": "technical seo agency",
+        "volume": 3600,
+        "kdPct": 21,
+        "intent": "C,I",
+        "cpcUsd": 19.01,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "next.js seo audit", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" },
+        { "keyword": "nextjs seo", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" },
+        { "keyword": "check nextjs page indexability", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. Live page already targets Next.js SEO audit.",
+      "primaryDestinationUrl": "/services/nextjs-seo-audit",
+      "competingUrlRemediation": "Existing route. Retain specialist Next.js App Router audit intent; add technical SEO agency naturally without overclaiming enterprise audit suites beyond actual capability.",
+      "goals": ["grow-online"],
+      "proofIds": ["projektsvision.com GF crawl", "Glitz 80/80 single-H1"],
+      "proposedTitle": {
+        "text": "Next.js SEO Audit & Technical SEO Agency | Projekts Vision",
+        "chars": 58,
+        "px": 542
+      },
+      "proposedH1": "Next.js SEO audit and code implementation (preserved)",
+      "copyPlacement": "Preserve existing H1; weave technical SEO agency naturally into supporting intro",
+      "cta": null,
+      "priority": "P2",
+      "release": "R1",
+      "status": "Proposed (G0.5/G1)",
+      "rationale": "Captures KD 21 agency query cleanly via existing specialist page without touching /services/search-engine-optimization."
+    },
+    {
+      "clusterId": 7,
+      "name": "Mobile apps",
+      "primaryCandidate": {
+        "keyword": "custom mobile app development",
+        "volume": 1900,
+        "kdPct": 31,
+        "intent": "I",
+        "cpcUsd": 27.83,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "custom mobile app development services", "volume": 1900, "kdPct": 32, "intent": "I", "cpcUsd": 14.19, "source": "csv(1)" },
+        { "keyword": "custom mobile application development", "volume": 1300, "kdPct": 27, "intent": "I", "cpcUsd": 21.79, "source": "csv(1)" },
+        { "keyword": "cross platform mobile app development services", "volume": 880, "kdPct": 28, "intent": "I", "cpcUsd": 19.64, "source": "csv(1)" },
+        { "keyword": "cross-platform mobile app development services", "volume": 390, "kdPct": 21, "intent": "I", "cpcUsd": 9.26, "source": "csv(1)" },
+        { "keyword": "mobile app development", "volume": 33100, "kdPct": 20, "intent": "I", "cpcUsd": "unknown", "source": "csv(1)", "note": "secondary, mixed research" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. Keep /blog/flutter-vs-react-native-which-should-you-choose & /blog/how-much-does-it-cost-to-build-a-mobile-app for informational research.",
+      "primaryDestinationUrl": "/services/mobile-app-development",
+      "competingUrlRemediation": "Existing route. Informational guides hold comparison & cost queries.",
+      "goals": ["work-smarter", "grow-online"],
+      "proofIds": ["Glitz Expo app + Apple/Google Wallet companion"],
+      "proposedTitle": {
+        "text": "Custom Mobile App Development Services | Projekts Vision",
+        "chars": 56,
+        "px": 532
+      },
+      "proposedH1": "Custom mobile app development for customers and teams",
+      "copyPlacement": "Cross-platform & Wallet H2s",
+      "cta": null,
+      "priority": "P1",
+      "release": "R1",
+      "status": "Proposed (G0.5/G1)",
+      "rationale": "Directly matches actual Expo/Flutter + shared-backend delivery capability."
+    },
+    {
+      "clusterId": 8,
+      "name": "Paid advertising (PPC)",
+      "primaryCandidate": {
+        "keyword": "ppc management services",
+        "volume": 8100,
+        "kdPct": 33,
+        "intent": "blank",
+        "cpcUsd": 38.99,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "ppc company", "volume": 3600, "kdPct": 20, "intent": "I", "cpcUsd": 24.8, "source": "csv(1)" },
+        { "keyword": "ppc management", "volume": 8100, "kdPct": 36, "intent": "I", "cpcUsd": 29.49, "source": "csv(1)" },
+        { "keyword": "ppc services", "volume": 6600, "kdPct": 34, "intent": "I", "cpcUsd": 29.03, "source": "csv(1)" },
+        { "keyword": "search engine marketing services", "volume": 2400, "kdPct": 24, "intent": "I", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "paid search management", "volume": 1000, "kdPct": 27, "intent": "I", "cpcUsd": 45.28, "source": "csv(1)" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. Keep /blog/google-ads-meta-capi-server-side-attribution & /blog/google-ads-vs-meta-ads-for-service-businesses for tracking guides.",
+      "primaryDestinationUrl": "/services/paid-advertising",
+      "competingUrlRemediation": "Existing route. Preserve explicit Google Ads + Meta Ads + server-side tracking distinctions.",
+      "goals": ["grow-online"],
+      "proofIds": ["CAPI/GA4 architecture & landing flows"],
+      "proposedTitle": {
+        "text": "PPC Management Services — Google & Meta | Projekts Vision",
+        "chars": 57,
+        "px": 561
+      },
+      "proposedH1": "Google and Meta paid advertising management (PPC)",
+      "copyPlacement": "Title + H1 + tracking & landing page H2s",
+      "cta": null,
+      "priority": "P1",
+      "release": "R1",
+      "status": "Proposed (G0.5/G1)",
+      "rationale": "High commercial search volume (8,100 / KD 33) aligning with existing route."
+    },
+    {
+      "clusterId": 9,
+      "name": "MVP & startups",
+      "primaryCandidate": {
+        "keyword": "bespoke mvp development company",
+        "volume": 590,
+        "kdPct": 11,
+        "intent": "I",
+        "cpcUsd": 35.48,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "custom software development for startups", "volume": 590, "kdPct": 3, "intent": "I", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "custom startup software development", "volume": 110, "kdPct": 8, "intent": "I", "cpcUsd": 0, "source": "csv(1)" },
+        { "keyword": "mvp development company", "volume": 1900, "kdPct": 27, "intent": "I", "cpcUsd": 43.44, "source": "csv(0)-2026-11-07" }
+      ],
+      "existingRankAndSerpEvidence": "Rank 0 in csv(1); GSC unknown. Preserve existing /blog/what-is-an-mvp-and-how-do-you-build-one.",
+      "primaryDestinationUrl": "/services/mvp-development",
+      "competingUrlRemediation": "Existing route.",
+      "goals": ["get-online", "work-smarter"],
+      "proofIds": ["~6-week fixed-scope MVP model"],
+      "proposedTitle": {
+        "text": "MVP & Startup Software Development | Projekts Vision",
+        "chars": 52,
+        "px": 495
+      },
+      "proposedH1": "MVP development for startups: launch your business idea",
+      "copyPlacement": "Preserve ~6-week fixed-scope startup MVP lead; add bespoke MVP development context naturally",
+      "cta": null,
+      "priority": "P2",
+      "release": "R1",
+      "status": "Proposed (G0.5/G1)",
+      "rationale": "Very low KD (3–11) in csv(1) with strong buyer alignment."
+    },
+    {
+      "clusterId": 10,
+      "name": "AI & business automation",
+      "primaryCandidate": {
+        "keyword": "ai automation services",
+        "volume": 1900,
+        "kdPct": 33,
+        "intent": "blank",
+        "cpcUsd": 15.21,
+        "source": "csv(0)-2026-11-07"
+      },
+      "coPrimaryCandidate": {
+        "keyword": "hire chatbot developers",
+        "volume": 320,
+        "kdPct": 10,
+        "intent": "I",
+        "cpcUsd": 0,
+        "source": "csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "ai chatbot customer service", "volume": 1300, "kdPct": 43, "intent": "I", "cpcUsd": 39.18, "source": "csv(1)" },
+        { "keyword": "ai automation agency", "volume": 3600, "kdPct": 47, "intent": "I", "cpcUsd": 8.34, "source": "csv(0)-2026-11-07" }
+      ],
+      "unverifiedBacklogTerms": [
+        "business automation services",
+        "AI automation for small business",
+        "workflow automation services",
+        "business process automation services",
+        "custom AI chatbot development"
+      ],
+      "existingRankAndSerpEvidence": "business automation services & SMB variants absent from both CSVs (unverified). Keep /blog/ai-workflow-automation-human-in-the-loop-guardrails & /blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy.",
+      "primaryDestinationUrl": "/services/ai-automation",
+      "competingUrlRemediation": "Existing route. Do not claim unverified metrics; verify SMB automation demand in G0.5 live Semrush check.",
+      "goals": ["work-smarter"],
+      "proofIds": ["Glitz Kitty 2.0", "Rise Up Proposal Studio (human-reviewed)"],
+      "proposedTitle": {
+        "text": "Business & AI Workflow Automation Services | Projekts",
+        "chars": 53,
+        "px": 497
+      },
+      "proposedH1": "AI assistants and business workflow automation",
+      "copyPlacement": "Title + H1 + human-in-the-loop guardrail sections",
+      "cta": null,
+      "priority": "P1",
+      "release": "R1",
+      "status": "Needs G0.5 Vol Check",
+      "rationale": "Preserves human-in-the-loop USP while shifting headline phrasing from dev-centric to business outcomes."
+    },
+    {
+      "clusterId": 11,
+      "name": "Software ownership & TCO",
+      "primaryCandidate": {
+        "keyword": "custom software vs SaaS",
+        "volume": "unverified",
+        "kdPct": "unverified",
+        "intent": "unverified",
+        "cpcUsd": "unverified",
+        "source": "unverified"
+      },
+      "unverifiedBacklogTerms": [
+        "reduce software costs",
+        "reduce SaaS costs",
+        "software subscription alternatives",
+        "custom software cost calculator",
+        "software total cost of ownership",
+        "self hosted business software",
+        "one time payment business software"
+      ],
+      "existingRankAndSerpEvidence": "All terms absent from both CSVs (unverified). Qualify self hosted / one time payment so readers never infer $0 ongoing hosting/API fees.",
+      "primaryDestinationUrl": "/tools/custom-software-tco-calculator",
+      "secondarySupportingUrls": [
+        "/blog/custom-software-vs-off-the-shelf-saas-tco-guide"
+      ],
+      "conditionalNewUrl": "/solutions/software-subscription-replacement",
+      "competingUrlRemediation": "Tool + guide + conditional /solutions/software-subscription-replacement (G1★); zero duplicate calculators created.",
+      "goals": ["own-more-spend-less"],
+      "proofIds": ["Glitz loyalty SaaS replacement", "lib/cost-models.mjs"],
+      "proposedTitle": {
+        "toolTitlePreserved": {
+          "chars": 53,
+          "px": 522
+        },
+        "conditionalReplacementSolution": {
+          "text": "Software Subscription Alternatives | Own Your Systems",
+          "chars": 53,
+          "px": 496
+        }
+      },
+      "proposedH1": null,
+      "copyPlacement": "Tool preserved; conditional /solutions/software-subscription-replacement if approved at G1★",
+      "cta": null,
+      "priority": "P1",
+      "release": "R1 / G1★",
+      "status": "Needs G0.5 Vol Check",
+      "rationale": "Core differentiator for Projekts Vision; zero duplicate calculators created."
+    },
+    {
+      "clusterId": 12,
+      "name": "UX design & Wallet loyalty (existing specialist tracks)",
+      "primaryCandidate": {
+        "keyword": "ui ux design / apple wallet loyalty / google wallet loyalty / salon loyalty software",
+        "volume": "unverified",
+        "kdPct": "unverified",
+        "intent": "unverified",
+        "cpcUsd": "unverified",
+        "source": "unverified in csv(1)"
+      },
+      "mergedSecondaryCandidates": [
+        { "keyword": "ui ux design", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" },
+        { "keyword": "apple wallet loyalty", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" },
+        { "keyword": "google wallet loyalty", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" },
+        { "keyword": "salon loyalty software", "volume": "unverified", "kdPct": "unverified", "intent": "unverified", "cpcUsd": "unverified", "source": "unverified in csv(1)" }
+      ],
+      "existingRankAndSerpEvidence": "Preserved from 2026-12-02 GF release.",
+      "primaryDestinationUrl": "/services/product-design",
+      "additionalDestinationUrls": [
+        "/services/apple-google-wallet-development",
+        "/solutions/salon-loyalty-software",
+        "/tools/wallet-loyalty-cost-calculator"
+      ],
+      "competingUrlRemediation": "Keep existing GF-verified titles & H1s; refine intro copy only where needed for business clarity.",
+      "goals": ["get-online", "own-more-spend-less"],
+      "proofIds": ["Glitz Wallet passes"],
+      "proposedTitle": null,
+      "proposedH1": "Preserved GF-verified titles & H1s",
+      "copyPlacement": "Refine intro copy only where needed for business clarity",
+      "cta": null,
+      "priority": "P2",
+      "release": "R1",
+      "status": "Preserve GF",
+      "rationale": "Protects shipped GF pages where live work already exists."
+    }
+  ],
+  "routeDecisionRegister": {
+    "preserve": {
+      "totalCount": 33,
+      "breakdown": "27 indexable pages (21 /blog/* flagship guides + 4 /about/team/* pages + 2 /tools/* URLs upgrading calculator UI in-place) + 2 legal (/privacy, /terms) + 4 unpublished 404 case study drafts"
+    },
+    "improveCopyAndProgressiveDisclosure": {
+      "totalCount": 29,
+      "breakdown": "9 core/hub routes (/ as brand/goal hub only, /about, /services, /solutions, /pricing, /contact, /case-studies) + 3 published case studies (glitz, rise-up, telal) + 8 existing /services/* pages (excluding explicit SEO pivot) + 13 /solutions/* blueprints — note: /services/search-engine-optimization requires #11 sign-off and /blog, /tools hubs are improve-intro"
+    },
+    "mergeCandidates": [
+      {
+        "topic": "Small Business Software",
+        "evidence": "170 / 7",
+        "targetUrl": "/services/custom-software-development",
+        "clusterId": 1,
+        "decision": "Merged into /services/custom-software-development (no separate route in R1)"
+      },
+      {
+        "topic": "Local SEO Services + Small Business SEO",
+        "evidence": "1,900 / 39 + 3,600 / 31",
+        "targetUrl": "/services/search-engine-optimization",
+        "clusterId": 5,
+        "decision": "Unified on /services/search-engine-optimization (requires founder sign-off #11 for <title>/<h1> shift away from pure Technical SEO); split only post-launch if GSC data proves SERP split"
+      },
+      {
+        "topic": "Custom CRM Development",
+        "evidence": "880 / 36",
+        "targetUrl": "/services/custom-software-development + /solutions/spreadsheet-to-custom-crm",
+        "clusterId": 2,
+        "decision": "Merged by default; conditional /solutions/custom-crm-development gated to G1★ (#12) with <= 0.20 Jaccard requirement"
+      }
+    ],
+    "proposedNewGated": [
+      {
+        "path": "/services/business-website-development",
+        "clusterId": 4,
+        "gate": "G1★ (#4)",
+        "requirement": "Justified by SMB package SERPs & R1 Business Launch offer; requires <= 0.20 5-gram Jaccard vs existing web routes"
+      },
+      {
+        "path": "/solutions/software-subscription-replacement",
+        "clusterId": 11,
+        "gate": "G1★",
+        "requirement": "Keep/integrate/replace hub; requires <= 0.20 5-gram Jaccard vs /solutions/spreadsheet-to-custom-crm and TCO guide"
+      },
+      {
+        "path": "/lp/[slug]",
+        "gate": "R1 / G9",
+        "requirement": "noindex, follow; excluded from sitemap.ts; R1 paid campaign template"
+      }
+    ],
+    "deferredPostR1": [
+      {
+        "path": "/alternatives/[slug]",
+        "release": "R1.5 / R3",
+        "gate": "G0.5 + #13",
+        "requirement": "Start only with a 2–3 page pilot (Square Appointments/Loyalty, Fresha, JobNimbus) after R1 launch and live G0.5 SERP/volume validation"
+      }
+    ]
+  },
+  "gateG05PassCriteria": [
+    "Every cluster in 00b-keyword-url-matrix.json has one justified primary URL or explicit research backlog entry, with zero unverified metrics disguised as CSV facts and zero summed variant volumes.",
+    "Zero unresolved competing primary targets (max pairwise 5-gram Jaccard <= 0.20 verified for any proposed new route before G1 creation).",
+    "Representative US SERPs checked for unverified high-priority clusters (AI automation, software ownership/TCO, and pilot SaaS alternatives).",
+    "Founder signs off #4, #11, #12, and #13 (§15) or keeps the safe merged defaults active for R1."
+  ]
+}

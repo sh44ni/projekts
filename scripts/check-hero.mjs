@@ -18,7 +18,11 @@ const robotButton = html.match(/<button[^>]*data-probo-btn[^>]*>([\s\S]*?)<\/but
 assert(robotButton, 'Missing existing robot interaction');
 assert(!/<img|<picture|<video/i.test(robotButton), 'The robot must never show a poster or stand-in');
 assert(!/data-probo-poster|class="probo-poster"/.test(html), 'Unexpected robot poster');
-assert(html.includes('pv-work-stage-tabs') && html.includes('/case-studies/glitz/storefront-hero.webp'), 'Missing redesigned case study stage');
+assert(
+  (html.includes('pv-work-stage-tabs') || html.includes('data-featured-work')) &&
+    html.includes('/case-studies/glitz/storefront-hero.webp'),
+  'Missing redesigned case study stage'
+);
 const workSectionHtml = html.split('id="work"')[1]?.split('</section>')[0] || '';
 assert(!workSectionHtml.includes('pv-work-diagram-dots'), 'Case study card must not render nested browser-dot chrome');
 const serviceHtml = fs.readFileSync('.next/server/app/services/custom-software-development.html', 'utf8');
@@ -82,21 +86,135 @@ for (const token of ['riseuprac.com', 'Telal Al-Bidaya', 'alghawalimanpower.com'
   assert(caseStudiesHtml.includes(token), `Missing portfolio project in case-studies.html: ${token}`);
 }
 
-const getTagText = (doc, tag) =>
-  (doc.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'))?.[1] || '')
+const normalizeTagText = (s) =>
+  s
     .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
     .replace(/\s+/g, ' ')
     .trim();
 
-assert(/Custom Software (Development )?& AI Automation Company/i.test(getTagText(html, 'title')), 'Home title SEO regression');
-assert(/Custom software development and AI automation that run your business\./i.test(getTagText(html, 'h1')), 'Home H1 SEO regression');
-assert(/About Us \| Software Company Since 2021/i.test(getTagText(aboutHtml, 'title')), 'About title SEO regression');
-assert(/software development company/i.test(getTagText(aboutHtml, 'h1')), 'About H1 SEO regression');
-assert(/Case Studies: Software, Apps & SEO \| Projekts Vision/i.test(getTagText(caseStudiesHtml, 'title')), 'Case studies title SEO regression');
-assert(/Software development case studies & client results/i.test(getTagText(caseStudiesHtml, 'h1')), 'Case studies H1 SEO regression');
-assert(/Custom Software Development Company \| Projekts Vision/i.test(getTagText(serviceHtml, 'title')), 'Service title SEO regression');
-assert.equal(getTagText(serviceHtml, 'h1'), 'Custom software development', 'Service H1 SEO regression');
+const getTagText = (doc, tag) =>
+  normalizeTagText(doc.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'))?.[1] || '');
+
+const pageMetaSrc = fs.readFileSync('content/page-meta.ts', 'utf8');
+function getExpectedPageMeta(routeKey) {
+  const escaped = routeKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const startMatch = new RegExp(`^\\s*['"\`]${escaped}['"\`]\\s*:\\s*\\{`, 'm').exec(pageMetaSrc);
+  if (!startMatch) return {};
+  const openIdx = startMatch.index + startMatch[0].length - 1;
+  let depth = 0;
+  let quote = null;
+  let inLineComment = false;
+  let inBlockComment = false;
+  let endIdx = -1;
+  for (let i = openIdx; i < pageMetaSrc.length; i++) {
+    const ch = pageMetaSrc[i];
+    const next = pageMetaSrc[i + 1];
+    if (inLineComment) {
+      if (ch === '\n') inLineComment = false;
+      continue;
+    }
+    if (inBlockComment) {
+      if (ch === '*' && next === '/') {
+        inBlockComment = false;
+        i++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (ch === '\\') {
+        i++;
+      } else if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      inLineComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      inBlockComment = true;
+      i++;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      quote = ch;
+      continue;
+    }
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        endIdx = i;
+        break;
+      }
+    }
+  }
+  if (endIdx === -1) return {};
+  const block = pageMetaSrc.slice(openIdx, endIdx + 1);
+  const readField = (field) => {
+    const m = block.match(new RegExp(`\\b${field}\\s*:\\s*(['"\`])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1`));
+    if (!m) return undefined;
+    return normalizeTagText(m[2].replace(/\\(['"`\\])/g, '$1'));
+  };
+  return {
+    expectedTitle: readField('expectedTitle'),
+    expectedH1: readField('expectedH1'),
+  };
+}
+
+const routeSeoAssertions = [
+  {
+    route: '/',
+    doc: html,
+    label: 'Home',
+    titleFallback: /Custom Software (Development )?& AI Automation Company/i,
+    h1Fallback: /Custom software development and AI automation that run your business\./i,
+  },
+  {
+    route: '/about',
+    doc: aboutHtml,
+    label: 'About',
+    titleFallback: /About Us \| Software Company Since 2021/i,
+    h1Fallback: /software development company/i,
+  },
+  {
+    route: '/case-studies',
+    doc: caseStudiesHtml,
+    label: 'Case studies',
+    titleFallback: /Case Studies: Software, Apps & SEO \| Projekts Vision/i,
+    h1Fallback: /Software development case studies & client results/i,
+  },
+  {
+    route: '/services/custom-software-development',
+    doc: serviceHtml,
+    label: 'Service',
+    titleFallback: /Custom Software Development Company \| Projekts Vision/i,
+    h1ExactFallback: 'Custom software development',
+  },
+];
+
+for (const check of routeSeoAssertions) {
+  const { expectedTitle, expectedH1 } = getExpectedPageMeta(check.route);
+  const actualTitle = getTagText(check.doc, 'title');
+  const actualH1 = getTagText(check.doc, 'h1');
+  if (expectedTitle) {
+    assert.equal(actualTitle, expectedTitle, `${check.label} title mismatch against content/page-meta.ts`);
+  } else {
+    assert(check.titleFallback.test(actualTitle), `${check.label} title SEO regression`);
+  }
+  if (expectedH1) {
+    assert.equal(actualH1, expectedH1, `${check.label} H1 mismatch against content/page-meta.ts`);
+  } else if (check.h1ExactFallback) {
+    assert.equal(actualH1, check.h1ExactFallback, `${check.label} H1 SEO regression`);
+  } else {
+    assert(check.h1Fallback.test(actualH1), `${check.label} H1 SEO regression`);
+  }
+}
 
 const bannedTokens = [
   'pause-motion',

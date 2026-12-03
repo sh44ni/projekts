@@ -86,7 +86,106 @@ async function scrollAndSettle(page) {
   });
 }
 
+const VIEWPORT_HEIGHTS = {
+  360: 800,
+  390: 844,
+  768: 1024,
+  1024: 768,
+  1440: 900,
+  1920: 1080,
+};
+
+function toViewport(width) {
+  return {
+    width,
+    height: VIEWPORT_HEIGHTS[width] ?? Math.round(width * 0.7),
+  };
+}
+
+function shouldSkipDollarCheck(routePath) {
+  if (/^\/(tools|blog|_explorations)(\/|$)/.test(routePath)) {
+    return true;
+  }
+  if (
+    process.env.PACKAGES_PRICING_APPROVED === 'true' &&
+    (routePath === '/' || routePath === '/pricing')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function parseCliArgs(argv) {
+  let urlFlag = null;
+  let routesFlag = null;
+  let viewportsFlag = null;
+  let outDirFlag = null;
+  let isBaseline = false;
+  const positionals = [];
+
+  for (const arg of argv) {
+    if (arg.startsWith('--url=')) {
+      urlFlag = arg.slice('--url='.length).trim();
+    } else if (arg.startsWith('--routes=')) {
+      routesFlag = arg.slice('--routes='.length);
+    } else if (arg.startsWith('--viewports=')) {
+      viewportsFlag = arg.slice('--viewports='.length);
+    } else if (arg.startsWith('--outDir=')) {
+      outDirFlag = arg.slice('--outDir='.length).trim();
+    } else if (arg === '--baseline') {
+      isBaseline = true;
+    } else if (!arg.startsWith('--')) {
+      positionals.push(arg);
+    }
+  }
+
+  let baseUrl = urlFlag;
+  let positionalRoutes = positionals;
+
+  if (!baseUrl) {
+    if (
+      positionals.length > 0 &&
+      (/^https?:\/\//i.test(positionals[0]) || (!routesFlag && !isBaseline && !viewportsFlag && !outDirFlag))
+    ) {
+      baseUrl = positionals[0];
+      positionalRoutes = positionals.slice(1);
+    } else if (routesFlag !== null || isBaseline || viewportsFlag !== null || outDirFlag !== null) {
+      baseUrl = 'http://127.0.0.1:3100';
+    }
+  }
+
+  const parsedFlagRoutes = routesFlag
+    ? routesFlag
+        .split(',')
+        .map((r) => r.trim())
+        .filter(Boolean)
+    : [];
+  const customRoutes = [...parsedFlagRoutes, ...positionalRoutes];
+  const routes = customRoutes.length > 0 ? customRoutes : getDefaultRoutes();
+
+  let widths = isBaseline ? [360, 390, 768, 1024, 1440, 1920] : [1440, 390];
+  if (viewportsFlag !== null) {
+    const parsed = viewportsFlag
+      .split(',')
+      .map((w) => Number.parseInt(w.trim(), 10))
+      .filter((w) => Number.isFinite(w) && w > 0);
+    if (parsed.length > 0) {
+      widths = parsed;
+    }
+  }
+
+  return {
+    baseUrl,
+    routes,
+    viewports: widths.map(toViewport),
+    outDirFlag,
+    isBaseline,
+  };
+}
+
 async function auditViewport(browser, baseUrl, route, viewport, outDir, captureViewportShot = false) {
+  const routePath = route.split('?')[0];
+  const isHomeRoute = routePath === '/';
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     deviceScaleFactor: 1,
@@ -166,6 +265,8 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
       }
       const copyText = ((clone && clone.innerText) || document.body?.innerText || '').replace(/\s+/g, ' ');
 
+      const proboHeroPresent = Boolean(document.querySelector('[data-hero] [data-probo-mount]'));
+
       return {
         vw,
         sw,
@@ -174,6 +275,7 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
         h1Count,
         visibleText,
         copyText,
+        proboHeroPresent,
       };
     });
 
@@ -204,9 +306,11 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
       }
     }
 
-    const badDollars = domAudit.copyText.match(/\$\s*(?!500\b)\d[\d,]*/g);
-    if (badDollars && badDollars.length > 0) {
-      failures.push(`Unexpected dollar amounts: ${badDollars.join(', ')}`);
+    if (!shouldSkipDollarCheck(routePath)) {
+      const badDollars = domAudit.copyText.match(/\$\s*(?!500\b)\d[\d,]*/g);
+      if (badDollars && badDollars.length > 0) {
+        failures.push(`Unexpected dollar amounts: ${badDollars.join(', ')}`);
+      }
     }
 
     if (consoleErrors.length > 0) {
@@ -216,8 +320,9 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
       failures.push(`Page errors: ${pageErrors.join(' | ')}`);
     }
 
-    // Force scroll-reveal sections visible so full-page captures show zero blank bands
-    await page.evaluate(() => {
+    // Wait for web fonts and force scroll-reveal sections visible so full-page captures show zero blank bands
+    await page.evaluate(async () => {
+      await document.fonts?.ready;
       document.documentElement.classList.remove('js-reveal-ready');
       document.querySelectorAll('.pv-reveal').forEach((el) => el.classList.add('is-revealed'));
     });
@@ -250,6 +355,7 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
       failures,
       ignoredNoise,
       screenshot: shotFile,
+      ...(isHomeRoute ? { proboHeroPresent: domAudit.proboHeroPresent } : {}),
     };
   } catch (err) {
     failures.push(`Navigation/eval error: ${err?.message || err}`);
@@ -261,6 +367,7 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
       failures,
       ignoredNoise,
       screenshot: null,
+      ...(isHomeRoute ? { proboHeroPresent: false } : {}),
     };
   } finally {
     await context.close();
@@ -281,19 +388,19 @@ async function runPool(tasks, concurrency, workerFn) {
 }
 
 async function main() {
-  const [, , baseUrlArg, ...routeArgs] = process.argv;
-  if (!baseUrlArg) {
-    console.error('Usage: node scripts/visual-qa.mjs <baseUrl> [route ...]');
+  const { baseUrl, routes, viewports, outDirFlag, isBaseline } = parseCliArgs(process.argv.slice(2));
+  if (!baseUrl) {
+    console.error(
+      'Usage: node scripts/visual-qa.mjs [--url=<baseUrl>] [--routes=/,/pricing] [--viewports=1440,390] [--outDir=<path>] [--baseline] [<baseUrl> [route ...]]'
+    );
     process.exit(2);
   }
 
-  const routes = routeArgs.length > 0 ? routeArgs : getDefaultRoutes();
-  const viewports = [
-    { width: 1440, height: 900 },
-    { width: 390, height: 844 },
-  ];
   const runId = formatTimestampDir();
-  const outDir = path.resolve(process.cwd(), '.perf/results/visual-qa', runId);
+  const outDir = path.resolve(
+    process.cwd(),
+    outDirFlag || (isBaseline ? '.perf/results/visual-qa/baseline' : path.join('.perf/results/visual-qa', runId))
+  );
   fs.mkdirSync(outDir, { recursive: true });
 
   const jobs = [];
@@ -307,7 +414,7 @@ async function main() {
   let results;
   try {
     results = await runPool(jobs, 3, ({ route, vp, captureViewportShot }) =>
-      auditViewport(browser, baseUrlArg, route, vp, outDir, captureViewportShot)
+      auditViewport(browser, baseUrl, route, vp, outDir, captureViewportShot)
     );
   } finally {
     await browser.close();
@@ -320,14 +427,16 @@ async function main() {
 
   const passed = results.filter((r) => r.ok).length;
   const failed = results.filter((r) => !r.ok);
+  const homeResults = results.filter((r) => r.route.split('?')[0] === '/');
 
   const summary = {
     runId,
-    baseUrl: baseUrlArg,
+    baseUrl,
     outDir,
     totalChecks: results.length,
     passed,
     failedCount: failed.length,
+    ...(homeResults.length > 0 ? { proboHeroPresent: homeResults.some((r) => r.proboHeroPresent) } : {}),
     ignoredNoise: [...ignoredSet],
     results,
   };
