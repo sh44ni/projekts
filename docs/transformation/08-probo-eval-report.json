@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:01:16.957Z",
+  "generatedAt": "2026-12-03T04:02:57.122Z",
   "suite": "Probo Advisor R2/R3 Offline Evaluation (Gates G7 & G8)",
   "totalScenarios": 25,
   "passedCount": 25,
@@ -45,7 +45,7 @@
       "name": "Archetype 5 — Multi-location B2B + Report Modal GET/PATCH",
       "status": "PASS",
       "critical": true,
-      "detail": "Report rep_1b3506e0fcdc4660 created, fetched, and edited with cookie verification"
+      "detail": "Report rep_907cf5c987cf4ea4 created, fetched, and edited with cookie verification"
     },
     {
       "id": 6,

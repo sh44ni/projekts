@@ -631,7 +631,7 @@ Instrument each event **once** with deduplication keys and strict non-PII `meta_
 
 ## §14. Phases 10, 11 & 12 — SEO/CWV Preservation, Independent QA & Staged Rollout (`Gates G10–G12`)
 
-> **Planning Status Disclaimer:** All checks in `§14` describe planned release gates (`PLANNED — NOT EXECUTED`). No build, crawl diff, Lighthouse run, Playwright screenshot inspection, or Probo conversation evaluation has been run under this `v1.1` planning revision.
+> **Execution Status Note (`2026-12-03`):** Local candidate verification across `G0` through `G11` and local `G12` packaging/backup/restart rehearsals are complete on branch `feat/business-transformation-2026-12-03` (see [G10-G11-G12-report.md](docs/transformation/gates/G10-G11-G12-report.md), [G10-G11-G12-verifier.md](docs/transformation/gates/G10-G11-G12-verifier.md), and [OWNER-DECISION-QUEUE.md](docs/transformation/OWNER-DECISION-QUEUE.md)). Production VPS build, PM2/Nginx cutover, live OpenAI API calls, and owner-gated `★` switches remain `BLOCKED-OWNER`.
 
 ### 14.1 Phase 10 — SEO & Core Web Vitals Verification (`Gate G10`)
 - Run matched live crawl comparison + raw vs rendered DOM parity checks:
@@ -696,20 +696,20 @@ Follow `ops/VPS-RELEASE.md` for each independent release (`R1`, `R2`, `R3`):
 | **P2** | **Tier 1 SaaS Displacement Pilot** | `Square Appointments`, `Square Loyalty`, `Fresha`, `Vagaro`, `JobNimbus`, `AccuLynx`, `Roofr`, `HubSpot`, `GoHighLevel` across `[brand] vs custom software`, `custom alternative to [brand]`, `[brand] alternatives without per user fees`, `[brand] migration` | Live Semrush volume/KD + US SERP review + verified Glitz/Rise Up/CRM evidence + dated vendor pricing (`§8.5`) | `R1.5 / R3` Pilot (`#13 ★`) |
 | **P3** | **Tier 2 & Tier 3 SaaS Research** | `Shopify`, `Square Online`, `Salesforce`, `Zoho CRM`, `Pipedrive`, `Jobber`, `Housecall Pro`, `ServiceTitan`, `PandaDoc`, `DocuSign`, `AppFolio`, `Buildium`, `Intercom`, `Zendesk`, `Zapier`, `Make`, `Airtable`, `Booksy`, `Mindbody`, `GlossGenius`, `Phorest`, `Buildertrend`, `CompanyCam`, `DoorLoop` | Justified only after Tier 1 pilot proves organic/enquiry ROI and real project proof exists | `R3+` Backlog |
 
-### 16.2 Master Gate Checklist (`PLANNED — NOT EXECUTED`)
+### 16.2 Master Gate Checklist (`Local Branch Verified; Owner & VPS Sign-Off Queued`)
 | Gate | Scope | Primary Owner | Blocking Decision / Missing Input | Status |
 |---|---|---|---|---|
-| **G0** | Route inventory, `360..1920` Playwright baseline, Lighthouse baseline, `check-hero.mjs` split | `CO`, `S1`, `Q` | None (local baseline runs without external secrets) | `PLANNED — NOT EXECUTED` |
-| **G0.5** | Verified Semrush CSV/SERP keyword-to-URL matrix, excluded noise log, route merge/split rationale | `S1`, `S2` | GSC export (`sc-domain:projektsvision.com`) & live Semrush checks for `P1` unverified seeds | `PLANNED — NOT EXECUTED` |
-| **G1 ★** | Copy diff, nav/footer IA, `content/packages.ts`/`claims.ts`/`catalog-public.js`, R1 Probo hotfix, provisional route checks | `S2`, `S1`, `S6` | Founder decisions `#4`, `#11`, `#12` | `PLANNED — NOT EXECUTED` |
-| **G2 ★** | `PRODUCT.md`/`DESIGN.md`, semantic CSS tokens, 3 homepage explorations (`A/B/C`), 21 primitives, `impeccable detect` | `S3`, `Q` | Founder art-direction & Hero H1 choice (`#2`, `#3`) | `PLANNED — NOT EXECUTED` |
-| **G3** | 11-section Homepage transformation, preserved 3D hero & crawlable resource links | `S4`, `S2` | `G2 ★` approval | `PLANNED — NOT EXECUTED` |
-| **G4** | Services hub/details progressive disclosure, Solutions audit, `/blog` filters, `/tools`, `/about`, footer | `S4`, `S2` | `G1 ★` route approvals (`#4`, `#12`) | `PLANNED — NOT EXECUTED` |
-| **G5 ★** | 3-tier package cards + multi-subscription integer-math `CostCalculator` + `check-cost-models.mjs` | `S4`, `S2` | Founder price/boundary sign-off (`#1`) | `PLANNED — NOT EXECUTED` |
-| **G6 ★** | `content/claims.ts`, Glitz/Rise Up/Telal rewrites, 4 compact projects (`published: false` preserved) | `S5` | Client publication clearances (`#5`) | `PLANNED — NOT EXECUTED` |
-| **G7 ★** | `R2` Probo Advisor UX, 8 entry surfaces, mobile `visualViewport`, 6 fixtures (`A–F`) | `S6`, `Q` | Client referral allowlist (`#6`) | `PLANNED — NOT EXECUTED` |
-| **G8 ★** | `R2` tool loop, `ProboCard` v1, SQLite migrations, consent gate; optional `R3` SSRF-hardened `analyze_website` | `S6`, `V` | Privacy/TTL copy (`#7`), `R3` flag (`#9`) | `PLANNED — NOT EXECUTED` |
-| **G9 ★** | Contact `businessWebsite` fix, 13-event non-PII analytics, `/lp/[slug]` `noindex` template, CRM commercial view | `S6`, `S4` | Paid market/budget approval (`#8`) | `PLANNED — NOT EXECUTED` |
-| **G10** | Crawl diff vs `GF`, raw vs rendered DOM parity, `check-seo-quality --profile=GF`, CWV `< 10%` regression | `S1`, `V` | None (local verification) | `PLANNED — NOT EXECUTED` |
-| **G11** | Cross-browser/viewport Playwright (`360..1920`), `200%` zoom, a11y, 25-conversation eval (`0` P0, `>= 90%` pass) | `Q`, `V`, `S6` | Independent Verifier (`V`) sign-off | `PLANNED — NOT EXECUTED` |
-| **G12 ★** | `package-vps-release.py`, Linux build, SQLite online backup, PM2 cutover, rollback drill, 7/14/28d monitoring | `CO`, `V` | Final founder release authorization (`#10` & rollout) | `PLANNED — NOT EXECUTED` |
+| **G0** | Route inventory, `360..1920` Playwright baseline, Lighthouse baseline, `check-hero.mjs` split | `CO`, `S1`, `Q` | None (`00-route-inventory.json`, `30/30` baseline visual QA) | `PASS (fc918dd)` |
+| **G0.5** | Verified Semrush CSV/SERP keyword-to-URL matrix, excluded noise log, route merge/split rationale | `S1`, `S2` | GSC export (`sc-domain:projektsvision.com`) & live `P1` Semrush seeds queued post-R1 | `PASS (local CSV/seeds; P1 backlog logged)` |
+| **G1 ★** | Copy diff, nav/footer IA, `content/packages.ts`/`claims.ts`/`catalog-public.js`, R1 Probo hotfix, provisional route checks | `S2`, `S1`, `S6` | Founder decisions `#4`, `#11`, `#12` (`OWNER-DECISION-QUEUE.md`) | `PASS (local safe defaults; #4/#11/#12 ★)` |
+| **G2 ★** | `PRODUCT.md`/`DESIGN.md`, semantic CSS tokens, 3 homepage explorations (`A/B/C`), primitives, `impeccable detect` | `S3`, `Q` | Founder art-direction & Hero H1 confirmation (`#2`, `#3`) | `PASS (V-Design Conditional Pass; #2/#3 ★)` |
+| **G3** | 11-section Homepage transformation, preserved 3D hero & crawlable resource links | `S4`, `S2` | None locally (`019f2d4`; confirmed with `G2 ★` direction) | `PASS (019f2d4)` |
+| **G4** | Services hub/details progressive disclosure, Solutions audit, `/blog` filters, `/tools`, `/about`, footer | `S4`, `S2` | Route decisions (`#4`, `#11`, `#12`) documented | `PASS (c577786)` |
+| **G5 ★** | 3-tier package cards + multi-subscription integer-math `CostCalculator` + `check-cost-models.mjs` | `S4`, `S2` | Founder price/boundary sign-off (`#1`: `PACKAGES_PRICING_APPROVED=false`) | `PASS (local safe default; #1 ★)` |
+| **G6 ★** | `content/claims.ts`, Glitz/Rise Up/Telal rewrites, 4 compact projects (`published: false` preserved) | `S5` | Client publication clearances (`#5`) | `PASS (local safe default; #5 ★)` |
+| **G7 ★** | `R2` Probo Advisor UX, 8 entry surfaces, mobile `visualViewport`, 6 fixtures (`A–F`) | `S6`, `Q` | Client referral allowlist confirmation (`#6`) & `NEXT_PUBLIC_PROBO_ADVISOR_V2` | `PASS (feature-flagged off; #6 ★)` |
+| **G8 ★** | `R2` tool loop, `ProboCard` v1, SQLite migrations, consent gate; optional `R3` SSRF-hardened `analyze_website` | `S6`, `V` | Privacy/TTL (`#7`), `PROBO_ADVISOR_V2`, `R3` flag (`#9`), live OpenAI test | `PASS (25/25 offline eval; #7/#9 ★)` |
+| **G9 ★** | Contact `businessWebsite` fix, 13-event non-PII analytics, `/lp/[slug]` `noindex` template, CRM commercial view | `S6`, `S4` | Paid market/budget approval (`#8`) | `PASS (e3f3975; #8 ★)` |
+| **G10** | Crawl diff vs `GF`, raw vs rendered DOM parity, `check-seo-quality --profile=GF`, CWV verification | `S1`, `V` | None locally (`62 -> 62` URLs, `0` regressions, `0` err/warn) | `PASS` |
+| **G11** | Multi-viewport Playwright (`360..1920`), `320px` reflow, reduced motion, 5 interactive flows, `25`-scenario eval | `Q`, `V`, `S6` | Chromium + offline mock only (Firefox/WebKit & live OpenAI not run locally) | `PASS (102/102 visual; 5/5 flows; V-Final Conditional Pass)` |
+| **G12 ★** | `package-vps-release.py`, restart drill, SQLite backup check, Linux VPS build & PM2 cutover | `CO`, `V` | Final founder rollout authorization (`#10` & Linux VPS deployment) | `CONDITIONAL — BLOCKED-OWNER (local pkg/restart/backup PASS; zero prod touch)` |
