@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "test": "node scripts/check-inline-text.mjs && node scripts/check-hero.mjs && node scripts/check-probo-context.mjs && node scripts/check-probo-worker.mjs && node scripts/check-probo-stage-worker.mjs",
-    "test:seo": "node scripts/check-cost-models.mjs && node scripts/check-contact-idempotency.mjs && node scripts/check-content-model.mjs",
+    "test:seo": "node scripts/check-cost-models.mjs && node scripts/check-contact-idempotency.mjs && node scripts/check-content-model.mjs && node scripts/check-catalog.mjs",
     "check:seo-release": "node scripts/check-seo-release.mjs",
     "check:seo-quality": "node scripts/check-seo-quality.mjs",
     "measure:seo-release": "node scripts/measure-seo-release.cjs",

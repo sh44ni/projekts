@@ -95,6 +95,8 @@ export interface SeoFields {
   evidence?: Evidence[];
   ogTitle?: string;
   review?: 'pending-sme' | 'approved';
+  expectedTitle?: string;
+  expectedH1?: string;
 }
 
 export interface LeaderProfile extends SeoFields {
@@ -328,6 +330,7 @@ export interface BlogPost extends SeoFields {
   excerpt: string;
   category?: BlogCategory;
   cluster?: BlogCluster;
+  guideAudience?: 'business' | 'technical';
   isPillar?: boolean;
   readingTime: string;
   publishedAt?: string;
@@ -365,4 +368,74 @@ export interface SiteConfig {
   email: string;
   tagline: string;
   description: string;
+}
+
+export type BuyerGoalId = 'get-online' | 'grow-online' | 'work-smarter' | 'own-more-spend-less';
+
+export interface BuyerGoal {
+  id: BuyerGoalId;
+  title: string;
+  summary: string;
+  primaryHref: string;
+  secondaryHref: string;
+  ctaLabel: string;
+}
+
+export interface CatalogServiceMeta {
+  id: string;
+  route: string;
+  goals: BuyerGoalId[];
+  buyerTitle: string;
+  buyerSummary: string;
+  specialistTitle: string;
+  primaryCluster?: string;
+  relatedVendorIds?: string[];
+  deliverables: string[];
+  exclusions: string[];
+  relevantIndustries: string[];
+  approvedClaimIds: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface CommercialPackage {
+  id: 'business-launch' | 'business-growth' | 'custom-business-solutions' | 'monthly-partnership';
+  name: string;
+  kind: 'project' | 'custom' | 'monthly';
+  currency: 'USD';
+  startingPriceMinor: number | null;
+  billingUnit: 'project' | 'month' | 'custom';
+  approvalStatus: 'draft' | 'approved';
+  bestFit: string;
+  inclusions: string[];
+  boundaries: string[];
+  exclusions: string[];
+  eligibility: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface PublicCommercialPackage extends CommercialPackage {
+  startingPriceFormatted: string | null;
+  pricingDisplayPolicy: string;
+}
+
+export interface ClaimRecord {
+  claimId: string;
+  clientId: string;
+  statement: string;
+  status: 'verified-internal' | 'published-awaiting-export' | 'illustrative' | 'prohibited';
+  sourceRef: string;
+  dateWindow: string;
+  metricDefinition: string;
+  owner: string;
+  permissionStatus: 'approved-public' | 'restricted-internal' | 'unconfirmed';
+  lastReviewedAt: string;
+}
+
+export interface PublicSanitizedCatalog {
+  goals: BuyerGoal[];
+  services: CatalogServiceMeta[];
+  packages: PublicCommercialPackage[];
+  claims: ClaimRecord[];
 }

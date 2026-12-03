@@ -5,7 +5,6 @@ import {
 } from '../../../lib/probo-chat-knowledge.js';
 import {
   appendChatMessage,
-  createOrUpdateLead,
   upsertChatSession,
 } from '../../../lib/crm-db.js';
 
@@ -22,70 +21,6 @@ const MAX_ASSISTANT_CHARS = 1200;
 const MAX_PATHNAME_CHARS = 120;
 
 const VALID_SLUGS = new Set(ALLOWED_LEAD_SLUGS);
-const EMAIL_SCAN_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-const PHONE_SCAN_REGEX = /\+?\d[\d\s().-]{7,18}\d/g;
-const PHONE_CONTEXT_REGEX =
-  /\b(?:whatsapp|wa|phone|call|text|sms|mobile|cell|tel|number|reach|contact)\b/i;
-
-const NAME_STOPWORDS = new Set([
-  'looking',
-  'building',
-  'planning',
-  'interested',
-  'trying',
-  'working',
-  'hoping',
-  'wondering',
-  'asking',
-  'reaching',
-  'writing',
-  'based',
-  'located',
-  'ready',
-  'available',
-  'happy',
-  'open',
-  'currently',
-  'just',
-  'also',
-  'not',
-  'sure',
-  'here',
-  'from',
-  'at',
-  'with',
-  'in',
-  'on',
-  'the',
-  'a',
-  'an',
-  'need',
-  'want',
-  'email',
-  'phone',
-  'whatsapp',
-  'contact',
-  'work',
-]);
-
-const GENERIC_EMAIL_PREFIXES = new Set([
-  'info',
-  'hello',
-  'hi',
-  'contact',
-  'admin',
-  'support',
-  'sales',
-  'team',
-  'office',
-  'ops',
-  'billing',
-  'careers',
-  'hr',
-  'marketing',
-  'enquiries',
-  'inquiries',
-]);
 
 // shortcut: in-memory rate-limit map resets on serverless cold start, upgrade to Redis/Upstash when scaling across multiple instances
 const ipRequestLog = new Map();
@@ -231,139 +166,6 @@ function inferServiceFromConversation(messages, pathname) {
     return 'custom-software-development';
   }
   return 'other';
-}
-
-function toTitleCase(str) {
-  return str
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-    .join(' ');
-}
-
-function deriveNameFromEmail(email) {
-  if (!email || !email.includes('@')) return '';
-  const [localRaw, domainRaw] = email.split('@');
-  const cleanLocal = localRaw.replace(/\d+$/g, '').trim();
-  if (!cleanLocal) return '';
-
-  if (GENERIC_EMAIL_PREFIXES.has(cleanLocal.toLowerCase())) {
-    const domainLabel = (domainRaw || '').split('.')[0].replace(/[^a-zA-Z0-9]/g, '');
-    return domainLabel.length >= 2 ? `${toTitleCase(domainLabel)} Team` : '';
-  }
-
-  const parts = cleanLocal
-    .split(/[._+-]+/)
-    .map((p) => p.replace(/[^a-zA-Z'’-]/g, ''))
-    .filter((p) => p.length >= 2)
-    .slice(0, 3);
-
-  return parts.length > 0 ? toTitleCase(parts.join(' ')) : '';
-}
-
-function extractInlineLeadDetails(finalText, sanitizedMessages, pathname) {
-  const raw = String(finalText || '');
-  let email = '';
-
-  EMAIL_SCAN_REGEX.lastIndex = 0;
-  let emailMatch;
-  while ((emailMatch = EMAIL_SCAN_REGEX.exec(raw)) !== null) {
-    const candidate = emailMatch[0].toLowerCase();
-    if (
-      candidate !== PROBO_CONTACT_EMAIL &&
-      !candidate.endsWith('@projektsvision.com') &&
-      !candidate.endsWith('@projekts.vision')
-    ) {
-      email = candidate.slice(0, 254);
-      break;
-    }
-  }
-
-  let phone = '';
-  const scrubbed = raw
-    .replace(EMAIL_SCAN_REGEX, ' ')
-    .replace(/https?:\/\/\S+/gi, ' ');
-  const hasPhoneContext = PHONE_CONTEXT_REGEX.test(raw);
-  const priorAssistantAskedContact = sanitizedMessages.some(
-    (m) => m.role === 'assistant' && /\b(?:whatsapp|phone|work email)\b/i.test(m.content)
-  );
-
-  PHONE_SCAN_REGEX.lastIndex = 0;
-  let phoneMatch;
-  while ((phoneMatch = PHONE_SCAN_REGEX.exec(scrubbed)) !== null) {
-    const candidate = phoneMatch[0].trim();
-    const matchIndex = phoneMatch.index;
-    const prevChar = matchIndex > 0 ? scrubbed[matchIndex - 1] : '';
-    const afterSlice = scrubbed.slice(matchIndex + phoneMatch[0].length, matchIndex + phoneMatch[0].length + 18);
-
-    if (/[$€£,]/.test(prevChar)) continue;
-    if (/^(?:%|\s*(?:users|clicks|impressions|pages|urls|requests|rows|tokens)\b)/i.test(afterSlice)) {
-      continue;
-    }
-    if (/^\d{4}\s*[-/.]\s*\d{1,2}(?:\s*[-/.]\s*\d{1,4})?$/.test(candidate)) {
-      continue;
-    }
-
-    const digits = candidate.replace(/\D/g, '');
-    if (digits.length < 8 || digits.length > 15) continue;
-
-    const hasPlus = candidate.startsWith('+');
-    const qualifies =
-      hasPlus ||
-      (digits.length >= 9 && (hasPhoneContext || Boolean(email))) ||
-      (digits.length >= 10 && (/[().\s-]/.test(candidate) || priorAssistantAskedContact));
-
-    if (qualifies) {
-      phone = candidate.slice(0, 60);
-      break;
-    }
-  }
-
-  if (!email && !phone) {
-    return null;
-  }
-
-  let name = '';
-  const labeledName = raw.match(
-    /\b(?:name\s*[:=-]\s*|my\s+name\s+is\s+|i\s+am\s+|i['’]m\s+|this\s+is\s+)([A-Za-z][a-zA-Z'’-]{1,24}(?:\s+(?!(?:and|my|our|at|from|with|email|work|phone|whatsapp|reach|on|here)\b)[A-Za-z][a-zA-Z'’-]{1,24}){0,2})/i
-  );
-  if (labeledName) {
-    const words = labeledName[1].trim().split(/\s+/);
-    if (words.length > 0 && !NAME_STOPWORDS.has(words[0].toLowerCase())) {
-      name = toTitleCase(words.join(' ')).slice(0, 120);
-    }
-  }
-
-  if (!name) {
-    const leadingName = raw.match(
-      /^\s*([A-Z][a-zA-Z'’-]{1,24}(?:\s+[A-Z][a-zA-Z'’-]{1,24}){0,2})\s*[,|—–-]\s*(?:[a-zA-Z0-9._%+-]+@|\+?\d)/
-    );
-    if (leadingName) {
-      const firstWord = leadingName[1].trim().split(/\s+/)[0].toLowerCase();
-      if (!NAME_STOPWORDS.has(firstWord)) {
-        name = leadingName[1].trim().slice(0, 120);
-      }
-    }
-  }
-
-  if (!name && email) {
-    name = deriveNameFromEmail(email);
-  }
-
-  const userTurnsText = sanitizedMessages
-    .filter((m) => m.role === 'user')
-    .map((m) => m.content.trim())
-    .filter(Boolean)
-    .join(' | ')
-    .slice(0, 1600);
-
-  return {
-    name,
-    email,
-    phone,
-    serviceSlug: inferServiceFromConversation(sanitizedMessages, pathname),
-    brief: userTurnsText || raw.slice(0, 800),
-  };
 }
 
 function cleanPlaceholderField(val) {
@@ -570,10 +372,7 @@ export async function POST(request) {
   const visitorId = sanitizeTokenId(body?.visitorId, 128);
   const sessionId = sanitizeTokenId(body?.sessionId, 128);
   const rawAttr = body?.attribution && typeof body.attribution === 'object' ? body.attribution : {};
-  const referrer = sanitizeAttrStr(rawAttr.referrer, 500);
   const utmSource = sanitizeAttrStr(rawAttr.utmSource, 120);
-  const utmMedium = sanitizeAttrStr(rawAttr.utmMedium, 120);
-  const utmCampaign = sanitizeAttrStr(rawAttr.utmCampaign, 160);
   const rawDeviceType = sanitizeAttrStr(rawAttr.deviceType, 20).toLowerCase();
   const deviceType =
     rawDeviceType === 'mobile' || rawDeviceType === 'tablet' || rawDeviceType === 'desktop'
@@ -583,7 +382,10 @@ export async function POST(request) {
 
   const inferredService = inferServiceFromConversation(sanitizedMessages, effectivePath);
 
-  // Persist user turn & deterministic inline lead extraction without ever blocking live chat on DB errors
+  // Persist user turn safely without ever blocking live chat on DB errors.
+  // R1 consent hotfix: silent automatic lead creation (extractInlineLeadDetails -> createOrUpdateLead)
+  // is disabled until explicit R2 user consent is collected (lead_consents). Leads are created only
+  // when a user explicitly submits the visible handoff form (/api/contact with source: 'probo_chat_card').
   try {
     upsertChatSession({
       id: chatSessionId,
@@ -600,33 +402,6 @@ export async function POST(request) {
       role: 'user',
       visibleContent: finalText,
     });
-
-    const inlineContact = extractInlineLeadDetails(finalText, sanitizedMessages, effectivePath);
-    if (inlineContact) {
-      createOrUpdateLead({
-        source: 'probo_chat_inline',
-        chatSessionId,
-        visitorId,
-        sessionId,
-        name: inlineContact.name,
-        email: inlineContact.email,
-        phone: inlineContact.phone,
-        serviceSlug: inlineContact.serviceSlug,
-        brief: inlineContact.brief,
-        requirements: {
-          capturedVia: 'inline_chat_message',
-          service: inlineContact.serviceSlug,
-          summary: inlineContact.brief,
-        },
-        pagePath: effectivePath,
-        referrer,
-        utmSource,
-        utmMedium,
-        utmCampaign,
-        deviceType,
-        country,
-      });
-    }
   } catch (dbErr) {
     console.warn('[probo-chat] user-turn crm log warning:', dbErr?.message || 'DbWarning');
   }
@@ -776,37 +551,9 @@ export async function POST(request) {
             });
           }
 
-          if (parsed.captureTag && (parsed.captureTag.email || parsed.captureTag.phone)) {
-            const fallbackBrief = sanitizedMessages
-              .filter((m) => m.role === 'user')
-              .map((m) => m.content.trim())
-              .join(' | ')
-              .slice(0, 1500);
-
-            createOrUpdateLead({
-              source: 'probo_chat_inline',
-              chatSessionId,
-              visitorId,
-              sessionId,
-              name: parsed.captureTag.name,
-              email: parsed.captureTag.email,
-              phone: parsed.captureTag.phone,
-              serviceSlug: detectedService,
-              brief: parsed.captureTag.summary || fallbackBrief,
-              requirements: {
-                capturedVia: 'probo_capture_tag',
-                service: detectedService,
-                summary: parsed.captureTag.summary || fallbackBrief,
-              },
-              pagePath: effectivePath,
-              referrer,
-              utmSource,
-              utmMedium,
-              utmCampaign,
-              deviceType,
-              country,
-            });
-          }
+          // R1 consent hotfix: automatic silent lead creation on [[CAPTURE:...]] tags is disabled
+          // until explicit R2 consent tracking (lead_consents) ships. Explicit leads are written
+          // only via the visible handoff card submission (/api/contact, source: 'probo_chat_card').
         } catch (dbErr) {
           console.warn('[probo-chat] assistant-turn crm log warning:', dbErr?.message || 'DbWarning');
         }
