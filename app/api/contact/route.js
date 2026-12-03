@@ -10,9 +10,17 @@ const RATE_LIMIT_MAX_REQUESTS = 15;
 // shortcut: in-memory rate-limit map resets on serverless cold start, upgrade to Redis/Upstash when scaling across multiple instances
 const ipRequestLog = new Map();
 
+const GOAL_TO_SERVICE_MAP = {
+  'get-online': 'web-application-development',
+  'grow-online': 'search-engine-optimization',
+  'work-smarter': 'custom-software-development',
+  'own-more-spend-less': 'custom-software-development',
+};
+
 const ALLOWED_PROJECT_TYPES = new Set([
   ...SERVICES.map((s) => s.slug),
   ...SERVICES.map((s) => s.title.toLowerCase()),
+  ...Object.keys(GOAL_TO_SERVICE_MAP),
   'search-engine-optimization',
   'paid-advertising',
   'seo',
@@ -97,11 +105,7 @@ export async function POST(request) {
   }
 
   const honeypot =
-    typeof body?.companyWebsite === 'string'
-      ? body.companyWebsite.trim()
-      : typeof body?.website === 'string'
-        ? body.website.trim()
-        : '';
+    typeof body?.companyWebsite === 'string' ? body.companyWebsite.trim() : '';
 
   if (honeypot.length > 0) {
     return NextResponse.json({ ok: true }, { status: 200 });
@@ -111,6 +115,9 @@ export async function POST(request) {
   const rawEmail = typeof body?.email === 'string' ? body.email.trim() : '';
   const rawPhone = cleanField(body?.phone, 60);
   const rawCompany = cleanField(body?.company, 160);
+  const rawBusinessWebsite = cleanField(body?.businessWebsite, 300);
+  const rawGoal = typeof body?.goal === 'string' ? body.goal.trim().toLowerCase() : '';
+  const validGoal = Object.hasOwn(GOAL_TO_SERVICE_MAP, rawGoal) ? rawGoal : '';
   const rawProjectType = typeof body?.projectType === 'string' ? body.projectType.trim() : '';
   const rawMessage = typeof body?.message === 'string' ? body.message.trim() : '';
 
@@ -126,10 +133,26 @@ export async function POST(request) {
     errors.email = 'Please enter a valid email address.';
   }
 
+  if (rawGoal && !validGoal) {
+    errors.goal = 'Please select a valid business goal.';
+  }
+
   const normalizedType = rawProjectType.toLowerCase();
-  if (!rawProjectType || !ALLOWED_PROJECT_TYPES.has(normalizedType)) {
+  let resolvedProjectType = '';
+  if (rawProjectType) {
+    if (!ALLOWED_PROJECT_TYPES.has(normalizedType)) {
+      errors.projectType = 'Please select a project type from the list.';
+    } else {
+      resolvedProjectType = GOAL_TO_SERVICE_MAP[normalizedType] || rawProjectType;
+    }
+  } else if (validGoal) {
+    resolvedProjectType = GOAL_TO_SERVICE_MAP[validGoal];
+  } else {
     errors.projectType = 'Please select a project type from the list.';
   }
+
+  const resolvedGoal =
+    validGoal || (Object.hasOwn(GOAL_TO_SERVICE_MAP, normalizedType) ? normalizedType : '');
 
   if (rawMessage.length > 4000) {
     errors.message = 'Please keep your project note under 4,000 characters.';
@@ -169,6 +192,25 @@ export async function POST(request) {
   const country = getHeaderCountry(request) || cleanField(body?.country, 80);
   const receivedAt = new Date().toISOString();
 
+  const requirementsObj =
+    body?.requirements && typeof body.requirements === 'object' && !Array.isArray(body.requirements)
+      ? { ...body.requirements }
+      : typeof body?.requirements === 'string' && body.requirements.trim()
+        ? { note: body.requirements.trim().slice(0, 1000) }
+        : {};
+  if (requirementsSummary) {
+    requirementsObj.summary = requirementsSummary;
+    requirementsObj.source = source;
+  }
+  if (rawBusinessWebsite) {
+    requirementsObj.businessWebsite = rawBusinessWebsite;
+  }
+  if (resolvedGoal) {
+    requirementsObj.goal = resolvedGoal;
+  }
+  const requirementsPayload =
+    Object.keys(requirementsObj).length > 0 ? requirementsObj : undefined;
+
   // Save before acknowledging the inquiry or attempting optional delivery.
   let savedLead = null;
   try {
@@ -178,12 +220,10 @@ export async function POST(request) {
       email: rawEmail,
       phone: rawPhone,
       company: rawCompany,
-      projectType: rawProjectType,
+      projectType: resolvedProjectType,
       source,
       brief: rawMessage || requirementsSummary,
-      requirements: requirementsSummary
-        ? { summary: requirementsSummary, source }
-        : body?.requirements,
+      requirements: requirementsPayload,
       pagePath,
       referrer,
       utmSource,
@@ -196,7 +236,7 @@ export async function POST(request) {
       visitorId,
       sessionId,
       chatSessionId,
-    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawProjectType, rawMessage, requirementsSummary, source])).digest('hex'));
+    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source])).digest('hex'));
     savedLead = accepted.lead;
     if (accepted.replayed) return NextResponse.json({ ok: true, leadId: savedLead?.id, replayed: true });
   } catch (dbErr) {
@@ -211,7 +251,9 @@ export async function POST(request) {
     email: rawEmail,
     phone: rawPhone || undefined,
     company: rawCompany || undefined,
-    projectType: rawProjectType,
+    businessWebsite: rawBusinessWebsite || undefined,
+    goal: resolvedGoal || undefined,
+    projectType: resolvedProjectType,
     source,
     message: rawMessage,
     pagePath,
@@ -246,6 +288,8 @@ export async function POST(request) {
             `Email: ${submission.email}`,
             submission.phone ? `Phone: ${submission.phone}` : null,
             submission.company ? `Company: ${submission.company}` : null,
+            submission.businessWebsite ? `Website: ${submission.businessWebsite}` : null,
+            submission.goal ? `Business goal: ${submission.goal}` : null,
             `Project type: ${submission.projectType}`,
             `Source: ${submission.source}`,
             `Page: ${submission.pagePath}`,
@@ -261,7 +305,7 @@ export async function POST(request) {
         throw new Error(`Resend responded with status ${resendResponse.status}`);
       }
     } else {
-      console.info('[contact-intake]', JSON.stringify({ leadId: savedLead?.id, projectType: rawProjectType, receivedAt }));
+      console.info('[contact-intake]', JSON.stringify({ leadId: savedLead?.id, projectType: resolvedProjectType, goal: resolvedGoal || undefined, receivedAt }));
     }
   } catch (err) {
     console.error('[contact-intake-error]', err);

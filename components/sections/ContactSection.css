@@ -189,6 +189,38 @@
           font-size: 0.875rem;
           line-height: 1.45;
         }
+        :where(.pv-error-summary) {
+          padding: 14px 16px;
+          border-radius: 12px;
+          background: rgba(248, 113, 113, 0.12);
+          border: 1px solid rgba(248, 113, 113, 0.42);
+          color: #FECACA;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        :where(.pv-error-summary:focus) {
+          outline: 2px solid var(--halo, #B9A6FF);
+          outline-offset: 2px;
+        }
+        :where(.pv-error-summary-title) {
+          margin: 0;
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: #FEE2E2;
+        }
+        :where(.pv-error-summary-list) {
+          margin: 0;
+          padding: 0 0 0 18px;
+          display: grid;
+          gap: 4px;
+          font-size: 0.84375rem;
+        }
+        :where(.pv-error-summary-list a) {
+          color: #FEE2E2;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
         :where(.pv-honeypot) {
           position: absolute;
           left: -9999px;

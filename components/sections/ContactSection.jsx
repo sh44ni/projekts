@@ -12,9 +12,64 @@ import {
   getClientTelemetryIds,
   getSessionAttribution,
   trackEvent,
+  trackTransformationEvent,
 } from '../../lib/analytics';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const BUYER_GOAL_OPTIONS = [
+  {
+    id: 'get-online',
+    serviceSlug: 'web-application-development',
+    label: 'Get online — launch a trusted business website',
+    badge: 'Get Online',
+    pose: 'present',
+    tip: 'Share what your business offers and any website or booking tools you already use.',
+  },
+  {
+    id: 'grow-online',
+    serviceSlug: 'search-engine-optimization',
+    label: 'Attract more customers — local SEO & digital ads',
+    badge: 'Customer Growth',
+    pose: 'seoExplore',
+    tip: 'Include your website URL and top service areas so we can review local search and ads.',
+  },
+  {
+    id: 'work-smarter',
+    serviceSlug: 'custom-software-development',
+    label: 'Work smarter — custom CRM & workflow automation',
+    badge: 'Work Smarter',
+    pose: 'builderStrategize',
+    tip: 'Describe the manual spreadsheet or approval step slowing your staff down today.',
+  },
+  {
+    id: 'own-more-spend-less',
+    serviceSlug: 'custom-software-development',
+    label: 'Own more & spend less — replace recurring SaaS tools',
+    badge: 'Own Your Stack',
+    pose: 'thumbsUp',
+    tip: 'List the monthly per-seat tools you want to consolidate or replace with owned software.',
+  },
+];
+
+const BUYER_GOAL_BY_ID = new Map(BUYER_GOAL_OPTIONS.map((g) => [g.id, g]));
+
+const PACKAGE_TO_GOAL = {
+  'business-launch': 'get-online',
+  'business-growth': 'grow-online',
+  'custom-business-solutions': 'work-smarter',
+  'monthly-partnership': 'grow-online',
+};
+
+const FIELD_INPUT_IDS = {
+  name: 'contact-name',
+  email: 'contact-email',
+  company: 'contact-company',
+  businessWebsite: 'contact-business-website',
+  projectType: 'contact-project-type',
+  phone: 'contact-phone',
+  message: 'contact-message',
+};
 
 const GROWTH_FALLBACK_SERVICES = [
   {
@@ -97,12 +152,34 @@ function getProboBriefTip({ status, focusedField, projectType }) {
       message: 'Brief locked in! A senior engineering & growth lead will reply within 1 business day.',
     };
   }
+  const goalHint = projectType ? BUYER_GOAL_BY_ID.get(projectType) : null;
+  if (goalHint) {
+    return {
+      badge: focusedField === 'message' ? `${goalHint.badge} notes` : `${goalHint.badge} selected`,
+      pose: goalHint.pose,
+      message: goalHint.tip,
+    };
+  }
   const track = projectType ? TRACK_COACH_HINTS[projectType] : null;
   if (track) {
     return {
       badge: focusedField === 'message' ? `${track.badge} notes` : `${track.badge} selected`,
       pose: track.pose,
       message: track.tip,
+    };
+  }
+  if (focusedField === 'businessWebsite') {
+    return {
+      badge: 'Website review',
+      pose: undefined,
+      message: 'Share your domain if you already have a site so we can inspect speed and search setup.',
+    };
+  }
+  if (focusedField === 'company') {
+    return {
+      badge: 'Business context',
+      pose: undefined,
+      message: 'Adding your business name helps us tailor examples and reply with relevant options.',
     };
   }
   if (focusedField === 'message') {
@@ -136,7 +213,7 @@ function getProboBriefTip({ status, focusedField, projectType }) {
   return {
     badge: 'Probo Brief Coach',
     pose: undefined,
-    message: 'Pick a project type or focus a field — I will help tailor what to include.',
+    message: 'Pick what you want to improve or focus a field — I will help tailor what to include.',
   };
 }
 
@@ -169,9 +246,23 @@ function validateField(name, value, allowedServices) {
     return '';
   }
 
+  if (name === 'company') {
+    if (trimmed.length > 160) {
+      return 'Please keep your business name under 160 characters.';
+    }
+    return '';
+  }
+
+  if (name === 'businessWebsite') {
+    if (trimmed.length > 300) {
+      return 'Please keep your website URL under 300 characters.';
+    }
+    return '';
+  }
+
   if (name === 'projectType') {
     if (!trimmed || !allowedServices.has(trimmed)) {
-      return 'Please choose the closest project type.';
+      return 'Please choose what you would like to improve.';
     }
     return '';
   }
@@ -193,15 +284,27 @@ function validateField(name, value, allowedServices) {
   return '';
 }
 
+function resolveSelectionFromParams(params, allowedServices) {
+  if (!params) return '';
+  const fromService = normalizeServiceSlug(params.get('service'), allowedServices);
+  if (fromService) return fromService;
+
+  const fromGoal = normalizeServiceSlug(params.get('goal'), allowedServices);
+  if (fromGoal) return fromGoal;
+
+  const pkg = (params.get('package') || '').trim().toLowerCase();
+  if (pkg && PACKAGE_TO_GOAL[pkg] && allowedServices.has(PACKAGE_TO_GOAL[pkg])) {
+    return PACKAGE_TO_GOAL[pkg];
+  }
+  return '';
+}
+
 function readServiceFromLocation(allowedServices) {
   if (typeof window === 'undefined') return '';
 
   try {
     const searchParams = new URLSearchParams(window.location.search);
-    const fromSearch = normalizeServiceSlug(
-      searchParams.get('service'),
-      allowedServices
-    );
+    const fromSearch = resolveSelectionFromParams(searchParams, allowedServices);
     if (fromSearch) {
       return fromSearch;
     }
@@ -210,10 +313,7 @@ function readServiceFromLocation(allowedServices) {
     const qIdx = hash.indexOf('?');
     if (qIdx !== -1) {
       const hashParams = new URLSearchParams(hash.slice(qIdx + 1));
-      const fromHash = normalizeServiceSlug(
-        hashParams.get('service'),
-        allowedServices
-      );
+      const fromHash = resolveSelectionFromParams(hashParams, allowedServices);
       if (fromHash) {
         return fromHash;
       }
@@ -228,7 +328,8 @@ function readServiceFromLocation(allowedServices) {
 export default function ContactSection({
   services = SERVICES,
   defaultService = '',
-  heading = 'Tell us what software or workflow you are building.',
+  defaultGoal = '',
+  heading = 'Tell us where you want your business to go.',
 }) {
   const resolvedServices = useMemo(() => {
     const base =
@@ -245,6 +346,7 @@ export default function ContactSection({
   const allowedServiceSlugs = useMemo(
     () =>
       new Set([
+        ...BUYER_GOAL_OPTIONS.map(g => g.id),
         ...resolvedServices.map(s => s.slug),
         'search-engine-optimization',
         'paid-advertising',
@@ -255,16 +357,25 @@ export default function ContactSection({
     [resolvedServices]
   );
 
+  const initialSelection =
+    normalizeServiceSlug(defaultService, allowedServiceSlugs) ||
+    normalizeServiceSlug(defaultGoal, allowedServiceSlugs) ||
+    '';
+
   const [values, setValues] = useState(() => ({
     name: '',
     email: '',
+    company: '',
+    businessWebsite: '',
     phone: '',
-    projectType: normalizeServiceSlug(defaultService, allowedServiceSlugs) || '',
+    projectType: initialSelection,
     message: '',
     companyWebsite: '',
   }));
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
+  const [showErrorSummary, setShowErrorSummary] = useState(false);
+  const [errorFocusTick, setErrorFocusTick] = useState(0);
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success'
   const [focusedField, setFocusedField] = useState('');
   const [coachSwaps, setCoachSwaps] = useState(0);
@@ -273,6 +384,13 @@ export default function ContactSection({
   const hasFocusedFormRef = useRef(false);
   const submissionRef = useRef(null);
   const hasTypedBriefRef = useRef(false);
+  const errorSummaryRef = useRef(null);
+
+  useEffect(() => {
+    if (errorFocusTick > 0) {
+      errorSummaryRef.current?.focus();
+    }
+  }, [errorFocusTick]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -291,7 +409,8 @@ export default function ContactSection({
     const applyServiceParam = () => {
       const matched =
         readServiceFromLocation(allowedServiceSlugs) ||
-        normalizeServiceSlug(defaultService, allowedServiceSlugs);
+        normalizeServiceSlug(defaultService, allowedServiceSlugs) ||
+        normalizeServiceSlug(defaultGoal, allowedServiceSlugs);
       if (matched) {
         setValues(prev => ({ ...prev, projectType: matched }));
         setErrors(prev => {
@@ -310,7 +429,7 @@ export default function ContactSection({
       window.removeEventListener('hashchange', applyServiceParam);
       window.removeEventListener('popstate', applyServiceParam);
     };
-  }, [allowedServiceSlugs, defaultService]);
+  }, [allowedServiceSlugs, defaultService, defaultGoal]);
 
   const handleFocus = e => {
     const { name } = e.target;
@@ -335,6 +454,15 @@ export default function ContactSection({
     if (name === 'projectType') {
       setFocusedField('projectType');
       setCoachSwaps(c => c + 1);
+      if (BUYER_GOAL_BY_ID.has(value)) {
+        const goalMeta = BUYER_GOAL_BY_ID.get(value);
+        trackTransformationEvent('business_goal_selected', {
+          page: typeof window !== 'undefined' ? window.location.pathname || '/' : '/',
+          goalId: value,
+          serviceId: goalMeta.serviceSlug,
+          placement: 'contact_form',
+        });
+      }
     }
     if (!hasTypedBriefRef.current && name === 'message' && value.trim().length >= 8) {
       hasTypedBriefRef.current = true;
@@ -365,7 +493,7 @@ export default function ContactSection({
     if (status === 'submitting') return;
 
     const nextErrors = {};
-    for (const field of ['name', 'email', 'phone', 'projectType', 'message']) {
+    for (const field of ['name', 'email', 'company', 'businessWebsite', 'phone', 'projectType', 'message']) {
       const msg = validateField(field, values[field], allowedServiceSlugs);
       if (msg) nextErrors[field] = msg;
     }
@@ -373,30 +501,61 @@ export default function ContactSection({
     setErrors(nextErrors);
     setFormError('');
 
+    const pagePath = typeof window !== 'undefined' ? window.location.pathname || '/' : '/';
+    const selectedSlug = values.projectType.trim();
+    const goalRecord = BUYER_GOAL_BY_ID.get(selectedSlug) || null;
+    const mappedSlug = goalRecord ? goalRecord.serviceSlug : selectedSlug;
+
     if (Object.keys(nextErrors).length > 0) {
+      setShowErrorSummary(true);
+      setErrorFocusTick(t => t + 1);
+      trackTransformationEvent('lead_failed', {
+        page: pagePath,
+        ...(goalRecord ? { goalId: goalRecord.id } : {}),
+        ...(mappedSlug ? { serviceId: mappedSlug } : {}),
+        placement: 'contact_form',
+        status: 'validation_error',
+      });
       return;
     }
 
+    setShowErrorSummary(false);
     setStatus('submitting');
 
-    const selectedSlug = values.projectType.trim();
     const isNativeBackendSlug =
-      SERVICES.some(s => s.slug === selectedSlug) ||
-      selectedSlug === 'search-engine-optimization' ||
-      selectedSlug === 'paid-advertising';
-    const apiProjectType = isNativeBackendSlug ? selectedSlug : 'other';
+      SERVICES.some(s => s.slug === mappedSlug) ||
+      mappedSlug === 'search-engine-optimization' ||
+      mappedSlug === 'paid-advertising';
+    const apiProjectType = isNativeBackendSlug ? mappedSlug : 'other';
     const apiMessage =
-      !isNativeBackendSlug && selectedSlug && selectedSlug !== 'other'
-        ? `[Selected service: ${selectedSlug}] ${values.message.trim()}`.trim()
+      !isNativeBackendSlug && mappedSlug && mappedSlug !== 'other'
+        ? `[Selected service: ${mappedSlug}] ${values.message.trim()}`.trim()
         : values.message.trim();
 
     const { visitorId, sessionId } = getClientTelemetryIds();
     const attr = getSessionAttribution();
     const dev = getClientDeviceContext();
     const trimmedPhone = values.phone.trim();
-    const fingerprint = JSON.stringify([values.name.trim(), values.email.trim().toLowerCase(), trimmedPhone, apiProjectType, apiMessage]);
+    const trimmedCompany = values.company.trim();
+    const trimmedWebsite = values.businessWebsite.trim();
+    const resolvedGoal = goalRecord ? goalRecord.id : '';
+    const fingerprint = JSON.stringify([
+      values.name.trim(),
+      values.email.trim().toLowerCase(),
+      trimmedPhone,
+      trimmedCompany,
+      trimmedWebsite,
+      resolvedGoal,
+      apiProjectType,
+      apiMessage,
+    ]);
     if (submissionRef.current?.fingerprint !== fingerprint) {
-      submissionRef.current = { fingerprint, id: window.crypto?.randomUUID?.() || `contact-${Date.now()}-${Math.random().toString(36).slice(2)}` };
+      submissionRef.current = {
+        fingerprint,
+        id:
+          window.crypto?.randomUUID?.() ||
+          `contact-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      };
     }
 
     try {
@@ -407,6 +566,9 @@ export default function ContactSection({
           name: values.name.trim(),
           submissionId: submissionRef.current.id,
           email: values.email.trim(),
+          ...(trimmedCompany ? { company: trimmedCompany } : {}),
+          ...(trimmedWebsite ? { businessWebsite: trimmedWebsite } : {}),
+          ...(resolvedGoal ? { goal: resolvedGoal } : {}),
           ...(trimmedPhone ? { phone: trimmedPhone } : {}),
           projectType: apiProjectType,
           message: apiMessage,
@@ -414,7 +576,7 @@ export default function ContactSection({
           source: 'contact_form',
           visitorId,
           sessionId,
-          pagePath: typeof window !== 'undefined' ? window.location.pathname || '/' : '/',
+          pagePath,
           referrer: attr.referrer,
           utmSource: attr.utmSource,
           utmMedium: attr.utmMedium,
@@ -430,27 +592,38 @@ export default function ContactSection({
       if (!response.ok || data?.ok === false) {
         if (data?.errors && typeof data.errors === 'object') {
           setErrors(prev => ({ ...prev, ...data.errors }));
+          setShowErrorSummary(true);
+          setErrorFocusTick(t => t + 1);
         }
         setFormError(
           data?.message ||
             `We could not send your note right now. Please email us directly at ${SITE.email}.`
         );
         setStatus('idle');
+        trackTransformationEvent('lead_failed', {
+          page: pagePath,
+          ...(resolvedGoal ? { goalId: resolvedGoal } : {}),
+          serviceId: apiProjectType,
+          placement: 'contact_form',
+          status: String(response.status || 'server_error'),
+        });
         return;
       }
 
       setStatus('success');
       setCoachSwaps(c => c + 1);
-      trackEvent('lead_submitted', {
-        projectType: selectedSlug,
-        source: 'contact_form',
-        ...(data?.leadId ? { leadId: data.leadId } : {}),
+      trackTransformationEvent('lead_submitted', {
+        page: pagePath,
+        ...(resolvedGoal ? { goalId: resolvedGoal } : {}),
+        serviceId: apiProjectType,
+        placement: 'contact_form',
+        status: 'ok',
       });
       submissionRef.current = null;
       if (typeof window !== 'undefined') {
         window.dispatchEvent(
           new CustomEvent('projekts:contact-success', {
-            detail: { projectType: selectedSlug },
+            detail: { projectType: apiProjectType, goal: resolvedGoal || undefined },
           })
         );
       }
@@ -459,6 +632,13 @@ export default function ContactSection({
         `We could not send your note right now. Please email us directly at ${SITE.email}.`
       );
       setStatus('idle');
+      trackTransformationEvent('lead_failed', {
+        page: pagePath,
+        ...(resolvedGoal ? { goalId: resolvedGoal } : {}),
+        serviceId: apiProjectType,
+        placement: 'contact_form',
+        status: 'network_error',
+      });
     }
   };
 
@@ -468,13 +648,16 @@ export default function ContactSection({
     setValues({
       name: '',
       email: '',
+      company: '',
+      businessWebsite: '',
       phone: '',
-      projectType: readServiceFromLocation(allowedServiceSlugs) || '',
+      projectType: readServiceFromLocation(allowedServiceSlugs) || initialSelection || '',
       message: '',
       companyWebsite: '',
     });
     setErrors({});
     setFormError('');
+    setShowErrorSummary(false);
     setStatus('idle');
     setFocusedField('');
     setFormResetCount(c => c + 1);
@@ -487,7 +670,7 @@ export default function ContactSection({
     const pt = values.projectType;
     if (!pt) return 'listen';
     if (pt === 'mobile-app-development') return 'mobile';
-    if (pt === 'search-engine-optimization' || pt === 'seo') return 'seo';
+    if (pt === 'search-engine-optimization' || pt === 'seo' || pt === 'grow-online') return 'seo';
     if (pt === 'paid-advertising' || pt === 'paid-ads') return 'ads';
     return 'software';
   }, [status, values.projectType]);
@@ -504,6 +687,8 @@ export default function ContactSection({
     focusedField,
     projectType: values.projectType,
   });
+
+  const activeErrorEntries = Object.entries(errors).filter(([, msg]) => Boolean(msg));
 
   return (
     <section
@@ -522,7 +707,7 @@ export default function ContactSection({
                 {heading}
               </h2>
               <p className="pv-section-intro">
-                Share your goals, bottleneck, or live URL. A senior lead replies within 1 business day with next steps and a written scope.
+                Share what your business wants to improve, or paste your current website URL. A senior lead replies within 1 business day with clear next steps.
               </p>
             </div>
 
@@ -577,6 +762,42 @@ export default function ContactSection({
                 noValidate
                 onSubmit={handleSubmit}
               >
+                {showErrorSummary && activeErrorEntries.length > 0 ? (
+                  <div
+                    ref={errorSummaryRef}
+                    tabIndex={-1}
+                    role="alert"
+                    aria-labelledby="contact-error-summary-title"
+                    className="pv-error-summary"
+                  >
+                    <h3 id="contact-error-summary-title" className="pv-error-summary-title">
+                      Please check {activeErrorEntries.length === 1 ? 'this field' : `these ${activeErrorEntries.length} fields`} before sending:
+                    </h3>
+                    <ul className="pv-error-summary-list">
+                      {activeErrorEntries.map(([fieldKey, msg]) => {
+                        const inputId = FIELD_INPUT_IDS[fieldKey];
+                        return (
+                          <li key={fieldKey}>
+                            {inputId ? (
+                              <a
+                                href={`#${inputId}`}
+                                onClick={ev => {
+                                  ev.preventDefault();
+                                  document.getElementById(inputId)?.focus();
+                                }}
+                              >
+                                {msg}
+                              </a>
+                            ) : (
+                              msg
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
+
                 <div className="pv-contact-row">
                   <div className="pv-field">
                     <label htmlFor="contact-name">Your name</label>
@@ -629,7 +850,65 @@ export default function ContactSection({
 
                 <div className="pv-contact-row">
                   <div className="pv-field">
-                    <label htmlFor="contact-project-type">Project type</label>
+                    <label htmlFor="contact-company">
+                      Business name <span className="pv-label-optional">(optional)</span>
+                    </label>
+                    <input
+                      id="contact-company"
+                      name="company"
+                      type="text"
+                      autoComplete="organization"
+                      placeholder="Northside Roofing Co."
+                      className="pv-input"
+                      value={values.company}
+                      onFocus={handleFocus}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.company)}
+                      aria-describedby={errors.company ? 'contact-company-error' : undefined}
+                    />
+                    {errors.company ? (
+                      <p id="contact-company-error" role="alert" className="pv-field-error">
+                        {errors.company}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="pv-field">
+                    <label htmlFor="contact-business-website">
+                      Website URL <span className="pv-label-optional">(optional)</span>
+                    </label>
+                    <input
+                      id="contact-business-website"
+                      name="businessWebsite"
+                      type="url"
+                      autoComplete="url"
+                      placeholder="https://yourbusiness.com"
+                      className="pv-input"
+                      value={values.businessWebsite}
+                      onFocus={handleFocus}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.businessWebsite)}
+                      aria-describedby={
+                        errors.businessWebsite ? 'contact-business-website-error' : undefined
+                      }
+                    />
+                    {errors.businessWebsite ? (
+                      <p
+                        id="contact-business-website-error"
+                        role="alert"
+                        className="pv-field-error"
+                      >
+                        {errors.businessWebsite}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="pv-contact-row">
+                  <div className="pv-field">
+                    <label htmlFor="contact-project-type">What would you like to improve?</label>
                     <select
                       id="contact-project-type"
                       name="projectType"
@@ -645,14 +924,23 @@ export default function ContactSection({
                       }
                     >
                       <option value="" disabled>
-                        Select a project type
+                        Choose a business goal or service
                       </option>
-                      {resolvedServices.map(service => (
-                        <option key={service.slug} value={service.slug}>
-                          {service.title}
-                        </option>
-                      ))}
-                      <option value="other">Not sure yet / multiple services</option>
+                      <optgroup label="Business goals">
+                        {BUYER_GOAL_OPTIONS.map(goal => (
+                          <option key={goal.id} value={goal.id}>
+                            {goal.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Specialist services">
+                        {resolvedServices.map(service => (
+                          <option key={service.slug} value={service.slug}>
+                            {service.title}
+                          </option>
+                        ))}
+                        <option value="other">Not sure yet / multiple services</option>
+                      </optgroup>
                     </select>
                     {errors.projectType ? (
                       <p
@@ -693,14 +981,14 @@ export default function ContactSection({
 
                 <div className="pv-field">
                   <label htmlFor="contact-message">
-                    Project details{' '}
+                    How can we help?{' '}
                     <span className="pv-label-optional">(optional)</span>
                   </label>
                   <textarea
                     id="contact-message"
                     name="message"
                     rows={4}
-                    placeholder="What are you building, what is the current workflow or acquisition goal, and what timeline do you have in mind?"
+                    placeholder="Share your business goal, manual workflow challenge, or target timeline."
                     className="pv-textarea"
                     value={values.message}
                     onFocus={handleFocus}

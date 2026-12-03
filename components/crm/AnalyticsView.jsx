@@ -783,6 +783,19 @@ function DistributionList({ items = [], emptyText = 'No telemetry yet', showLead
   );
 }
 
+function formatUsd(val, smallDecimals = 2) {
+  if (val === null || val === undefined || val === '') return '—';
+  const n = Number(val);
+  if (!Number.isFinite(n)) return '—';
+  if (n > 0 && n < 1) {
+    return `$${n.toFixed(Math.max(2, smallDecimals))}`;
+  }
+  return `$${n.toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: n < 100 && n % 1 !== 0 ? 2 : 0,
+  })}`;
+}
+
 export default function AnalyticsView({
   overview,
   loading = false,
@@ -807,6 +820,102 @@ export default function AnalyticsView({
   const topPages = Array.isArray(overview?.topPages) ? overview.topPages : [];
   const devices = overview?.devices || {};
   const heatmap = Array.isArray(overview?.heatmap) ? overview.heatmap : [];
+
+  const commercial = useMemo(() => {
+    const raw = overview?.commercial || {};
+    const leadCounts = overview?.leadCounts || {};
+    const fallbackDisposition = [
+      { status: 'new', label: 'New', count: safeNum(leadCounts.new, 0), value: 0 },
+      { status: 'contacted', label: 'Contacted', count: safeNum(leadCounts.contacted, 0), value: 0 },
+      { status: 'scoping', label: 'Scoping', count: safeNum(leadCounts.scoping, 0), value: 0 },
+      { status: 'proposal', label: 'Proposal', count: safeNum(leadCounts.proposal, 0), value: 0 },
+      { status: 'won', label: 'Won / Signed', count: safeNum(leadCounts.won, 0), value: 0 },
+      { status: 'lost', label: 'Lost', count: safeNum(leadCounts.lost, 0), value: 0 },
+    ];
+    const disposition =
+      Array.isArray(raw.disposition) && raw.disposition.length > 0
+        ? raw.disposition.map((d) => ({
+            status: d?.status || 'new',
+            label: d?.label || d?.status || 'Unknown',
+            count: Math.max(0, safeNum(d?.count, 0)),
+            value: Math.max(0, safeNum(d?.value, 0)),
+          }))
+        : fallbackDisposition;
+
+    const qualifiedLeads =
+      raw.qualifiedLeads !== undefined
+        ? Math.max(0, safeNum(raw.qualifiedLeads, 0))
+        : disposition
+            .filter((d) => d.status === 'scoping' || d.status === 'proposal' || d.status === 'won')
+            .reduce((sum, d) => sum + d.count, 0);
+    const wonLeads =
+      raw.wonLeads !== undefined
+        ? Math.max(0, safeNum(raw.wonLeads, 0))
+        : disposition.find((d) => d.status === 'won')?.count || 0;
+    const signedProjectValue = Math.max(0, safeNum(raw.signedProjectValue, 0));
+    const pipelineValue = Math.max(0, safeNum(raw.pipelineValue, 0));
+    const proboAttributedLeads = Math.max(0, safeNum(raw.proboAttributedLeads, 0));
+    const proboQualifiedLeads = Math.max(0, safeNum(raw.proboQualifiedLeads, 0));
+    const chatSessionsCount = Math.max(0, safeNum(kpis.chatSessions?.current, 0));
+    const chatTokensTotal = Math.max(0, safeNum(raw.chatTokensTotal, 0));
+    const estimatedTokenCostUsd = Math.max(0, safeNum(raw.estimatedTokenCostUsd, 0));
+
+    const costPerConversationUsd =
+      raw.costPerConversationUsd !== undefined
+        ? raw.costPerConversationUsd === null
+          ? null
+          : Math.max(0, safeNum(raw.costPerConversationUsd, 0))
+        : chatSessionsCount > 0
+          ? estimatedTokenCostUsd / chatSessionsCount
+          : null;
+
+    const tokensPerConversation =
+      raw.tokensPerConversation !== undefined
+        ? Math.max(0, safeNum(raw.tokensPerConversation, 0))
+        : chatSessionsCount > 0
+          ? Math.round(chatTokensTotal / chatSessionsCount)
+          : 0;
+
+    const costPerProboQualifiedLeadUsd =
+      raw.costPerProboQualifiedLeadUsd !== undefined
+        ? raw.costPerProboQualifiedLeadUsd === null
+          ? null
+          : Math.max(0, safeNum(raw.costPerProboQualifiedLeadUsd, 0))
+        : proboQualifiedLeads > 0
+          ? estimatedTokenCostUsd / proboQualifiedLeads
+          : null;
+
+    const tokensPerProboQualifiedLead =
+      raw.tokensPerProboQualifiedLead !== undefined
+        ? raw.tokensPerProboQualifiedLead === null
+          ? null
+          : Math.max(0, safeNum(raw.tokensPerProboQualifiedLead, 0))
+        : proboQualifiedLeads > 0
+          ? Math.round(chatTokensTotal / proboQualifiedLeads)
+          : null;
+
+    const maxDispositionCount = Math.max(...disposition.map((d) => d.count), 1);
+
+    return {
+      disposition: disposition.map((d) => ({
+        ...d,
+        barPct: d.count > 0 ? Math.max(4, (d.count / maxDispositionCount) * 100) : 0,
+      })),
+      qualifiedLeads,
+      wonLeads,
+      signedProjectValue,
+      pipelineValue,
+      proboAttributedLeads,
+      proboQualifiedLeads,
+      chatSessionsCount,
+      chatTokensTotal,
+      estimatedTokenCostUsd,
+      costPerConversationUsd,
+      tokensPerConversation,
+      costPerProboQualifiedLeadUsd,
+      tokensPerProboQualifiedLead,
+    };
+  }, [overview, kpis.chatSessions?.current]);
 
   const spark = useMemo(
     () => ({
@@ -1243,6 +1352,113 @@ export default function AnalyticsView({
         <ConversionFunnelChart funnel={funnel} />
         <ChannelComparisonChart channels={channels} campaigns={campaigns} />
       </div>
+
+      {/* 4b. Commercial Disposition & AI Token Unit Economics */}
+      <section
+        className="crm-card crm-chart-card"
+        data-crm-commercial=""
+        aria-label="Commercial pipeline disposition and AI token unit economics"
+      >
+        <div className="crm-chart-header">
+          <div className="crm-chart-title-group">
+            <h3 className="crm-chart-title">
+              Commercial Disposition &amp; AI Unit Economics
+            </h3>
+            <p className="crm-chart-subtitle">
+              Qualified pipeline, signed project value, and Probo token cost efficiency
+            </p>
+          </div>
+          <div className="crm-kpi-pills">
+            <span className="crm-pill crm-pill-violet crm-tabular">
+              Qualified: {formatInt(commercial.qualifiedLeads)}
+            </span>
+            <span className="crm-pill crm-pill-emerald crm-tabular">
+              Signed: {formatUsd(commercial.signedProjectValue)} ({formatInt(commercial.wonLeads)})
+            </span>
+          </div>
+        </div>
+
+        <div className="crm-two-col">
+          <div>
+            <div className="crm-subsection-bar">
+              <h4 className="crm-subsection-title">Lead Disposition &amp; Value</h4>
+              <span className="crm-muted crm-tabular">
+                Pipeline: {formatUsd(commercial.pipelineValue)}
+              </span>
+            </div>
+            <div className="crm-meter-list">
+              {commercial.disposition.map((stage) => (
+                <div key={stage.status} className="crm-meter-item">
+                  <div className="crm-meter-head">
+                    <span>{stage.label}</span>
+                    <span className="crm-tabular crm-muted">
+                      <strong style={{ color: '#F4F4F8' }}>{formatInt(stage.count)}</strong>
+                      {stage.value > 0 ? ` · ${formatUsd(stage.value)}` : ''}
+                    </span>
+                  </div>
+                  <div className="crm-meter-track">
+                    <div
+                      className="crm-meter-fill"
+                      style={{
+                        width: `${stage.barPct}%`,
+                        background:
+                          stage.status === 'won'
+                            ? '#34D399'
+                            : stage.status === 'lost'
+                              ? '#F87171'
+                              : '#B9A6FF',
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
+            <div className="crm-subsection-bar">
+              <h4 className="crm-subsection-title">Probo AI Token Economics</h4>
+              <span className="crm-muted crm-tabular">
+                {formatInt(commercial.chatTokensTotal)} approx. tokens
+              </span>
+            </div>
+
+            <div className="crm-kpi-submetrics crm-tabular">
+              <div className="crm-kpi-card" style={{ padding: '14px 16px' }}>
+                <span className="crm-kpi-label">Cost / Conversation</span>
+                <div className="crm-kpi-value" style={{ fontSize: '1.35rem' }}>
+                  {commercial.costPerConversationUsd !== null
+                    ? formatUsd(commercial.costPerConversationUsd, 4)
+                    : '—'}
+                </div>
+                <span className="crm-kpi-compare">
+                  {commercial.chatSessionsCount > 0
+                    ? `${formatInt(commercial.tokensPerConversation)} tok / chat`
+                    : '0 conversations in window'}
+                </span>
+              </div>
+
+              <div className="crm-kpi-card" style={{ padding: '14px 16px' }}>
+                <span className="crm-kpi-label">Cost / Probo Qualified Lead</span>
+                <div className="crm-kpi-value" style={{ fontSize: '1.35rem' }}>
+                  {commercial.costPerProboQualifiedLeadUsd !== null
+                    ? formatUsd(commercial.costPerProboQualifiedLeadUsd, 4)
+                    : '—'}
+                </div>
+                <span className="crm-kpi-compare">
+                  {commercial.proboQualifiedLeads > 0
+                    ? `${formatInt(commercial.proboQualifiedLeads)} qualified (${formatInt(commercial.tokensPerProboQualifiedLead)} tok)`
+                    : '0 Probo qualified leads yet'}
+                </span>
+              </div>
+            </div>
+
+            <p className="crm-empty-note crm-tabular" style={{ marginTop: 'auto' }}>
+              Total est. token spend: {formatUsd(commercial.estimatedTokenCostUsd, 4)} · Probo attributed leads: {formatInt(commercial.proboAttributedLeads)}
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* 5. Top Pages & Entry/Exit Performance Matrix */}
       <section

@@ -105,10 +105,23 @@ const TRACK_INPUT_ROWS = [
   ],
 ];
 
+const PACKAGE_TO_GOAL = {
+  'business-launch': 'get-online',
+  'business-growth': 'grow-online',
+  'custom-business-solutions': 'work-smarter',
+  'monthly-partnership': 'grow-online',
+};
+
 export default async function ContactPage({ searchParams }) {
   const resolved = (await searchParams) || {};
   const defaultService =
     typeof resolved.service === 'string' ? resolved.service : '';
+  const pkgKey =
+    typeof resolved.package === 'string' ? resolved.package.trim().toLowerCase() : '';
+  const defaultGoal =
+    typeof resolved.goal === 'string' && resolved.goal.trim()
+      ? resolved.goal.trim()
+      : PACKAGE_TO_GOAL[pkgKey] || '';
 
   const breadcrumbs = [
     { label: 'Home', href: '/' },
@@ -182,6 +195,7 @@ export default async function ContactPage({ searchParams }) {
 
       <ContactSection
         defaultService={defaultService}
+        defaultGoal={defaultGoal}
         heading="Send your project brief or audit URL"
       />
 
@@ -263,7 +277,7 @@ export default async function ContactPage({ searchParams }) {
               >
                 OWASP privacy and data-minimization principles
               </a>
-              , our intake form asks only for your name, work email, and project track. Do not paste live API keys, passwords, or customer PII into the form—if we need to inspect private spreadsheets or schemas, we sign a mutual NDA first and set up restricted read-only access.
+              , our intake form asks only for your name, work email, and business goal, with optional fields for business name, website URL, phone, and brief. Do not paste live API keys, passwords, or customer PII into the form—if we need to inspect private spreadsheets or schemas, we sign a mutual NDA first and set up restricted read-only access.
             </p>
             <p className="pv-card-p pv-card-p--wide">
               For search and migration reviews, we inspect live HTTP status codes, canonical tags, and server HTML in line with{' '}

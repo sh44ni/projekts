@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sanitizeAnalyticsMeta } from '../../../../lib/analytics.js';
 import { recordAnalyticsBatch } from '../../../../lib/crm-db.js';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -191,11 +192,22 @@ export async function POST(request) {
     ];
   }
 
-  const filteredEvents = rawEvents.filter((ev) => {
-    if (!ev || typeof ev !== 'object') return false;
-    const p = String(ev.path ?? ev.pathname ?? '').trim();
-    return !p.startsWith('/crm');
-  });
+  const filteredEvents = rawEvents
+    .filter((ev) => {
+      if (!ev || typeof ev !== 'object') return false;
+      const p = String(ev.path ?? ev.pathname ?? '').trim();
+      return !p.startsWith('/crm');
+    })
+    .map((ev) => {
+      const sanitizedMeta = sanitizeAnalyticsMeta(ev.meta_json ?? ev.meta);
+      const cleanPath = String(ev.path ?? ev.pathname ?? '/').split(/[?#]/)[0].slice(0, 200);
+      const { meta_json: _ignored, ...rest } = ev;
+      return {
+        ...rest,
+        path: cleanPath || '/',
+        meta: sanitizedMeta,
+      };
+    });
 
   if (rawEvents.length > 0 && filteredEvents.length === 0) {
     return NextResponse.json({ ok: true, skipped: true }, { status: 200 });
