@@ -33,7 +33,10 @@ If Vercel imposes a different function-duration setting, confirm the 120-second
 chat route limit is supported before deploying.
 
 The domain owner configures the main-domain records using Vercel's project-specific
-values. No main-domain DNS changes are part of the CRM deployment.
+values. Vercel alone manages the primary-domain redirect; the website must not add
+an opposing www/apex redirect. Canonicals currently use `https://projektsvision.com`,
+so select the apex as the production domain and redirect www to it when aligning
+the domain settings. No main-domain DNS changes are part of the CRM deployment.
 
 ## Control DNS and hosting
 

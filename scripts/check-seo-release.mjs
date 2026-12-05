@@ -57,13 +57,13 @@ if(llmsRes.r.status!==200||!llmsRes.html.startsWith('# Projekts Vision'))errors.
 if(!/max-age=31536000/i.test(llmsRes.r.headers.get('strict-transport-security')||''))errors.push('/llms.txt missing Strict-Transport-Security header');
 const apexRootRes=await fetchPage('/');
 if(!/max-age=31536000/i.test(apexRootRes.r.headers.get('strict-transport-security')||''))errors.push('/ missing Strict-Transport-Security header');
-// Exercise the actual host rule without leaving localhost.
+// The application serves either host; Vercel owns the primary-domain redirect.
 const hostRootResponse=await new Promise((resolve,reject)=>{const req=http.get(origin+'/',{headers:{Host:'www.projektsvision.com'}},r=>{r.resume();resolve({status:r.statusCode,location:r.headers.location,hsts:r.headers['strict-transport-security']||''});});req.on('error',reject);});
-if(hostRootResponse.status!==308||hostRootResponse.location!=='https://projektsvision.com/')errors.push(`Host root redirect returned ${hostRootResponse.status} -> ${hostRootResponse.location}`);
-if(!/max-age=31536000/i.test(hostRootResponse.hsts))errors.push('Host root redirect missing Strict-Transport-Security header');
+if(hostRootResponse.status!==200||hostRootResponse.location)errors.push(`Application must leave domain routing to Vercel: ${hostRootResponse.status} -> ${hostRootResponse.location}`);
+if(!/max-age=31536000/i.test(hostRootResponse.hsts))errors.push('Public host response missing Strict-Transport-Security header');
 const hostResponse=await new Promise((resolve,reject)=>{const req=http.get(origin+'/solutions/salon-loyalty-software?utm_source=qa',{headers:{Host:'www.projektsvision.com'}},r=>{r.resume();resolve({status:r.statusCode,location:r.headers.location,hsts:r.headers['strict-transport-security']||''});});req.on('error',reject);});
-if(hostResponse.status!==308||hostResponse.location!=='https://projektsvision.com/solutions/salon-loyalty-software?utm_source=qa')errors.push('Host redirect did not preserve path/query');
-if(!/max-age=31536000/i.test(hostResponse.hsts))errors.push('Host redirect missing Strict-Transport-Security header');
+if(hostResponse.status!==200||hostResponse.location)errors.push('Application must not redirect www paths against the configured Vercel primary domain');
+if(!/max-age=31536000/i.test(hostResponse.hsts))errors.push('Public host response missing Strict-Transport-Security header');
 for(const {source,destination}of redirects){
   const {r}=await fetchPage(source,{redirect:'manual'});
   if(r.status!==301&&r.status!==308){errors.push(`Redirect ${source}: expected 301/308, received ${r.status}`);continue;}
