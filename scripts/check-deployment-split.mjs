@@ -68,6 +68,7 @@ try {
   equal(saved.country,'PK','Country forwarded');equal(saved.utm_source,'split-test','Campaign attribution preserved');
   const session=db.prepare('SELECT chat_session_id FROM chat_profiles LIMIT 1').get();
   assert.ok(session);checks++;
+  equal(chat.headers.get('x-chat-session-id'),session.chat_session_id,'Backend chat session reaches the visitor');
   db.close();
   const handoff={submissionId:randomUUID(),chatSessionId:session.chat_session_id,consentConfirmed:true,name:'Handoff fixture',email:'handoff@example.test',projectType:'other',shareReport:false,shareTranscript:true};
   equal((await bridge('chat/handoff',{body:handoff})).status,403,'Missing chat cookie rejected');

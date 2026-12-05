@@ -40,7 +40,7 @@ export async function proxySiteRequest(request, context) {
   // Never follow origin redirects or relay its administrative cookies.
   if (upstream.status >= 300 && upstream.status < 400) return Response.json({ ok: false, message: 'The service connection needs attention.' }, { status: 502, headers: privateHeaders });
   const outgoing = new Headers(privateHeaders);
-  for (const name of ['content-type', 'retry-after', 'x-accel-buffering']) {
+  for (const name of ['content-type', 'retry-after', 'x-accel-buffering', 'x-chat-session-id']) {
     const value = upstream.headers.get(name);
     if (value) outgoing.set(name, value);
   }

@@ -11,6 +11,7 @@ import {
   upsertChatSession,
 } from '../../../../../lib/crm-db.js';
 import { buildV2DeveloperContext, PROBO_V2_SYSTEM_PROMPT } from '../../../../../lib/probo-agent/prompt-v2.js';
+import { replyTokenBudget } from '../../../../../lib/probo-conversation.js';
 import { MAX_CARDS_PER_TURN } from '../../../../../lib/probo-agent/schemas.js';
 import {
   buildChatAuthCookie,
@@ -677,7 +678,7 @@ async function handleAdvisorV2Post({
             input: currentInput,
             ...(allowTools ? { tools: PROBO_V2_TOOLS } : {}),
             reasoning: { effort: 'none' },
-            max_output_tokens: 700,
+            max_output_tokens: allowTools ? 700 : replyTokenBudget(finalText),
             store: false,
             stream: true,
           };
@@ -986,7 +987,7 @@ export async function POST(request) {
         instructions: PROBO_SYSTEM_PROMPT,
         input,
         reasoning: { effort: 'none' },
-        max_output_tokens: 420,
+        max_output_tokens: replyTokenBudget(finalText),
         store: false,
         stream: true,
       }),

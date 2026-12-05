@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { SERVICES_SUMMARY } from '../../content/services-summary';
 import { trackTransformationEvent } from '../../lib/analytics';
 import { PROBO_CONTACT_EMAIL, STARTER_PROMPTS_BY_CONTEXT } from '../../lib/probo-chat-knowledge';
+import { extractVisitorContact } from '../../lib/probo-conversation';
 import ProboAdvisorCards from './ProboAdvisorCards';
 import ProboReportModal from './ProboReportModal';
 import './probo-chat.css';
@@ -77,7 +78,7 @@ const DEFAULT_FALLBACK_STARTERS = [
 ];
 
 const V2_DEFAULT_GREETING =
-  "Hi! I'm Probo 👋 I can help you find ways to grow your business, simplify your work or spend less on software. What kind of business do you run?";
+  "Hey, I'm Probo 👋 What would you like to build or improve?";
 
 const V2_DEFAULT_STARTERS = [
   'Get my business online',
@@ -88,31 +89,21 @@ const V2_DEFAULT_STARTERS = [
 ];
 
 const WELCOME_BY_SERVICE = {
-  'custom-software-development':
-    "Hi — I'm Probo. Tell me what systems, roles, or manual handoffs your team wants to unify, and I'll map an architecture and rollout plan.",
-  'web-application-development':
-    "Hi — I'm Probo. Share the customer portal, booking platform, or dashboard you're planning, and I'll outline stack, roles, and next steps.",
-  'mobile-app-development':
-    "Hi — I'm Probo. Tell me about your iOS and Android product goals, and I'll help compare cross-platform vs native and store launch scope.",
-  'mvp-development':
-    "Hi — I'm Probo. Share your startup idea or core user workflow, and I'll help isolate a lean ~6-week MVP scope built to keep.",
-  'ai-automation':
-    "Hi — I'm Probo. Describe the document bottleneck or manual routing slowing your team down, and I'll map human-in-the-loop guardrails.",
-  'product-design':
-    "Hi — I'm Probo. Tell me whether you're prototyping a new product or redesigning a live app, and I'll outline flows, Figma handoff, and scope.",
-  'search-engine-optimization':
-    "Hi — I'm Probo. Share your domain or organic growth goals, and I'll outline technical SEO diagnostics, schema, and commercial search architecture.",
-  'paid-advertising':
-    "Hi — I'm Probo. Tell me about your Google Search or Meta Ads goals, and I'll help align landing flows and verified server-side attribution.",
+  'custom-software-development': "Hey, I'm Probo 👋 What part of your daily work would you like to make easier?",
+  'web-application-development': "Hey, I'm Probo 👋 Is this a new website, or are you improving one you already have?",
+  'mobile-app-development': "Hey, I'm Probo 👋 What would you like your app to help people do?",
+  'mvp-development': "Hey, I'm Probo 👋 What's the idea you'd like to bring to life?",
+  'ai-automation': "Hey, I'm Probo 👋 What's one repetitive task you'd love to stop doing?",
+  'product-design': "Hey, I'm Probo 👋 Are you designing something new or improving an existing product?",
+  'search-engine-optimization': "Hey, I'm Probo 👋 How are customers finding your business today?",
+  'paid-advertising': "Hey, I'm Probo 👋 Are you already running ads, or looking to get started?",
 };
 
 const WELCOME_BY_SECTION = {
-  home: "Hi — I'm Probo. Share what you're building, automating, or scaling, and I'll help map architecture, timeline, or growth next steps.",
-  caseStudies:
-    "Hi — I'm Probo. Ask how we architected Glitz & Glamour Studio's platform, Wallet loyalty stamps, or technical SEO growth — or how it maps to your build.",
-  blog: "Hi — I'm Probo. Have a question on software scope drivers, MVP architecture, AI guardrails, or growth attribution? Ask away.",
-  about:
-    "Hi — I'm Probo. Ask how our senior engineering & growth leads run discovery, milestone builds, and handover — zero SDR handoffs.",
+  home: "Hey, I'm Probo 👋 What would you like to build or improve?",
+  caseStudies: "Hey, I'm Probo 👋 Want to explore something we've built, or talk about your own idea?",
+  blog: "Hey, I'm Probo 👋 What would you like a hand with?",
+  about: "Hey, I'm Probo 👋 What would you like to know about working with us?",
 };
 
 function generateRandomToken(prefix) {
@@ -305,7 +296,7 @@ function getRouteContext(pathname, utmSource = '', entryContext = null) {
     }
     return {
       welcome,
-      starters: resolveSharedStarters(p, DEFAULT_FALLBACK_STARTERS),
+      starters: resolveSharedStarters(p, DEFAULT_FALLBACK_STARTERS).slice(0, 3),
     };
   }
 
@@ -755,10 +746,14 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               role: m.role,
               content: stripLeadTag(m.content, false),
               cards: Array.isArray(m.cards) ? m.cards.slice(0, 2) : [],
+              handoff: m.handoff === true,
               streaming: false,
             }));
           if (restored.length > 0) {
             setMessages(restored);
+            const contact = Object.assign({}, ...restored.filter(m => m.role === 'user').map(m => extractVisitorContact(m.content)));
+            if (contact.name) setLeadName(contact.name);
+            if (contact.email) setLeadEmail(contact.email);
             if (restored.filter(m => m.role === 'user').length >= 2) {
               scopedEventSentRef.current = true;
             }
@@ -819,10 +814,11 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       const serializableMessages = messages
         .filter(m => !m.streaming && m.content.trim().length > 0)
         .slice(-16)
-        .map(({ id, role, content, cards }) => ({
+        .map(({ id, role, content, cards, handoff }) => ({
           id,
           role,
           content,
+          ...(handoff ? { handoff: true } : {}),
           ...(IS_V2 && Array.isArray(cards) && cards.length ? { cards: cards.slice(0, 2) } : {}),
         }));
       sessionStorage.setItem(
@@ -964,6 +960,10 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       };
 
       setMessages(prev => [...prev, userMsg, assistantPlaceholder]);
+      const sharedContact = extractVisitorContact(trimmed);
+      if (sharedContact.name) setLeadName(sharedContact.name);
+      if (sharedContact.email) setLeadEmail(sharedContact.email);
+      if (sharedContact.phone) setLeadPhone(sharedContact.phone);
       setInputValue('');
       if (composerRef.current) {
         composerRef.current.style.height = '';
@@ -1032,9 +1032,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               m.id === assistantId ? { ...m, content: fallbackCopy, streaming: false } : m
             )
           );
-          if (!IS_V2 && !leadSubmitted) {
-            setLeadOpen(true);
-          }
           setIsStreaming(false);
           return;
         }
@@ -1156,11 +1153,11 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         const extractedLead = !IS_V2 ? extractCompletedLeadTag(accumulated) : null;
         const finalClean =
           stripLeadTag(accumulated, false).trim() ||
-          'Share your project scope below and a senior engineering & growth lead will reply within 1 business day.';
+          'You can review your details here before sending them to the team.';
 
         setMessages(prev =>
           prev.map(m =>
-            m.id === assistantId ? { ...m, content: finalClean, streaming: false } : m
+            m.id === assistantId ? { ...m, content: finalClean, handoff: Boolean(extractedLead), streaming: false } : m
           )
         );
         setCompletedAnnouncement(`Probo replied: ${finalClean.slice(0, 240)}`);
@@ -1194,9 +1191,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           if (!leadBriefTouchedRef.current) {
             setLeadBrief(extractedLead.summary || trimmed);
           }
-          if (!leadSubmitted) {
-            setLeadOpen(true);
-          }
         }
       } catch (err) {
         if (err?.name === 'AbortError') return;
@@ -1213,9 +1207,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               : m
           )
         );
-        if (!IS_V2 && !leadSubmitted) {
-          setLeadOpen(true);
-        }
       } finally {
         if (abortControllerRef.current === controller) {
           setIsStreaming(false);
@@ -1337,6 +1328,8 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     leadBriefTouchedRef.current = false;
     setLeadService(defaultServiceForRoute);
     setLeadBrief('');
+    setLeadName('');
+    setLeadEmail('');
     setLeadPhone('');
     try {
       sessionStorage.removeItem(IS_V2 ? STORAGE_KEY_R2 : STORAGE_KEY_R1);
@@ -1357,7 +1350,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     }
     setLeadOpen(true);
     if (IS_V2) {
-      trackTransformationEvent('probo_handoff_started', { page: pathname, placement: 'header' });
+      trackTransformationEvent('probo_handoff_started', { page: pathname, placement: 'inline' });
     }
     requestAnimationFrame(() => {
       if (!leadSubmitted && !leadName.trim() && !window.matchMedia?.('(pointer: coarse)').matches) {
@@ -1365,14 +1358,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       }
     });
   }, [leadBrief, leadName, leadSubmitted, messages, pathname]);
-
-  const handleToggleLeadCard = () => {
-    if (leadOpen) {
-      setLeadOpen(false);
-    } else {
-      openLeadCard();
-    }
-  };
 
   const handleComposerSubmit = e => {
     e.preventDefault();
@@ -1506,7 +1491,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data?.ok === false) {
+      if (!res.ok || data?.ok !== true || !data?.leadId) {
         if (data?.errors && typeof data.errors === 'object') {
           setLeadErrors(prev => ({ ...prev, ...data.errors }));
         }
@@ -1519,6 +1504,14 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       }
 
       setLeadSubmitted(true);
+      setLeadOpen(false);
+      setCompletedAnnouncement('Your request is saved. Our team will reply by email within one business day.');
+      setMessages(prev => [...prev, {
+        id: `receipt-${Date.now()}`,
+        role: 'assistant',
+        content: `Thanks, ${trimmedName.split(' ')[0]} — your request is saved for our team. We'll reply by email within one business day.`,
+        streaming: false,
+      }]);
       setLeadSubmitting(false);
       leadSubmissionRef.current = null;
       if (typeof window !== 'undefined') {
@@ -1548,20 +1541,17 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     }
   };
 
-  const userTurnCount = useMemo(
-    () => messages.filter(m => m.role === 'user').length,
-    [messages]
-  );
-
   const selectedServiceLabel =
     SERVICE_LABEL_BY_SLUG.get(leadService) || 'Combined roadmap';
 
   const fullBriefHref = `/contact?service=${encodeURIComponent(leadService || 'other')}`;
 
   const panelStyle =
-    IS_V2 && isMobileViewport && visualViewportHeight > 0
+    isMobileViewport && visualViewportHeight > 0
       ? { '--pv-probo-vh': `${visualViewportHeight}px` }
       : undefined;
+
+  const latestHandoffId = [...messages].reverse().find(m => m.handoff)?.id;
 
   return (
     <>
@@ -1581,28 +1571,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               <div className="probo-chat-identity-copy">
                 <p className="probo-chat-title">Probo</p>
                 <p className="probo-chat-subtitle">
-                  {IS_V2 ? 'Your digital business advisor' : 'Product & Growth Assistant'}
+                  Your AI project guide
                 </p>
               </div>
             </div>
 
             <div className="probo-chat-header-actions">
-              <button
-                type="button"
-                data-probo-open-lead=""
-                className="probo-chat-scope-btn"
-                aria-expanded={leadOpen}
-                onClick={handleToggleLeadCard}
-              >
-                {IS_V2
-                  ? leadSubmitted
-                    ? 'Sent to team'
-                    : 'Talk to our team'
-                  : leadSubmitted
-                    ? 'Scope logged'
-                    : 'Get scope'}
-              </button>
-
               <button
                 type="button"
                 className="probo-chat-icon-btn"
@@ -1650,7 +1624,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             ref={bodyScrollRef}
             className="probo-chat-body"
             role="log"
-            aria-live={IS_V2 ? 'off' : 'polite'}
+            aria-live="off"
             aria-relevant="additions text"
             onScroll={handleBodyScroll}
           >
@@ -1697,6 +1671,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                   )}
                 </div>
 
+                {msg.role === 'assistant' && msg.id === latestHandoffId && !msg.streaming && !leadSubmitted && !leadOpen ? (
+                  <button type="button" className="probo-inline-handoff" data-probo-open-lead="" onClick={openLeadCard}>
+                    {leadName && leadEmail ? 'Review & send my details' : 'Share contact details'} <span aria-hidden="true">↗</span>
+                  </button>
+                ) : null}
+
                 {IS_V2 &&
                 msg.role === 'assistant' &&
                 Array.isArray(msg.cards) &&
@@ -1724,7 +1704,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               </div>
             ))}
 
-            {IS_V2 && lastFailedPrompt && !isStreaming ? (
+            {lastFailedPrompt && !isStreaming ? (
               <div className="probo-retry-bar">
                 <button
                   type="button"
@@ -1733,30 +1713,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                 >
                   Retry last message
                 </button>
-              </div>
-            ) : null}
-
-            {leadSubmitted && !leadOpen ? (
-              <div
-                className="probo-chat-captured-badge"
-                data-probo-captured-badge=""
-                role="status"
-                aria-live="polite"
-              >
-                <span className="probo-lead-check" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M3.25 8.5L6.5 11.75L12.75 4.75"
-                      stroke="currentColor"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span className="probo-chat-captured-copy">
-                  Sent for team review · Direct reply from {PROBO_CONTACT_EMAIL}
-                </span>
               </div>
             ) : null}
 
@@ -1809,10 +1765,10 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                     <div className="probo-lead-top">
                       <div>
                         <p className="probo-lead-heading">
-                          {IS_V2 ? 'Talk to our team' : 'Get your free milestone scope'}
+                          Let’s get you connected
                         </p>
                         <p className="probo-lead-sub">
-                          Direct reply from {PROBO_CONTACT_EMAIL} within 1 business day.
+                          Review your details and project notes before sending.
                         </p>
                       </div>
                       <button
@@ -1908,7 +1864,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                         open={Boolean(leadErrors.brief) || undefined}
                       >
                         <summary className="probo-chat-scope-summary">
-                          Pre-filled scope: {selectedServiceLabel} · Edit details
+                          Your project: {selectedServiceLabel} · Edit notes
                         </summary>
 
                         <div className="probo-chat-scope-details-body">
@@ -1939,7 +1895,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                               id={briefFieldId}
                               name="message"
                               rows={2}
-                              placeholder="Core workflow, stack, or growth target..."
+                              placeholder="What would you like help with?"
                               className="probo-lead-textarea"
                               value={leadBrief}
                               onChange={e => {
@@ -2038,11 +1994,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                           aria-busy={leadSubmitting ? 'true' : 'false'}
                         >
                           <span>
-                            {leadSubmitting
-                              ? 'Sending...'
-                              : IS_V2
-                                ? 'Send to team →'
-                                : 'Send my free scope →'}
+                            {leadSubmitting ? 'Sending...' : 'Send to team'}
                           </span>
                         </button>
 
@@ -2054,6 +2006,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                           <span>Or full brief</span>
                         </a>
                       </div>
+                      <p className="probo-lead-privacy">“Send to team” shares your details and recent chat notes for an email reply.</p>
                     </form>
                   </>
                 )}
@@ -2071,21 +2024,6 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             </button>
           ) : null}
 
-          {!IS_V2 && userTurnCount >= 2 && !leadSubmitted && !leadOpen ? (
-            <div className="probo-chat-nudge" data-probo-nudge="">
-              <span className="probo-chat-nudge-text">
-                Want this turned into a written milestone scope?
-              </span>
-              <button
-                type="button"
-                className="probo-chat-nudge-btn"
-                onClick={openLeadCard}
-              >
-                Get free scope →
-              </button>
-            </div>
-          ) : null}
-
           <form className="probo-chat-composer" onSubmit={handleComposerSubmit}>
             <textarea
               ref={composerRef}
@@ -2096,7 +2034,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                   ? 'Tell Probo about your business'
                   : 'Ask Probo about your software or growth project'
               }
-              placeholder={IS_V2 ? 'Tell me about your business…' : 'Ask about your project...'}
+              placeholder="Message Probo…"
               className="probo-chat-input"
               value={inputValue}
               onChange={e => {
@@ -2109,7 +2047,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               }}
               onKeyDown={handleComposerKeyDown}
             />
-            {IS_V2 && isStreaming ? (
+            {isStreaming ? (
               <button
                 type="button"
                 className="probo-chat-cancel"
@@ -2176,7 +2114,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         <span className="probo-chat-launcher-copy">
           <span className="probo-chat-launcher-title">Ask Probo</span>
           <span className="probo-chat-launcher-sub">
-            {IS_V2 ? 'Business advisor' : 'Scope & growth'}
+            Let’s talk
           </span>
         </span>
         <svg className="probo-chat-launcher-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
