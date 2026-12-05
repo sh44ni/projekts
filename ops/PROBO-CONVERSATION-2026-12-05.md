@@ -38,3 +38,16 @@ directory during activation, so the release check rejected that attempt before a
 scoped delete/start successfully selected the reviewed release. The startup dump
 was then updated only for the control entry. Website-only presentation refinements
 and this record were finalized after the backend archive was built.
+
+The subsequent website presentation revision replaces the empty, fixed-height
+welcome transcript with a content-sized introduction, a larger Probo avatar and
+three stacked starter actions. The floating conversation uses a 384px width and
+up to 560px height; the launcher hides while it is open. The panel now sits above
+the site navigation, fixing the obscured header on short desktop viewports. A
+single composer border replaces the doubled input focus ring. Its focus state,
+close/reset controls and existing explicit lead-review flow remain accessible.
+
+The production website build and mocked interaction gate passed. The gate checks
+welcome and conversation bounds, header/composer hit testing and launcher hiding
+at desktop, short desktop and mobile sizes down to 320px. Reviewed screenshots
+include the welcome panel in the homepage context and mobile conversation.

@@ -574,7 +574,7 @@ function renderFormattedMessage(text) {
 
 function ProboAvatar({ size = 40 }) {
   return (
-    <span className="probo-chat-avatar-wrap" aria-hidden="true">
+    <span className="probo-chat-avatar-wrap" style={{ '--probo-avatar-size': `${size}px` }} aria-hidden="true">
       <picture className="probo-chat-avatar-pic">
         <source srcSet="/probo-avatar.webp" type="image/webp" />
         <img
@@ -876,8 +876,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
   useEffect(() => {
     if (!isOpen || userScrolledUp) return;
+    if (!messages.length && !leadOpen) {
+      if (bodyScrollRef.current) bodyScrollRef.current.scrollTop = 0;
+      return;
+    }
     scrollToBottom(true);
-  }, [isOpen, messages.length, leadSubmitted, scrollToBottom, userScrolledUp]);
+  }, [isOpen, messages.length, leadOpen, leadSubmitted, scrollToBottom, userScrolledUp]);
 
   useEffect(() => {
     if (!isOpen || !leadOpen) return;
@@ -1552,6 +1556,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       : undefined;
 
   const latestHandoffId = [...messages].reverse().find(m => m.handoff)?.id;
+  const showWelcome = messages.length === 0 && !leadOpen;
+  const welcomeQuestion = routeContext.welcome.replace(/^(?:Hey,|Hi!?[ —]*)\s*I['’]m Probo(?:\s*👋|[.!—])?\s*/i, '');
+  const starterLabels = {
+    'I need a website': 'A website for my business',
+    'I want more customers': 'Reach more customers',
+    'My team spends too much time on admin': 'Make everyday work easier',
+  };
 
   return (
     <>
@@ -1562,7 +1573,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           role="dialog"
           aria-modal={IS_V2 && isMobileViewport ? 'true' : 'false'}
           aria-label="Chat with Probo"
-          className={`probo-chat-panel${IS_V2 ? ' probo-chat-panel--v2' : ''}`}
+          className={`probo-chat-panel${showWelcome ? ' probo-chat-panel--welcome' : ''}${IS_V2 ? ' probo-chat-panel--v2' : ''}`}
           style={panelStyle}
         >
           <header className="probo-chat-header">
@@ -1571,7 +1582,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
               <div className="probo-chat-identity-copy">
                 <p className="probo-chat-title">Probo</p>
                 <p className="probo-chat-subtitle">
-                  Your AI project guide
+                  Projekts Vision · AI assistant
                 </p>
               </div>
             </div>
@@ -1628,13 +1639,21 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             aria-relevant="additions text"
             onScroll={handleBodyScroll}
           >
-            <div className="probo-chat-msg probo-chat-msg--assistant">
+            {!showWelcome ? <div className="probo-chat-msg probo-chat-msg--assistant">
               <div className="probo-chat-bubble">
                 <p className="probo-chat-p">{routeContext.welcome}</p>
               </div>
-            </div>
+            </div> : null}
 
-            {messages.length === 0 ? (
+            {showWelcome ? (
+              <div className="probo-chat-welcome">
+                <ProboAvatar size={64} />
+                <h2>Hi, I’m Probo.</h2>
+                <p>{welcomeQuestion}</p>
+              </div>
+            ) : null}
+
+            {showWelcome ? (
               <div className="probo-chat-starters" aria-label="Suggested questions">
                 {routeContext.starters.map(prompt => (
                   <button
@@ -1645,7 +1664,10 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                     disabled={isStreaming}
                     onClick={() => sendMessage(prompt)}
                   >
-                    {prompt}
+                    <span>{starterLabels[prompt] || prompt}</span>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3.5 8h9m-3.75-3.75L12.5 8l-3.75 3.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </button>
                 ))}
               </div>

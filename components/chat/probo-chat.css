@@ -6,7 +6,7 @@
   position: fixed;
   right: 22px;
   bottom: 22px;
-  z-index: 90;
+  z-index: 160;
   height: 54px;
   min-width: 54px;
   padding: 6px 18px 6px 7px;
@@ -64,10 +64,16 @@ html.is-intro-active .probo-chat-launcher,
   outline-offset: 3px;
 }
 
+.probo-chat-launcher.is-panel-open {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .probo-chat-avatar-wrap {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: var(--probo-avatar-size, 40px);
+  height: var(--probo-avatar-size, 40px);
   flex-shrink: 0;
   border-radius: 9999px;
   background: radial-gradient(circle at 50% 42%, #221b3d 0%, #110e1f 58%, #06060a 100%);
@@ -152,19 +158,19 @@ html.is-intro-active .probo-chat-launcher,
 
 .probo-chat-panel {
   position: fixed;
-  right: 22px;
-  bottom: 86px;
-  z-index: 90;
-  width: min(420px, calc(100vw - 32px));
-  height: min(640px, calc(var(--pv-probo-vh, 100svh) - 104px));
-  max-height: calc(var(--pv-probo-vh, 100svh) - 104px);
+  right: 20px;
+  bottom: 20px;
+  z-index: 160;
+  width: min(384px, calc(100vw - 32px));
+  height: min(560px, calc(var(--pv-probo-vh, 100dvh) - 40px));
+  max-height: calc(var(--pv-probo-vh, 100dvh) - 40px);
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-  background: #0c0c11;
+  background: #101015;
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(185, 166, 255, 0.18);
+  border: 1px solid rgba(220, 213, 255, 0.17);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.72),
     0 6px 20px rgba(0, 0, 0, 0.48),
@@ -174,6 +180,45 @@ html.is-intro-active .probo-chat-launcher,
   overflow: hidden;
   transform-origin: bottom right;
   animation: proboPanelEnter 260ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.probo-chat-panel--welcome {
+  height: auto;
+}
+
+.probo-chat-panel--welcome .probo-chat-body {
+  flex: 0 1 auto;
+  padding: 24px 20px 18px;
+  gap: 22px;
+}
+
+.probo-chat-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.probo-chat-welcome > .probo-chat-avatar-wrap {
+  margin-bottom: 18px;
+  box-shadow: 0 0 30px rgba(185, 166, 255, 0.12);
+}
+
+.probo-chat-welcome h2 {
+  margin: 0 0 7px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.probo-chat-welcome p {
+  margin: 0;
+  max-width: 29ch;
+  color: #b0aebf;
+  font-size: 0.90625rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 @keyframes proboPanelEnter {
@@ -193,8 +238,8 @@ html.is-intro-active .probo-chat-launcher,
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 12px;
-  background: rgba(5, 5, 7, 0.62);
+  padding: 14px;
+  background: #14141b;
   border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
   flex-shrink: 0;
 }
@@ -349,6 +394,7 @@ html.is-intro-active .probo-chat-launcher,
   padding: 11px 14px;
   border-radius: 16px;
   font-size: 0.90625rem;
+  font-weight: 400;
   line-height: 1.5;
   word-break: break-word;
 }
@@ -408,26 +454,28 @@ html.is-intro-active .probo-chat-launcher,
   text-decoration-color: var(--halo, #b9a6ff);
 }
 
-/* Starter Chips */
+/* Suggested conversation starters */
 .probo-chat-starters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 2px;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 8px;
 }
 
 .probo-chat-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 7px 12px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 43px;
+  padding: 11px 13px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.026);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  color: var(--lavender-hi, #efe6ff);
+  color: #d7d5e2;
   font-family: var(--font, 'Outfit', sans-serif);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.84375rem;
+  font-weight: 400;
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
@@ -435,6 +483,18 @@ html.is-intro-active .probo-chat-launcher,
     background-color 160ms ease,
     border-color 160ms ease,
     transform 120ms ease;
+}
+
+.probo-chat-chip svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #9691aa;
+}
+
+.probo-chat-chip:focus-visible {
+  outline: 2px solid var(--halo, #b9a6ff);
+  outline-offset: 2px;
 }
 
 .probo-chat-chip:hover {
@@ -865,25 +925,33 @@ html.is-intro-active .probo-chat-launcher,
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  padding: 10px 12px 12px;
-  background: rgba(5, 5, 7, 0.72);
-  border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  margin: 0 12px 12px;
+  padding: 5px;
+  background: #1b1b23;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
   flex-shrink: 0;
+  transition: border-color 150ms ease;
+}
+
+.probo-chat-composer:focus-within {
+  border-color: rgba(185, 166, 255, 0.6);
 }
 
 .probo-chat-input {
   flex: 1 1 auto;
   min-width: 0;
-  height: 42px;
-  min-height: 42px;
+  height: 38px;
+  min-height: 38px;
   max-height: 104px;
-  padding: 9px 13px;
-  border-radius: 14px;
-  background: rgba(12, 12, 17, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: transparent;
+  border: 0;
   color: var(--text, #f4f4f8);
   font-family: var(--font, 'Outfit', sans-serif);
   font-size: 0.90625rem;
+  font-weight: 400;
   line-height: 1.4;
   overflow-y: hidden;
   resize: none;
@@ -895,20 +963,14 @@ html.is-intro-active .probo-chat-launcher,
   color: #8c8ca2;
 }
 
-.probo-chat-input:hover {
-  border-color: var(--hairline-hover, rgba(255, 255, 255, 0.18));
-}
-
 .probo-chat-input:focus-visible {
-  outline: 2px solid var(--halo, #b9a6ff);
-  outline-offset: 1px;
-  border-color: rgba(185, 166, 255, 0.55);
-  background: #050507;
+  outline: none;
 }
 
 .probo-chat-send {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  margin: 1px;
   flex-shrink: 0;
   border-radius: 9999px;
   background: var(--text, #f4f4f8);
@@ -963,10 +1025,14 @@ html.is-intro-active .probo-chat-launcher,
     right: 12px;
     bottom: 12px;
     width: auto;
-    height: min(82svh, 620px);
-    max-height: calc(var(--pv-probo-vh, 100svh) - 24px);
+    height: min(560px, calc(var(--pv-probo-vh, 100dvh) - 24px));
+    max-height: calc(var(--pv-probo-vh, 100dvh) - 24px);
     border-radius: 20px;
     transform-origin: bottom center;
+  }
+
+  .probo-chat-panel--welcome {
+    height: auto;
   }
 
   .probo-chat-launcher.is-panel-open {
@@ -1290,7 +1356,7 @@ html.is-intro-active .probo-chat-launcher,
 .probo-report-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 220;
   background: rgba(5, 5, 7, 0.8);
   display: flex;
   align-items: center;

@@ -42,11 +42,31 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(await panel.locator('[data-probo-nudge]').count(),0);
   assert.equal(await panel.locator('[data-probo-starter]').count(),3);
   fs.mkdirSync('.local-seo/probo-tuning',{recursive:true});
+  async function checkControlsVisible(){
+   assert.ok(await panel.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=8&&r.right<=innerWidth-8&&r.top>=8&&r.bottom<=innerHeight-8;}),'Panel stays inside the viewport');
+   for(const selector of ['.probo-chat-header button[aria-label="Close chat"]','.probo-chat-composer']){
+    assert.ok(await panel.locator(selector).evaluate(el=>{const r=el.getBoundingClientRect();const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.top>=0&&r.bottom<=innerHeight&&(el===top||el.contains(top));}),'Header and composer are unobscured');
+   }
+   assert.equal(await page.locator('[data-probo-chat-toggle]').isVisible(),false,'No duplicate launcher while chatting');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  }
+  for(const viewport of [{width:1816,height:873},{width:1440,height:600},{width:1024,height:450},{width:390,height:700},{width:320,height:568}]){
+   await page.setViewportSize(viewport);
+   await checkControlsVisible();
+   assert.ok((await panel.boundingBox()).height<=510,'Welcome has no large empty conversation area');
+  }
+  await page.setViewportSize({width:1440,height:700});
   await panel.screenshot({path:'.local-seo/probo-tuning/welcome.png'});
+  await page.screenshot({path:'.local-seo/probo-tuning/welcome-context.png'});
   const input=panel.getByRole('textbox',{name:/Ask Probo about your software/});
   async function send(text){await input.fill(text);await panel.getByRole('button',{name:'Send message',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.probo-chat-cancel'));}
   await send('I run a salon and need online bookings.');
   await send('Bookings are handled manually.');
+  for(const viewport of [{width:1440,height:600},{width:1024,height:450},{width:390,height:700},{width:320,height:568}]){
+   await page.setViewportSize(viewport);
+   await checkControlsVisible();
+  }
+  await page.setViewportSize({width:1440,height:700});
   assert.equal(await panel.locator('[data-probo-nudge]').count(),0,'No sticky pitch after two turns');
   assert.equal(await panel.locator('[data-probo-lead-card]').count(),0,'No unsolicited contact form');
   await send("I'm Sam Khan, sam@example.test. Please ask the team to contact me.");
