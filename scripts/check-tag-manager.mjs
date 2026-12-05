@@ -14,5 +14,5 @@ vm.runInNewContext(GTM_INITIALIZER,sandbox);
 assert.equal(sandbox.window.dataLayer,dataLayer);assert.equal(dataLayer[0],previous);assert.equal(dataLayer[1][0],'js');assert.ok(Number.isFinite(dataLayer[1][1].getTime()));
 sandbox.window.gtag('event','example',{source:'fixture'});assert.equal(dataLayer[2][0],'event');assert.equal(dataLayer[2][1],'example');
 const component=fs.readFileSync('components/analytics/GoogleTagManager.jsx','utf8');assert.match(component,/strategy="afterInteractive"/);assert.match(component,/id="projekts-gtm-container"/);
-const login=fs.readFileSync('components/crm/workspace/CrmShell.jsx','utf8');assert.match(login,/<a className="cw-muted" href="\/">\s*Return to website\s*<\/a>/);
+const login=fs.readFileSync('components/crm/workspace/CrmShell.jsx','utf8');assert.match(login,/<a className="cw-muted" href="https:\/\/projektsvision.com\/">\s*Return to website\s*<\/a>/);
 console.log('Tag Manager passed container ID, initialization, existing queue, public-host/private-route isolation and document-boundary checks.');

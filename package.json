@@ -3,11 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-probo-worker.cjs",
-    "prebuild": "node scripts/build-probo-worker.cjs",
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "npm run dev --workspace=@projekts/website",
+    "build": "npm run build:website",
+    "start": "npm run start --workspace=@projekts/website",
     "test": "node scripts/check-inline-text.mjs && node scripts/check-hero.mjs && node scripts/check-probo-context.mjs && node scripts/check-probo-worker.mjs && node scripts/check-probo-stage-worker.mjs && node scripts/check-tag-manager.mjs",
     "test:seo": "node scripts/check-cost-models.mjs && node scripts/check-contact-idempotency.mjs && node scripts/check-content-model.mjs && node scripts/check-catalog.mjs",
     "check:seo-release": "node scripts/check-seo-release.mjs",
@@ -19,8 +17,13 @@
     "check:crm-api": "node scripts/check-crm-api.mjs",
     "check:crm-visual": "node scripts/qa-crm-redesign-v2.cjs",
     "preview:crm": "node scripts/preview-crm.mjs",
-    "postbuild": "node scripts/stamp-crm-build.mjs",
-    "check:crm-release": "node scripts/check-crm-release.mjs"
+    "check:crm-release": "node scripts/check-crm-release.mjs",
+    "dev:control": "npm run dev --workspace=@projekts/control",
+    "build:website": "npm run build --workspace=@projekts/website",
+    "build:control": "npm run build --workspace=@projekts/control",
+    "build:all": "npm run build:website && npm run build:control",
+    "start:control": "npm run start --workspace=@projekts/control",
+    "test:split": "node scripts/check-deployment-split.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",
@@ -31,5 +34,12 @@
   },
   "devDependencies": {
     "esbuild": "0.25.12"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "22.x"
   }
 }

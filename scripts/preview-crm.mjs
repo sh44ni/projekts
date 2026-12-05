@@ -162,7 +162,7 @@ const child = spawn(
   process.execPath,
   [
     "node_modules/next/dist/bin/next",
-    "start",
+    "start", "apps/control",
     "--hostname",
     "127.0.0.1",
     "--port",

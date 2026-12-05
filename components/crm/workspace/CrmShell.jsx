@@ -117,7 +117,7 @@ export function CrmLogin() {
             {busy ? "Signing in…" : "Sign in"}
           </button>
         </form>
-        <a className="cw-muted" href="/">
+          <a className="cw-muted" href="https://projektsvision.com/">
           Return to website
         </a>
       </section>

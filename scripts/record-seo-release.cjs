@@ -17,7 +17,7 @@ const active = manifest.pages.filter(p => p.release !== 'excluded-standalone');
 if (crawl.errors.length || crawl.records.length !== active.length || !active.every(p => crawl.records.some(r => r.path === p.path && r.status === 200))) throw Error('A complete passing local crawl is required.');
 if (performance.length !== 14 || performance.some(r => r.error || r.runtimeError)) throw Error('All fourteen template/device measurements must finish first.');
 if (performance.some(r => ['accessibility','best-practices','seo'].some(k => r.scores[k] !== 100))) throw Error('Resolve the scored accessibility, best-practices or SEO deductions before recording a clean checkpoint.');
-const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
+const buildId = fs.readFileSync(path.join(root, 'apps/website/.next/BUILD_ID'), 'utf8').trim();
 if (crawl.buildId !== buildId || contact.buildId !== buildId) throw Error('Crawl and contact evidence must identify the current build.');
 if (restartDrill.buildId !== buildId || !restartDrill.sharedDatabasePreserved || !restartDrill.retryReceiptPreserved) throw Error('Matching-build isolated directory-switch evidence is required.');
 if (repeated.buildId !== buildId || repeated.samples.length !== 20 || repeated.groups.some(g => g.runs !== 5)) throw Error('Five matching-build cold samples per home/service/device group are required.');
@@ -29,7 +29,7 @@ const files = [];
 function addDirectory(dir) {
   for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
     const relative = `${dir}/${entry.name}`;
-    if (relative === 'public/uploads' || entry.name === '__pycache__') continue;
+    if (relative === 'apps/website/public/uploads' || entry.name === '__pycache__') continue;
     if (entry.isSymbolicLink()) throw Error(`Do not fingerprint a runtime symlink: ${relative}`);
     if (entry.isDirectory()) addDirectory(relative);
     else files.push(relative);
@@ -37,7 +37,7 @@ function addDirectory(dir) {
 }
 // Deliberately enumerate only application inputs, never neighbouring projects,
 // private configuration or production data.
-for (const dir of ['app', 'components', 'content', 'lib', 'public', 'clients', 'scripts', 'ops']) addDirectory(dir);
+for (const dir of ['apps/website/app', 'components', 'content', 'lib', 'apps/website/public', 'clients', 'scripts', 'ops']) addDirectory(dir);
 files.push('next.config.mjs', 'package.json', 'package-lock.json');
 const hash = crypto.createHash('sha256');
 for (const relative of files.sort()) { hash.update(relative); hash.update('\0'); hash.update(fs.readFileSync(path.join(root, relative))); }

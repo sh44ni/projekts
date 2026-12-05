@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 // Explicitly scoped to this release; unrelated projects and runtime data stay excluded.
 export function crmSourceHash() {
   const files = [
-    "app/layout.jsx",
+    "apps/control/app/layout.jsx",
     "components/analytics/GoogleTagManager.jsx",
     "lib/tag-manager.js",
     "lib/crm-db.js",
@@ -13,7 +13,10 @@ export function crmSourceHash() {
     "components/crm/AnalyticsView.jsx",
     "components/chat/ProboChatLoader.jsx",
     "package.json",
-    "next.config.mjs",
+    "apps/control/next.config.mjs",
+    "apps/control/package.json",
+    "apps/control/proxy.js",
+    "packages/contracts/site-api.js",
     "ops/ecosystem.config.js",
   ];
   const walk = (folder) => {
@@ -26,8 +29,8 @@ export function crmSourceHash() {
   for (const folder of [
     "lib/crm",
     "components/crm/workspace",
-    "app/crm",
-    "app/api/crm",
+    "apps/control/app/crm",
+    "apps/control/app/api",
   ])
     walk(folder);
   const hash = createHash("sha256");

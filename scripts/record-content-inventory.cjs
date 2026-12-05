@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const directory = path.join(root, '.next/server/app/blog');
+const directory = path.join(root, 'apps/website/.next/server/app/blog');
 const strip = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&[^;]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const guides = fs.readdirSync(directory).filter(file => file.endsWith('.html')).map(file => {
   const html = fs.readFileSync(path.join(directory, file), 'utf8');
@@ -18,7 +18,7 @@ const guides = fs.readdirSync(directory).filter(file => file.endsWith('.html')).
 const values = guides.map(p => p.articleWords);
 const middle = Math.floor(values.length / 2);
 const result = {
-  buildId: fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim(),
+  buildId: fs.readFileSync(path.join(root, 'apps/website/.next/BUILD_ID'), 'utf8').trim(),
   observationsOnly: true,
   qualification: 'Word counts, tables and references are observable content features, not ranking or quality scores. Counts cover the article body, excluding navigation and commercial sections.',
   guideCount: guides.length,

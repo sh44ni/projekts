@@ -24,6 +24,8 @@ const env = {
   RESEND_API_KEY: "",
   OPENAI_API_KEY: "",
   NEXT_PUBLIC_APP_URL: base,
+  CRM_APP_ORIGIN: base,
+  LEGACY_SITE_HOSTS: '',
   SITE_NOINDEX: "1",
 };
 const child = spawn(
@@ -31,6 +33,7 @@ const child = spawn(
   [
     "node_modules/next/dist/bin/next",
     "start",
+    "apps/control",
     "--hostname",
     "127.0.0.1",
     "--port",
@@ -525,25 +528,14 @@ try {
     200,
   );
   expected(await call("/api/crm/workspace?view=meta", { cookie: sales }), 401);
-  const quality = spawnSync(
-    process.execPath,
-    [
-      "scripts/check-seo-quality.mjs",
-      "--origin",
-      base,
-      "--profile",
-      "G5",
-      "--out",
-      ".local-seo/crm-redesign/seo-quality.json",
-    ],
-    { stdio: "inherit", windowsHide: true },
-  );
-  assert.equal(quality.status, 0, "Public SEO quality gate failed.");
+  // Public routes are verified against the separate website application.
+  expected(await call('/api/health'), 200);
+  expected(await call('/services', { raw: true }), 404);
   const result = {
     passed: true,
-    publicQuality: true,
+    publicQuality: 'separate website gate',
     checks,
-    buildId: fs.readFileSync(".next/BUILD_ID", "utf8").trim(),
+    buildId: fs.readFileSync("apps/control/.next/BUILD_ID", "utf8").trim(),
     providers: "disabled",
     isolatedDatabase: env.CRM_DB_PATH,
     checkedAt: new Date().toISOString(),

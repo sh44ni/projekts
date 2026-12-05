@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DELETE, GET, POST } from '../app/api/dev-notes/route.js';
+import { DELETE, GET, POST } from '../apps/website/app/api/dev-notes/route.js';
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pv-dev-notes-'));
 const origEnv = process.env.NODE_ENV;

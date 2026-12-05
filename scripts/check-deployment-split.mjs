@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import net from 'node:net';
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import { signRequest, verifyRequest, chatCookie } from '../packages/contracts/site-api.js';
+import { proxySiteRequest } from '../apps/website/lib/site-api.js';
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pv-split-'));
+const secret = randomBytes(32).toString('hex');
+process.env.NODE_ENV = 'test';
+process.env.SITE_API_SECRET = secret;
+let checks = 0;
+function equal(actual, expected, label) { assert.equal(actual, expected, label); checks++; }
+const bytes = Buffer.from('{"fixture":true}');
+const headers = new Headers({ 'content-type': 'application/json', cookie: 'pv_chat_auth=fixture' });
+Object.entries(signRequest({ method: 'POST', path: '/api/site/v1/contact?x=1', body: bytes, headers, secret })).forEach(([k,v])=>headers.set(k,v));
+const verify = overrides => verifyRequest({ method: 'POST', path: '/api/site/v1/contact?x=1', body: bytes, headers, secret, ...overrides });
+equal(verify(), true, 'Valid signature');
+equal(verify({ body: Buffer.from('changed') }), false, 'Body tampering');
+equal(verify({ path: '/api/site/v1/contact?x=2' }), false, 'Query tampering');
+equal(verify({ now: Date.now()+100000 }), false, 'Expired signature');
+const modified = new Headers(headers); modified.set('cookie', 'pv_chat_auth=other');
+equal(verify({ headers: modified }), false, 'Session tampering');
+equal(chatCookie('pv_crm_session=private; pv_chat_auth=visitor; unrelated=secret'), 'pv_chat_auth=visitor');
+
+const port = await new Promise((resolve,reject)=>{const s=net.createServer();s.once('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});});
+const base = `http://127.0.0.1:${port}`;
+const dbFile = path.join(root, 'crm.sqlite');
+const child = spawn(process.execPath, ['node_modules/next/dist/bin/next','start','apps/control','--hostname','127.0.0.1','--port',String(port)], {
+  env: { ...process.env, NODE_ENV:'production', CRM_DB_PATH:dbFile, CRM_DOCUMENTS_PATH:path.join(root,'files'), CRM_ADMIN_PASSWORD:'Isolated split fixture', CRM_APP_ORIGIN:base, SITE_API_SECRET:secret, LEGACY_SITE_HOSTS:'', OPENAI_API_KEY:'', CONTACT_WEBHOOK_URL:'', RESEND_API_KEY:'', PROBO_ADVISOR_V2:'true' },
+  stdio:['ignore','pipe','pipe'], windowsHide:true,
+});
+let output=''; child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
+process.env.CONTROL_API_ORIGIN=base;
+async function bridge(key, { method='POST', body, cookie='' }={}) {
+  return proxySiteRequest(new Request(`https://projektsvision.com/api/${key}`, { method, headers:{'content-type':'application/json',cookie,'x-vercel-ip-country':'PK','x-forwarded-for':'192.0.2.1'}, ...(body ? {body:JSON.stringify(body)} : {}) }), {params:Promise.resolve({path:key.split('/')})});
+}
+try {
+  for(let i=0;i<120;i++) {
+    if(child.exitCode!==null)throw Error(output);
+    try { if((await fetch(base+'/api/health')).ok)break; } catch {}
+    if(i===119)throw Error('Control server did not start.');
+    await wait(200);
+  }
+  equal((await bridge('crm/leads')).status,404,'Administrative routes excluded');
+  equal((await bridge('contact',{method:'GET'})).status,404,'Method allowlist');
+  equal((await bridge('contact',{body:{}})).status,400,'Validation survives bridge');
+  const lead={submissionId:randomUUID(),name:'Split transport fixture',email:'split@example.test',projectType:'other',message:'Isolated end-to-end test',visitorId:'split-visitor',sessionId:'split-session',utmSource:'split-test'};
+  const first=await bridge('contact',{body:lead});equal(first.status,200,'Lead accepted');
+  const firstBody=await first.json();
+  const retry=await bridge('contact',{body:lead});equal(retry.status,200);equal((await retry.json()).leadId,firstBody.leadId,'Retry deduplicated');
+  equal((await bridge('contact',{body:{...lead,message:'changed'}})).status,409,'Changed retry rejected');
+  const chat=await bridge('chat',{body:{messages:[{role:'user',content:'I need a booking website.'}],pageContext:{pathname:'/services/web-application-development'}}});
+  equal(chat.status,200,'Chat streamed');
+  assert.match(chat.headers.get('content-type'),/x-ndjson/);checks++;
+  const cookie=chat.headers.getSetCookie().find(x=>x.startsWith('pv_chat_auth='));
+  assert.ok(cookie && cookie.includes('Path=/api/chat') && cookie.includes('Secure'));checks++;
+  const transcript=await chat.text();
+  assert.ok(transcript.trim().split('\n').every(line=>JSON.parse(line).type));checks++;
+  const db=new DatabaseSync(dbFile,{readOnly:true});
+  const saved=db.prepare('SELECT * FROM leads WHERE id=?').get(firstBody.leadId);
+  equal(saved.country,'PK','Country forwarded');equal(saved.utm_source,'split-test','Campaign attribution preserved');
+  const session=db.prepare('SELECT chat_session_id FROM chat_profiles LIMIT 1').get();
+  assert.ok(session);checks++;
+  db.close();
+  const handoff={submissionId:randomUUID(),chatSessionId:session.chat_session_id,consentConfirmed:true,name:'Handoff fixture',email:'handoff@example.test',projectType:'other',shareReport:false,shareTranscript:true};
+  equal((await bridge('chat/handoff',{body:handoff})).status,403,'Missing chat cookie rejected');
+  const authCookie=cookie.split(';')[0];
+  equal((await bridge('chat/handoff',{body:handoff,cookie:authCookie})).status,200,'Chat cookie and consent preserved');
+  equal((await bridge('chat/report?reportId=unknown',{method:'GET',cookie:authCookie})).status,404);
+  const directStatus = await new Promise((resolve,reject)=>{
+    const req=http.request(base+'/api/contact',{method:'POST',headers:{Host:'control.projektsvision.com','content-type':'application/json'}},res=>{res.resume();resolve(res.statusCode);});
+    req.on('error',reject);req.end('{}');
+  });
+  equal(directStatus,404,'Direct public handlers blocked on control hostname');
+  const gateway=base+'/api/site/v1/contact';
+  equal((await fetch(gateway,{method:'POST',body:'{}'})).status,401,'Unsigned origin calls rejected');
+  const body=Buffer.from('{}'), replayHeaders=new Headers({'content-type':'application/json','user-agent':'split-test'});
+  Object.entries(signRequest({method:'POST',path:'/api/site/v1/contact',body,headers:replayHeaders,secret})).forEach(([k,v])=>replayHeaders.set(k,v));
+  equal((await fetch(gateway,{method:'POST',body,headers:replayHeaders})).status,400);
+  equal((await fetch(gateway,{method:'POST',body,headers:replayHeaders})).status,409,'Replay rejected');
+  // A mock origin verifies the bridge does not buffer streams or leak staff cookies.
+  const mock=http.createServer((req,res)=>{
+    equal(req.headers.cookie,'pv_chat_auth=visitor','Only visitor cookie forwarded');
+    res.writeHead(200,{'content-type':'text/event-stream','set-cookie':['pv_chat_auth=next; Path=/api/chat; HttpOnly; Secure; SameSite=Lax','pv_crm_session=never-relay; Path=/; HttpOnly']});
+    res.write('data: first\n\n');setTimeout(()=>res.end('data: last\n\n'),500);
+  });
+  await new Promise(r=>mock.listen(0,'127.0.0.1',r));
+  process.env.CONTROL_API_ORIGIN=`http://127.0.0.1:${mock.address().port}`;
+  try {
+    const streamed=await bridge('chat',{body:{},cookie:'pv_crm_session=private; pv_chat_auth=visitor'});
+    equal(streamed.headers.getSetCookie().length,1,'Staff Set-Cookie excluded');
+    const reader=streamed.body.getReader();
+    const first=await reader.read();assert.match(new TextDecoder().decode(first.value),/first/);checks++;
+    const second=await reader.read();assert.match(new TextDecoder().decode(second.value),/last/);checks++;
+    await reader.cancel();
+  } finally { await new Promise(r=>mock.close(r)); }
+  process.env.CONTROL_API_ORIGIN='https://127.0.0.1:1';
+  equal((await bridge('contact',{body:lead})).status,503,'Unavailable backend never reports success');
+  const manifest=JSON.parse(fs.readFileSync('apps/website/.next/server/app-paths-manifest.json','utf8'));
+  assert.ok(!Object.keys(manifest).some(k=>k.startsWith('/crm')));checks++;
+  for(const name of ['apps/website/.next/server/app/api/[...path]/route.js.nft.json']) {
+    const trace=JSON.parse(fs.readFileSync(name,'utf8'));
+    assert.ok(!trace.files.some(x=>/crm-db|crm-auth|crm-documents|\.sqlite|probo-agent/.test(x)),'Website bridge contains no CRM persistence dependencies');checks++;
+  }
+  console.log(`Deployment split passed ${checks} checks: signed transport, lead retries, attribution, chat streaming/cookies, consent, API isolation, replay rejection and failure handling.`);
+} catch(error) { console.error(output.slice(-2000));throw error; }
+finally { child.kill(); await Promise.race([new Promise(r=>child.once('exit',r)),wait(4000)]); }

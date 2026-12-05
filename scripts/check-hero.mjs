@@ -10,7 +10,7 @@ for (const chunk of ['<project_vertex>', '<begin_vertex>', '<defaultnormal_verte
 for (const chunk of ['<emissivemap_fragment>', '<dithering_fragment>']) {
   assert(THREE.ShaderLib.physical.fragmentShader.includes(chunk), chunk);
 }
-const html = fs.readFileSync('.next/server/app/index.html', 'utf8');
+const html = fs.readFileSync('apps/website/.next/server/app/index.html', 'utf8');
 for (const token of ['data-hero', 'data-probo-mount', 'data-card-mount="web"', 'data-card-mount="phone"', 'data-card-mount="flow"', 'proboStageGlow', 'js-intro-pending']) {
   assert(html.includes(token), `Missing hero content: ${token}`);
 }
@@ -25,7 +25,7 @@ assert(
 );
 const workSectionHtml = html.split('id="work"')[1]?.split('</section>')[0] || '';
 assert(!workSectionHtml.includes('pv-work-diagram-dots'), 'Case study card must not render nested browser-dot chrome');
-const serviceHtml = fs.readFileSync('.next/server/app/services/custom-software-development.html', 'utf8');
+const serviceHtml = fs.readFileSync('apps/website/.next/server/app/services/custom-software-development.html', 'utf8');
 assert(
   serviceHtml.includes('pv-service-hero-photo') &&
     serviceHtml.includes('/services/custom-software-development.webp') &&
@@ -41,17 +41,17 @@ assert(waveLine.includes("expression: 'happy'") && shZ + elZ <= 140, `Wave pose 
 const heroSrc = fs.readFileSync('components/HeroSection.jsx', 'utf8');
 const waveHoldMatch = heroSrc.match(/waveHoldSec:\s*([\d.]+)/);
 assert(waveHoldMatch && Number(waveHoldMatch[1]) >= 1.8, 'Hero entry waveHoldSec must hold long enough for a clear greeting');
-assert(fs.existsSync('public/probo-avatar.webp') && fs.statSync('public/probo-avatar.webp').size < 40 * 1024, 'Missing or oversized public/probo-avatar.webp');
-assert(fs.existsSync('app/api/chat/route.js'), 'Missing app/api/chat/route.js');
-for (const rel of fs.readdirSync('.next/static', { recursive: true })) {
-  const p = path.join('.next/static', rel);
+assert(fs.existsSync('apps/website/public/probo-avatar.webp') && fs.statSync('apps/website/public/probo-avatar.webp').size < 40 * 1024, 'Missing or oversized public/probo-avatar.webp');
+assert(fs.existsSync('apps/control/app/api/chat/route.js'), 'Missing app/api/chat/route.js');
+for (const rel of fs.readdirSync('apps/website/.next/static', { recursive: true })) {
+  const p = path.join('apps/website/.next/static', rel);
   if (fs.statSync(p).isFile() && /\.(js|css|html)$/i.test(p)) {
     assert(!fs.readFileSync(p, 'utf8').includes('sk-proj-'), `Secret leak in ${p}`);
   }
 }
 
 const legacyEmail = ['ch' + 'ris', 'projektsvision.com'].join('@');
-for (const dir of ['app', 'components', 'content', 'lib', 'scripts']) {
+for (const dir of ['apps/website/app', 'components', 'content', 'lib', 'scripts']) {
   for (const rel of fs.readdirSync(dir, { recursive: true })) {
     const p = path.join(dir, rel);
     if (fs.statSync(p).isFile() && /\.(js|jsx|ts|tsx|mjs|cjs|css|json)$/i.test(p)) {
@@ -60,8 +60,8 @@ for (const dir of ['app', 'components', 'content', 'lib', 'scripts']) {
   }
 }
 
-const aboutHtml = fs.readFileSync('.next/server/app/about.html', 'utf8');
-const caseStudiesHtml = fs.readFileSync('.next/server/app/case-studies.html', 'utf8');
+const aboutHtml = fs.readFileSync('apps/website/.next/server/app/about.html', 'utf8');
+const caseStudiesHtml = fs.readFileSync('apps/website/.next/server/app/case-studies.html', 'utf8');
 for (const [label, doc] of [['index.html', html], ['about.html', aboutHtml], ['case-studies.html', caseStudiesHtml], ['custom-software-development.html', serviceHtml]]) {
   assert(!doc.includes(legacyEmail), `Legacy email found in built ${label}`);
 }
@@ -224,7 +224,7 @@ const bannedTokens = [
   'Teams we',
   'Read the case studies',
 ];
-for (const dir of ['app', 'components', 'lib']) {
+for (const dir of ['apps/website/app', 'components', 'lib']) {
   for (const rel of fs.readdirSync(dir, { recursive: true })) {
     const p = path.join(dir, rel);
     if (fs.statSync(p).isFile() && /\.(js|jsx|ts|tsx|mjs|cjs|css|json)$/i.test(p)) {
@@ -242,8 +242,8 @@ for (const [label, doc] of [['index.html', html], ['about.html', aboutHtml]]) {
 }
 
 assert(
-  fs.existsSync('public/probo-hero-mobile.webp') &&
-    fs.statSync('public/probo-hero-mobile.webp').size < 35 * 1024,
+  fs.existsSync('apps/website/public/probo-hero-mobile.webp') &&
+    fs.statSync('apps/website/public/probo-hero-mobile.webp').size < 35 * 1024,
   'Missing or oversized public/probo-hero-mobile.webp (< 35 KB required)'
 );
 assert(fs.existsSync('lib/device-tier.js'), 'Missing lib/device-tier.js');
@@ -265,15 +265,15 @@ assert(
 // CRM SEO isolation & zero public CSS payload checks
 const robotsSrc = fs.readFileSync('content/robots.ts', 'utf8');
 assert(robotsSrc.includes("'/crm'"), 'content/robots.ts must disallow /crm');
-assert(fs.existsSync('.next/server/app/robots.txt.body'), 'Missing built .next/server/app/robots.txt.body');
-const robotsBody = fs.readFileSync('.next/server/app/robots.txt.body', 'utf8');
+assert(fs.existsSync('apps/website/.next/server/app/robots.txt.body'), 'Missing built .next/server/app/robots.txt.body');
+const robotsBody = fs.readFileSync('apps/website/.next/server/app/robots.txt.body', 'utf8');
 assert(/Disallow:\s*\/crm(\s|$)/m.test(robotsBody), 'Built robots.txt must include Disallow: /crm');
-const crmPageSrc = fs.readFileSync('app/crm/page.jsx', 'utf8');
-assert(crmPageSrc.includes('index: false') && crmPageSrc.includes('follow: false'), 'app/crm/page.jsx must set robots noindex/nofollow');
+const crmPageSrc = fs.readFileSync('apps/control/app/crm/page.jsx', 'utf8');
+assert(crmPageSrc.includes('index: false') && crmPageSrc.includes('follow: false'), 'apps/control/app/crm/page.jsx must set robots noindex/nofollow');
 
 const crmCssChunks = [];
-for (const rel of fs.readdirSync('.next/static', { recursive: true })) {
-  const p = path.join('.next/static', rel);
+for (const rel of fs.readdirSync('apps/website/.next/static', { recursive: true })) {
+  const p = path.join('apps/website/.next/static', rel);
   if (fs.statSync(p).isFile() && /\.css$/i.test(p)) {
     const css = fs.readFileSync(p, 'utf8');
     if (css.includes('.crm-shell') || css.includes('.crm-login-stage')) {
@@ -281,7 +281,7 @@ for (const rel of fs.readdirSync('.next/static', { recursive: true })) {
     }
   }
 }
-assert(crmCssChunks.length >= 1, 'Expected compiled crm.css chunk in .next/static');
+assert(crmCssChunks.length === 0, 'Website build must contain no compiled CRM styles');
 for (const chunkName of crmCssChunks) {
   assert(!html.includes(chunkName), `Public index.html must NOT load CRM stylesheet chunk ${chunkName}`);
 }

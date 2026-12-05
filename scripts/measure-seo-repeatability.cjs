@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const buildId = fs.readFileSync(path.join(root,'.next/BUILD_ID'),'utf8').trim();
+const buildId = fs.readFileSync(path.join(root,'apps/website/.next/BUILD_ID'),'utf8').trim();
 const cli = path.join(root,'.perf/tools/node_modules/lighthouse/cli/index.js');
 const out = path.join(root,'.local-seo/repeatability');fs.mkdirSync(out,{recursive:true});
 const samples=[];
@@ -21,7 +21,7 @@ for (let run=1;run<=5;run++) for(const [name,route] of [['home','/'],['service',
   samples.push(entry);console.log(name,device,run,'score',entry.score,'TBT',Math.round(entry.tbtMs),'LCP',Math.round(entry.lcpMs));
   fs.writeFileSync(path.join(out,'samples.json'),JSON.stringify(samples,null,2));
 }
-if(fs.readFileSync(path.join(root,'.next/BUILD_ID'),'utf8').trim()!==buildId)throw Error('Build changed during measurements');
+if(fs.readFileSync(path.join(root,'apps/website/.next/BUILD_ID'),'utf8').trim()!==buildId)throw Error('Build changed during measurements');
 const groups=[];
 for(const name of ['home','service'])for(const device of ['mobile','desktop']) {
   const entries=samples.filter(x=>x.name===name&&x.device===device);

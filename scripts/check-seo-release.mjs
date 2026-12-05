@@ -74,6 +74,6 @@ for(const {source,destination}of redirects){
   const destRes=await fetchPage(destination,{redirect:'manual'});
   if(destRes.r.status!==200)errors.push(`Redirect ${source} -> ${destination}: destination returned ${destRes.r.status}`);
 }
-const result={testedAt:new Date().toISOString(),buildId:fs.readFileSync('.next/BUILD_ID','utf8').trim(),origin,indexable:expected.length,publicPages:active.length,sitemap:listed.length,redirects:redirects.length,negativeRoutes:negative.length,images:assets.size,errors,records};
+const result={testedAt:new Date().toISOString(),buildId:fs.readFileSync('apps/website/.next/BUILD_ID','utf8').trim(),origin,indexable:expected.length,publicPages:active.length,sitemap:listed.length,redirects:redirects.length,negativeRoutes:negative.length,images:assets.size,errors,records};
 fs.mkdirSync('.local-seo',{recursive:true});fs.writeFileSync('.local-seo/release-crawl.json',JSON.stringify(result,null,2));
 console.log(JSON.stringify({...result,records:undefined},null,2));if(errors.length)process.exitCode=1;

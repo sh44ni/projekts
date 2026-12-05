@@ -89,9 +89,9 @@ async function main() {
   process.env.OPENAI_API_KEY = 'sk-test-dummy-never-leak-1234567890';
 
   const { closeCrmDb, getChatProfile, getCrmDb } = await import('../lib/crm-db.js');
-  const { POST: chatPost } = await import('../app/api/chat/route.js');
-  const { GET: reportGet, PATCH: reportPatch } = await import('../app/api/chat/report/route.js');
-  const { POST: handoffPost } = await import('../app/api/chat/handoff/route.js');
+  const { POST: chatPost } = await import('../apps/control/app/api/chat/route.js');
+  const { GET: reportGet, PATCH: reportPatch } = await import('../apps/control/app/api/chat/report/route.js');
+  const { POST: handoffPost } = await import('../apps/control/app/api/chat/handoff/route.js');
   const { executeProboTool } = await import('../lib/probo-agent/tools.js');
   const { analyzePublicWebsite } = await import('../lib/probo-agent/ssrf-guard.js');
   const { buildV2DeveloperContext, PROBO_V2_SYSTEM_PROMPT } = await import('../lib/probo-agent/prompt-v2.js');

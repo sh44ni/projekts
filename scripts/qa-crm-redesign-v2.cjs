@@ -20,7 +20,7 @@ async function main() {
   const mode = process.env.CRM_VISUAL_MODE || "development";
   let stamp = null;
   if (mode === "production") {
-    stamp = JSON.parse(fs.readFileSync(".next/crm-release-stamp.json", "utf8"));
+    stamp = JSON.parse(fs.readFileSync("apps/control/.next/crm-release-stamp.json", "utf8"));
     const { crmSourceHash } = await import("./crm-release-files.mjs");
     assert.equal(
       stamp.sourceHash,

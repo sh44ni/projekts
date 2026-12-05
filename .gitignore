@@ -10,3 +10,10 @@ data/*.db*
 
 .local-seo/
 /projekts-seo-intellegence/
+**/.next/
+**/node_modules/
+**/.env*
+!**/.env.example
+*.tsbuildinfo
+__pycache__/
+*.py[cod]

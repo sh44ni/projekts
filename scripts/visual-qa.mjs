@@ -27,7 +27,7 @@ const FALLBACK_BLOG_SLUGS = [
 ];
 
 function discoverBlogRoutes() {
-  const blogDir = path.resolve(process.cwd(), '.next/server/app/blog');
+  const blogDir = path.resolve(process.cwd(), 'apps/website/.next/server/app/blog');
   if (fs.existsSync(blogDir)) {
     const htmls = fs.readdirSync(blogDir).filter((f) => f.endsWith('.html'));
     if (htmls.length > 0) {

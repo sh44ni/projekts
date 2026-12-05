@@ -16,7 +16,7 @@ const ROUTES = ['/', '/about', '/case-studies', '/services/custom-software-devel
 fs.mkdirSync(RESULTS_DIR, { recursive: true });
 
 function classifyHeavyChunks() {
-  const chunksDir = path.resolve(process.cwd(), '.next/static/chunks');
+  const chunksDir = path.resolve(process.cwd(), 'apps/website/.next/static/chunks');
   const heavy = new Map();
   if (!fs.existsSync(chunksDir)) return heavy;
   for (const file of fs.readdirSync(chunksDir)) {

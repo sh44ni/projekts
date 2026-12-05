@@ -105,10 +105,10 @@ async function main() {
   // 1. Static Build & Secret Leak + Avatar Checks
   console.log('[1/4] Checking static build artifacts, secret safety, email migration, and Probo avatar assets...');
   const legacyEmail = ['ch' + 'ris', 'projektsvision.com'].join('@');
-  assert(fs.existsSync('.next/server/app/index.html'), 'Missing .next/server/app/index.html — run npm run build first');
+  assert(fs.existsSync('apps/website/.next/server/app/index.html'), 'Missing .next/server/app/index.html — run npm run build first');
   const scanTargets = [
-    ...walkFiles('.next/static', ['.js', '.html', '.css']),
-    ...walkFiles('.next/server/app', ['.html']),
+    ...walkFiles('apps/website/.next/static', ['.js', '.html', '.css']),
+    ...walkFiles('apps/website/.next/server/app', ['.html']),
   ];
   assert(scanTargets.length > 0, 'No built files found in .next/static');
   for (const file of scanTargets) {
@@ -120,8 +120,8 @@ async function main() {
     }
   }
 
-  const webpPath = path.resolve('public/probo-avatar.webp');
-  const pngPath = path.resolve('public/probo-avatar.png');
+  const webpPath = path.resolve('apps/website/public/probo-avatar.webp');
+  const pngPath = path.resolve('apps/website/public/probo-avatar.png');
   assert(fs.existsSync(webpPath), 'Missing public/probo-avatar.webp');
   assert(fs.existsSync(pngPath), 'Missing public/probo-avatar.png');
   const webpSize = fs.statSync(webpPath).size;
@@ -221,7 +221,7 @@ async function main() {
 
   // 2. Spawn Next.js Production Server on Port 3105
   console.log(`[2/4] Starting production server on ${ORIGIN}...`);
-  const serverProc = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(PORT)], {
+  const serverProc = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', 'apps/control', '-p', String(PORT)], {
     cwd: process.cwd(),
     env: { ...process.env, NODE_ENV: 'production', CRM_DB_PATH: QA_CRM_DB_PATH },
     stdio: ['ignore', 'pipe', 'pipe'],

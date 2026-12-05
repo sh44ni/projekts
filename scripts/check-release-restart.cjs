@@ -11,7 +11,7 @@ const directory = path.join(root,'.local-seo','restart-drill',randomUUID());
 const candidate = path.join(directory,'candidate');
 const database = path.join(directory,'shared','crm.sqlite');
 const origin = 'http://127.0.0.1:3108';
-const buildId = fs.readFileSync(path.join(root,'.next/BUILD_ID'),'utf8').trim();
+const buildId = fs.readFileSync(path.join(root,'apps/website/.next/BUILD_ID'),'utf8').trim();
 let child;
 async function stop() {
   if (!child || child.exitCode !== null) { child=null; return; }
@@ -36,7 +36,7 @@ async function submit(payload) {
 }
 (async()=>{
   fs.mkdirSync(path.join(candidate,'content'),{recursive:true});fs.mkdirSync(path.dirname(database),{recursive:true});
-  for(const name of ['.next','public','clients'])fs.cpSync(path.join(root,name),path.join(candidate,name),{recursive:true,filter:file=>path.relative(root,file).split(path.sep).slice(0,2).join('/')!=='public/uploads'});
+  for(const name of ['apps/website/.next','apps/website/public','clients'])fs.cpSync(path.join(root,name),path.join(candidate,name),{recursive:true,filter:file=>path.relative(root,file).split(path.sep).slice(0,2).join('/')!=='apps/website/public/uploads'});
   for(const name of ['package.json','next.config.mjs','content/redirects.json'])fs.copyFileSync(path.join(root,name),path.join(candidate,name));
   const payload={submissionId:randomUUID(),name:'Local restart fixture',email:'restart@example.test',projectType:'apple-google-wallet-development',message:'Disposable directory-switch verification'};
   try {

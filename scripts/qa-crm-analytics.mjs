@@ -524,7 +524,7 @@ async function main() {
   );
   const serverProc = spawn(
     process.execPath,
-    ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)],
+    ["node_modules/next/dist/bin/next", "start", "apps/control", "-p", String(PORT)],
     {
       cwd: process.cwd(),
       env: {

@@ -4,16 +4,21 @@ import json
 import re
 from pathlib import Path
 import zipfile
+import os
 
 ROOT = Path(__file__).resolve().parent.parent
-DIRECTORIES = ('app', 'components', 'content', 'lib', 'public', 'clients', 'scripts', 'ops')
-ROOT_FILES = ('package.json', 'package-lock.json', 'next.config.mjs', 'proxy.js', 'SEO-SINGLE-LAUNCH-MANIFEST.json')
+DIRECTORIES = ('apps', 'packages', 'components', 'content', 'lib', 'scripts', 'ops')
+ROOT_FILES = ('package.json', 'package-lock.json', 'AGENTS.md', 'SEO-SINGLE-LAUNCH-MANIFEST.json')
 files = []
 for directory in DIRECTORIES:
     base = ROOT / directory
     if not base.is_dir():
         raise SystemExit(f'Missing required source directory: {directory}')
-    for file in base.rglob('*'):
+    candidates = []
+    for folder, dirs, names in os.walk(base):
+        dirs[:] = [d for d in dirs if d not in {'.next', 'node_modules', '__pycache__', 'data', 'uploads', '.vercel'}]
+        candidates.extend(Path(folder) / name for name in names if not name.startswith('.env'))
+    for file in candidates:
         relative = file.relative_to(ROOT)
         if relative.parts[:2] == ('public', 'uploads') or '__pycache__' in relative.parts:
             continue
@@ -49,7 +54,7 @@ with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslev
 with zipfile.ZipFile(archive) as check:
     if check.testzip():
         raise SystemExit('Archive integrity check failed')
-    if 'clients/glitzandglamour.svg' not in check.namelist():
+    if 'apps/website/clients/glitzandglamour.svg' not in check.namelist():
         raise SystemExit('Required runtime client logo source missing')
 report = {'archive': archive.name, 'bytes': archive.stat().st_size, 'archiveSha256': hashlib.sha256(archive.read_bytes()).hexdigest(), 'sourceSha256': source_hash, 'sourceFiles': len(records), 'deploymentPerformed': False, 'linuxBuildRequired': True, 'excludes': ['environment files', 'persistent data', 'uploads', 'node_modules', '.next', 'neighbouring projects']}
 (destination / 'package-report.json').write_text(json.dumps(report, indent=2) + '\n')

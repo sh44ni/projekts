@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const buildId = fs.readFileSync(path.join(root, '.next/BUILD_ID'), 'utf8').trim();
+const buildId = fs.readFileSync(path.join(root, 'apps/website/.next/BUILD_ID'), 'utf8').trim();
 const cli = path.join(root, '.perf/tools/node_modules/lighthouse/cli/index.js');
 if (!fs.existsSync(cli)) throw Error('Use the existing pinned Lighthouse tools before running this measurement.');
 const targets = [['home','/'],['service','/services/apple-google-wallet-development'],['solution','/solutions/salon-loyalty-software'],['guide','/blog/apple-wallet-vs-google-wallet-loyalty-implementation'],['case','/case-studies/glitz-and-glamour-studio'],['wallet-tool','/tools/wallet-loyalty-cost-calculator'],['tco-tool','/tools/custom-software-tco-calculator']];
