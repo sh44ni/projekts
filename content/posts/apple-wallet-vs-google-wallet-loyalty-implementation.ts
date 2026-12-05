@@ -29,7 +29,7 @@ export const appleWalletVsGoogleWalletLoyaltyImplementationPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/apple-wallet-vs-google-wallet-loyalty-implementation-sync.svg',
+  image: '/services/apple-google-wallet-development.webp',
   ctaLabel: 'Scope your dual-Wallet build',
   relatedServiceSlug: 'apple-google-wallet-development',
   relatedServiceSlugs: ['apple-google-wallet-development', 'custom-software-development'],
@@ -298,6 +298,15 @@ export async function makeGoogleSaveUrl(issuerId: string, memberId: string, stam
     {
       type: 'p',
       text: 'We run this exact two-pipe setup in production for [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, California (Suite 101). That build pairs `passkit-generator@^3.5.7` and `@parse/node-apn@^7.1.0` on `/api/apple-wallet/v1/*` with `jose@^6.1.3` against `walletobjects.googleapis.com`. For the SQL transaction and redemption locks behind that flow, read [automatic loyalty stamps after appointment completion](/blog/automatic-loyalty-stamps-after-appointment-completion). To see front-desk workflows, check our [salon loyalty software](/solutions/salon-loyalty-software) page, run 24-month math in the [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator), or browse our [engineering guides hub](/blog).',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/glitz/wallet-dual-passes.webp',
+      alt: 'Dual Apple Wallet and Google Wallet 10-stamp loyalty cards synced from one Glitz & Glamour Studio ledger',
+      caption:
+        'Dual Apple Wallet and Google Wallet loyalty passes in Glitz & Glamour Studio: both devices display identical stamp balances from one PostgreSQL member ledger.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'h2',

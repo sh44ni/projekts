@@ -285,7 +285,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
     'Verify imported rows, check backups, and hand over 100% repo control.',
   ],
   proofPillarId: 'contract-wizard',
-  proofScreens: ['contracts', 'booking-pipeline'],
+  proofScreens: ['telal-dashboard-rent-collection', 'riseup-crm-pipeline-kanban'],
   portfolioIds: ['rise-up-construction', 'telal-al-bidaya', 'himalaya-security'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: ['web-application-development', 'ai-automation', 'mvp-development', 'product-design'],

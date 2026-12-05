@@ -77,6 +77,20 @@ export default function BlogDirectory({ clusters = [] }) {
                     hidden={!isMatch}
                   >
                     <div className="pv-stack-md">
+                      {post.image ? (
+                        <div className="pv-work-shot-wrap">
+                          <img
+                            src={post.image}
+                            alt={post.title}
+                            width={800}
+                            height={500}
+                            loading="lazy"
+                            decoding="async"
+                            className="pv-work-shot-img"
+                          />
+                        </div>
+                      ) : null}
+
                       <div className="pv-banner-row pv-banner-row--gap12">
                         <span className="pv-work-bp-kicker">
                           {isPillar

@@ -29,7 +29,7 @@ export const customVsSaasTcoPost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/custom-software-vs-off-the-shelf-saas-tco-guide-decision.svg',
+  image: '/blog/covers/tco-saas-vs-custom.webp',
   ctaLabel: 'Compare build vs SaaS for your stack',
   relatedServiceSlug: 'custom-software-development',
   relatedServiceSlugs: ['custom-software-development', 'web-application-development', 'ai-automation'],

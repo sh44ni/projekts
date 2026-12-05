@@ -116,7 +116,7 @@ export const PRICING_FAQS: FaqItem[] = [
     id: 'how-much-does-it-cost',
     question: 'What determines the price of a fixed quote or monthly plan?',
     answer:
-      'Price depends on user roles, external API sync, bilingual or tax rules, and target platforms. After a short call, we send a written milestone quote within 1 business day.',
+      'Business Launch starts from $1,000 depending on initial scope, Business Growth starts from $3,500, and Monthly Digital Partnership care starts from $500/mo. Custom portals, CRMs, and apps receive a tailored written milestone quote within 1 business day.',
   },
   {
     id: 'what-fixed-price-includes',

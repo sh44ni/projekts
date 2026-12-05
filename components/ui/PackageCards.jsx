@@ -89,9 +89,8 @@ export default function PackageCards({
           <div>
             <HeadingTag className="pv-package-name">{monthlyPackage.name}</HeadingTag>
             <p className="pv-package-fit">
-              {monthlyPackage.eligibility} Paid media ad spend, cloud hosting, domain renewals,
-              payment-processing fees, and API token usage stay billed directly by third-party
-              providers.
+              {monthlyPackage.eligibility} Third-party providers bill paid media ad spend, cloud
+              hosting, domain renewals, payment-processing fees, and API token usage directly.
             </p>
             <p className="pv-package-price pv-mt-12">
               {monthlyPackage.startingPriceFormatted || 'Written fixed monthly quote'}

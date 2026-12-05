@@ -261,6 +261,15 @@ export const googleVsMetaAdsPost: BlogPost = {
       text: 'Need the exact UUID `event_id` deduplication code and [Meta Conversions API best practices](https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices/)? Read our companion guide on [Google Ads & Meta Conversions API server-side attribution](/blog/google-ads-meta-capi-server-side-attribution).',
     },
     {
+      type: 'image',
+      src: '/case-studies/glitz/admin-analytics.webp',
+      alt: 'Glitz & Glamour Studio first-party admin analytics showing UTM campaign and page view attribution',
+      caption:
+        'First-party PageView and UTM analytics console in Glitz & Glamour Studio (illustrative preview data shown): connects campaign source tags to downstream booking activity.',
+      width: 1200,
+      height: 750,
+    },
+    {
       type: 'h2',
       id: 'sequencing-channels-and-account-ownership',
       text: 'Sequencing both channels with owned accounts and monthly plans',

@@ -368,6 +368,18 @@ export function evaluateQuality({
     }
 
     const g3Severity = g3Plus ? 'error' : 'warn';
+    if (
+      page.title &&
+      page.h1?.[0] &&
+      page.title.trim().toLowerCase() === page.h1[0].trim().toLowerCase()
+    ) {
+      pushFinding(
+        g3Severity,
+        page.path,
+        'duplicate-h1-title',
+        'Page <title> duplicates primary <h1> verbatim'
+      );
+    }
     if (!page.title || page.titleLength > 60) {
       pushFinding(
         g3Severity,
@@ -437,6 +449,9 @@ export function evaluateQuality({
     }
     if (page.rscPct > budget.maxRscPct) {
       budgetHits.push(`RSC ${page.rscPct}% > ${budget.maxRscPct}%`);
+    }
+    if (g3Plus && page.textToHtmlPct <= 10.5) {
+      budgetHits.push(`raw text/HTML ${page.textToHtmlPct}% <= 10.5%`);
     }
     if (budgetHits.length > 0) {
       pushFinding(g3Severity, page.path, 'payload-budget', budgetHits.join('; '));

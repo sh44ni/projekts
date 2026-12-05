@@ -10,6 +10,14 @@ export const propertyManagementErpSolution: Solution = {
   group: 'industry',
   intro:
     'A custom property management ERP connects your buildings, units, tenant leases, rent ledgers, tax invoices, and owner payouts in one database. You track charges and partial payments as separate rows so unit history stays intact when tenants move. Your staff run English and Arabic contracts without per-unit software fees.',
+  visual: {
+    src: '/case-studies/telal/dashboard-rent-collection.webp',
+    alt: 'Telal Al-Bidaya v2 property management ERP rent collection dashboard with overdue lease tracking',
+    caption:
+      'Telal Al-Bidaya v2 bilingual EN/AR property management ERP dashboard tracking 14-day rent statuses, portfolio occupancy, and 3-decimal OMR collections.',
+    width: 1200,
+    height: 750,
+  },
   service: 'custom-software-development',
   study: 'telal-al-bidaya',
   author: 'zeeshan-khan',
@@ -177,6 +185,15 @@ export const propertyManagementErpSolution: Solution = {
       text: 'No user can delete a posted ledger row from the screen. Voiding a wrong entry sets `status = "cancelled"`, requires a typed `cancel_reason`, and removes that row from live totals while keeping the full audit trail.',
     },
     {
+      type: 'image',
+      src: '/case-studies/telal/accounts-vat-ledger.webp',
+      alt: 'Telal Al-Bidaya v2 accounts and 5% Oman VAT ledger showing 3-decimal OMR transactions',
+      caption:
+        'Telal Al-Bidaya v2 accounts ledger tracking 3-decimal OMR income, owner commission payouts, INV-YYXXXX 5% VAT tax invoices, and soft-cancel reasons.',
+      width: 1200,
+      height: 750,
+    },
+    {
       type: 'h2',
       id: 'bilingual-contracts-puppeteer-vault',
       text: 'Bilingual EN/AR RTL contracts, Puppeteer PDFs, and file vault safety',
@@ -210,7 +227,7 @@ export const propertyManagementErpSolution: Solution = {
         [
           'License model',
           'Monthly fee per unit or high base tier.',
-          '$0 per-unit fees; own the code across all buildings.',
+          'Zero per-unit fees; own the code across all buildings.',
         ],
         [
           'Arabic & RTL',

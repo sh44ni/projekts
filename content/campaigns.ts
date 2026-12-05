@@ -27,6 +27,13 @@ export interface CampaignFaq {
   answer: string;
 }
 
+export interface CampaignVisualShot {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface CampaignPage {
   slug: string;
   vertical: CampaignVertical;
@@ -44,12 +51,18 @@ export interface CampaignPage {
   proboPromptHint: string;
   heroSummaryKicker: string;
   heroSummaryTitle: string;
+  heroVisual?: {
+    src: string;
+    alt: string;
+    caption: string;
+  };
   heroHighlights: string[];
   proofHeading: string;
   proofIntro: string;
   proofClientLabel: string;
   proofCaseStudySlug: string;
   proofSolutionSlug: string;
+  proofGallery?: CampaignVisualShot[];
   claimIds: string[];
   metrics: CampaignMetric[];
   capabilitiesHeading: string;
@@ -93,6 +106,12 @@ export const CAMPAIGNS: CampaignPage[] = [
       'What goes into building an owned salon booking site with Apple & Google Wallet loyalty stamps and bilingual contracts?',
     heroSummaryKicker: 'Production proof · San Marcos, CA',
     heroSummaryTitle: 'Delivered for Glitz & Glamour Studio (Suite 101)',
+    heroVisual: {
+      src: '/case-studies/glitz/wallet-dual-passes.webp',
+      alt: 'Glitz & Glamour Studio Apple Wallet and Google Wallet 10-stamp loyalty passes synced after appointments',
+      caption:
+        'Apple Wallet (.pkpass) and Google Wallet 10-stamp loyalty passes auto-updated when visits finish.',
+    },
     heroHighlights: [
       'Removed the studio’s prior monthly third-party loyalty software subscription using owned Apple PassKit (APNs) and Google Wallet (RS256) passes.',
       '266 organic clicks and 11,851 search impressions in Google Search Console over Sep 1 – Nov 29, 2026 (reported Dec 1, 2026; 64/69 sitemap URLs indexed).',
@@ -104,6 +123,29 @@ export const CAMPAIGNS: CampaignPage[] = [
     proofClientLabel: 'Glitz & Glamour Studio (San Marcos, CA — Suite 101)',
     proofCaseStudySlug: 'glitz-and-glamour-studio',
     proofSolutionSlug: 'salon-loyalty-software',
+    proofGallery: [
+      {
+        id: 'glitz-storefront-hero',
+        src: '/case-studies/glitz/storefront-hero.webp',
+        alt: 'Glitz & Glamour Studio Next.js storefront built for San Marcos Suite 101',
+        caption:
+          'San Marcos Suite 101 Next.js storefront reaching 64 of 69 indexed sitemap URLs as of Dec 1, 2026.',
+      },
+      {
+        id: 'glitz-contract-wizard',
+        src: '/case-studies/glitz/contract-signing-wizard.webp',
+        alt: 'Bilingual English and Spanish 7-stage bridal contract signing wizard with tap-to-initial checkpoints',
+        caption:
+          '7-stage (29-step) English and Spanish bridal contract wizard with 23 tap-to-initial checkpoints.',
+      },
+      {
+        id: 'glitz-ai-kitty',
+        src: '/case-studies/glitz/ai-kitty-concierge.webp',
+        alt: 'Kitty 2.0 vision AI booking concierge inspecting uploaded client photos with staff takeover',
+        caption:
+          'Kitty 2.0 vision AI concierge reviewing style photos with one-click staff takeover in /admin/chats.',
+      },
+    ],
     claimIds: [
       'glitz-gsc-90d-clicks-impr',
       'glitz-gsc-indexed-urls',

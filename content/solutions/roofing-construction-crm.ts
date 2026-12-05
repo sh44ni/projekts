@@ -10,6 +10,14 @@ export const roofingConstructionCrmSolution: Solution = {
   group: 'industry',
   intro:
     'Custom roofing CRM software links your roof inspections, photo checklists, versioned estimates, and crew dispatch on one owned database. You track each job across clear pipeline stages with response timers and role locks. Your team stops paying per-seat SaaS fees and stops losing field photos in text threads.',
+  visual: {
+    src: '/case-studies/riseup/crm-pipeline-kanban.webp',
+    alt: 'Rise Up Roofing 5-macro and 15-stage Kanban CRM pipeline with SLA status badges',
+    caption:
+      'Rise Up Roofing FastAPI and React 19 CRM pipeline organizing roofing jobs across 5 macro stages, 15 Kanban columns, and 24h–168h SLA timers.',
+    width: 1200,
+    height: 750,
+  },
   service: 'custom-software-development',
   study: 'rise-up-construction',
   author: 'zeeshan-khan',
@@ -174,6 +182,15 @@ export const roofingConstructionCrmSolution: Solution = {
       text: 'To replace slow Word files, we built an AI and manual **Proposal Studio** using our [AI workflow automation](/services/ai-automation) guardrails. Reps build multi-option scopes from versioned catalogs, attach roof maps, and render print-exact Letter PDFs via Playwright. Before launch, the PDF engine passed **13 scenarios across 103 Letter pages** with zero overflow, backed by **145 backend tests and 44 frontend tests**.',
     },
     {
+      type: 'image',
+      src: '/case-studies/riseup/proposal-studio-editor.webp',
+      alt: 'Rise Up Roofing Proposal Studio editor building multi-option scopes and Letter PDFs',
+      caption:
+        'Rise Up Roofing Proposal Studio editor generating versioned multi-option roof scopes and Playwright Letter PDFs verified across 13 scenarios and 103 pages.',
+      width: 1200,
+      height: 750,
+    },
+    {
       type: 'p',
       text: 'Homeowners never download an app. Token links—built on the same rules as our [customer self-service portals](/solutions/customer-self-service-portal)—let clients view photos at `/inspection/[id]` and accept quotes at `/proposal/[id]`. They then e-sign a **7-page digital contract** and save **30/10-year warranty certificates** at `/warranty/[id]`.',
     },
@@ -207,7 +224,7 @@ export const roofingConstructionCrmSolution: Solution = {
         [
           'User & crew fees',
           'Monthly fee per rep, admin, and crew lead.',
-          '$0 per-seat fees; add seasonal reps and crews free.',
+          'Zero per-seat fees; add seasonal reps and crews free.',
         ],
         [
           'Pipeline & SLA gates',

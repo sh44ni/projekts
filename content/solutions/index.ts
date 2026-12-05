@@ -11,6 +11,7 @@ export interface Solution extends SeoFields {
   metaDescription?: string;
   group: SolutionGroup;
   intro: string;
+  visual?: { src: string; alt: string; caption: string; width: number; height: number };
   service: string;
   study: string;
   workflow: { title: string; text: string }[];

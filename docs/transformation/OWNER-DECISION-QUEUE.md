@@ -10,7 +10,7 @@
 
 | # | Decision Item | Safe Default Active Now | Exact Switch / Config Change When Approved | Target Release |
 |---|---|---|---|---|
-| **1** | Package starting prices (`\$1,500` Business Launch, `\$3,500` Business Growth, `\$500/mo` Monthly Partnership), boundaries & support windows | `PACKAGES_PRICING_APPROVED=false`; `lib/catalog-public.js` strips `draft` starting amounts cleanly so public HTML/RSC/UI show `"Written fixed quote"` / `"Written fixed monthly quote"` | Flip `approvalStatus: 'approved'` in [content/packages.ts](../../content/packages.ts) (after final check) and set `PACKAGES_PRICING_APPROVED=true` (and `NEXT_PUBLIC_PACKAGES_PRICING_APPROVED=true` if mirrored) | `R1` (`G5 ★`) |
+| **1** | Package starting prices (`\$1,000` Business Launch depending on initial scope, `\$3,500` Business Growth, `\$500/mo` Monthly Partnership), boundaries & support windows | **APPROVED & IMPLEMENTED (2026-12-03):** `approvalStatus: 'approved'` across [content/packages.ts](../../content/packages.ts); `From \$1,000`, `From \$3,500`, `Custom quote`, and `From \$500/mo` live on `/` & `/pricing` | Set `PACKAGES_PRICING_APPROVED=false` in env if an emergency rollback to quote-only display is ever needed | `R1` (`G5 ★` Resolved) |
 | **2** | Homepage Art Direction (`A` Calm Editorial, `B` Product-Led, or `C` Proof-Led) | Merged Direction **A** enriched with Direction B's Wallet pass & CRM diagram into [app/page.jsx](../../app/page.jsx) per `V-Design`; all three `/explorations/{a,b,c}` stay `noindex` (`Disallow: /explorations`) | Review `/explorations/a`, `/explorations/b`, `/explorations/c` locally; keep Direction A or cherry-pick B/C adjustments before production build | `R1` (`G2 ★`) |
 | **3** | Primary Hero `<h1>` confirmation (`Grow your business. Simplify your work. Own your technology.` vs `Technology built around your business.`) | Active H1 on `/`: `Grow your business. Simplify your work. Own your technology.` | If changing wording, update [app/page.jsx](../../app/page.jsx) and `expectedH1` under `'/'` in [content/page-meta.ts](../../content/page-meta.ts) | `R1` (`G2 ★`) |
 | **4** | Optional new routes `/services/business-website-development` & `/solutions/software-subscription-replacement` | Deferred behind `G0.5`/`G1` cannibalization check (`<= 0.20` 5-gram Jaccard); existing 62-URL `SEO-SINGLE-LAUNCH-MANIFEST.json` preserved intact | Add content modules, register in `SEO-SINGLE-LAUNCH-MANIFEST.json` & [content/sitemap.ts](../../content/sitemap.ts), and re-run `check-seo-quality.mjs --profile=GF` | `R1.5` (`G1 ★`) |
@@ -29,7 +29,7 @@
 ## 2. Release Promotion Flags & Staged Linux VPS Rollout (`ops/VPS-RELEASE.md`)
 
 1. **R1 Recommended Initial Production Env (Feature-Isolated Safe Rollout):**
-   - `PACKAGES_PRICING_APPROVED=false` (set `'true'` only when Decision `#1` is approved)
+   - `PACKAGES_PRICING_APPROVED=true` (founder approved `From \$1,000`, `From \$3,500`, `From \$500/mo`; set `'false'` to suppress if needed)
    - `PROBO_ADVISOR_V2=false` and `NEXT_PUBLIC_PROBO_ADVISOR_V2=false`
    - `PROBO_WEB_ANALYZER_ENABLED=false`
 2. **R2 Promotion Env (Once Decision `#6` & `#7` Approved and Live `OPENAI_API_KEY` Smoke-Tested on Staging):**

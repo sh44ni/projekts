@@ -2,6 +2,7 @@
 
 import './ContactSection.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import Container from '../shared/Container';
 import ProboCameo from '../shared/ProboCameo';
 import Reveal from '../shared/Reveal';
@@ -1062,6 +1063,12 @@ export default function ContactSection({
                 <li>Milestone timeline &amp; senior team structure</li>
                 <li>Direct reply from an engineering &amp; growth lead within 1 business day</li>
               </ul>
+              <p className="pv-contact-direct pv-mt-12">
+                <Link href="/about" prefetch={false} className="pv-inline-link">
+                  Meet our global team
+                </Link>
+                .
+              </p>
             </div>
 
             <div className="pv-contact-probo-dock">

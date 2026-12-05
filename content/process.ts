@@ -43,7 +43,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     outcome:
       'You own 100% of your website or custom system from day one, with optional monthly support for local SEO, ads, or new features.',
     deliverables: [
-      '100% repository and account ownership',
+      '100% repo and account ownership',
       'Optional flat monthly care',
       'Local SEO, ads, and feature updates',
     ],

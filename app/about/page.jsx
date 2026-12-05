@@ -177,6 +177,16 @@ export default function AboutPage() {
             ))}
           </div>
 
+          <p className="pv-card-p pv-card-p--wide pv-mt-20">
+            Every custom software project moves through four plain steps instead of vague monthly retainers. In Step 1, we write down each customer screen, staff role, database table, and third-party API rule before coding starts. You review the full written plan and fixed price up front, so scope and budget stay clear from day one.
+          </p>
+          <p className="pv-card-p pv-card-p--wide">
+            In Step 2 and Step 3, we ship weekly test builds running on real data instead of static slide mockups. Your team tries booking forms, invoice math, bilingual right-to-left screens, and user role checks while we run automated link, speed, and search tests. In Step 4, we launch on your host and hand over full Git history, SQL scripts, setup files, and Apple or Google Wallet signing keys on final payment.
+          </p>
+          <p className="pv-card-p pv-card-p--wide">
+            Because you keep every repo, domain, and cloud account in your own name, you never lose access if your needs change later. Any future engineer can read the database schema, run the local test suite, and ship updates without vendor lock-in or hidden license fees.
+          </p>
+
           <figure className="pv-prose-figure pv-mt-20">
             <img
               src="/diagrams/about-delivery-hubs.svg"
@@ -188,6 +198,23 @@ export default function AboutPage() {
             />
             <figcaption>
               How our Americas, Oman, and Pakistan hubs collaborate across four milestone gates from written scope to 100% IP handover.
+            </figcaption>
+          </figure>
+
+          <figure className="pv-prose-figure pv-mt-20">
+            <div className="pv-work-shot-wrap">
+              <img
+                className="pv-work-shot-img"
+                src="/about/global-engineering-plate.webp"
+                alt="Global engineering delivery architecture plate connecting Americas, Oman, and Pakistan teams"
+                width={1200}
+                height={750}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="pv-cs-figcaption">
+              Cross-hub engineering plate linking Americas client scoping with Oman and Pakistan build and verification teams.
             </figcaption>
           </figure>
         </section>
@@ -221,6 +248,16 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
+
+          <p className="pv-card-p pv-card-p--wide pv-mt-20">
+            Splitting design, web code, mobile apps, and local search across separate agencies causes broken handoffs and slow pages. When one shop builds a site without knowing the booking database, forms drop lead source tags and SEO edits break live workflows. Our three hubs across the Americas, the Sultanate of Oman, and Pakistan work inside one shared repo and test checklist.
+          </p>
+          <p className="pv-card-p pv-card-p--wide">
+            Christian Lavalle leads U.S. scoping, client calls, and TCO planning with Zeeshan Khan, who sets delivery standards across every account. Umar Farooq leads data models, FastAPI and Next.js code, and server security, while Bilal Ahmed leads local search, schema markup, and AI flow checks. Whether you launch a small site, move off rented sheets to SQL, or run flat-monthly ads and SEO, the same senior team stays with your build after launch.
+          </p>
+          <p className="pv-card-p pv-card-p--wide">
+            You reach the engineers who wrote your system directly by email or scheduled call, with no account reps in the middle. That direct loop cuts rework, speeds up bug fixes, and keeps your product, search pages, and CRM data in sync as your business grows.
+          </p>
         </section>
 
         <section className="pv-subpage-band" aria-labelledby="about-editorial-heading">
@@ -258,6 +295,12 @@ export default function AboutPage() {
             </p>
             <p className="pv-card-p pv-card-p--wide">
               <strong>AI-assistance disclosure:</strong> Our writers and engineers may use AI tools to help draft outlines and summarize research notes. Before any page goes live, the named human author and reviewer check every code block, number, and architecture claim line by line against primary docs and shipped codebases. We never publish unverified AI claims, made-up stats, or fake client quotes.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              That same rule holds across our sales pages, cost calculators, and client case studies. Every stated metric keeps its source repo, tool export date, and exact measurement window right next to the number. If a figure cannot be checked back to primary records or a live build, it stays out of print until an owner signs off in writing.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              Clients can verify their own project state at any time because we work in small weekly releases rather than dark multi-month blocks. You see working routes, clean SQL tables, real test runs, and live mobile views every week as the build moves from scope to launch.
             </p>
           </div>
         </section>

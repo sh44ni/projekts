@@ -29,7 +29,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/check-nextjs-page-indexability-layers.svg',
+  image: '/blog/covers/nextjs-indexability-audit.webp',
   ctaLabel: 'Book a Next.js SEO audit',
   relatedServiceSlug: 'nextjs-seo-audit',
   relatedServiceSlugs: ['nextjs-seo-audit', 'search-engine-optimization', 'web-application-development'],
@@ -251,6 +251,15 @@ console.table({
     {
       type: 'p',
       text: 'Our [client case studies](/case-studies) show why code checks matter. On [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, California (`935 W San Marcos Blvd, Suite 101`, `Next.js 16.1.1`), indexed pages grew from `7 of 45` sitemap URLs in May 2026 to **`64 of 69` submitted sitemap URLs indexed** as of Dec 1, 2026 after `308` redirect cleanup (`80/80` single-H1 pass; **`266 clicks` and `11,851 impressions`** over 90 days). Code audits also caught a `C01` soft-200 streaming bug on missing `/special-events/<slug>` routes and `C03` stale `lastmod` dates on 27 service pages.',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/glitz/gsc-growth-verified.webp',
+      alt: 'Verified Google Search Console performance and 64 of 69 indexed sitemap URLs for Glitz & Glamour Studio',
+      caption:
+        'Verified Google Search Console view for Glitz & Glamour Studio as of Dec 1, 2026: 266 clicks, 11,851 impressions over 90 days, and 64 of 69 sitemap URLs indexed.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'p',

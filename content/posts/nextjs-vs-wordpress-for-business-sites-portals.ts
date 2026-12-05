@@ -29,7 +29,7 @@ export const nextjsVsWordpressPost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/nextjs-vs-wordpress-for-business-sites-portals-matrix.svg',
+  image: '/services/nextjs-seo-audit.webp',
   ctaLabel: 'Plan your Next.js build or migration',
   relatedServiceSlug: 'web-application-development',
   relatedServiceSlugs: ['web-application-development', 'search-engine-optimization', 'nextjs-seo-audit'],

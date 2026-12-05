@@ -28,7 +28,7 @@ export const aiGuardrailsPost: BlogPost = {
   ],
   searchIntent: 'informational',
   review: 'pending-sme',
-  image: '/services/ai-automation.webp',
+  image: '/blog/covers/ai-guardrails-concierge.webp',
   ctaLabel: 'Scope a guarded AI workflow pilot',
   relatedServiceSlug: 'ai-automation',
   relatedServiceSlugs: ['ai-automation', 'custom-software-development', 'web-application-development'],
@@ -311,6 +311,15 @@ export async function approveQueuedProposal(approvalId: string, reviewerUserId: 
     {
       type: 'p',
       text: 'For live chats instead of proposals, we use one-click `isTakenOver` muting inside `/admin/chats` at Glitz & Glamour Studio (San Marcos, CA Suite 101).',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/glitz/admin-ai-chats.webp',
+      alt: 'Glitz & Glamour Studio /admin/chats staff takeover console for live AI booking threads',
+      caption:
+        'The /admin/chats console in Glitz & Glamour Studio (illustrative preview data shown): staff inspect AI conversation logs and mute automated replies in one click with isTakenOver.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'h2',

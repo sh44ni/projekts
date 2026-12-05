@@ -273,7 +273,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
     'Check role safety, mobile speed, keyboard access, and SEO tags before launch.',
   ],
   proofPillarId: 'crm-mobile',
-  proofScreens: ['booking-pipeline', 'admin-analytics', 'services-catalog'],
+  proofScreens: ['riseup-interactive-roof-estimator', 'glitz-storefront-hero'],
   portfolioIds: ['al-ghawali-manpower', 'think-on-trip', 'opulique-oman'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: ['custom-software-development', 'mobile-app-development', 'nextjs-seo-audit', 'product-design'],

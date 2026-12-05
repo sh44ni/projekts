@@ -9,6 +9,7 @@ const PRIMARY_LINKS = [
   ['Solutions', '/solutions'],
   ['Our Work', '/case-studies'],
   ['Pricing', '/pricing'],
+  ['About', '/about'],
 ];
 
 const RESOURCE_LINKS = [
@@ -16,7 +17,7 @@ const RESOURCE_LINKS = [
   ['Tools & Calculators', '/tools'],
 ];
 
-const MOBILE_EXTRA_LINKS = [['About', '/about']];
+const MOBILE_EXTRA_LINKS = [];
 
 function isPathActive(pathname, href) {
   return pathname === href || Boolean(pathname?.startsWith(`${href}/`));

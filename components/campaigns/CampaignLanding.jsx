@@ -38,6 +38,24 @@ export default function CampaignLanding({ campaign }) {
           >
             <span className="pv-work-bp-kicker">{campaign.heroSummaryKicker}</span>
             <h2 className="pv-card-h pv-card-h--lg">{campaign.heroSummaryTitle}</h2>
+            {campaign.heroVisual ? (
+              <figure className="pv-cs-figure pv-w-full">
+                <div className="pv-work-shot-wrap">
+                  <img
+                    src={campaign.heroVisual.src}
+                    alt={campaign.heroVisual.alt}
+                    width={1200}
+                    height={750}
+                    loading="eager"
+                    decoding="async"
+                    className="pv-work-shot-img"
+                  />
+                </div>
+                <figcaption className="pv-cs-figcaption">
+                  {campaign.heroVisual.caption}
+                </figcaption>
+              </figure>
+            ) : null}
             <ul className="pv-check-list pv-list-md">
               {campaign.heroHighlights.map((item) => (
                 <li key={item}>{item}</li>
@@ -86,6 +104,27 @@ export default function CampaignLanding({ campaign }) {
               .
             </p>
           </div>
+
+          {Array.isArray(campaign.proofGallery) && campaign.proofGallery.length > 0 ? (
+            <div className="pv-three-col-cards pv-mt-20">
+              {campaign.proofGallery.map((shot) => (
+                <figure key={shot.id} className="pv-cs-figure">
+                  <div className="pv-work-shot-wrap">
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      className="pv-work-shot-img"
+                    />
+                  </div>
+                  <figcaption className="pv-cs-figcaption">{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : null}
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="lp-capabilities-heading">

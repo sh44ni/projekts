@@ -29,7 +29,7 @@ export const designSystemsStartupsPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/design-systems-for-startups-when-to-build-one-maturity.svg',
+  image: '/blog/covers/design-systems-vendor-gates.webp',
   ctaLabel: 'Scope a lean UI & token kit',
   relatedServiceSlug: 'product-design',
   relatedServiceSlugs: ['product-design', 'mvp-development', 'web-application-development'],

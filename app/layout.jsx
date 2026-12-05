@@ -8,6 +8,8 @@ import {
 } from '../lib/seo';
 import ProboChatLoader from '../components/chat/ProboChatLoader';
 import AnalyticsTracker from '../components/analytics/AnalyticsTracker';
+import GoogleTagManager from '../components/analytics/GoogleTagManager';
+import DevReviewNotes from '../components/dev/DevReviewNotes';
 
 export const metadata = {
   ...buildMetadata({
@@ -58,7 +60,7 @@ export default function RootLayout({ children }) {
           <style dangerouslySetInnerHTML={{ __html: noScriptFallback }} />
         </noscript>
       </head>
-      <body>{children}<ProboChatLoader /><AnalyticsTracker /></body>
+      <body>{children}<GoogleTagManager /><ProboChatLoader /><AnalyticsTracker />{process.env.NODE_ENV === 'development' ? <DevReviewNotes /> : null}</body>
     </html>
   );
 }

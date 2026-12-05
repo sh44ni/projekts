@@ -29,7 +29,7 @@ export const productDesignProcessPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/product-design-process-discovery-to-dev-ready-ui-gates.svg',
+  image: '/services/product-design.webp',
   ctaLabel: 'Book a UI/UX discovery sprint',
   relatedServiceSlug: 'product-design',
   relatedServiceSlugs: ['product-design', 'mvp-development', 'web-application-development'],

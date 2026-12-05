@@ -5,7 +5,7 @@ export const BUYER_GOALS: BuyerGoal[] = [
     id: 'get-online',
     title: 'Get online',
     summary:
-      'Professional website development for small businesses that want to make a lasting first impression.',
+      'Professional small business website development for companies that want to make a strong first impression.',
     primaryHref: '/services/web-application-development',
     secondaryHref: '/pricing',
     ctaLabel: 'Start online',
@@ -14,7 +14,7 @@ export const BUYER_GOALS: BuyerGoal[] = [
     id: 'grow-online',
     title: 'Attract more customers',
     summary:
-      'Our local SEO services and digital advertising help customers discover your business when they need you.',
+      'Our local SEO services and digital ads help people find your business when they need you.',
     primaryHref: '/services/search-engine-optimization',
     secondaryHref: '/case-studies/glitz-and-glamour-studio',
     ctaLabel: 'Explore growth',
@@ -32,7 +32,7 @@ export const BUYER_GOALS: BuyerGoal[] = [
     id: 'own-more-spend-less',
     title: 'Own more & spend less',
     summary:
-      'Replace unneeded tool fees with custom software you own and control. Know hosting and third-party costs up front.',
+      'Replace unneeded tool fees with custom business software you own and control. Know hosting and third-party costs up front.',
     primaryHref: '/tools/custom-software-tco-calculator',
     secondaryHref: '/pricing',
     ctaLabel: 'Compare ownership costs',
@@ -45,10 +45,10 @@ export const PACKAGES: CommercialPackage[] = [
     name: 'Business Launch',
     kind: 'project',
     currency: 'USD',
-    startingPriceMinor: 150000,
+    startingPriceMinor: 100000,
     billingUnit: 'project',
-    approvalStatus: 'draft',
-    bestFit: 'Build a clear, trusted online presence.',
+    approvalStatus: 'approved',
+    bestFit: 'Build a clear, trusted online presence with fixed-price website development.',
     inclusions: [
       'Mobile and desktop responsive website.',
       'Agreed core pages with clear customer messaging.',
@@ -80,7 +80,7 @@ export const PACKAGES: CommercialPackage[] = [
     currency: 'USD',
     startingPriceMinor: 350000,
     billingUnit: 'project',
-    approvalStatus: 'draft',
+    approvalStatus: 'approved',
     bestFit: 'Win more local leads and track enquiries.',
     inclusions: [
       'Website build or redesign focused on leads.',
@@ -118,7 +118,7 @@ export const PACKAGES: CommercialPackage[] = [
     inclusions: [
       'Workflow mapping and fixed-price milestones.',
       'Custom web portals, CRMs, ERPs, or mobile apps.',
-      'Apple and Google Wallet loyalty cards.',
+      'Apple and Google mobile wallet loyalty cards.',
       'Bilingual contracts, billing, and sign-off flows.',
       'AI task helpers and clean data moves from spreadsheets.',
     ],
@@ -142,7 +142,7 @@ export const PACKAGES: CommercialPackage[] = [
     currency: 'USD',
     startingPriceMinor: 50000,
     billingUnit: 'month',
-    approvalStatus: 'draft',
+    approvalStatus: 'approved',
     bestFit: 'Steady search growth and ongoing software care.',
     inclusions: [
       'Monthly slice of website updates and uptime checks.',
@@ -259,7 +259,7 @@ export const CATALOG_SERVICES: CatalogServiceMeta[] = [
       'Apple App Store and Google Play release support under your own accounts',
     ],
     exclusions: [
-      'Apple Developer ($99/yr) and Google Play ($25 one-time) store account fees',
+      'Apple Developer ($99/yr) and Google Play (one-time developer registration) store account fees',
       'Dedicated native hardware drivers unless scoped explicitly',
     ],
     relevantIndustries: [

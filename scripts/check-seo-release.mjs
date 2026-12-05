@@ -52,9 +52,18 @@ for(const [type,hub]of [['guide','/blog'],['solution','/solutions'],['service','
   for(const p of active.filter(p=>p.type===type))if(!doc.includes(`href="${p.path}"`))errors.push(`${hub}: missing server-rendered link to ${p.path}`);
 }
 for(const asset of assets){const {r}=await fetchPage(asset);if(r.status!==200)errors.push(`Broken image ${asset}: ${r.status}`);}
+const llmsRes=await fetchPage('/llms.txt');
+if(llmsRes.r.status!==200||!llmsRes.html.startsWith('# Projekts Vision'))errors.push(`Missing or invalid /llms.txt (${llmsRes.r.status})`);
+if(!/max-age=31536000/i.test(llmsRes.r.headers.get('strict-transport-security')||''))errors.push('/llms.txt missing Strict-Transport-Security header');
+const apexRootRes=await fetchPage('/');
+if(!/max-age=31536000/i.test(apexRootRes.r.headers.get('strict-transport-security')||''))errors.push('/ missing Strict-Transport-Security header');
 // Exercise the actual host rule without leaving localhost.
-const hostResponse=await new Promise((resolve,reject)=>{const req=http.get(origin+'/solutions/salon-loyalty-software?utm_source=qa',{headers:{Host:'www.projektsvision.com'}},r=>{r.resume();resolve({status:r.statusCode,location:r.headers.location});});req.on('error',reject);});
+const hostRootResponse=await new Promise((resolve,reject)=>{const req=http.get(origin+'/',{headers:{Host:'www.projektsvision.com'}},r=>{r.resume();resolve({status:r.statusCode,location:r.headers.location,hsts:r.headers['strict-transport-security']||''});});req.on('error',reject);});
+if(hostRootResponse.status!==308||hostRootResponse.location!=='https://projektsvision.com/')errors.push(`Host root redirect returned ${hostRootResponse.status} -> ${hostRootResponse.location}`);
+if(!/max-age=31536000/i.test(hostRootResponse.hsts))errors.push('Host root redirect missing Strict-Transport-Security header');
+const hostResponse=await new Promise((resolve,reject)=>{const req=http.get(origin+'/solutions/salon-loyalty-software?utm_source=qa',{headers:{Host:'www.projektsvision.com'}},r=>{r.resume();resolve({status:r.statusCode,location:r.headers.location,hsts:r.headers['strict-transport-security']||''});});req.on('error',reject);});
 if(hostResponse.status!==308||hostResponse.location!=='https://projektsvision.com/solutions/salon-loyalty-software?utm_source=qa')errors.push('Host redirect did not preserve path/query');
+if(!/max-age=31536000/i.test(hostResponse.hsts))errors.push('Host redirect missing Strict-Transport-Security header');
 for(const {source,destination}of redirects){
   const {r}=await fetchPage(source,{redirect:'manual'});
   if(r.status!==301&&r.status!==308){errors.push(`Redirect ${source}: expected 301/308, received ${r.status}`);continue;}

@@ -1,14 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const INTERACTION_EVENTS = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
 
 export default function ProboChatLoader() {
+  const pathname = usePathname() || '/';
+  const privateRoute = pathname.startsWith('/crm');
   const [Widget, setWidget] = useState(null);
   const [initialOpenPayload, setInitialOpenPayload] = useState(null);
 
   useEffect(() => {
+    if (privateRoute) return;
     let cancelled = false;
     let loading = false;
     let idleId = null;
@@ -79,8 +83,8 @@ export default function ProboChatLoader() {
       window.removeEventListener('pv:open-probo', onOpenChat);
       cleanupTriggers();
     };
-  }, []);
+  }, [privateRoute]);
 
-  if (!Widget) return null;
+  if (privateRoute || !Widget) return null;
   return <Widget initialOpenPayload={initialOpenPayload} />;
 }

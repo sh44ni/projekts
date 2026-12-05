@@ -16,6 +16,7 @@ import {
   SERVICE_PRICING,
 } from '../../content/pricing';
 import { getPublishedServices } from '../../content/services';
+import { getPublicCatalog } from '../../lib/catalog-public';
 import { getPageMeta } from '../../content/page-meta';
 import { SITE } from '../../content/site';
 import {
@@ -28,7 +29,7 @@ export const metadata = buildMetadata({
   title: 'Software Development Pricing & Plans | Projekts Vision',
   ogTitle: getPageMeta('/pricing')?.ogTitle,
   description:
-    'Compare written fixed project quotes, Monthly Digital Partnership care, and 100% source code ownership with zero hourly billing across 10 services.',
+    'Website & software development pricing: plans from $1,000 and $3,500, custom fixed quotes, and monthly SEO/care from $500/mo with 100% code ownership.',
   path: '/pricing',
   published: true,
 });
@@ -95,6 +96,7 @@ const QUOTE_STEPS = [
 
 export default function PricingPage() {
   const services = getPublishedServices();
+  const { packages } = getPublicCatalog();
   const breadcrumbs = [
     { label: 'Home', href: '/' },
     { label: 'Pricing', href: '/pricing' },
@@ -107,8 +109,34 @@ export default function PricingPage() {
     name: 'Software Development Pricing: Fixed Quotes & Monthly Plans',
     url: `${SITE.url}/pricing`,
     description:
-      'Compare written fixed project quotes, Monthly Digital Partnership care, and 100% source code ownership with zero hourly billing across 10 services.',
+      'Website & software development pricing: plans from $1,000 and $3,500, custom fixed quotes, and monthly SEO/care from $500/mo with 100% code ownership.',
     isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: {
+      '@type': 'OfferCatalog',
+      name: 'Projekts Vision Software & Growth Packages',
+      itemListElement: packages.map((pkg) => ({
+        '@type': 'Offer',
+        name: pkg.name,
+        description: pkg.bestFit,
+        url: `${SITE.url}${pkg.ctaHref}`,
+        ...(pkg.startingPriceMinor !== null
+          ? {
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                minPrice: pkg.startingPriceMinor / 100,
+                priceCurrency: pkg.currency,
+                ...(pkg.billingUnit === 'month' ? { unitCode: 'MON' } : {}),
+              },
+            }
+          : {}),
+        itemOffered: {
+          '@type': 'Service',
+          name: pkg.name,
+          description: pkg.bestFit,
+          provider: { '@id': `${SITE.url}/#organization` },
+        },
+      })),
+    },
   };
 
   return (
@@ -139,7 +167,7 @@ export default function PricingPage() {
               before work starts, and you own 100% of your code and accounts.
             </p>
             <p className="pv-subpage-intro">
-              <InlineText text="Weighing monthly SaaS tools against an owned build first? Test your numbers in our free [custom software TCO calculator](/tools/custom-software-tco-calculator) or [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)." />
+              <InlineText text="Weighing monthly SaaS tools against an owned build first? Explore our [planning tools hub](/tools), browse [industry workflow solutions](/solutions), or meet our [global senior team](/about) before modeling your [custom software TCO](/tools/custom-software-tco-calculator)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
@@ -178,9 +206,9 @@ export default function PricingPage() {
             Packages, custom builds, and written fixed quotes
           </h2>
           <p className="pv-card-p--intro">
-            Start with Business Launch or Business Growth, or request a Custom Business Solutions
-            scope for portals, CRMs, apps, and Wallet passes. Exact starting figures appear once
-            confirmed in your written quote—never padded by hourly estimates.
+            Start with Business Launch (from $1,000 depending on initial scope) or Business Growth
+            (from $3,500), add Monthly Digital Partnership care (from $500/mo), or request a Custom
+            Business Solutions fixed quote for portals, CRMs, apps, and Wallet passes.
           </p>
           <PackageCards />
         </Reveal>
@@ -344,6 +372,84 @@ export default function PricingPage() {
                 <p className="pv-card-p">{step.detail}</p>
               </article>
             ))}
+          </div>
+
+          <figure className="pv-cs-figure pv-mt-20">
+            <div className="pv-work-shot-wrap">
+              <img
+                src="/pricing/scope-milestone-plate.webp"
+                alt="Written software scope and milestone schedule plate showing fixed-quote deliverables and staging sign-off gates"
+                width={1200}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                className="pv-work-shot-img"
+              />
+            </div>
+            <figcaption className="pv-cs-figcaption">
+              Written milestone scope format separating Phase 1 launch deliverables, weekly staging checks, and optional Phase 2 additions before coding begins.
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <Reveal as="section" className="pv-subpage-band" aria-labelledby="pricing-proof-builds-heading">
+          <h2 id="pricing-proof-builds-heading" className="pv-subpage-h2">
+            Real systems shipped under written fixed milestone scopes
+          </h2>
+          <p className="pv-card-p--intro">
+            Every custom quote maps directly to working software modules verified on staging before milestone sign-off.
+          </p>
+          <div className="pv-three-col-cards">
+            <figure className="pv-cs-figure">
+              <div className="pv-work-shot-wrap">
+                <img
+                  src="/case-studies/glitz/storefront-hero.webp"
+                  alt="Glitz & Glamour Studio Next.js storefront and Wallet loyalty platform"
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                  className="pv-work-shot-img"
+                />
+              </div>
+              <figcaption className="pv-cs-figcaption">
+                Glitz &amp; Glamour Studio storefront, auto-stamped Wallet passes, and EN/ES booking flow in San Marcos.
+              </figcaption>
+            </figure>
+
+            <figure className="pv-cs-figure">
+              <div className="pv-work-shot-wrap">
+                <img
+                  src="/case-studies/riseup/crm-pipeline-kanban.webp"
+                  alt="Rise Up Roofing 15-stage CRM pipeline and job workflow board"
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                  className="pv-work-shot-img"
+                />
+              </div>
+              <figcaption className="pv-cs-figcaption">
+                Rise Up Roofing 15-stage CRM pipeline, inspection tracking, and field estimation portal.
+              </figcaption>
+            </figure>
+
+            <figure className="pv-cs-figure">
+              <div className="pv-work-shot-wrap">
+                <img
+                  src="/case-studies/telal/contracts-bilingual-wizard.webp"
+                  alt="Telal Al-Bidaya bilingual English and Arabic leasing contract wizard"
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                  className="pv-work-shot-img"
+                />
+              </div>
+              <figcaption className="pv-cs-figcaption">
+                Telal Al-Bidaya bilingual English and Arabic leasing contract wizard and property operations ledger.
+              </figcaption>
+            </figure>
           </div>
         </Reveal>
 

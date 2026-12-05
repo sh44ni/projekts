@@ -24,6 +24,14 @@ export const bilingualContractSigningSolution: Solution = {
   review: 'pending-sme',
   intro:
     'Bilingual contract signing software ties lawyer-approved templates, server price math, mobile clause steps, and locked PDF files into one clear workflow. Instead of editing static two-language PDFs by hand, your team sends matched English, Spanish, or Arabic RTL deals straight from live order data.',
+  visual: {
+    src: '/case-studies/telal/contracts-bilingual-wizard.webp',
+    alt: 'Telal Al-Bidaya v2 bilingual English and Arabic RTL contract wizard for property leases and sales',
+    caption:
+      'Telal Al-Bidaya v2 bilingual EN/AR RTL contract wizard pairing server-computed 3-decimal OMR totals and Arabic legal words with Puppeteer PDF output.',
+    width: 1200,
+    height: 750,
+  },
   service: 'custom-software-development',
   study: 'glitz-and-glamour-studio',
   workflow: [

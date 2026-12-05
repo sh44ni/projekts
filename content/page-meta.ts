@@ -164,8 +164,8 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
       'no hourly billing software agency',
     ],
     searchIntent: 'commercial',
-    updatedAt: '2026-12-01',
-    lastReviewedAt: '2026-12-01',
+    updatedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-03',
     ogTitle: 'Software Development Pricing — Fixed Quotes & Monthly Plans',
     review: 'pending-sme',
     sources: [

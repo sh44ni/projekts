@@ -15,6 +15,7 @@ import {
 } from '../../../components/work/WorkStaticPrimitives';
 import { WorkPreviewVisual } from '../../../components/work/WorkPrimitives';
 import { getPublishedServices, getServiceBySlug } from '../../../content/services';
+import { SERVICE_PROOF_SCREENS } from '../../../content/service-enrichment';
 import { getPublishedCaseStudies } from '../../../content/case-studies';
 import { CLIENTS } from '../../../content/clients';
 import { UPCOMING_PORTFOLIO_PROJECTS } from '../../../content/portfolio';
@@ -150,12 +151,13 @@ export default async function ServiceDetailPage({ params }) {
       : null;
 
   const matchedScreens =
-    relatedCaseStudy && Array.isArray(service.proofScreens) && service.proofScreens.length
+    Array.isArray(service.proofScreens) && service.proofScreens.length
       ? service.proofScreens
           .map(
             (id) =>
-              relatedCaseStudy.gallery?.find((g) => g.id === id) ||
-              relatedCaseStudy.showcaseScreens?.find((s) => s.id === id)
+              SERVICE_PROOF_SCREENS[id] ||
+              relatedCaseStudy?.gallery?.find((g) => g.id === id) ||
+              relatedCaseStudy?.showcaseScreens?.find((s) => s.id === id)
           )
           .filter(Boolean)
       : [];
@@ -166,7 +168,7 @@ export default async function ServiceDetailPage({ params }) {
       ? relatedCaseStudy.metrics
       : [];
 
-  const hasProofSection = Boolean(relatedCaseStudy || matchedPortfolio.length > 0);
+  const hasProofSection = Boolean(relatedCaseStudy || matchedPortfolio.length > 0 || matchedScreens.length > 0);
   const afterContactSteps = PROCESS_STEPS.slice(0, 3);
   const { services: catalogServices } = getPublicCatalog();
   const catalogMeta = catalogServices.find((item) => item.id === service.slug) || null;
@@ -469,8 +471,8 @@ export default async function ServiceDetailPage({ params }) {
                       <img
                         src={shot.src}
                         alt={shot.alt}
-                        width={shot.width}
-                        height={shot.height}
+                        width={shot.width || 1200}
+                        height={shot.height || 750}
                         loading="lazy"
                         decoding="async"
                         className="pv-work-shot-img"

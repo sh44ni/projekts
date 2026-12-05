@@ -29,7 +29,7 @@ export const walletLoyaltyPost: BlogPost = {
   ],
   searchIntent: 'commercial',
   review: 'pending-sme',
-  image: '/case-studies/glitz/loyalty-wallet-pass.webp',
+  image: '/blog/covers/wallet-pass-architecture.webp',
   ctaLabel: 'Scope an owned Wallet loyalty build',
   relatedServiceSlug: 'mobile-app-development',
   relatedServiceSlugs: [

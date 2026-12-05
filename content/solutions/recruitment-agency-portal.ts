@@ -10,6 +10,14 @@ export const recruitmentAgencyPortalSolution: Solution = {
   group: 'industry',
   intro:
     'A custom recruitment agency portal links candidate intake, five-state file checks, sponsor shortlists, and visa steps in one role-locked web app. Sponsors view safe profile cards for their own job requests while your staff guard raw ID scans and own the code with zero per-seat fees.',
+  visual: {
+    src: '/solutions/recruitment-agency-portal.webp',
+    alt: 'Architectural capability model for a recruitment agency portal with candidate vetting and sponsor shortlist boundaries',
+    caption:
+      'Architectural capability model illustrating five-state candidate file vetting, IDOR-locked sponsor shortlists, visa stage queues, and placement handover.',
+    width: 1200,
+    height: 750,
+  },
   service: 'web-application-development',
   study: 'al-ghawali-manpower',
   author: 'zeeshan-khan',
@@ -233,7 +241,7 @@ export const recruitmentAgencyPortalSolution: Solution = {
         [
           'User fees',
           'Monthly charge per recruiter, clerk, and portal add-on.',
-          '$0 per-seat fees; add clerks and partner agents free.',
+          'Zero per-seat fees; add clerks and partner agents free.',
         ],
         [
           'Visa & health checks',

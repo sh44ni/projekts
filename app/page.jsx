@@ -11,15 +11,15 @@ import PricingBand from '../components/sections/PricingBand';
 import FaqSection from '../components/sections/FaqSection';
 import ContactSection from '../components/sections/ContactSection';
 import SiteFooter from '../components/sections/SiteFooter';
+import HomeWorkShowcase from '../components/home/HomeWorkShowcase';
 import BusinessGoalTiles from '../components/ui/BusinessGoalTiles';
 import OwnershipComparison from '../components/ui/OwnershipComparison';
 import ProboContextTrigger from '../components/ui/ProboContextTrigger';
 import { getClients } from '../content/clients';
 import { FAQ_ITEMS } from '../content/faq';
-import { FOUNDED_YEAR } from '../content/portfolio';
 import { getPageMeta } from '../content/page-meta';
 import { SITE } from '../content/site';
-import { getPublicCatalog } from '../lib/catalog-public';
+import { isPricingApproved } from '../lib/catalog-public';
 import { buildMetadata } from '../lib/seo';
 
 export const metadata = buildMetadata({
@@ -39,9 +39,41 @@ const HOME_FAQ_IDS = new Set([
   'mvp-timeline',
 ]);
 
+function buildExtraHomeFaqs(pricingApproved) {
+  return [
+    {
+      id: 'home-qa-basic-website-package',
+      question: 'Which service package is best if I only need a basic business website?',
+      answer: pricingApproved
+        ? 'The Business Launch package is the clearest fit for a simple, trusted online presence. It starts at $1,000, depending on the project size. This includes a responsive website, core pages, an enquiry form, basic search, traffic setup, launch, and handover.'
+        : 'The Business Launch package is the clearest fit for a simple, trusted online presence under a written fixed quote. This includes a responsive website, core pages, an enquiry form, basic search, traffic setup, launch, and handover.',
+    },
+    {
+      id: 'home-qa-growth-vs-launch',
+      question: 'When should a business choose Business Growth instead of Business Launch?',
+      answer:
+        'Business Growth is better when the goal is not just having a website, but winning more local leads and tracking enquiries. It includes service and city pages for local searches. It has a stronger technical SEO base. There is lead capture linked to a simple CRM tool. It also features goal or call tracking.',
+    },
+    {
+      id: 'home-qa-industries-built',
+      question: 'What kinds of businesses has Projekts Vision already built systems for?',
+      answer:
+        'The live examples include beauty appointments, roofing and construction, property management, recruitment, security, travel, and retail. These projects include different types of websites. They feature local SEO pages, booking platforms, CRMs, and ERPs. They also have wallet loyalty systems, bilingual contracts, and workflow automation.',
+    },
+    {
+      id: 'home-qa-monthly-costs',
+      question: 'Does owning custom software mean there are no monthly costs at all?',
+      answer:
+        'No. Ownership can reduce or replace unnecessary SaaS subscriptions, but unavoidable third-party costs still remain. These can include hosting, domains, payment processing, API usage, and AI or SMS usage. They also cover paid media spending and store account fees, like the Apple Developer fee for Wallet passes.',
+    },
+  ];
+}
+
 const FEATURED_GUIDES = [
   {
     href: '/blog/custom-software-vs-off-the-shelf-saas-tco-guide',
+    thumb: '/services/media/thumb-ops.webp',
+    alt: 'Custom business operations system replacing overlapping SaaS subscriptions',
     title: 'Custom software vs off-the-shelf SaaS cost guide',
     summary:
       'Compare 24-month subscription bills against building software your business owns, including hosting and maintenance.',
@@ -49,6 +81,8 @@ const FEATURED_GUIDES = [
   },
   {
     href: '/blog/how-much-does-custom-software-development-cost',
+    thumb: '/services/media/thumb-mvp.webp',
+    alt: 'Written milestone scoping and fixed-quote planning architecture for software builds',
     title: 'How much does custom software cost?',
     summary:
       'See how user roles, external integrations, and milestone scoping determine a written fixed quote.',
@@ -56,6 +90,8 @@ const FEATURED_GUIDES = [
   },
   {
     href: '/blog/apple-google-wallet-loyalty-cards-for-business',
+    thumb: '/services/media/thumb-studio.webp',
+    alt: 'Branded digital salon stamp pass running inside Apple Wallet and Google Wallet',
     title: 'Apple & Google Wallet loyalty cards for businesses',
     summary:
       'Learn how lock-screen stamp cards work after completed visits without charging customers to install an app.',
@@ -63,6 +99,8 @@ const FEATURED_GUIDES = [
   },
   {
     href: '/blog/programmatic-local-seo-nextjs-technical-checklist',
+    thumb: '/services/media/thumb-storefront.webp',
+    alt: 'Clean Next.js local storefront pages indexed clearly in Google Search Console',
     title: 'Local SEO and service-area page structure',
     summary:
       'How real project photos, clean URLs, and clear service copy help local customers find your business on Google.',
@@ -73,9 +111,11 @@ const FEATURED_GUIDES = [
 export default function HomePage() {
   const clients = getClients();
   const homeEvidenceCount = getPageMeta('/')?.evidence?.length;
-  const homeFaqs = FAQ_ITEMS.filter((item) => HOME_FAQ_IDS.has(item.id));
-  const { packages } = getPublicCatalog();
-  const monthlyPackage = packages.find((pkg) => pkg.kind === 'monthly');
+  const pricingApproved = isPricingApproved();
+  const homeFaqs = [
+    ...FAQ_ITEMS.filter((item) => HOME_FAQ_IDS.has(item.id)),
+    ...buildExtraHomeFaqs(pricingApproved),
+  ];
 
   return (
     <>
@@ -215,8 +255,8 @@ export default function HomePage() {
               </h1>
 
               <p className="hero-subhead" data-subhead="">
-                We help businesses attract more customers with professional websites, local SEO
-                services and custom business software built around the way they work.
+                We help businesses get more customers. We create professional websites, offer local
+                SEO services, and build custom software that fits their needs.
               </p>
 
               <div className="hero-cta-group">
@@ -343,19 +383,8 @@ export default function HomePage() {
 
         <HeroSection />
 
-        {/* Section 2: Trust Strip */}
-        <ClientsStrip clients={clients} />
-        <div className="pv-clients-meta-bar">
-          <span>
-            <strong>Founded {FOUNDED_YEAR}.</strong> Teams in the Americas, Oman, and Pakistan.
-          </span>
-          <span>
-            <strong>7 live client systems.</strong> Running in daily use.
-          </span>
-          <span>
-            <strong>Direct senior leads.</strong> Zeeshan Khan and Christian Lavalle.
-          </span>
-        </div>
+        {/* Section 2: Unified Trust Monument & Client Strip */}
+        <ClientsStrip clients={clients} showStats />
 
         {/* Section 3: Business Goals (Direction A Sticky Split) */}
         <section className="pv-home-band" id="goals" aria-labelledby="goals-heading">
@@ -367,7 +396,7 @@ export default function HomePage() {
                 </h2>
                 <p className="pv-home-lead">
                   Start with the outcome your business needs most right now. Pick a clear website,
-                  stronger local Google visibility, streamlined daily work, or fewer monthly
+                  stronger local Google visibility, smoother daily work, or fewer monthly
                   software tools. Each path links plain-English guidance with fixed quotes, real
                   client proof, and software your team owns outright.
                 </p>
@@ -383,244 +412,8 @@ export default function HomePage() {
           </Container>
         </section>
 
-        {/* Section 4: Featured Work (Direction A Editorial Stories + Direction B Visual Proof) */}
-        <section
-          className="pv-home-band"
-          id="work"
-          data-featured-work=""
-          aria-labelledby="work-heading"
-        >
-          <Container>
-            <div className="pv-home-section-head">
-              <div>
-                <h2 id="work-heading" className="pv-h2">
-                  Real businesses. Real solutions.
-                </h2>
-                <p className="pv-home-lead">
-                  Every platform below runs live today. Each system carries measured Search Console
-                  data and workflows shaped around how the team works.
-                </p>
-              </div>
-              <Link href="/case-studies" prefetch={false} className="pv-section-link">
-                <span>Browse all client case studies</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-
-            <div className="pv-home-stories">
-              <article className="pv-home-story">
-                <div className="pv-home-story-media">
-                  <img
-                    src="/case-studies/glitz/storefront-hero.webp"
-                    alt="Glitz & Glamour Studio booking website and service pages in San Marcos, California"
-                    width={1200}
-                    height={750}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <span className="pv-home-story-kicker">Beauty &amp; Appointments · San Marcos, CA.</span>
-                  <h3 className="pv-home-story-title">
-                    Glitz &amp; Glamour Studio — owned booking platform, Wallet loyalty, and local
-                    SEO.
-                  </h3>
-                  <p className="pv-home-lead">
-                    We replaced monthly loyalty SaaS fees and paper bridal forms with one owned
-                    booking site. The launch includes Apple and Google Wallet stamps, an AI style
-                    assistant with staff takeover, and bilingual contracts.
-                  </p>
-                  <ul className="pv-home-fact-list">
-                    <li>
-                      266 clicks and 11,851 search impressions in 90 days (Sep 1 – Nov 29, 2026;
-                      +77.7% impressions vs prior 90 days).
-                    </li>
-                    <li>
-                      64 of 69 submitted sitemap URLs indexed in Google Search Console (Dec 1,
-                      2026).
-                    </li>
-                  </ul>
-                  <div className="pv-home-actions">
-                    <Link
-                      href="/case-studies/glitz-and-glamour-studio"
-                      prefetch={false}
-                      className="pv-inline-link"
-                    >
-                      Read the Glitz &amp; Glamour case study
-                    </Link>
-                  </div>
-                </div>
-              </article>
-
-              <article className="pv-home-story">
-                <div>
-                  <span className="pv-home-story-kicker">
-                    Roofing &amp; Construction · California (riseuprac.com).
-                  </span>
-                  <h3 className="pv-home-story-title">
-                    Rise Up Roofing &amp; Construction — local search pages connected to a custom
-                    CRM.
-                  </h3>
-                  <p className="pv-home-lead">
-                    We linked 32 California city service pages to one 15-stage CRM pipeline. Digital
-                    estimates and Proposal Studio contracts help enquiries move cleanly from first
-                    call to finished roof.
-                  </p>
-                  <ul className="pv-home-fact-list">
-                    <li>
-                      24,081 search impressions and 68 clicks across 56 ranking pages (Sep 5 – Oct 8,
-                      2026 GSC export).
-                    </li>
-                    <li>81 canonical URLs live alongside Proposal Studio and job management.</li>
-                  </ul>
-                  <div className="pv-home-actions">
-                    <Link
-                      href="/case-studies/rise-up-construction"
-                      prefetch={false}
-                      className="pv-inline-link"
-                    >
-                      Read the Rise Up Roofing case study
-                    </Link>
-                  </div>
-                </div>
-                <div className="pv-home-story-media">
-                  <img
-                    src="/case-studies/riseup/storefront-hero.webp"
-                    alt="Rise Up Roofing & Construction customer website and project enquiry portal"
-                    width={1200}
-                    height={750}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </article>
-            </div>
-
-            {/* Direction B Visual Proof Cards: Wallet Pass & CRM Pipeline Diagram */}
-            <div className="pv-home-b-visuals" aria-label="Systems in daily use">
-              <article className="pv-home-visual-card">
-                <div className="pv-home-visual-shot">
-                  <img
-                    src="/case-studies/glitz/loyalty-wallet-pass.webp"
-                    alt="Apple Wallet and Google Wallet salon loyalty stamp card for Glitz & Glamour Studio"
-                    width={1200}
-                    height={750}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <h3 className="pv-home-visual-title">Automatic Wallet loyalty passes</h3>
-                  <p className="pv-home-visual-copy">
-                    Customers save your loyalty card to Apple Wallet or Google Wallet with zero app
-                    downloads. Completed visits stamp automatically—removing monthly third-party
-                    loyalty fees while hosting and the $99/yr Apple Developer account stay separate.
-                  </p>
-                </div>
-                <Link
-                  href="/services/apple-google-wallet-development"
-                  prefetch={false}
-                  className="pv-inline-link"
-                >
-                  See Apple and Google Wallet loyalty development
-                </Link>
-              </article>
-
-              <article className="pv-home-visual-card">
-                <div className="pv-home-visual-shot">
-                  <img
-                    src="/diagrams/roofing-construction-crm-pipeline.svg"
-                    alt="Diagram of Rise Up Roofing 15-stage enquiry-to-job CRM pipeline"
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <h3 className="pv-home-visual-title">Internal pipeline matched to your team</h3>
-                  <p className="pv-home-visual-copy">
-                    Web enquiries flow straight into estimating, digital contracts, and job
-                    delivery stages tailored to your crew instead of forcing your staff into rigid
-                    per-seat software templates.
-                  </p>
-                </div>
-                <Link
-                  href="/solutions/roofing-construction-crm"
-                  prefetch={false}
-                  className="pv-inline-link"
-                >
-                  See the roofing CRM workflow blueprint
-                </Link>
-              </article>
-            </div>
-
-            {/* Additional Live Client Systems */}
-            <div className="pv-home-more-wrap">
-              <h3 className="pv-home-visual-title">More live production systems</h3>
-              <div className="pv-home-more-grid">
-                <article className="pv-home-more-card">
-                  <div>
-                    <span className="pv-home-more-meta">Muscat, Oman · Property ERP</span>
-                    <h4 className="pv-home-more-title">Telal Al-Bidaya</h4>
-                    <p className="pv-home-visual-copy">
-                      Replaced manual Word and spreadsheet lease tracking with a bilingual English
-                      and Arabic RTL system featuring 5-section rental and 7-section sale contracts,
-                      rent ledgers, 0.001 OMR precision, and 5% VAT calculation features.
-                    </p>
-                  </div>
-                  <Link
-                    href="/case-studies/telal-al-bidaya"
-                    prefetch={false}
-                    className="pv-inline-link"
-                  >
-                    Read the Telal Al-Bidaya case study
-                  </Link>
-                </article>
-
-                <article className="pv-home-more-card">
-                  <div>
-                    <span className="pv-home-more-meta">
-                      Oman · Staffing Portal (alghawalimanpower.com)
-                    </span>
-                    <h4 className="pv-home-more-title">Al Ghawali Manpower</h4>
-                    <p className="pv-home-visual-copy">
-                      Candidate placement, client booking requests, and document tracking built in
-                      one structured portal on alghawalimanpower.com.
-                    </p>
-                  </div>
-                  <Link
-                    href="/solutions/recruitment-agency-portal"
-                    prefetch={false}
-                    className="pv-inline-link"
-                  >
-                    See the recruitment portal blueprint
-                  </Link>
-                </article>
-
-                <article className="pv-home-more-card">
-                  <div>
-                    <span className="pv-home-more-meta">
-                      Pakistan · Security Ops (himalayasecurity.com)
-                    </span>
-                    <h4 className="pv-home-more-title">Himalaya Security</h4>
-                    <p className="pv-home-visual-copy">
-                      Commercial security service presence and workforce dispatch foundation built
-                      for local and national visibility on himalayasecurity.com.
-                    </p>
-                  </div>
-                  <Link
-                    href="/solutions/security-workforce-dispatch"
-                    prefetch={false}
-                    className="pv-inline-link"
-                  >
-                    See the security dispatch blueprint
-                  </Link>
-                </article>
-              </div>
-            </div>
-          </Container>
-        </section>
+        {/* Section 4: Interactive Case Study Showcases + Metrics */}
+        <HomeWorkShowcase />
 
         {/* Section 5: Grouped Services */}
         <ServicesSection />
@@ -652,58 +445,7 @@ export default function HomePage() {
         {/* Section 8: How We Work */}
         <ProcessSection />
 
-        {/* Section 9: Ongoing Partnership */}
-        <section className="pv-home-band" id="partnership" aria-labelledby="partnership-heading">
-          <Container>
-            <article className="pv-partnership-band">
-              <div>
-                <h2 id="partnership-heading" className="pv-h2">
-                  One team that understands your business
-                </h2>
-                <p className="pv-home-lead">
-                  After launch, run everything in house or keep our team on an optional flat
-                  monthly plan. We cover website care, local SEO fixes, Google and Meta Ads, and
-                  new features. Ad budgets, hosting, domains, and API usage stay billed directly to
-                  you.
-                </p>
-                {monthlyPackage ? (
-                  <p className="pv-package-price pv-mt-12">
-                    {monthlyPackage.startingPriceFormatted || 'Written fixed monthly quote.'}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="pv-package-actions">
-                <ul className="pv-package-list pv-m-0">
-                  <li>Monthly slice of website updates and uptime checks.</li>
-                  <li>Local and technical SEO fixes tracked in Search Console.</li>
-                  <li>Google Search and Meta Ads run inside your own ad accounts.</li>
-                  <li>Workflow and AI assistant refinements as your team grows.</li>
-                </ul>
-                <div className="pv-goal-actions">
-                  <Link
-                    href="/contact?package=monthly-partnership"
-                    prefetch={false}
-                    className="btn-secondary"
-                  >
-                    <span>Discuss monthly support</span>
-                  </Link>
-                  <Link href="/pricing" prefetch={false} className="pv-inline-link">
-                    Compare fixed quotes and monthly plans
-                  </Link>
-                  <ProboContextTrigger
-                    label="Ask Probo about monthly care"
-                    contextType="package"
-                    contextId="monthly-partnership"
-                    promptHint="How does the optional monthly digital partnership work after launch?"
-                  />
-                </div>
-              </div>
-            </article>
-          </Container>
-        </section>
-
-        {/* Section 10: Plain-English Business FAQ */}
+        {/* Section 9: Plain-English Business FAQ */}
         <FaqSection items={homeFaqs} />
 
         {/* Section 11: Compact Practical Guides + Final Direct Contact */}
@@ -735,13 +477,27 @@ export default function HomePage() {
             <div className="pv-guides-grid">
               {FEATURED_GUIDES.map((guide) => (
                 <article key={guide.href} className="pv-guide-card">
-                  <div>
-                    <h3 className="pv-guide-title">{guide.title}</h3>
-                    <p className="pv-guide-copy">{guide.summary}</p>
+                  {guide.thumb ? (
+                    <div className="pv-guide-thumb">
+                      <img
+                        src={guide.thumb}
+                        alt={guide.alt}
+                        width={640}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  ) : null}
+                  <div className="pv-guide-body">
+                    <div>
+                      <h3 className="pv-guide-title">{guide.title}</h3>
+                      <p className="pv-guide-copy">{guide.summary}</p>
+                    </div>
+                    <Link href={guide.href} prefetch={false} className="pv-inline-link">
+                      {guide.cta}
+                    </Link>
                   </div>
-                  <Link href={guide.href} prefetch={false} className="pv-inline-link">
-                    {guide.cta}
-                  </Link>
                 </article>
               ))}
             </div>
@@ -768,6 +524,9 @@ export default function HomePage() {
                   contextId="final-cta"
                   promptHint="Help me outline which service or starting package makes the most sense for my business."
                 />
+                <Link href="/contact" prefetch={false} className="pv-inline-link">
+                  View scoping checklist &amp; NDA terms
+                </Link>
               </div>
             </div>
           </Container>

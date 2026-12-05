@@ -10,6 +10,14 @@ export const securityWorkforceDispatchSolution: Solution = {
   group: 'industry',
   intro:
     'Custom security workforce dispatch software connects corporate guard quotes, site risk briefs, shift overlap checks, and post rosters in one role-locked CRM. Sales quotes stay off active boards until a supervisor locks cleared guards, letting you cut per-guard SaaS fees and shield private HR files.',
+  visual: {
+    src: '/solutions/security-workforce-dispatch.webp',
+    alt: 'Architectural capability model for security workforce dispatch separating quotes from committed guard rosters',
+    caption:
+      'Architectural capability model illustrating SLA quote intake, site risk briefs, shift-overlap roster gates, and NIST-aligned HR data locks.',
+    width: 1200,
+    height: 750,
+  },
   service: 'custom-software-development',
   study: 'himalaya-security',
   author: 'umar-farooq',
@@ -229,7 +237,7 @@ export const securityWorkforceDispatchSolution: Solution = {
         [
           'Guard license fees',
           'Monthly charge per active officer or supervisor.',
-          '$0 per-guard fees; scale from 50 to 2,000+ guards flat.',
+          'Zero per-guard fees; scale from 50 to 2,000+ guards flat.',
         ],
         [
           'Quote-to-roster flow',

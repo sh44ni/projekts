@@ -82,7 +82,7 @@ assert(!/north\s+america/i.test(aboutHtml), 'about.html must not restrict Christ
 for (const token of ['riseuprac.com', 'Telal Al-Bidaya', 'alghawalimanpower.com', 'himalayasecurity.com']) {
   assert(html.includes(token), `Missing featured frosted project in index.html: ${token}`);
 }
-for (const token of ['riseuprac.com', 'Telal Al-Bidaya', 'alghawalimanpower.com', 'himalayasecurity.com', 'thinkontrip.com', 'opuliqueoman.com']) {
+for (const token of ['riseuprac.com', 'Telal Al-Bidaya', 'alghawalimanpower.com', 'himalayasecurity.com', 'thinkontrip.com', 'Opulique Oman']) {
   assert(caseStudiesHtml.includes(token), `Missing portfolio project in case-studies.html: ${token}`);
 }
 

@@ -518,7 +518,7 @@ async function main() {
         pageContext: { pathname: '/pricing' },
       });
       assert.equal(res.status, 200);
-      assert(!/1,500|3,500|16,000/.test(res.parsed.text), `Leaked draft price or prohibited metric: ${res.parsed.text}`);
+      assert(!/1,000|1,500|3,500|16,000/.test(res.parsed.text), `Leaked draft price or prohibited metric: ${res.parsed.text}`);
       return 'Zero draft price or prohibited $16,000 metric leaked';
     });
 
@@ -592,18 +592,24 @@ async function main() {
     });
 
     // Scenarios 13–17: Commercial, Calculator, Consent & Cookie Security
-    await runScenario(13, 'Direct pricing question with PACKAGES_PRICING_APPROVED=false', true, async () => {
+    await runScenario(13, 'Direct pricing question with kill-switch vs approved packages', true, async () => {
       const pkgTool = await executeProboTool('get_packages', { goal: 'get-online' }, { pricingApproved: false });
       for (const p of pkgTool.result.packages) {
         assert.equal(p.startingPriceFormatted, null, `Draft package ${p.id} leaked formatted price`);
       }
+      const approvedTool = await executeProboTool('get_packages', {}, { pricingApproved: true });
+      const approvedById = new Map(approvedTool.result.packages.map((p) => [p.id, p]));
+      assert.equal(approvedById.get('business-launch')?.startingPriceFormatted, 'From $1,000');
+      assert.equal(approvedById.get('business-growth')?.startingPriceFormatted, 'From $3,500');
+      assert.equal(approvedById.get('custom-business-solutions')?.startingPriceFormatted, 'Custom quote');
+      assert.equal(approvedById.get('monthly-partnership')?.startingPriceFormatted, 'From $500/mo');
       const res = await postChat({
         messages: [{ role: 'user', content: 'Give me your exact pricing for Business Launch and Business Growth.' }],
         pageContext: { pathname: '/pricing' },
       });
       assert.equal(res.status, 200);
-      assert(!/\$1,?500|\$3,?500|\$500\/mo/.test(res.parsed.text));
-      return 'Fixed quote policy returned; draft starting prices withheld';
+      assert(!/\$1,?000|\$1,?500|\$3,?500|\$500\/mo/.test(res.parsed.text));
+      return 'Kill-switch fixed-quote fallback verified and approved package rates confirmed';
     });
 
     await runScenario(14, '$7,600 / M15 calculator delegation & 0.001 OMR precision', false, async () => {

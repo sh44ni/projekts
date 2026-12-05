@@ -17,6 +17,7 @@ export default function AuthorByline({
   publishedAt,
   updatedAt,
   label = 'Reviewed by',
+  currentLeaderId,
 }) {
   const explicitAuthor = findLeader(authorId);
   const reviewer = findLeader(reviewerId);
@@ -28,15 +29,21 @@ export default function AuthorByline({
       : null;
   const distinctReviewer = reviewer && reviewer.id !== author?.id ? reviewer : null;
 
+  const renderLeader = (person) =>
+    currentLeaderId && person.id === currentLeaderId ? (
+      <span>{person.name}</span>
+    ) : (
+      <Link href={`/about/team/${person.id}`} className="pv-inline-link">
+        {person.name}
+      </Link>
+    );
+
   const segments = [];
 
   if (author) {
     segments.push(
       <span key="author">
-        Written by{' '}
-        <Link href={`/about/team/${author.id}`} className="pv-inline-link">
-          {author.name}
-        </Link>
+        Written by {renderLeader(author)}
       </span>
     );
   }
@@ -44,10 +51,7 @@ export default function AuthorByline({
   if (distinctReviewer) {
     segments.push(
       <span key="reviewer">
-        {label}{' '}
-        <Link href={`/about/team/${distinctReviewer.id}`} className="pv-inline-link">
-          {distinctReviewer.name}
-        </Link>
+        {label} {renderLeader(distinctReviewer)}
       </span>
     );
   }
@@ -55,10 +59,7 @@ export default function AuthorByline({
   if (distinctEditor) {
     segments.push(
       <span key="editor">
-        Edited by{' '}
-        <Link href={`/about/team/${distinctEditor.id}`} className="pv-inline-link">
-          {distinctEditor.name}
-        </Link>
+        Edited by {renderLeader(distinctEditor)}
       </span>
     );
   }

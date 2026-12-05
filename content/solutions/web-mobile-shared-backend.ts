@@ -24,6 +24,14 @@ export const webMobileSharedBackendSolution: Solution = {
   review: 'pending-sme',
   intro:
     'A shared backend for web and mobile keeps your customer records, staff permissions, bookings, and reward balances in one place. Browser portals and iPhone or Android apps read from one source of truth. You avoid rebuilding business rules twice while still supporting offline field work and smooth app updates.',
+  visual: {
+    src: '/case-studies/glitz/mobile-member-companion.webp',
+    alt: 'Glitz & Glamour Studio Expo mobile member companion app sharing one PostgreSQL backend with the web platform',
+    caption:
+      'Glitz & Glamour Studio Expo mobile companion app (com.glitzandglamours.member) sharing bookings, Kitty 2.0 chat, and 10-stamp Wallet balances over one PostgreSQL API.',
+    width: 1200,
+    height: 750,
+  },
   service: 'mobile-app-development',
   study: 'glitz-and-glamour-studio',
   workflow: [

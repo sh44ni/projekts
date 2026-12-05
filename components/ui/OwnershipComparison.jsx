@@ -22,8 +22,19 @@ export default function OwnershipComparison({
 }) {
   return (
     <div className={`pv-ownership-wrap${className ? ` ${className}` : ''}`}>
+      <figure className="pv-ownership-diagram">
+        <img
+          src="/diagrams/custom-software-tco-calculator-model.svg"
+          alt="24-month cost crossover model comparing per-seat SaaS subscriptions against an owned business software build"
+          width={1200}
+          height={675}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
       <div className="pv-ownership-grid">
-        <article className="pv-ownership-col">
+        <article className="pv-ownership-col pv-ownership-col--rented">
           <HeadingTag className="pv-ownership-title">
             Multiple disconnected subscriptions
           </HeadingTag>

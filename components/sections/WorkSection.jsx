@@ -108,14 +108,26 @@ export function CaseStudiesDirectory({
                   : study.showcaseScreens
                 : [];
               const cleanScreens = rawScreens.map((s) => ({
-                ...s,
+                id: s.id,
+                label: s.label,
+                route: s.route,
+                src: s.src,
                 alt: sanitizeLocationText(s.alt || ''),
                 caption: sanitizeLocationText(s.caption || ''),
+                width: s.width,
+                height: s.height,
               }));
               const cleanHero = study.heroVisual
                 ? {
-                    ...study.heroVisual,
+                    status: study.heroVisual.status,
+                    captionTitle: study.heroVisual.captionTitle,
+                    src: study.heroVisual.src,
                     alt: sanitizeLocationText(study.heroVisual.alt || ''),
+                    width: study.heroVisual.width,
+                    height: study.heroVisual.height,
+                    ...(cleanScreens.length === 0 && study.heroVisual.nodes
+                      ? { nodes: study.heroVisual.nodes }
+                      : {}),
                   }
                 : undefined;
 

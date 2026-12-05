@@ -24,6 +24,14 @@ export const customBookingPlatformSolution: Solution = {
   review: 'pending-sme',
   intro:
     'A custom booking platform is owned software built around your real staff, rooms, prep buffers, and deposit rules. Unlike basic calendar links, it prevents double bookings in one instant step. It also handles online deposits safely and gives your front desk a clear daily queue.',
+  visual: {
+    src: '/case-studies/glitz/booking-pipeline.webp',
+    alt: 'Glitz & Glamour Studio booking pipeline showing pending, in-talks, confirmed, and completed appointments',
+    caption:
+      'Live Glitz & Glamour Studio booking pipeline tracking IN TALKS, PENDING, CONFIRMED, and COMPLETED appointments with one-stamp completion guards.',
+    width: 1200,
+    height: 750,
+  },
   service: 'web-application-development',
   study: 'glitz-and-glamour-studio',
   workflow: [

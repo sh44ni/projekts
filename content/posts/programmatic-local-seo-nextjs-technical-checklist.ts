@@ -29,7 +29,7 @@ export const programmaticSeoPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/programmatic-local-seo-nextjs-technical-checklist-architecture.svg',
+  image: '/blog/covers/local-seo-city-grid.webp',
   ctaLabel: 'Book a technical SEO & indexation audit',
   relatedServiceSlug: 'search-engine-optimization',
   relatedServiceSlugs: ['search-engine-optimization', 'nextjs-seo-audit', 'web-application-development', 'paid-advertising'],
@@ -205,6 +205,15 @@ export default async function ServiceAreaPage({ params }: Props) {
     {
       type: 'p',
       text: 'Real Search Console exports from our [client case studies](/case-studies) show how regional hubs scale and why pruning matters:',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/riseup/san-diego-projects-map.webp',
+      alt: 'Rise Up Roofing & Construction interactive San Diego regional project map powering city-level local SEO hubs',
+      caption:
+        'Regional project map view from Rise Up Roofing & Construction (81 canonical Next.js URLs including 32 city hubs): ties real neighborhood job records to local service pages.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'ul',

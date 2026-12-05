@@ -97,3 +97,12 @@ After editing the Nginx site configuration on the VPS:
 curl -sI -H "Accept-Encoding: br, gzip" https://projektsvision.com/ | grep -i content-encoding
 ```
 
+## Optional Nginx HSTS parity
+
+Next.js now emits `Strict-Transport-Security: max-age=31536000` on apex responses (`next.config.mjs`) and on `www` `308` redirects (`proxy.js`). For defense-in-depth on static Nginx-served routes (such as `/uploads/` and HTTP/2 edge responses), you may also add inside the Nginx `server` block on port `443`:
+
+```nginx
+add_header Strict-Transport-Security "max-age=31536000" always;
+```
+
+

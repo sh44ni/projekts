@@ -10,6 +10,14 @@ export const customerSelfServicePortalSolution: Solution = {
   group: 'workflow',
   intro:
     'A custom customer self-service portal gives signed-in clients one safe place to view live status, upload documents, sign agreements, and track rewards. Every page and file request checks record ownership on the server so internal staff notes stay private. You cut status emails without paying per-client SaaS fees.',
+  visual: {
+    src: '/case-studies/riseup/warranty-certificate-portal.webp',
+    alt: 'Rise Up Roofing homeowner self-service warranty certificate portal view',
+    caption:
+      'Rise Up Roofing token-scoped homeowner portal (/warranty/[id]) delivering 30/10-year warranty records while keeping internal CRM margins private.',
+    width: 1200,
+    height: 750,
+  },
   service: 'web-application-development',
   study: 'glitz-and-glamour-studio',
   author: 'umar-farooq',
@@ -235,7 +243,7 @@ export const customerSelfServicePortalSolution: Solution = {
         [
           'Client seat cost',
           'Often billed per active external user or tier.',
-          '$0 per-client fees for 500 or 50,000 users.',
+          'Zero per-client fees for 500 or 50,000 users.',
         ],
         [
           'Sign-in choices',
@@ -312,7 +320,7 @@ export const customerSelfServicePortalSolution: Solution = {
     {
       question: 'How much does a custom customer self-service portal cost vs SaaS?',
       answer:
-        'You pay a fixed build quote tied to clear milestones and $0 per-client seat fees after launch—saving thousands per year once hundreds or thousands of customers sign in.',
+        'You pay a fixed build quote tied to clear milestones and zero per-client seat fees after launch—saving thousands per year once hundreds or thousands of customers sign in.',
     },
   ],
 };

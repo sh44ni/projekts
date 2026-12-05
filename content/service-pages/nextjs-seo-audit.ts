@@ -81,12 +81,12 @@ export const nextjsSeoService: ServiceItem = {
   useCasesHeading:
     'Where a code-level Next.js SEO audit fixes lost organic visibility',
   heroScene: {
-    src: '/diagrams/nextjs-seo-audit-pipeline.svg',
-    alt: 'Next.js SEO audit pipeline diagram checking App Router HTML, canonicals, sitemaps, and GSC indexation',
+    src: '/services/nextjs-seo-audit.webp',
+    alt: 'Next.js SEO audit diagnostics inspecting App Router HTML, canonicals, sitemaps, and GSC indexation',
     contextLabel: '5-stage App Router & HTML audit',
     caption: 'Raw SSR HTML, real 404 status gates, self-canonicals, RSC payload budgets, and CI checks.',
     width: 1200,
-    height: 675,
+    height: 750,
   },
   proboRole: 'Search Diagnostics',
   proboTip:
@@ -232,7 +232,7 @@ export const nextjsSeoService: ServiceItem = {
       h2: 'Core Web Vitals, RSC flight payloads, and CI regression gates',
       paragraphs: [
         'Passing full objects into `"use client"` files copies every string into `self.__next_f` scripts. We keep static copy in Server Components, pass tiny props to client islands, use native `<details>` for FAQs, and move inline `<style>` tags to CSS.',
-        'That cut trims HTML weight toward p75 goals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`). Pair this sprint with [ongoing technical SEO](/services/search-engine-optimization) or [web app builds](/services/web-application-development), read our [local SEO in Next.js checklist](/blog/programmatic-local-seo-nextjs-technical-checklist), check [fixed quotes](/pricing), or use [contact](/contact?service=nextjs-seo-audit).',
+        'That cut trims HTML weight toward p75 goals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`). Pair this sprint with [ongoing technical SEO](/services/search-engine-optimization), [web app builds](/services/web-application-development), or [server-side ad conversion attribution](/blog/google-ads-meta-capi-server-side-attribution), read our [local SEO in Next.js checklist](/blog/programmatic-local-seo-nextjs-technical-checklist), check [fixed quotes](/pricing), or use [contact](/contact?service=nextjs-seo-audit).',
       ],
     },
   ],
@@ -309,7 +309,7 @@ export const nextjsSeoService: ServiceItem = {
     'Hand over verified code, CI check scripts, and post-deploy Search Console steps.',
   ],
   proofPillarId: 'seo-visibility',
-  proofScreens: ['seo-service-areas', 'admin-analytics'],
+  proofScreens: ['glitz-gsc-growth-verified', 'glitz-seo-service-areas'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: [
     'search-engine-optimization',

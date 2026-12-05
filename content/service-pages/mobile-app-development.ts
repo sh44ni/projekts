@@ -172,7 +172,7 @@ export const mobileAppDevelopmentService: ServiceItem = {
       h2: 'Shared backends, offline limits, and store ownership',
       paragraphs: [
         'We keep price math, slot locks, and role rules inside one typed API shared with your [custom software](/services/custom-software-development), using version headers to warn old app builds cleanly. Every login app includes in-app account deletion per [Apple Guideline 5.1.1(v)](https://developer.apple.com/app-store/review/guidelines/) and Data Safety forms matching the [Google Play review checklist](https://support.google.com/googleplay/android-developer/answer/9859152).',
-        'Your company owns the Apple ($99/year) and Google Play ($25 once) accounts directly. Read-only views cache offline right away, while offline edits to shared slots lock explicit conflict rules before code starts.',
+        'Your company owns the Apple ($99/year) and Google Play (one-time developer registration) accounts directly. Read-only views cache offline right away, while offline edits to shared slots lock explicit conflict rules before code starts.',
       ],
     },
     {
@@ -267,7 +267,7 @@ export const mobileAppDevelopmentService: ServiceItem = {
     'Pass App Store and Play review under your accounts and transfer full repo control.',
   ],
   proofPillarId: 'wallet-loyalty',
-  proofScreens: ['wallet-pass', 'services-catalog'],
+  proofScreens: ['glitz-mobile-member-companion', 'glitz-wallet-dual-passes'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: ['apple-google-wallet-development', 'web-application-development', 'mvp-development', 'product-design'],
   relatedPostSlugs: [
@@ -290,7 +290,7 @@ export const mobileAppDevelopmentService: ServiceItem = {
     {
       question: 'Who owns the Apple Developer and Google Play accounts?',
       answer:
-        'Your business owns both store accounts, bundle IDs, signing certs, and Git code from day one. You pay Apple ($99/year) and Google ($25 once) directly.',
+        'Your business owns both store accounts, bundle IDs, signing certs, and Git code from day one. You pay Apple ($99/year) and Google Play (one-time developer registration) directly.',
     },
     {
       question: 'Do you handle App Store and Google Play review?',

@@ -31,7 +31,7 @@ export default function FaqSection({ items = FAQ_ITEMS }) {
 
             <div className="pv-faq-copilot">
               <div className="pv-faq-copilot-copy">
-                <span className="pv-faq-copilot-kicker">Bottom line</span>
+                <h3 className="pv-faq-copilot-title">Bottom line</h3>
                 <p className="pv-faq-copilot-summary">
                   You approve a written scope and fixed price before work starts, and you own 100%
                   of your website, system, and ad accounts.

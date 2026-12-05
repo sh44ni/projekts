@@ -29,7 +29,7 @@ export const costPost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/how-much-does-custom-software-development-cost-layers.svg',
+  image: '/services/media/thumb-mvp.webp',
   ctaLabel: 'Request a fixed project scope',
   relatedServiceSlug: 'custom-software-development',
   relatedServiceSlugs: ['custom-software-development', 'web-application-development', 'mvp-development'],

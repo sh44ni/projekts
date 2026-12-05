@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORIES = ('app', 'components', 'content', 'lib', 'public', 'clients', 'scripts', 'ops')
-ROOT_FILES = ('package.json', 'package-lock.json', 'next.config.mjs', 'SEO-SINGLE-LAUNCH-MANIFEST.json')
+ROOT_FILES = ('package.json', 'package-lock.json', 'next.config.mjs', 'proxy.js', 'SEO-SINGLE-LAUNCH-MANIFEST.json')
 files = []
 for directory in DIRECTORIES:
     base = ROOT / directory

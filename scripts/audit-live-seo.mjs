@@ -271,6 +271,9 @@ export function extractJsonLd(html) {
     if (nodeTypes.some((t) => ARTICLE_TYPES.has(t)) && parentKey !== 'blogPost') {
       if (!String(node.headline || '').trim()) addIssue('Article missing headline');
       if (!String(node.datePublished || '').trim()) addIssue('Article missing datePublished');
+      if ('reviewedBy' in node) {
+        addIssue('Article must not set reviewedBy directly; use WebPage');
+      }
       const authors = Array.isArray(node.author) ? node.author : node.author ? [node.author] : [];
       if (!authors.length) {
         addIssue('Article missing author');
@@ -279,6 +282,11 @@ export function extractJsonLd(html) {
         if (!aTypes.includes('Person')) {
           addIssue(`Article author must be Person (got ${aTypes.join(', ') || 'unknown'})`);
         }
+      }
+    }
+    if (nodeTypes.some((t) => ['SoftwareApplication', 'WebApplication', 'MobileApplication'].includes(t))) {
+      if (!node.aggregateRating && !node.review) {
+        addIssue('SoftwareApplication missing aggregateRating or review');
       }
     }
     if (nodeTypes.includes('Service') && parentKey !== 'itemOffered') {

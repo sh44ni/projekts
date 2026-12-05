@@ -10,6 +10,14 @@ export const travelDocumentWorkflowSolution: Solution = {
   group: 'industry',
   intro:
     'A custom travel document workflow gives visa and tour desks one mobile web portal to collect passports, check scan quality, and track embassy stages. Each file slot moves from requested to received, replacement-needed, or accepted so guests fix only bad scans while agency steps stay distinct from consulate decisions.',
+  visual: {
+    src: '/solutions/travel-document-workflow.webp',
+    alt: 'Architectural capability model for a travel document workflow with four-state passport and visa slot checks',
+    caption:
+      'Architectural capability model illustrating versioned visa checklists, four-state scan review, private bucket storage, and external mission status boundaries.',
+    width: 1200,
+    height: 750,
+  },
   service: 'web-application-development',
   study: 'think-on-trip',
   author: 'zeeshan-khan',
@@ -89,9 +97,9 @@ export const travelDocumentWorkflowSolution: Solution = {
   ],
   sources: [
     {
-      label: 'ICAO Doc 9303 Travel Document Standards',
-      url: 'https://www.icao.int/publications/doc-series',
-      claim: 'Validate standard passport bio-page fields, expiry horizons, and machine-readable zone structure at intake.',
+      label: 'NIST SP 800-63A — Enrollment and Identity Proofing',
+      url: 'https://pages.nist.gov/800-63-3/sp800-63a.html',
+      claim: 'Validate government-issued identity document bio-page fields, expiry horizons, and portrait clarity during enrollment.',
     },
     {
       label: 'OWASP File Upload Cheat Sheet',
@@ -151,7 +159,7 @@ export const travelDocumentWorkflowSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Each checklist slot needs four plain states: **Requested**, **Received**, **Replacement Needed**, and **Accepted**. Uploading a scan moves that slot to **Received** and adds it to the clerk queue. Only a reviewer can mark it **Accepted** after checking image clarity and six-month bio-page rules aligned with [ICAO Doc 9303 standards](https://www.icao.int/publications/doc-series).',
+      text: 'Each checklist slot needs four plain states: **Requested**, **Received**, **Replacement Needed**, and **Accepted**. Uploading a scan moves that slot to **Received** and adds it to the clerk queue. Only a reviewer can mark it **Accepted** after checking image clarity and six-month bio-page rules aligned with [NIST SP 800-63A identity proofing rules](https://pages.nist.gov/800-63-3/sp800-63a.html).',
     },
     {
       type: 'callout',
@@ -242,7 +250,7 @@ export const travelDocumentWorkflowSolution: Solution = {
         [
           'Fee model',
           'Per-case fee or monthly per-agent seat charge.',
-          '$0 per-case fees; handle unlimited tourist and family packs.',
+          'Zero per-case fees; handle unlimited tourist and family packs.',
         ],
         [
           'Checklist rules',

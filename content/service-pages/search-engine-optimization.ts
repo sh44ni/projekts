@@ -306,7 +306,7 @@ export const searchEngineOptimizationService: ServiceItem = {
     'Review matched-window clicks, impressions, and leads each month to pick next wins.',
   ],
   proofPillarId: 'seo-visibility',
-  proofScreens: ['seo-service-areas', 'admin-analytics'],
+  proofScreens: ['riseup-san-diego-projects-map', 'glitz-gsc-growth-verified'],
   portfolioIds: ['himalaya-security', 'think-on-trip', 'opulique-oman'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: [

@@ -65,24 +65,26 @@ for (const svc of CATALOG_SERVICES) {
   }
 }
 
-// 4. Verify docs/transformation/06-claim-registry.json parity with content/claims.ts
-const registryJson = JSON.parse(
-  fs.readFileSync(new URL('../docs/transformation/06-claim-registry.json', import.meta.url), 'utf8')
-);
-assert(Array.isArray(registryJson.claims), '06-claim-registry.json must contain a claims array');
-assert.equal(
-  registryJson.claims.length,
-  CLAIMS.length,
-  '06-claim-registry.json claims count must match content/claims.ts'
-);
-for (const c of registryJson.claims) {
-  const tsClaim = claimById.get(c.claimId);
-  assert(tsClaim, `06-claim-registry.json claim ${c.claimId} missing from content/claims.ts`);
-  assert.equal(c.status, tsClaim.status, `Status mismatch for ${c.claimId}`);
-  assert.equal(c.permissionStatus, tsClaim.permissionStatus, `permissionStatus mismatch for ${c.claimId}`);
+// 4. Verify docs/transformation/06-claim-registry.json parity with content/claims.ts when docs/ exists
+const registryUrl = new URL('../docs/transformation/06-claim-registry.json', import.meta.url);
+if (fs.existsSync(registryUrl)) {
+  const registryJson = JSON.parse(fs.readFileSync(registryUrl, 'utf8'));
+  assert(Array.isArray(registryJson.claims), '06-claim-registry.json must contain a claims array');
+  assert.equal(
+    registryJson.claims.length,
+    CLAIMS.length,
+    '06-claim-registry.json claims count must match content/claims.ts'
+  );
+  for (const c of registryJson.claims) {
+    const tsClaim = claimById.get(c.claimId);
+    assert(tsClaim, `06-claim-registry.json claim ${c.claimId} missing from content/claims.ts`);
+    assert.equal(c.status, tsClaim.status, `Status mismatch for ${c.claimId}`);
+    assert.equal(c.permissionStatus, tsClaim.permissionStatus, `permissionStatus mismatch for ${c.claimId}`);
+  }
 }
 
-// 5. Verify getPublicCatalog({ pricingApproved: false }) strips draft prices & prohibited/restricted claims
+// 5. Verify approved defaults and getPublicCatalog({ pricingApproved: false }) emergency kill-switch
+assert.equal(isPricingApproved(), true);
 assert.equal(isPricingApproved(false), false);
 assert.equal(isPricingApproved(true), true);
 assert.equal(isPricingApproved('true'), true);
@@ -91,11 +93,10 @@ assert.equal(isPricingApproved('false'), false);
 const unapprovedCatalog = getPublicCatalog({ pricingApproved: false });
 assert.equal(unapprovedCatalog.services.length, serviceIds.size);
 for (const pkg of unapprovedCatalog.packages) {
-  if (pkg.approvalStatus !== 'approved') {
-    assert.equal(pkg.startingPriceMinor, null, `Draft package ${pkg.id} leaked startingPriceMinor`);
-    assert.equal(pkg.startingPriceFormatted, null, `Draft package ${pkg.id} leaked startingPriceFormatted`);
+  if (pkg.id !== 'custom-business-solutions') {
+    assert.equal(pkg.startingPriceMinor, null, `Kill-switch must clear startingPriceMinor for ${pkg.id}`);
+    assert.equal(pkg.startingPriceFormatted, null, `Kill-switch must hide price for ${pkg.id}`);
   } else {
-    assert.equal(pkg.id, 'custom-business-solutions');
     assert.equal(pkg.startingPriceMinor, null);
     assert.equal(pkg.startingPriceFormatted, 'Custom quote');
   }
@@ -110,17 +111,18 @@ assert(!publicClaimIds.has('riseup-private-16k-job-claim'), 'Prohibited $16,000 
 assert(!publicClaimIds.has('telal-domain-link'), 'Restricted telalalbidaya.cloud claim must be excluded');
 assert(!publicClaimIds.has('al-ghawali-manpower-metrics'), 'Unconfirmed metrics claim must be excluded');
 
-// 6. Verify getPublicCatalog({ pricingApproved: true }) exposes 150000, 350000, 50000 cleanly
-const approvedCatalog = getPublicCatalog({ pricingApproved: true });
-const pkgById = new Map(approvedCatalog.packages.map((p) => [p.id, p]));
-assert.equal(pkgById.get('business-launch')?.startingPriceMinor, 150000);
-assert.equal(pkgById.get('business-launch')?.startingPriceFormatted, '$1,500');
-assert.equal(pkgById.get('business-growth')?.startingPriceMinor, 350000);
-assert.equal(pkgById.get('business-growth')?.startingPriceFormatted, '$3,500');
-assert.equal(pkgById.get('monthly-partnership')?.startingPriceMinor, 50000);
-assert.equal(pkgById.get('monthly-partnership')?.startingPriceFormatted, 'From $500/mo');
-assert.equal(pkgById.get('custom-business-solutions')?.startingPriceMinor, null);
-assert.equal(pkgById.get('custom-business-solutions')?.startingPriceFormatted, 'Custom quote');
+// 6. Verify default catalog and getPublicCatalog({ pricingApproved: true }) expose 100000, 350000, 50000 cleanly
+for (const catalogVariant of [getPublicCatalog(), getPublicCatalog({ pricingApproved: true })]) {
+  const pkgById = new Map(catalogVariant.packages.map((p) => [p.id, p]));
+  assert.equal(pkgById.get('business-launch')?.startingPriceMinor, 100000);
+  assert.equal(pkgById.get('business-launch')?.startingPriceFormatted, 'From $1,000');
+  assert.equal(pkgById.get('business-growth')?.startingPriceMinor, 350000);
+  assert.equal(pkgById.get('business-growth')?.startingPriceFormatted, 'From $3,500');
+  assert.equal(pkgById.get('monthly-partnership')?.startingPriceMinor, 50000);
+  assert.equal(pkgById.get('monthly-partnership')?.startingPriceFormatted, 'From $500/mo');
+  assert.equal(pkgById.get('custom-business-solutions')?.startingPriceMinor, null);
+  assert.equal(pkgById.get('custom-business-solutions')?.startingPriceFormatted, 'Custom quote');
+}
 
 console.log(
   'Catalog IDs, manifest routes, claim registry parity, pricing approval gate, and claim sanitization checks passed.'

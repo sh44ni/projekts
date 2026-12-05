@@ -48,6 +48,25 @@ export default function ToolsPage() {
                   <Link href={`/tools/${t.slug}`}>{t.title}</Link>
                 </h2>
               </div>
+              <div className="pv-work-shot-wrap">
+                <img
+                  src={
+                    t.mode === 'tco'
+                      ? '/tools/tco-calculator-plate.webp'
+                      : '/tools/wallet-calculator-plate.webp'
+                  }
+                  alt={
+                    t.mode === 'tco'
+                      ? 'Multi-subscription SaaS TCO and break-even calculator plate'
+                      : 'Apple PassKit and Google Wallet loyalty cost calculator plate'
+                  }
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  decoding="async"
+                  className="pv-work-shot-img"
+                />
+              </div>
               {t.questionAnswered ? (
                 <p className="pv-card-p pv-card-p--text">
                   <strong>Question it answers:</strong> {t.questionAnswered}

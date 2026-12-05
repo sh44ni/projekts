@@ -24,6 +24,14 @@ export const salonLoyaltySoftwareSolution: Solution = {
   review: 'pending-sme',
   intro:
     'Custom salon loyalty software links your booking schedule to Apple Wallet and Google Wallet cards so clients earn stamps the moment a visit ends. Your server owns every balance, referral code, and reward rule with zero monthly SaaS fees or barcode scans at checkout.',
+  visual: {
+    src: '/case-studies/glitz/wallet-dual-passes.webp',
+    alt: 'Glitz & Glamour Studio Apple Wallet and Google Wallet 10-stamp loyalty passes',
+    caption:
+      'Dual Apple Wallet and Google Wallet 10-stamp loyalty passes shipped for Glitz & Glamour Studio in San Marcos, CA, syncing automatically when visits complete.',
+    width: 1200,
+    height: 750,
+  },
   service: 'apple-google-wallet-development',
   study: 'glitz-and-glamour-studio',
   workflow: [
@@ -346,7 +354,7 @@ export const salonLoyaltySoftwareSolution: Solution = {
     {
       question: 'When is a monthly SaaS stamp app better than custom salon loyalty software?',
       answer:
-        'If you run one solo chair, do not mind scanning QR codes by hand, and only want a basic punch card, a $25 to $50 monthly SaaS tool costs less in year one.',
+        'If you run one solo chair, do not mind scanning QR codes by hand, and only want a basic punch card, a low-tier monthly SaaS punch-card tool costs less in year one.',
     },
   ],
   published: true,

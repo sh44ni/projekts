@@ -10,6 +10,14 @@ export const spreadsheetToCustomCrmSolution: Solution = {
   group: 'workflow',
   intro:
     'A spreadsheet to custom CRM migration replaces fragile Excel and Google Sheets tabs with linked customer records, staff permissions, and clear change history. We map your live process, test imports safely before launch, and check every row count and money total before cutover. Your team keeps every record without broken formulas.',
+  visual: {
+    src: '/solutions/spreadsheet-to-custom-crm.webp',
+    alt: 'Architectural model showing spreadsheet to custom CRM migration from sheet audit and dedupe queue to SQL tables and audit logs',
+    caption:
+      'Architectural blueprint for replacing fragile spreadsheets with normalized SQL tables, staging dry-run checks, server RBAC rules, and append-only audit logs.',
+    width: 1200,
+    height: 750,
+  },
   service: 'custom-software-development',
   study: 'rise-up-construction',
   author: 'umar-farooq',

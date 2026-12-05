@@ -10,6 +10,14 @@ export const ecommerceOrderManagementSolution: Solution = {
   group: 'industry',
   intro:
     'Custom ecommerce order management software keeps product orders, online payments, stock holds, and parcel dispatch organized in one place. Your staff handle split shipments, delayed payment confirmations, and returns without duplicate orders while you own the store and customer CRM with zero per-order fees.',
+  visual: {
+    src: '/solutions/ecommerce-order-management.webp',
+    alt: 'Architectural capability model for custom ecommerce order management with four separate state machines',
+    caption:
+      'Architectural capability model illustrating locked checkout snapshots, idempotent payment webhooks, split line-item fulfillment, and RMA return tracking.',
+    width: 1200,
+    height: 750,
+  },
   service: 'web-application-development',
   study: 'opulique-oman',
   author: 'umar-farooq',
@@ -242,7 +250,7 @@ export const ecommerceOrderManagementSolution: Solution = {
         [
           'Order & app tolls',
           'Monthly plugin bills plus per-order sync tolls.',
-          '$0 platform cut or per-order OMS fee.',
+          'Zero platform cut or per-order OMS fee.',
         ],
         [
           'State clarity',

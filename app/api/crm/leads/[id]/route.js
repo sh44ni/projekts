@@ -5,6 +5,8 @@ import {
   getLeadById,
   updateLead,
 } from '../../../../../lib/crm-db.js';
+import { saveLead, moveLead, archiveLead, addNote } from '../../../../../lib/crm/leads.js';
+import { transaction } from '../../../../../lib/crm/core.js';
 
 const { NextResponse } = nextServer;
 
@@ -79,6 +81,7 @@ export async function PATCH(request, context) {
     auth.response.headers.set('Cache-Control', 'no-store');
     return auth.response;
   }
+  if (auth.actor.legacy) return NextResponse.json({ ok: false, error: 'Set up a named owner before making changes.' }, { status: 409, headers: NO_STORE_HEADERS });
 
   const params = await context?.params;
   const numId = parsePositiveIntId(params?.id);
@@ -114,7 +117,14 @@ export async function PATCH(request, context) {
   }
 
   try {
-    const lead = updateLead(numId, patch);
+    const lead = transaction(() => {
+      let current = getCrmDb().prepare('SELECT * FROM leads WHERE id=?').get(numId);
+      if (!current) return null;
+      if (body.status !== undefined) current = moveLead({ id: numId, version: body.version, stage: body.status, reason: body.lost_reason, before_id: body.before_id }, auth.actor);
+      const result = saveLead({ ...patch, id: numId, version: current.version === body.version ? body.version : body.status !== undefined ? current.version : body.version, currency: body.currency, amount: body.amount, owner_id: body.owner_id }, auth.actor);
+      if (body.notes) addNote({ lead_id: numId, body: body.notes }, auth.actor);
+      return result;
+    });
     if (!lead) {
       return NextResponse.json(
         { ok: false, error: 'Lead not found.' },
@@ -126,10 +136,10 @@ export async function PATCH(request, context) {
       { ok: true, lead },
       { status: 200, headers: NO_STORE_HEADERS }
     );
-  } catch {
+  } catch (error) {
     return NextResponse.json(
-      { ok: false, error: 'Failed to update lead.' },
-      { status: 500, headers: NO_STORE_HEADERS }
+      { ok: false, error: error.message || 'Failed to update lead.' },
+      { status: error.status || 400, headers: NO_STORE_HEADERS }
     );
   }
 }
@@ -140,6 +150,7 @@ export async function DELETE(request, context) {
     auth.response.headers.set('Cache-Control', 'no-store');
     return auth.response;
   }
+  if (auth.actor.legacy) return NextResponse.json({ ok: false, error: 'Set up a named owner before making changes.' }, { status: 409, headers: NO_STORE_HEADERS });
 
   const params = await context?.params;
   const numId = parsePositiveIntId(params?.id);
@@ -151,23 +162,14 @@ export async function DELETE(request, context) {
   }
 
   try {
-    const db = getCrmDb();
-    const existing = db.prepare('SELECT id FROM leads WHERE id = ?').get(numId);
-    if (!existing) {
-      return NextResponse.json(
-        { ok: false, error: 'Lead not found.' },
-        { status: 404, headers: NO_STORE_HEADERS }
-      );
-    }
-
-    db.prepare('UPDATE chat_sessions SET lead_id = NULL WHERE lead_id = ?').run(numId);
-    db.prepare('DELETE FROM leads WHERE id = ?').run(numId);
+    const body = await request.json().catch(() => ({}));
+    archiveLead({ id: numId, version: body.version }, auth.actor);
 
     return NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
-  } catch {
+  } catch (error) {
     return NextResponse.json(
-      { ok: false, error: 'Failed to delete lead.' },
-      { status: 500, headers: NO_STORE_HEADERS }
+      { ok: false, error: error.message || 'Failed to archive lead.' },
+      { status: error.status || 400, headers: NO_STORE_HEADERS }
     );
   }
 }

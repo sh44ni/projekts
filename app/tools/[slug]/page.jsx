@@ -5,7 +5,7 @@ import SubpageLayout from '../../../components/shared/SubpageLayout';
 import BodyBlocks, { renderBodyBlock } from '../../../components/blog/BodyBlocks';
 import CostCalculator from '../../../components/tools/CostCalculator';
 import { getPublishedTools, getTool } from '../../../content/tools';
-import { buildMetadata, buildBreadcrumbSchema, buildWebApplicationSchema, buildFaqSchema } from '../../../lib/seo';
+import { buildMetadata, buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema } from '../../../lib/seo';
 
 export const dynamicParams = false;
 
@@ -53,6 +53,33 @@ export default async function ToolPage({ params }) {
         <div id="calculator">
           <CostCalculator mode={tool.mode} />
         </div>
+
+        <figure className="pv-cs-figure pv-mt-20">
+          <div className="pv-work-shot-wrap">
+            <img
+              src={
+                tool.mode === 'tco'
+                  ? '/case-studies/telal/dashboard-rent-collection.webp'
+                  : '/case-studies/glitz/wallet-dual-passes.webp'
+              }
+              alt={
+                tool.mode === 'tco'
+                  ? 'Telal Al-Bidaya owned property operations and rent collection dashboard'
+                  : 'Glitz & Glamour Studio Apple Wallet and Google Wallet 10-stamp loyalty passes'
+              }
+              width={1200}
+              height={750}
+              loading="lazy"
+              decoding="async"
+              className="pv-work-shot-img"
+            />
+          </div>
+          <figcaption className="pv-cs-figcaption">
+            {tool.mode === 'tco'
+              ? 'Shipped owned system example: Telal Al-Bidaya bilingual rent collection and operations dashboard built under a single fixed milestone quote.'
+              : 'Shipped owned system example: Glitz & Glamour Studio Apple Wallet (.pkpass) and Google Wallet passes auto-stamped on visit completion.'}
+          </figcaption>
+        </figure>
 
         {hasRichBody ? (
           <>
@@ -127,10 +154,13 @@ export default async function ToolPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            buildWebApplicationSchema({
-              name: tool.title,
+            buildWebPageSchema({
+              title: tool.seoTitle ?? tool.title,
               description: tool.metaDescription ?? tool.description,
-              url: `/tools/${tool.slug}`,
+              path: `/tools/${tool.slug}`,
+              author: tool.author,
+              reviewedBy: tool.reviewedBy,
+              updatedAt: tool.updatedAt,
             })
           ),
         }}

@@ -22,6 +22,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'wallet-loyalty-cost-calculator',
     title: 'Wallet Loyalty Cost Calculator (Free) — Pass vs SaaS',
+    seoTitle: 'Wallet Loyalty Cost Calculator | Projekts Vision',
     ogTitle: 'Wallet Loyalty Cost Calculator: Pass SaaS vs Custom Build',
     metaDescription:
       'Use this free wallet loyalty cost calculator to compare 24-month pass SaaS vs custom Apple & Google Wallet setup, $99/yr certs, and break-even.',
@@ -59,8 +60,8 @@ export const TOOLS: Tool[] = [
         claim: 'Issuing and updating Apple Wallet .pkpass bundles requires a Pass Type ID certificate and HTTPS web service endpoints.',
       },
       {
-        label: 'Google for Developers — Google Wallet Loyalty Cards Prerequisites',
-        url: 'https://developers.google.com/wallet/retail/loyalty-cards/use-cases/prerequisites',
+        label: 'Google for Developers — Google Wallet Loyalty Cards',
+        url: 'https://developers.google.com/wallet/retail/loyalty-cards',
         claim: 'Google Pay & Wallet Console issuer access and Google Wallet REST API updates carry no per-pass license fee from Google.',
       },
     ],
@@ -129,7 +130,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
         items: [
           '**Initial pass setup & POS link:** Include card setup, counter QR signs, scanner onboarding, and any webhook tool linking your booking or POS system.',
           '**Custom PassKit & Wallet build:** Enter a fixed quote covering your member ledger, [Apple PassKit vs Google Wallet sync routes](/blog/apple-wallet-vs-google-wallet-loyalty-implementation), and redemption checks.',
-          '**Monthly tier vs hosting & certs:** Pass SaaS fees often rise with active cards or branches. On custom builds, add server hosting plus your **$99/year** [Apple Developer Program fee](https://developer.apple.com/programs/whats-included/) (~$8.25/month). Google charges **$0** for the [Google Wallet REST API](https://developers.google.com/wallet/retail/loyalty-cards/use-cases/prerequisites).',
+          '**Monthly tier vs hosting & certs:** Pass SaaS fees often rise with active cards or branches. On custom builds, add server hosting plus your **$99/year** [Apple Developer Program fee](https://developer.apple.com/programs/whats-included/) (~$8.25/month). Google charges **$0** for the [Google Wallet REST API](https://developers.google.com/wallet/retail/loyalty-cards).',
           '**Staff hours per month:** Count front-desk time fixing missed punches. At [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA, completing a booking checks a boolean stamp guard and pushes 10-stamp updates to iOS and Android automatically.',
         ],
       },
@@ -220,7 +221,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
         items: [
           '[Apple Developer Program — Membership ($99/year)](https://developer.apple.com/programs/whats-included/).',
           '[Apple Developer — Apple Wallet Get Started](https://developer.apple.com/wallet/get-started/).',
-          '[Google for Developers — Loyalty Cards Prerequisites](https://developers.google.com/wallet/retail/loyalty-cards/use-cases/prerequisites).',
+          '[Google for Developers — Google Wallet Loyalty Cards](https://developers.google.com/wallet/retail/loyalty-cards).',
         ],
       },
     ],
@@ -254,6 +255,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
   {
     slug: 'custom-software-tco-calculator',
     title: 'Custom Software TCO Calculator (Free) — SaaS vs Build',
+    seoTitle: 'Custom Software TCO Calculator | Projekts Vision',
     ogTitle: 'Custom Software TCO Calculator: Multi-Subscription Savings',
     metaDescription:
       'Run our free multi-subscription custom software TCO calculator to compare SaaS seats, annual tools, and migration costs over 12 to 60 months.',
@@ -281,8 +283,8 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       'Illustrative Spec example: $500/month in replaced software subscriptions vs a $5,000 custom build plus $150/month hosting and care over 36 months equals $18,000 SaaS vs $10,400 custom ($7,600 net savings, Month 15 break-even).',
     sources: [
       {
-        label: 'TechFAR Hub (U.S. Digital Service) — Software Acquisition Lifecycle & TCO',
-        url: 'https://techfarhub.usds.gov/get-started/acquisition-lifecycle/',
+        label: 'NIST SP 800-160 Vol. 1 Rev. 1 — System Life Cycle Processes',
+        url: 'https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final',
         claim: 'Software total cost of ownership covers initial build, licensing, data transition, integration, and ongoing operations.',
       },
       {
@@ -325,7 +327,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       },
       {
         type: 'p',
-        text: 'Following [TechFAR Hub lifecycle cost rules](https://techfarhub.usds.gov/get-started/acquisition-lifecycle/), all math runs in integer minor units (`100` for USD, GBP, EUR, and PKR; `1000` baisa for OMR). Tools marked **keep** stay on both sides. Tools marked **unknown** trigger a warning banner instead of counting as $0 saved. Card-processing fees stay strictly separate.',
+        text: 'Following [NIST SP 800-160 lifecycle cost stages](https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final), all math runs in integer minor units (`100` for USD, GBP, EUR, and PKR; `1000` baisa for OMR). Tools marked **keep** stay on both sides. Tools marked **unknown** trigger a warning banner instead of counting as $0 saved. Card-processing fees stay strictly separate.',
       },
       {
         type: 'code',
@@ -446,7 +448,7 @@ Break_Even     = Upfront_Gap <= 0 ? 1 : Math.ceil(Upfront_Gap / (Replaced_Monthl
       {
         type: 'ul',
         items: [
-          '[TechFAR Hub (U.S. Digital Service) — Acquisition Lifecycle & TCO](https://techfarhub.usds.gov/get-started/acquisition-lifecycle/).',
+          '[NIST SP 800-160 Vol. 1 Rev. 1 — System Life Cycle Processes](https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final).',
           '[FinOps Foundation — Cloud FinOps Framework](https://www.finops.org/framework/).',
           '[OWASP Cheat Sheet Series — Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).',
         ],

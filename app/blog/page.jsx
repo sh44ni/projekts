@@ -165,6 +165,7 @@ export default function BlogIndexPage() {
       readingTime: getPostReadingTime(post),
       publishedAt: post.publishedAt,
       updatedAt: post.updatedAt,
+      image: post.image || '',
       authorName: author?.name || '',
       takeaway: post.takeaways?.[0] || '',
       diagramSteps: post.diagram?.steps?.length || 0,
@@ -270,28 +271,45 @@ export default function BlogIndexPage() {
 
         {featuredPost ? (
           <section className="pv-subpage-band" aria-labelledby="blog-featured-heading">
-            <article className="pv-surface-box pv-stack-xl">
-              <div className="pv-banner-row pv-banner-row--gap12">
-                <span className="pv-work-bp-kicker">Featured scoping guide · {featuredPost.category}.</span>
-                <span className="pv-work-tag">
-                  {featuredPost.readingTime}
-                  {featuredPost.diagramSteps ? ` · ${featuredPost.diagramSteps}-step breakdown` : ''}.
-                </span>
+            <article className="pv-surface-box pv-two-col-cards">
+              <div className="pv-stack-xl">
+                <div className="pv-banner-row pv-banner-row--gap12">
+                  <span className="pv-work-bp-kicker">Featured scoping guide · {featuredPost.category}.</span>
+                  <span className="pv-work-tag">
+                    {featuredPost.readingTime}
+                    {featuredPost.diagramSteps ? ` · ${featuredPost.diagramSteps}-step breakdown` : ''}.
+                  </span>
+                </div>
+                <h2 id="blog-featured-heading" className="pv-subpage-h2 pv-m-0">
+                  <Link href={`/blog/${featuredPost.slug}`} className="pv-inherit-link">
+                    {featuredPost.title}
+                  </Link>
+                </h2>
+                <p className="pv-card-p--wide">
+                  {featuredPost.excerpt}
+                </p>
+                <div>
+                  <Link className="pv-work-cta" href={`/blog/${featuredPost.slug}`}>
+                    <span>Read guide: {featuredPost.title}</span>
+                    <ArrowRightIcon />
+                  </Link>
+                </div>
               </div>
-              <h2 id="blog-featured-heading" className="pv-subpage-h2 pv-m-0">
-                <Link href={`/blog/${featuredPost.slug}`} className="pv-inherit-link">
-                  {featuredPost.title}
-                </Link>
-              </h2>
-              <p className="pv-card-p--wide">
-                {featuredPost.excerpt}
-              </p>
-              <div>
-                <Link className="pv-work-cta" href={`/blog/${featuredPost.slug}`}>
-                  <span>Read guide: {featuredPost.title}</span>
-                  <ArrowRightIcon />
-                </Link>
-              </div>
+              {featuredPost.image ? (
+                <div>
+                  <div className="pv-work-shot-wrap">
+                    <img
+                      src={featuredPost.image}
+                      alt={featuredPost.title}
+                      width={800}
+                      height={500}
+                      loading="lazy"
+                      decoding="async"
+                      className="pv-work-shot-img"
+                    />
+                  </div>
+                </div>
+              ) : null}
             </article>
           </section>
         ) : null}

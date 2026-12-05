@@ -103,16 +103,7 @@ function toViewport(width) {
 }
 
 function shouldSkipDollarCheck(routePath) {
-  if (/^\/(tools|blog|_explorations|explorations|lp)(\/|$)/.test(routePath)) {
-    return true;
-  }
-  if (
-    process.env.PACKAGES_PRICING_APPROVED === 'true' &&
-    (routePath === '/' || routePath === '/pricing')
-  ) {
-    return true;
-  }
-  return false;
+  return /^\/(tools|blog|_explorations|explorations|lp)(\/|$)/.test(routePath);
 }
 
 function parseCliArgs(argv) {
@@ -307,7 +298,13 @@ async function auditViewport(browser, baseUrl, route, viewport, outDir, captureV
     }
 
     if (!shouldSkipDollarCheck(routePath)) {
-      const badDollars = domAudit.copyText.match(/\$\s*(?!500\b|99(?:\s*\/\s*(?:yr|year)|\s+(?:per|a)\s+year)\b)\d[\d,]*/gi);
+      const allowPackages =
+        (routePath === '/' || routePath === '/pricing') &&
+        process.env.PACKAGES_PRICING_APPROVED !== 'false';
+      const dollarRegex = allowPackages
+        ? /\$\s*(?!1,000(?!\d|,\d)|3,500(?!\d|,\d)|500(?!\d|,\d)|99(?:\s*\/\s*(?:yr|year)|\s+(?:per|a)\s+year)\b)\d[\d,]*/gi
+        : /\$\s*(?!500\b|99(?:\s*\/\s*(?:yr|year)|\s+(?:per|a)\s+year)\b)\d[\d,]*/gi;
+      const badDollars = domAudit.copyText.match(dollarRegex);
       if (badDollars && badDollars.length > 0) {
         failures.push(`Unexpected dollar amounts: ${badDollars.join(', ')}`);
       }

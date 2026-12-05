@@ -798,6 +798,7 @@ function formatUsd(val, smallDecimals = 2) {
 
 export default function AnalyticsView({
   overview,
+  hideLegacyMoney = false,
   loading = false,
   error = null,
   onRefresh,
@@ -1354,7 +1355,7 @@ export default function AnalyticsView({
       </div>
 
       {/* 4b. Commercial Disposition & AI Token Unit Economics */}
-      <section
+      {!hideLegacyMoney && <section
         className="crm-card crm-chart-card"
         data-crm-commercial=""
         aria-label="Commercial pipeline disposition and AI token unit economics"
@@ -1458,7 +1459,7 @@ export default function AnalyticsView({
             </p>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* 5. Top Pages & Entry/Exit Performance Matrix */}
       <section

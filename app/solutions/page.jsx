@@ -26,6 +26,19 @@ export default function SolutionsPage() {
 
   const renderCard = (s) => (
     <article key={s.slug} className="pv-growth-card">
+      {s.visual ? (
+        <div className="pv-work-shot-wrap pv-mb-12" style={{ aspectRatio: '16 / 10' }}>
+          <img
+            className="pv-work-shot-img"
+            src={s.visual.src}
+            alt={s.visual.alt}
+            width={s.visual.width}
+            height={s.visual.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ) : null}
       <h3>
         <Link href={`/solutions/${s.slug}`}>{s.title}.</Link>
       </h3>
@@ -62,6 +75,22 @@ export default function SolutionsPage() {
             />
           </div>
         </header>
+
+        <figure className="pv-prose-figure pv-mb-20">
+          <div className="pv-work-shot-wrap">
+            <img
+              className="pv-work-shot-img"
+              src="/solutions/hub-architecture-plate.webp"
+              alt="Architecture plate connecting 13 industry and workflow software solutions across web portals, CRMs, ERPs, and Wallet passes"
+              width={1200}
+              height={750}
+              decoding="async"
+            />
+          </div>
+          <figcaption className="pv-cs-figcaption">
+            Shared SQL ledger, role-gated staff queues, and client portals connecting all 13 industry and cross-industry solution blueprints under full code ownership.
+          </figcaption>
+        </figure>
 
         <section className="pv-subpage-band" aria-labelledby="solutions-overview-heading">
           <h2 id="solutions-overview-heading" className="pv-subpage-h2">

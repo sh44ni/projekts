@@ -28,7 +28,7 @@ export const capiPost: BlogPost = {
   ],
   searchIntent: 'informational',
   review: 'pending-sme',
-  image: '/services/paid-advertising.webp',
+  image: '/blog/covers/paid-ads-capi-attribution.webp',
   ctaLabel: 'Audit your ad attribution & landing speed',
   relatedServiceSlug: 'paid-advertising',
   relatedServiceSlugs: ['paid-advertising', 'search-engine-optimization', 'web-application-development'],

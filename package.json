@@ -8,13 +8,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node scripts/check-inline-text.mjs && node scripts/check-hero.mjs && node scripts/check-probo-context.mjs && node scripts/check-probo-worker.mjs && node scripts/check-probo-stage-worker.mjs",
+    "test": "node scripts/check-inline-text.mjs && node scripts/check-hero.mjs && node scripts/check-probo-context.mjs && node scripts/check-probo-worker.mjs && node scripts/check-probo-stage-worker.mjs && node scripts/check-tag-manager.mjs",
     "test:seo": "node scripts/check-cost-models.mjs && node scripts/check-contact-idempotency.mjs && node scripts/check-content-model.mjs && node scripts/check-catalog.mjs",
     "check:seo-release": "node scripts/check-seo-release.mjs",
     "check:seo-quality": "node scripts/check-seo-quality.mjs",
     "measure:seo-release": "node scripts/measure-seo-release.cjs",
     "preview:seo-release": "node scripts/preview-seo-release.cjs",
-    "check:contact-api": "node scripts/check-contact-api.mjs"
+    "check:contact-api": "node scripts/check-contact-api.mjs",
+    "test:crm": "node scripts/check-crm-domain.mjs",
+    "check:crm-api": "node scripts/check-crm-api.mjs",
+    "check:crm-visual": "node scripts/qa-crm-redesign-v2.cjs",
+    "preview:crm": "node scripts/preview-crm.mjs",
+    "postbuild": "node scripts/stamp-crm-build.mjs",
+    "check:crm-release": "node scripts/check-crm-release.mjs"
   },
   "dependencies": {
     "gsap": "3.15.1",

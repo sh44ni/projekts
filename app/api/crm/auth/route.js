@@ -6,7 +6,10 @@ import {
   extractSessionToken,
   verifyAdminPassword,
   verifySessionToken,
+  getCrmActor,
+  trustedCrmRequest,
 } from '../../../../lib/crm-auth.js';
+import { loginUser, revokeSession } from '../../../../lib/crm/access.js';
 
 const { NextResponse } = nextServer;
 
@@ -65,12 +68,14 @@ export async function GET(request) {
     {
       ok: true,
       authenticated: verifySessionToken(token),
+      actor: getCrmActor(token),
     },
     { status: 200, headers: NO_STORE_HEADERS }
   );
 }
 
 export async function POST(request) {
+  if (!trustedCrmRequest(request)) return NextResponse.json({ ok: false, error: 'Request origin is not allowed.' }, { status: 403, headers: NO_STORE_HEADERS });
   const ip = getClientIp(request);
   const now = Date.now();
   const recentFailures = getRecentFailures(ip, now);
@@ -96,7 +101,8 @@ export async function POST(request) {
   }
 
   const password = typeof body?.password === 'string' ? body.password : '';
-  if (!verifyAdminPassword(password)) {
+  const named = body?.email ? loginUser(body.email, password) : null;
+  if (body?.email ? !named : !verifyAdminPassword(password)) {
     recentFailures.push(now);
     failedAttemptsByIp.set(ip, recentFailures);
     return NextResponse.json(
@@ -106,8 +112,8 @@ export async function POST(request) {
   }
 
   failedAttemptsByIp.delete(ip);
-  const token = createSessionToken(now);
-  const response = NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
+  const token = named?.token || createSessionToken(now);
+  const response = NextResponse.json({ ok: true, actor: named?.actor || getCrmActor(token) }, { status: 200, headers: NO_STORE_HEADERS });
 
   response.cookies.set(CRM_COOKIE_NAME, token, {
     httpOnly: true,
@@ -121,6 +127,8 @@ export async function POST(request) {
 }
 
 export async function DELETE(request) {
+  if (!trustedCrmRequest(request)) return NextResponse.json({ ok: false, error: 'Request origin is not allowed.' }, { status: 403, headers: NO_STORE_HEADERS });
+  revokeSession(extractSessionToken(request));
   const response = NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
   response.cookies.set(CRM_COOKIE_NAME, '', {
     httpOnly: true,

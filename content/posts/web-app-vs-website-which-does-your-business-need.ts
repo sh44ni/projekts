@@ -29,7 +29,7 @@ export const webAppVsWebsitePost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/web-app-vs-website-which-does-your-business-need-hybrid.svg',
+  image: '/services/web-application-development.webp',
   ctaLabel: 'Scope a custom web platform',
   relatedServiceSlug: 'web-application-development',
   relatedServiceSlugs: ['web-application-development', 'custom-software-development', 'product-design'],
@@ -250,7 +250,7 @@ export const webAppVsWebsitePost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'At Projekts Vision, every website and web application is scoped under [fixed project quotes and monthly plans](/pricing) agreed in writing before work begins. You get zero hourly billing and 100% repository ownership. Browse more architecture guides on our [insights hub](/blog).',
+      text: 'At Projekts Vision, every website and web application follows our [discovery-to-dev product design process](/blog/product-design-process-discovery-to-dev-ready-ui) and ships under [fixed project quotes and monthly plans](/pricing) agreed in writing before work begins. You get zero hourly billing and 100% repository ownership. Browse more architecture guides on our [insights hub](/blog).',
     },
     {
       type: 'h2',

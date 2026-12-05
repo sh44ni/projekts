@@ -29,7 +29,7 @@ export const websiteMigrationUrlPreservationChecklistPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/website-migration-url-preservation-checklist-flow.svg',
+  image: '/services/search-engine-optimization.webp',
   ctaLabel: 'Scope a migration audit',
   relatedServiceSlug: 'search-engine-optimization',
   relatedServiceSlugs: ['search-engine-optimization', 'nextjs-seo-audit'],
@@ -254,6 +254,15 @@ export default {
     {
       type: 'p',
       text: 'Watch rule order closely. A request to www.example.com/old-slug that hits a host rule and then a path rule creates two hops. Point all internal links, ad URLs, and canonicals directly at your final HTTPS host ([Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)). Every surviving route must also render its own self-canonical tag.',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/riseup/storefront-hero.webp',
+      alt: 'Rise Up Roofing & Construction Next.js 16.3.3 storefront running 81 canonical URLs with single-hop host redirects',
+      caption:
+        'Rise Up Roofing & Construction Next.js 16.3.3 production storefront (81 canonical URLs): clean route structure, self-canonicals, and single-hop HTTPS redirects protect search visibility.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'h2',

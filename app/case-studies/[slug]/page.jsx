@@ -717,6 +717,9 @@ export default async function CaseStudyDetailPage({ params }) {
                   <Link className="btn-primary" href={contactHref}>
                     Let&apos;s talk about your business
                   </Link>
+                  <Link className="btn-secondary" href="/pricing">
+                    Compare fixed quotes &amp; plans
+                  </Link>
                   <Link className="btn-secondary" href="/case-studies">
                     Browse all case studies
                   </Link>

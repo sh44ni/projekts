@@ -38,7 +38,7 @@ const CASE_STUDY_FAQS = [
   {
     question: 'How do you handle screenshots when a client system is an internal staff ERP?',
     answer:
-      'Public storefronts like Glitz & Glamour Studio and Rise Up Roofing use live public interface captures verified to contain zero customer data. Internal systems like Telal Al-Bidaya use code-verified SVG architecture diagrams instead of staff screens so private tenant IDs, contracts, and ledgers never appear online.',
+      'Public storefronts like Glitz & Glamour Studio and Rise Up Roofing use live public interface captures verified to contain zero customer data. Internal systems like Telal Al-Bidaya use sanitized interface showcases built with synthetic demo data alongside code-verified SVG architecture diagrams so private tenant IDs, contracts, and ledgers never appear online.',
   },
   {
     question: 'What ongoing costs remain when a business replaces monthly SaaS subscriptions?',
@@ -195,6 +195,21 @@ export default function CaseStudiesIndexPage() {
             <p className="pv-card-p--wide">
               Each full case study follows the same twelve-part check. We list the everyday problem before launch, what customers and staff can do now, and a clear workflow diagram. We separate measured search counts from daily operational benefits, and we list remaining hosting or Apple Developer membership fees honestly.
             </p>
+            <p className="pv-card-p--wide">
+              Before we publish any claim, our team checks the live code repo, SQL tables, and test logs next to real HTTP crawl output. We check whole-cent and baisa money math, double-tap webhook locks, staff role gates, and fast server-rendered HTML with zero hidden blocks. Search numbers come straight from matched 90-day Google Search Console exports, never from short spikes or rough traffic guesses.
+            </p>
+            <p className="pv-card-p--wide">
+              We also list ongoing client costs next to software savings so owners see the true net budget. Replacing a monthly booking or punch-card plan removes per-seat tool rent, while cloud hosting, domain fees, email sends, and the $99/year Apple Developer account stay as plain direct bills in your own name.
+            </p>
+            <p className="pv-card-p--wide">
+              Each build starts from the daily bottleneck that slows staff down most. For salons, missed counter stamps and phone tag eat hours every week. For roofers and property teams, scattered quotes, chats, and rent sheets hide late follow-ups and tax errors. Putting forms, staff queues, and search pages on one owned database fixes both speed and tracking at once.
+            </p>
+            <p className="pv-card-p--wide">
+              After launch, we track real crawl health, page speed, and search clicks so new pages hold their rank without manual rework. Every public route ships plain HTML from the server with clear titles, one H1 heading, self-canonical tags, and schema checks built into our pre-release test run. That lets small teams win local search leads while running bookings, invoices, and pass stamps in one place.
+            </p>
+            <p className="pv-card-p--wide">
+              When your team asks for a new flow later, clean code and plain SQL keep changes fast and cheap. We hand over full Git logs, setup notes, and schema scripts so you stay in charge of your platform for years to come.
+            </p>
           </div>
         </section>
 
@@ -247,6 +262,38 @@ export default function CaseStudiesIndexPage() {
                   10-stamp Apple &amp; Google Wallet pass auto-updated when visits finish—removing prior monthly loyalty SaaS fees.
                 </figcaption>
               </figure>
+              <figure className="pv-cs-figure">
+                <div className="pv-work-shot-wrap">
+                  <img
+                    src="/case-studies/riseup/crm-pipeline-kanban.webp"
+                    alt="Rise Up Roofing 5-macro and 15-stage enquiry-to-job Kanban CRM board"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="pv-work-shot-img"
+                  />
+                </div>
+                <figcaption className="pv-cs-figcaption">
+                  Rise Up Roofing 15-stage enquiry-to-job CRM tracking 24h–168h SLA clocks and Proposal Studio quotes.
+                </figcaption>
+              </figure>
+              <figure className="pv-cs-figure">
+                <div className="pv-work-shot-wrap">
+                  <img
+                    src="/case-studies/telal/showcase-bilingual-hero.webp"
+                    alt="Telal Al-Bidaya sanitized EN/AR RTL property management ERP showcase interface"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="pv-work-shot-img"
+                  />
+                </div>
+                <figcaption className="pv-cs-figcaption">
+                  Sanitized Telal Al-Bidaya EN/AR RTL ERP view uniting 0.001 OMR ledgers, 5% VAT invoices, and bilingual contracts.
+                </figcaption>
+              </figure>
             </div>
           ) : null}
         </section>
@@ -261,6 +308,15 @@ export default function CaseStudiesIndexPage() {
           <p className="pv-card-p--subwide">
             Filter these four additional client platforms in Oman and Pakistan by industry or business goal. Full standalone case study pages publish only after written client sign-off and primary metric exports are cleared. Each entry lists only the verified web portal, CRM, or search work already delivered.
           </p>
+          <p className="pv-card-p--subwide">
+            Each build in this group solves a real daily job in live use today. Al Ghawali Manpower keeps multilingual candidate files and job placement steps clear across Oman. Himalaya Security tracks guard shifts, site posts, and dispatch updates inside one fast portal in Pakistan.
+          </p>
+          <p className="pv-card-p--subwide">
+            Think On Trip runs visa file checks, passport slots, and embassy queue steps next to local trip search pages. Opulique Oman pairs a fast mobile shop with order tracking, repeat buyer notes, and product schema markup. Private lead counts, ad spend totals, and customer logs belong to each client, so we hold full case pages back until the owner signs a written release.
+          </p>
+          <p className="pv-card-p--subwide">
+            Whether your team starts with one simple booking flow or moves years of spreadsheets into a full portal, every build ships on clean code and plain SQL tables you own outright.
+          </p>
 
           <CaseStudiesCatalog projects={compactProjects} />
         </section>
@@ -273,7 +329,7 @@ export default function CaseStudiesIndexPage() {
             Services and cost calculators behind these client launches.
           </h2>
           <p className="pv-card-p--subwide">
-            <InlineText text="Compare all [10 software and growth services](/services), explore sector blueprints on our [solutions hub](/solutions), or model 24-month ownership inside the [custom software TCO calculator](/tools/custom-software-tco-calculator) and [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator)." />
+            <InlineText text="Compare all [10 software and growth services](/services), explore sector blueprints on our [solutions hub](/solutions), read technical deep dives on our [engineering blog](/blog), meet the [senior team behind these builds](/about), or model 24-month ownership on the [planning tools hub](/tools) ([custom software TCO calculator](/tools/custom-software-tco-calculator) and [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator))." />
           </p>
           <div className="pv-work-tags">
             {publishedServices.map((service) => (

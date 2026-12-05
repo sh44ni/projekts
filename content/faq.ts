@@ -17,19 +17,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'keep-existing-tools',
     question: 'Can we keep software tools that already work for us?',
     answer:
-      'Yes. If an affordable accounting, email, or payment processor already serves your team well, we keep it and connect it directly. We only recommend replacing tools that cost too much per seat or force manual double entry.',
+      'Yes. If your team uses a good accounting tool, email service, or payment processor, we will keep it. We will connect it directly. We only recommend replacing tools that cost too much per seat or force manual double entry.',
   },
   {
     id: 'ongoing-costs',
     question: 'What ongoing costs remain separate after launch?',
     answer:
-      'Owning your custom software removes unnecessary recurring SaaS subscriptions, not unavoidable third-party costs. You still pay your domain registration, cloud hosting, card payment-processing fees, AI or SMS usage, and store accounts such as the $99 per year Apple Developer fee for Wallet passes.',
+      'Owning your custom software removes unnecessary recurring SaaS subscriptions, while required third-party costs remain. You still need to pay for your domain registration, cloud hosting, and card payment processing fees. You also pay for AI or SMS usage. Additionally, you have store accounts, like the $99 per year Apple Developer fee for Wallet passes.',
   },
   {
     id: 'migration-without-downtime',
     question: 'How do we move off spreadsheets or old tools without disruption?',
     answer:
-      'We clean and test your customer, booking, or contract records in a private staging environment first, run a dry import with your staff, and schedule the switch outside peak customer hours so daily work continues without interruption.',
+      'We first clean and test your customer, booking, or contract records in a private staging area. Then, we run a dry import with your staff. Finally, we schedule the switch during off-peak hours. This way, daily work can continue without interruption.',
   },
   {
     id: 'mvp-timeline',

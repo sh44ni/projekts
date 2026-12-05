@@ -259,6 +259,23 @@ export default async function ContactPage({ searchParams }) {
               Our four-step intake process: submit a brief or request a mutual NDA, review architecture with senior leads within 1 business day, lock a fixed milestone quote, and ship via weekly staging.
             </figcaption>
           </figure>
+
+          <figure className="pv-cs-figure pv-mt-20">
+            <div className="pv-work-shot-wrap">
+              <img
+                src="/pricing/scope-milestone-plate.webp"
+                alt="Written milestone scope plate showing Phase 1 deliverables, staging sign-off gates, and source custody"
+                width={1200}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                className="pv-work-shot-img"
+              />
+            </div>
+            <figcaption className="pv-cs-figcaption">
+              Sample milestone proposal format delivered in 1 business day, separating Phase 1 launch deliverables from optional Phase 2 additions.
+            </figcaption>
+          </figure>
         </Reveal>
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="contact-privacy-heading">

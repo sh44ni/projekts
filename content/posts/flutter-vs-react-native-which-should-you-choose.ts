@@ -29,7 +29,7 @@ export const flutterVsRnPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/flutter-vs-react-native-which-should-you-choose-stack.svg',
+  image: '/services/mobile-app-development.webp',
   ctaLabel: 'Scope your iOS & Android app',
   relatedServiceSlug: 'mobile-app-development',
   relatedServiceSlugs: ['mobile-app-development', 'web-application-development', 'mvp-development'],

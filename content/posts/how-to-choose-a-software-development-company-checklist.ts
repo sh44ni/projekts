@@ -29,7 +29,7 @@ export const chooseSoftwareCompanyPost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/how-to-choose-a-software-development-company-checklist-gates.svg',
+  image: '/pricing/scope-milestone-plate.webp',
   ctaLabel: 'Request a fixed-quote scope review',
   relatedServiceSlug: 'custom-software-development',
   relatedServiceSlugs: ['custom-software-development', 'mvp-development'],
@@ -199,6 +199,15 @@ export const chooseSoftwareCompanyPost: BlogPost = {
     {
       type: 'p',
       text: 'When you inspect our published [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) and our [roofing and construction CRM](/solutions/roofing-construction-crm) work for Rise Up Roofing & Construction, notice how exact scope, denominators, and caveats sit side by side:',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/riseup/rbac-permissions-matrix.webp',
+      alt: 'Rise Up Roofing & Construction RBAC permissions matrix governing 53 server-enforced access controls across 17 CRM domains',
+      caption:
+        'Server-enforced RBAC permissions matrix from the Rise Up Roofing & Construction CRM build: 53 role permissions across 17 operational domains.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'ul',

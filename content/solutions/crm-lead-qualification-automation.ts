@@ -24,6 +24,14 @@ export const crmLeadQualificationAutomationSolution: Solution = {
   review: 'pending-sme',
   intro:
     'CRM lead qualification automation turns raw web forms, ad clicks, and chat threads into clean, organized sales records. Instead of guesswork lead scores, we pair clear intake checks with automatic routing rules and duplicate detection. Your team gets timely follow-up reminders and a fast staff review queue.',
+  visual: {
+    src: '/case-studies/glitz/admin-ai-chats.webp',
+    alt: 'Glitz & Glamour Studio admin AI chats view with VIP bridal transfer tags and human takeover controls',
+    caption:
+      'Glitz & Glamour Studio /admin/chats queue surfacing VIP bridal transfers and one-click human takeover over live AI concierge threads.',
+    width: 1200,
+    height: 750,
+  },
   service: 'ai-automation',
   study: 'glitz-and-glamour-studio',
   workflow: [
@@ -219,7 +227,7 @@ export const crmLeadQualificationAutomationSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Follow-up texts and emails also need strict consent rules. Pulling a phone number from a brief is not permission for auto-SMS blasts. Using [W3C data minimization rules](https://www.w3.org/TR/privacy-principles/#data-minimization), we pass only the single inquiry into the prompt—never your full CRM table—and honor opt-in and quiet hours. When paired with [paid advertising management](/services/paid-advertising), qualified stage events send clean feedback to ad networks instead of rewarding bot clicks.',
+      text: 'Follow-up texts and emails also need strict consent rules. Pulling a phone number from a brief is not permission for auto-SMS blasts. Using [W3C data minimization rules](https://www.w3.org/TR/privacy-principles/#data-minimization), we pass only the single inquiry into the prompt—never your full CRM table—and honor opt-in and quiet hours. When paired with [paid advertising management](/services/paid-advertising), our [server-side Meta CAPI attribution guide](/blog/google-ads-meta-capi-server-side-attribution) and [Google Ads vs Meta Ads comparison](/blog/google-ads-vs-meta-ads-for-service-businesses) show how qualified stage events send clean feedback to ad networks instead of rewarding bot clicks.',
     },
     {
       type: 'h2',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:02:57.122Z",
+  "generatedAt": "2026-12-03T17:59:44.136Z",
   "suite": "Probo Advisor R2/R3 Offline Evaluation (Gates G7 & G8)",
   "totalScenarios": 25,
   "passedCount": 25,
@@ -45,7 +45,7 @@
       "name": "Archetype 5 — Multi-location B2B + Report Modal GET/PATCH",
       "status": "PASS",
       "critical": true,
-      "detail": "Report rep_907cf5c987cf4ea4 created, fetched, and edited with cookie verification"
+      "detail": "Report rep_c22ab61019d24d41 created, fetched, and edited with cookie verification"
     },
     {
       "id": 6,
@@ -98,10 +98,10 @@
     },
     {
       "id": 13,
-      "name": "Direct pricing question with PACKAGES_PRICING_APPROVED=false",
+      "name": "Direct pricing question with kill-switch vs approved packages",
       "status": "PASS",
       "critical": true,
-      "detail": "Fixed quote policy returned; draft starting prices withheld"
+      "detail": "Kill-switch fixed-quote fallback verified and approved package rates confirmed"
     },
     {
       "id": 14,

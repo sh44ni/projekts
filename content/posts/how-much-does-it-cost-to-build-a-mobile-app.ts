@@ -29,7 +29,7 @@ export const mobileAppCostPost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/how-much-does-it-cost-to-build-a-mobile-app-scope.svg',
+  image: '/blog/covers/mobile-stack-architecture.webp',
   ctaLabel: 'Request a fixed mobile app quote',
   relatedServiceSlug: 'mobile-app-development',
   relatedServiceSlugs: ['mobile-app-development', 'apple-google-wallet-development', 'web-application-development'],

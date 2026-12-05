@@ -1,0 +1,85 @@
+# Projekts Vision
+
+> Custom business software, web and mobile applications, Apple and Google Wallet loyalty passes, guarded AI workflows, and technical and local SEO built across the Americas, Oman, and Pakistan with 100% client code ownership.
+
+Founded in 2021, Projekts Vision ships new builds under written fixed-scope milestone quotes and runs ongoing local SEO, Google/Meta paid advertising, and infrastructure care on flat monthly plans. Direct enquiries: `info@projektsvision.com`.
+
+## Core Pages
+
+- [Home](https://projektsvision.com/): Overview of custom software, AI workflow automation, Apple and Google Wallet passes, and local SEO services.
+- [Services Hub](https://projektsvision.com/services): All 10 software engineering, mobile, Wallet, AI automation, and search growth tracks organized by buyer goal.
+- [Workflow Solutions Hub](https://projektsvision.com/solutions): 13 industry and cross-industry software blueprints built on owned SQL databases.
+- [Pricing & Plans](https://projektsvision.com/pricing): Written fixed-quote project tiers and flat monthly SEO, ads, and care plans.
+- [Case Studies](https://projektsvision.com/case-studies): 3 verified full case studies and 4 compact production summaries with dated Search Console proof.
+- [Planning Calculators](https://projektsvision.com/tools): Free, un-gated TCO and Wallet loyalty cost calculators running in the browser.
+- [Engineering & SEO Guides](https://projektsvision.com/blog): 21 technical and scoping guides authored and peer-reviewed by senior leads.
+- [About Us](https://projektsvision.com/about): Four senior leads, three operating hubs, editorial review policy, and 100% IP handover model.
+- [Contact & Project Scope](https://projektsvision.com/contact): Request a written fixed-scope quote or technical SEO audit within 1 business day.
+
+## Services
+
+- [Custom Business Software Development](https://projektsvision.com/services/custom-software-development): Custom CRMs, ERPs, internal portals, and SQL workflows tailored to team operations.
+- [Custom Web & Web App Development](https://projektsvision.com/services/web-application-development): Next.js websites, customer portals, booking engines, and bilingual interfaces.
+- [Custom Mobile App Development](https://projektsvision.com/services/mobile-app-development): iOS and Android customer and field apps sharing a single owned backend API.
+- [MVP & Startup Software Development](https://projektsvision.com/services/mvp-development): Focused V1 web or mobile launches built on clean, keepable production code.
+- [Business & AI Workflow Automation](https://projektsvision.com/services/ai-automation): Booking concierges, intake triage, and document workflows with human-in-the-loop takeover.
+- [Product Design (UI/UX)](https://projektsvision.com/services/product-design): User flow mapping, accessible interfaces, and dev-ready Figma kits.
+- [Local & Small Business SEO Services](https://projektsvision.com/services/search-engine-optimization): Local search architecture, schema markup, and Search Console reporting.
+- [PPC Management — Google & Meta Ads](https://projektsvision.com/services/paid-advertising): Search and social lead acquisition inside client-owned ad accounts with server-side attribution.
+- [Apple & Google Wallet Development](https://projektsvision.com/services/apple-google-wallet-development): Signed `.pkpass` and Google Wallet loyalty passes with automatic booking-triggered stamp pushes.
+- [Next.js SEO Audit & Technical SEO](https://projektsvision.com/services/nextjs-seo-audit): App Router SSR, canonical, sitemap, and Core Web Vitals engineering audits.
+
+## Workflow Solutions
+
+- [Salon Loyalty Software](https://projektsvision.com/solutions/salon-loyalty-software): Auto-stamped Apple and Google Wallet loyalty passes synced with salon checkout.
+- [Custom Booking Platform](https://projektsvision.com/solutions/custom-booking-platform): Multi-resource scheduling, slot holds, and deposit rules.
+- [CRM Lead Qualification Automation](https://projektsvision.com/solutions/crm-lead-qualification-automation): Deterministic lead routing and staff takeover queues.
+- [Roofing & Construction CRM](https://projektsvision.com/solutions/roofing-construction-crm): Inspection-to-crew dispatch pipeline with SLA timers and PDF proposals.
+- [Custom Property Management ERP](https://projektsvision.com/solutions/property-management-erp): Bilingual EN/AR RTL leases, 3-decimal OMR ledgers, and 5% VAT invoices.
+- [Recruitment Agency Portal](https://projektsvision.com/solutions/recruitment-agency-portal): Multilingual candidate profiles and visa placement pipeline.
+- [Spreadsheet to Custom CRM Migration](https://projektsvision.com/solutions/spreadsheet-to-custom-crm): Rehearsed cutover from fragile spreadsheets to relational SQL with audit trails.
+- [Bilingual Contract Signing Software](https://projektsvision.com/solutions/bilingual-contract-signing): Mobile-friendly EN/ES and EN/AR contract wizards with versioned PDF archives.
+- [Customer Self-Service Portal](https://projektsvision.com/solutions/customer-self-service-portal): Scoped customer access to records, documents, and live status updates.
+- [Security Workforce Dispatch Software](https://projektsvision.com/solutions/security-workforce-dispatch): Guard rosters, client site shifts, and dispatch SLA tracking.
+- [Travel Document Workflow Software](https://projektsvision.com/solutions/travel-document-workflow): Four-state passport and visa document intake with embassy stage CRM.
+- [Ecommerce Order Management Software](https://projektsvision.com/solutions/ecommerce-order-management): Mobile storefront checkout connected to order fulfillment and buyer CRM.
+- [Shared Backend for Web and Mobile](https://projektsvision.com/solutions/web-mobile-shared-backend): Unified API, role permissions, and relational SQL schema across web and mobile apps.
+
+## Planning Calculators
+
+- [Wallet Loyalty Cost Calculator](https://projektsvision.com/tools/wallet-loyalty-cost-calculator): Compare 1-to-120 month loyalty pass SaaS fees against a custom Apple & Google Wallet build.
+- [Custom Software TCO Calculator](https://projektsvision.com/tools/custom-software-tco-calculator): Compare multi-subscription SaaS totals against an owned build in integer minor units.
+
+## Case Studies & Leadership
+
+- [Glitz & Glamour Studio Case Study](https://projektsvision.com/case-studies/glitz-and-glamour-studio): Salon booking, auto-stamped Wallet loyalty, EN/ES contracts, Kitty 2.0 concierge, and 64/69 indexed URLs.
+- [Rise Up Roofing & Construction Case Study](https://projektsvision.com/case-studies/rise-up-construction): 5-macro / 15-stage Kanban CRM, AI Proposal Studio, and 24,081 Search Console impressions.
+- [Telal Al-Bidaya Case Study](https://projektsvision.com/case-studies/telal-al-bidaya): Bilingual EN/AR RTL property ERP on FastAPI and SQLite WAL with 5% VAT invoicing.
+- [Zeeshan Khan — Founder & Architect](https://projektsvision.com/about/team/zeeshan-khan): Delivery standards, client scoping, and full IP handover oversight.
+- [Christian Lavalle — CEO USA](https://projektsvision.com/about/team/christian-lavalle): U.S. client workshops, fixed-scope commercial planning, and TCO modeling.
+- [Umar Farooq — Co-Founder & Backend Lead](https://projektsvision.com/about/team/umar-farooq): Relational SQL architecture, FastAPI and Next.js engineering, and server security.
+- [Bilal Ahmed — Technical SEO & AI Lead](https://projektsvision.com/about/team/bilal-ahmed): Next.js technical SEO, schema validation, paid search attribution, and AI guardrails.
+
+## Engineering & Growth Guides
+
+- [Apple Wallet vs Google Wallet Loyalty Implementation](https://projektsvision.com/blog/apple-wallet-vs-google-wallet-loyalty-implementation): PassKit `.pkpass` signing vs Google Wallet REST objects.
+- [Automatic Loyalty Stamps After Appointment Completion](https://projektsvision.com/blog/automatic-loyalty-stamps-after-appointment-completion): SQL transaction locks, boolean stamp guards, and idempotent webhooks.
+- [Wallet Passes vs Loyalty App](https://projektsvision.com/blog/wallet-passes-vs-loyalty-app): Choosing built-in phone wallets vs standalone mobile apps.
+- [How to Check Next.js Page Indexability](https://projektsvision.com/blog/check-nextjs-page-indexability): Auditing App Router SSR output, canonicals, and 404s.
+- [Website Migration URL Preservation Checklist](https://projektsvision.com/blog/website-migration-url-preservation-checklist): Single-hop 301 and 308 redirect mapping without ranking loss.
+- [How Much Does Custom Software Development Cost?](https://projektsvision.com/blog/how-much-does-custom-software-development-cost): Scope drivers, milestone quotes, and post-launch operating lines.
+- [What Is an MVP and How Do You Build One?](https://projektsvision.com/blog/what-is-an-mvp-and-how-do-you-build-one): Shipping focused V1 features on keepable production architecture.
+- [Google Ads & Meta CAPI Server-Side Attribution](https://projektsvision.com/blog/google-ads-meta-capi-server-side-attribution): Event deduplication and offline conversion uploads.
+- [Flutter vs React Native / Expo](https://projektsvision.com/blog/flutter-vs-react-native-which-should-you-choose): Cross-platform mobile trade-offs with shared backend APIs.
+- [AI Workflow Automation With Human-in-the-Loop Guardrails](https://projektsvision.com/blog/ai-workflow-automation-human-in-the-loop-guardrails): Structured outputs, approval gates, and staff takeover design.
+- [Programmatic Local SEO in Next.js](https://projektsvision.com/blog/programmatic-local-seo-nextjs-technical-checklist): Architecture, unique proof, and indexing QA checks.
+- [Web App vs Website](https://projektsvision.com/blog/web-app-vs-website-which-does-your-business-need): Choosing between a marketing site, portal, and operational web app.
+- [Next.js vs WordPress for Business Sites & Portals](https://projektsvision.com/blog/nextjs-vs-wordpress-for-business-sites-portals): Performance, security surface, and custom portal fit.
+- [Product Design Process: Discovery to Dev-Ready Figma UI](https://projektsvision.com/blog/product-design-process-discovery-to-dev-ready-ui): Turning operational notes into testable Figma flows.
+- [Design Systems for Startups](https://projektsvision.com/blog/design-systems-for-startups-when-to-build-one): Lean V1 design tokens vs full component libraries.
+- [Custom Software vs Off-the-Shelf SaaS TCO Guide](https://projektsvision.com/blog/custom-software-vs-off-the-shelf-saas-tco-guide): Modeling 24-month subscription spend against owned builds.
+- [How Much Does It Cost to Build a Mobile App?](https://projektsvision.com/blog/how-much-does-it-cost-to-build-a-mobile-app): Scope, API, and App Store / Google Play release costs.
+- [Apple & Google Wallet Loyalty Cards for Business](https://projektsvision.com/blog/apple-google-wallet-loyalty-cards-for-business): Build vs SaaS cost comparison and pass architecture.
+- [AI Chatbot for Bookings & Lead Qualification](https://projektsvision.com/blog/ai-chatbot-for-bookings-lead-qualification-build-vs-buy): Build vs buy guardrails and deterministic CRM handoff.
+- [Google Ads vs Meta Ads for Service Businesses](https://projektsvision.com/blog/google-ads-vs-meta-ads-for-service-businesses): Search intent vs paid social lead quality and tracking.
+- [How to Choose a Software Development Company](https://projektsvision.com/blog/how-to-choose-a-software-development-company-checklist): 15-point verification checklist for code ownership and delivery.

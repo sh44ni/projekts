@@ -29,7 +29,7 @@ export const walletPassesVsLoyaltyAppPost: BlogPost = {
   searchIntent: 'commercial',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/wallet-passes-vs-loyalty-app-surfaces.svg',
+  image: '/case-studies/glitz/mobile-member-companion.webp',
   ctaLabel: 'Scope the right mobile release',
   relatedServiceSlug: 'mobile-app-development',
   relatedServiceSlugs: ['mobile-app-development', 'apple-google-wallet-development'],
@@ -253,6 +253,15 @@ export const walletPassesVsLoyaltyAppPost: BlogPost = {
     {
       type: 'p',
       text: 'See how this setup works for salons on our [salon loyalty software](/solutions/salon-loyalty-software) page, check how [fixed project quotes](/pricing) split Phase 1 from Phase 2, or browse more build notes on our [insights and guides hub](/blog).',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/glitz/mobile-member-companion.webp',
+      alt: 'Glitz & Glamour Studio React Native Expo mobile member companion app synced with Wallet passes',
+      caption:
+        'Expo companion mobile app for Glitz & Glamour Studio sharing one PostgreSQL loyalty ledger with Apple Wallet, Google Wallet, and the Next.js web portal.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'h2',

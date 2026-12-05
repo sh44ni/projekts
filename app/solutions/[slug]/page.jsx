@@ -94,6 +94,22 @@ export default async function SolutionPage({ params }) {
           </div>
         </header>
 
+        {s.visual ? (
+          <figure className="pv-prose-figure">
+            <div className="pv-work-shot-wrap">
+              <img
+                className="pv-work-shot-img"
+                src={s.visual.src}
+                alt={s.visual.alt}
+                width={s.visual.width}
+                height={s.visual.height}
+                decoding="async"
+              />
+            </div>
+            <figcaption className="pv-cs-figcaption">{s.visual.caption}</figcaption>
+          </figure>
+        ) : null}
+
         {hasRichBody ? (
           <>
             <section className="pv-subpage-band">

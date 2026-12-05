@@ -25,6 +25,7 @@ const RESOURCE_AND_COMPANY_LINKS = [
   { label: 'Guides & articles', href: '/blog' },
   { label: 'Tools & calculators', href: '/tools' },
   { label: 'Software ownership calculator', href: '/tools/custom-software-tco-calculator' },
+  { label: 'Wallet loyalty cost calculator', href: '/tools/wallet-loyalty-cost-calculator' },
   { label: 'About Projekts Vision', href: '/about' },
 ];
 

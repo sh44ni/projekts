@@ -73,12 +73,12 @@ export const walletDevelopmentService: ServiceItem = {
   useCasesHeading:
     'Where Apple & Google Wallet development replaces manual loyalty apps',
   heroScene: {
-    src: '/diagrams/apple-google-wallet-development-flow.svg',
-    alt: 'Apple & Google Wallet development diagram showing idempotent booking stamp sync to iOS and Android',
+    src: '/services/apple-google-wallet-development.webp',
+    alt: 'Apple Wallet and Google Wallet loyalty passes synced with a PostgreSQL member ledger on iOS and Android',
     contextLabel: 'PassKit APNs & Google REST sync',
     caption: 'Safe booking events update PostgreSQL first, then push to iPhone and Android passes.',
     width: 1200,
-    height: 675,
+    height: 750,
   },
   proboRole: 'Wallet Architect',
   proboTip:
@@ -200,8 +200,8 @@ export const walletDevelopmentService: ServiceItem = {
       id: 'wallet-development-cost-comparison',
       h2: 'Wallet loyalty development costs and 24-month budget comparison',
       paragraphs: [
-        'A complete budget covers more than card art. Scope includes the member ledger, booking or POS webhooks, Apple and Google issuer setup, staff tools, hosting, and yearly cert care ($99/year paid straight to Apple; Google Wallet API charges $0 per pass).',
-        '**Illustrative 24-month example (not a quote):** Say a single-shop **SaaS tool** costs $300 setup, $120/month fee, and $50/month in staff check time—**$4,380 over 24 months**. Say a **custom build** costs $5,000 upfront, $60/month to run, and $50/month in staff time—**$7,640 over 24 months**. Here, custom code is **not** cheaper. Custom wins when multi-chair volume, multi-location fees, or auto CRM stamps beat manual SaaS work.',
+        'A complete budget covers more than card art. Scope includes the member ledger, booking or POS webhooks, Apple and Google issuer setup, staff tools, hosting, and yearly cert care ($99/year paid straight to Apple; Google Wallet API charges zero per-pass issuer fees).',
+        '**When SaaS still wins vs custom:** For a single-chair shop, a low-tier **SaaS loyalty tool** is often cheaper over 24 months once you add up initial build and hosting costs. Model setup, monthly fees, hosting, and manual staff check time in our [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator). Custom code wins when multi-chair volume, multi-location fees, or auto CRM stamps beat manual SaaS work.',
         'Test your own numbers in our free [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator) and read our [Wallet loyalty buyer guide](/blog/apple-google-wallet-loyalty-cards-for-business). You can also check [fixed quotes and monthly care](/pricing) or ask for a scope via [contact](/contact?service=apple-google-wallet-development).',
       ],
       h3s: [
@@ -289,7 +289,7 @@ export const walletDevelopmentService: ServiceItem = {
     'Hand over code, client-owned keys, and yearly cert renewal steps.',
   ],
   proofPillarId: 'wallet-loyalty',
-  proofScreens: ['wallet-pass', 'booking-pipeline'],
+  proofScreens: ['glitz-wallet-dual-passes', 'glitz-admin-bookings-stamps'],
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   relatedServiceSlugs: [
     'mobile-app-development',

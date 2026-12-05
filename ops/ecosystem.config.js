@@ -19,6 +19,8 @@ module.exports = {
       NODE_ENV: 'production',
       PORT: '3007',
       CRM_DB_PATH: '/var/www/projektsvision/data/crm.sqlite',
+      CRM_DOCUMENTS_PATH: '/var/www/projektsvision/data/crm-documents',
+      PACKAGES_PRICING_APPROVED: 'true',
     },
   }],
 };

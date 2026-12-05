@@ -1,0 +1,72 @@
+{
+  "verifiedAt": "2026-12-03T18:32:43.514Z",
+  "deploymentPerformed": true,
+  "deploymentAuthorized": true,
+  "url": "https://projektsvision.com",
+  "releaseId": "20261203-a485defddb52",
+  "releaseDirectory": "/var/www/projektsvision-releases/20261203-a485defddb52",
+  "sourceSha256": "a485defddb52bc7812678c78e8c6917de2ca12cf214cf4a95e1faeec8fee9be1",
+  "archiveSha256": "e5240a644fd3e6e58f2d08d1f92ef27aeeb409d2d25ffeff94b6e4b9023be4fd",
+  "linuxBuildId": "5nraHoXsKqKJ3szQPIc70",
+  "previousReleaseId": "20261203-e9dcbc2dbc6c",
+  "previousBuildId": "7m3kMN3hkMYO8hhfUL87Z",
+  "pm2": {
+    "name": "projektsvision-website",
+    "pid": 1432641,
+    "id": 12,
+    "status": "online",
+    "restarts": 0,
+    "bind": "127.0.0.1:3007",
+    "startupPersisted": true
+  },
+  "scope": {
+    "otherProcessCount": 3,
+    "otherProcessesUnchanged": true,
+    "nginxConfigurationUnchanged": true,
+    "unrelatedStartupEntriesPreservedDuringUpdate": true
+  },
+  "data": {
+    "databasePath": "/var/www/projektsvision/data/crm.sqlite",
+    "existingEnquiriesPreserved": true,
+    "uploadsPathPreserved": true,
+    "effectiveProviderAndCrmCredentialsPreserved": true,
+    "environmentAndDatabaseMode": "0600",
+    "backupDirectory": "/var/backups/projektsvision/20261203-a485defddb52",
+    "preActivationBackup": "/var/backups/projektsvision/20261203-a485defddb52/pre-activation-1796322656.sqlite",
+    "onlineBackupsIntegrityVerified": true
+  },
+  "checks": {
+    "linuxBuild": true,
+    "regressionTests": true,
+    "seoUnitTests": true,
+    "proboEval25of25": true,
+    "seoQualityGFZeroErrorsZeroWarnings": true,
+    "publicPages": 64,
+    "indexablePages": 62,
+    "sitemapUrls": 62,
+    "consolidationRedirects308": 30,
+    "negativeRoutes404": 8,
+    "referencedImages": 138,
+    "legacyAssetsRetained": 95,
+    "workerAssetRequests": true,
+    "preferredHostRedirect": true,
+    "wwwRootTrailingSlashRedirect308": true,
+    "hstsApexAndWww": true,
+    "llmsTxt200": true,
+    "homepageFaqJsonLdItems": 10,
+    "duplicateTitleH1": 0,
+    "medianFleschReadingEase": 57.3,
+    "avgWordsPerSentence": 16.3,
+    "crmAuthenticationBoundary": true,
+    "devNotesBoundary404": true,
+    "liveCompareZeroRegressions": true,
+    "qaServersStopped": true
+  },
+  "notificationTestSent": false,
+  "rollback": {
+    "previousReleaseDirectory": "/var/www/projektsvision-releases/20261203-e9dcbc2dbc6c",
+    "originalAppDirectory": "/var/www/projektsvision",
+    "command": "node /var/backups/projektsvision/20261203-a485defddb52/rollback.cjs",
+    "liveRollbackInvoked": false
+  }
+}

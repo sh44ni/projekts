@@ -29,7 +29,7 @@ export const aiChatbotPost: BlogPost = {
   ],
   searchIntent: 'commercial',
   review: 'pending-sme',
-  image: '/case-studies/glitz/ai-kitty-concierge.webp',
+  image: '/services/ai-automation.webp',
   ctaLabel: 'Scope a guarded AI booking concierge',
   relatedServiceSlug: 'ai-automation',
   relatedServiceSlugs: ['ai-automation', 'custom-software-development'],

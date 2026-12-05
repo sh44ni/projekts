@@ -29,7 +29,7 @@ export const automaticLoyaltyStampsAfterAppointmentCompletionPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/automatic-loyalty-stamps-after-appointment-completion-ledger.svg',
+  image: '/blog/covers/loyalty-stamp-triggers.webp',
   ctaLabel: 'Scope a safe loyalty backend',
   relatedServiceSlug: 'apple-google-wallet-development',
   relatedServiceSlugs: ['apple-google-wallet-development', 'custom-software-development'],
@@ -150,6 +150,15 @@ export const automaticLoyaltyStampsAfterAppointmentCompletionPost: BlogPost = {
     {
       type: 'p',
       text: 'In our live build for [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, California (Suite 101), the admin booking route (`src/app/api/admin/bookings/route.ts`) checks `!booking.stampAwarded` inside PostgreSQL. It adds 1 to `currentStamps` (`% 10`, opening `spinAvailable` at 10 stamps) and `lifetimeStamps` once, then sets `stampAwarded = true`.',
+    },
+    {
+      type: 'image',
+      src: '/case-studies/glitz/admin-bookings-stamps.webp',
+      alt: 'Glitz & Glamour Studio admin bookings console showing completed appointment stamp awards',
+      caption:
+        'Admin bookings console in Glitz & Glamour Studio (illustrative preview data shown): marking a visit completed triggers a single idempotent loyalty stamp award.',
+      width: 1200,
+      height: 750,
     },
     {
       type: 'p',

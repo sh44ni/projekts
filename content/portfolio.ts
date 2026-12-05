@@ -526,7 +526,7 @@ export const UPCOMING_PORTFOLIO_PROJECTS: UpcomingPortfolioProject[] = [
   {
     id: 'opulique-oman',
     client: 'Opulique Oman',
-    domain: 'opuliqueoman.com',
+    domain: undefined,
     region: 'Oman',
     locationLabel: 'Sultanate of Oman',
     sector: 'E-Commerce & Retail CRM',

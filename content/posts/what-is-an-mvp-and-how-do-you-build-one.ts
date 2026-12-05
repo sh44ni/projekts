@@ -29,7 +29,7 @@ export const mvpPost: BlogPost = {
   searchIntent: 'informational',
   review: 'pending-sme',
   published: true,
-  image: '/diagrams/what-is-an-mvp-and-how-do-you-build-one-slice.svg',
+  image: '/blog/covers/mvp-web-app-slicing.webp',
   ctaLabel: 'Scope a lean Version 1 MVP',
   relatedServiceSlug: 'mvp-development',
   relatedServiceSlugs: ['mvp-development', 'product-design', 'web-application-development'],
@@ -214,7 +214,7 @@ export const mvpPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Shipping a reliable MVP on a tight calendar takes weekly sign-off gates rather than vanishing into code for a month. Here is how a focused six-week single-workflow web MVP runs:',
+      text: 'Shipping a reliable MVP on a tight calendar takes weekly sign-off gates rather than vanishing into code for a month. Following our [product design discovery-to-UI process](/blog/product-design-process-discovery-to-dev-ready-ui) keeps Weeks 1–2 crisp. Here is how a focused six-week single-workflow web MVP runs:',
     },
     {
       type: 'ol',

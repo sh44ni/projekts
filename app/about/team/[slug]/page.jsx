@@ -87,6 +87,20 @@ const LEADER_PAGE_COPY = {
         linkLabel: 'Read the Telal Al-Bidaya case study.',
       },
     ],
+    visuals: [
+      {
+        src: '/case-studies/riseup/crm-pipeline-kanban.webp',
+        alt: 'Rise Up Roofing 15-stage CRM pipeline Kanban interface led by Zeeshan Khan',
+        caption:
+          'Rise Up Roofing 5-macro, 15-stage CRM pipeline backed by FastAPI, PostgreSQL 16, and Redis 7.',
+      },
+      {
+        src: '/case-studies/telal/accounts-vat-ledger.webp',
+        alt: 'Telal Al-Bidaya Property ERP accounts and 5% VAT ledger view in 3-decimal OMR',
+        caption:
+          'Telal Al-Bidaya Property ERP accounts view supporting 3-decimal OMR rent ledgers and 5% VAT tax invoices.',
+      },
+    ],
   },
   'christian-lavalle': {
     answerSummary:
@@ -124,6 +138,20 @@ const LEADER_PAGE_COPY = {
           'New web, mobile, and CRM builds ship on written fixed quotes. Ongoing SEO, Google and Meta Ads, and care run on flat monthly plans.',
         linkHref: '/pricing',
         linkLabel: 'Compare fixed project quotes and monthly plans.',
+      },
+    ],
+    visuals: [
+      {
+        src: '/case-studies/glitz/gsc-growth-verified.webp',
+        alt: 'Glitz & Glamour Studio verified Search Console growth metrics scoped with Christian Lavalle',
+        caption:
+          'Glitz & Glamour Studio verified Search Console export showing 266 clicks and 11,851 impressions over 90 days.',
+      },
+      {
+        src: '/case-studies/riseup/san-diego-projects-map.webp',
+        alt: 'Rise Up Roofing San Diego regional project map and local search hub',
+        caption:
+          'Rise Up Roofing San Diego project map supporting 81 canonical local search URLs across 32 California city hubs.',
       },
     ],
   },
@@ -165,6 +193,20 @@ const LEADER_PAGE_COPY = {
         linkLabel: 'Browse client builds on case studies.',
       },
     ],
+    visuals: [
+      {
+        src: '/case-studies/riseup/rbac-permissions-matrix.webp',
+        alt: 'Rise Up Roofing server RBAC permissions matrix enforcing 53 role rules across 17 keys',
+        caption:
+          'Rise Up Roofing server-side RBAC permissions matrix enforcing 53 role rules across 17 keys.',
+      },
+      {
+        src: '/case-studies/glitz/admin-bookings-stamps.webp',
+        alt: 'Glitz & Glamour Studio admin bookings and one-run visit stamp controls backed by Umar Farooq',
+        caption:
+          'Glitz & Glamour Studio admin booking desk and one-run completion stamp controls sharing the core API.',
+      },
+    ],
   },
   'bilal-ahmed': {
     answerSummary:
@@ -202,6 +244,20 @@ const LEADER_PAGE_COPY = {
           'Guided multi-city commercial SEO for Himalaya Security, Product schema catalog indexing for Opulique Oman, and destination search hubs for Think On Trip.',
         linkHref: '/case-studies',
         linkLabel: 'Review all 7 client platforms on case studies.',
+      },
+    ],
+    visuals: [
+      {
+        src: '/case-studies/glitz/mobile-member-companion.webp',
+        alt: 'Glitz & Glamour Studio mobile member companion and Kitty 2.0 AI experience',
+        caption:
+          'Glitz & Glamour Studio member companion alongside Kitty 2.0 vision chat and verified SSR search architecture.',
+      },
+      {
+        src: '/case-studies/riseup/interactive-roof-estimator.webp',
+        alt: 'Rise Up Roofing interactive roof estimator and local search conversion tool',
+        caption:
+          'Rise Up Roofing interactive roof estimator built for California local SEO landing pages and conversion tracking.',
       },
     ],
   },
@@ -288,6 +344,7 @@ export default async function TeamMemberPage({ params }) {
               authorId={leader.author}
               reviewerId={leader.reviewedBy}
               updatedAt={leader.updatedAt}
+              currentLeaderId={leader.id}
             />
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
@@ -404,6 +461,29 @@ export default async function TeamMemberPage({ params }) {
                 </article>
               ))}
             </div>
+            {Array.isArray(copy.visuals) && copy.visuals.length > 0 ? (
+              <div
+                className="pv-two-col-cards pv-mt-20"
+                aria-label={`Shipped systems visual grid for ${leader.name}`}
+              >
+                {copy.visuals.map((shot) => (
+                  <figure key={shot.src} className="pv-prose-figure">
+                    <div className="pv-work-shot-wrap">
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        className="pv-work-shot-img"
+                      />
+                    </div>
+                    <figcaption className="pv-cs-figcaption">{shot.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
           </section>
 
           <section className="pv-subpage-band" aria-labelledby="leader-publications-heading">

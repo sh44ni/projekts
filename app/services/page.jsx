@@ -171,7 +171,7 @@ export default function ServicesHubPage() {
               own 100% of your code.
             </p>
             <p className="pv-subpage-intro">
-              <InlineText text="Looking for industry workflows right away? Browse our [13 business software solutions](/solutions) or test 12-to-60 month savings in the [custom software TCO calculator](/tools/custom-software-tco-calculator)." />
+              <InlineText text="Looking for industry workflows right away? Browse our [13 business software solutions](/solutions), read our [practical cost and tech guides](/blog), explore our [planning tools hub](/tools) ([custom software TCO calculator](/tools/custom-software-tco-calculator)), or meet our [global engineering and growth team](/about)." />
             </p>
             <div className="pv-subpage-actions">
               <Link className="btn-primary" href="/contact">
@@ -232,6 +232,17 @@ export default function ServicesHubPage() {
                   const modelCopy = PRICING_MODEL_COPY[modelId];
                   return (
                     <article key={catalogSvc.id} className="pv-surface-box pv-stack-md pv-stack-start">
+                      <div className="pv-work-shot-wrap">
+                        <img
+                          src={`/services/${svc?.slug || catalogSvc.id}.webp`}
+                          alt={svc?.heroScene?.alt || `${catalogSvc.buyerTitle} preview`}
+                          width={600}
+                          height={375}
+                          loading="lazy"
+                          decoding="async"
+                          className="pv-work-shot-img"
+                        />
+                      </div>
                       <div className="pv-banner-row">
                         <span className="pv-work-bp-kicker">{modelCopy.label}</span>
                         {svc?.tags?.length ? (
@@ -386,6 +397,18 @@ export default function ServicesHubPage() {
               or explore <Link href="/solutions/salon-loyalty-software" className="pv-inline-link">salon loyalty</Link>,{' '}
               <Link href="/solutions/roofing-construction-crm" className="pv-inline-link">roofing CRMs</Link>, and{' '}
               <Link href="/solutions/property-management-erp" className="pv-inline-link">property ERPs</Link>.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              New websites, web portals, mobile apps, and custom CRMs ship under written fixed milestone quotes with full Git repo and database handover on final payment. Once your system is live, you can run it independently on your own cloud accounts or add flat-monthly local SEO, Google and Meta ads, or site care with zero lock-in.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              Before any work starts, we check your current URLs, hosting setup, and daily spreadsheet steps so you never pay for unneeded rebuilds. If your existing site already converts well, a focused Next.js SEO fix or small API bridge often pays back faster than replacing the whole stack. You talk straight with the four senior leads who design, code, and test your platform from day one.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              That direct model keeps delivery honest and fast across websites, custom CRMs, mobile apps, Wallet passes, and local search growth. You get weekly live test links, clean SQL schemas, and written scope checks instead of vague status decks. When the final milestone clears, every repo, cloud key, and ad account stays in your own company name with no recurring seat rent.
+            </p>
+            <p className="pv-card-p pv-card-p--wide">
+              Use our free planning tools or book a short scope call to test build-versus-SaaS math before you commit. You will leave with clear options, plain pricing, and a step-by-step plan you can check with your team.
             </p>
 
             <figure className="pv-prose-figure pv-mt-12">

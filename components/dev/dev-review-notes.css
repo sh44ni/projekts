@@ -1,0 +1,230 @@
+.pv-dev-notes-root {
+  position: fixed;
+  left: 16px;
+  bottom: 68px;
+  z-index: 9990;
+  font-family: var(--font, 'Outfit', sans-serif);
+}
+
+.pv-dev-notes-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 166, 255, 0.42);
+  background: rgba(12, 12, 17, 0.94);
+  color: #f4f4f8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(12px);
+}
+
+.pv-dev-notes-pill:hover {
+  border-color: rgba(239, 230, 255, 0.72);
+  transform: translateY(-1px);
+}
+
+.pv-dev-notes-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(185, 166, 255, 0.2);
+  color: #efe6ff;
+  font-size: 0.75rem;
+}
+
+.pv-dev-notes-panel {
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(76vh, 640px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 12, 17, 0.97);
+  color: #f4f4f8;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.pv-dev-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pv-dev-notes-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.pv-dev-notes-close {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #c6c6d6;
+  cursor: pointer;
+}
+
+.pv-dev-notes-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 14px 0;
+}
+
+.pv-dev-notes-tab {
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #c6c6d6;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pv-dev-notes-tab.is-active {
+  border-color: rgba(185, 166, 255, 0.55);
+  background: rgba(185, 166, 255, 0.14);
+  color: #f4f4f8;
+}
+
+.pv-dev-notes-body {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pv-dev-notes-route {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #9a9aae;
+}
+
+.pv-dev-notes-route code {
+  color: #efe6ff;
+}
+
+.pv-dev-notes-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.pv-dev-notes-input,
+.pv-dev-notes-textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #07070b;
+  color: #f4f4f8;
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+}
+
+.pv-dev-notes-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.pv-dev-notes-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f8;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pv-dev-notes-btn--primary {
+  background: #f4f4f8;
+  color: #050507;
+  border-color: #f4f4f8;
+  font-weight: 600;
+}
+
+.pv-dev-notes-btn--picking {
+  border-color: #34d399;
+  color: #34d399;
+}
+
+.pv-dev-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pv-dev-notes-item {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 9px 10px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pv-dev-notes-item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #b9a6ff;
+}
+
+.pv-dev-notes-del {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #9a9aae;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.pv-dev-notes-del:hover {
+  color: #f87171;
+}
+
+.pv-dev-notes-status {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #34d399;
+}
+
+.pv-dev-notes-group-title {
+  margin: 4px 0 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #efe6ff;
+  text-decoration: underline;
+}
+
+@media print {
+  .pv-dev-notes-root {
+    display: none !important;
+  }
+}
