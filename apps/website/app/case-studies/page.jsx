@@ -21,9 +21,8 @@ import {
 
 const CASE_STUDY_FAQS = [
   {
-    question: 'Why do you compare equal Search Console date windows and daily averages?',
-    answer:
-      'Comparing a 90-day total against a 45-day baseline inflates growth just because one period has twice as many days. We report matched 90-day windows and daily clicks or impressions so search progress stays fair and easy to verify.',
+    question: 'How do you count booking requests and sales opportunities?',
+    answer: 'A booking request counts when a customer submits it, even if the appointment later changes. Website leads and clicks to call are reported separately. Pipeline value shows active opportunities across all sources at a point in time.',
   },
   {
     question: 'Why do four live client builds appear here as compact summaries alongside three full case studies?',
@@ -38,7 +37,7 @@ const CASE_STUDY_FAQS = [
   {
     question: 'How do you handle screenshots when a client system is an internal staff ERP?',
     answer:
-      'Public storefronts like Glitz & Glamour Studio and Rise Up Roofing use live public interface captures verified to contain zero customer data. Internal systems like Telal Al-Bidaya use sanitized interface showcases built with synthetic demo data alongside code-verified SVG architecture diagrams so private tenant IDs, contracts, and ledgers never appear online.',
+      'Glitz and Rise Up show their real booking, client and pipeline counts alongside fictional customer details. The walkthroughs use sample names, phone screens and job amounts. Telal uses demo records so private contracts and tenant information stay private.',
   },
   {
     question: 'What ongoing costs remain when a business replaces monthly SaaS subscriptions?',
@@ -53,7 +52,7 @@ export function generateMetadata() {
     title: 'Case Studies: Software, Apps & SEO | Projekts Vision',
     ogTitle: getPageMeta('/case-studies')?.ogTitle,
     description:
-      'Explore software development case studies across 7 client builds: custom CRMs, Wallet passes, AI tools, and dated Search Console proof. Inspect results.',
+      'Explore how Glitz generated 314 organic booking requests and Rise Up manages a $150K+ pipeline. See the booking software, roofing CRM and ERP in use.',
     path: '/case-studies',
     published: published.length > 0,
   });
@@ -61,7 +60,6 @@ export function generateMetadata() {
 
 export default function CaseStudiesIndexPage() {
   const publishedCaseStudies = getPublishedCaseStudies();
-  const featuredStudy = publishedCaseStudies[0] || null;
   const publishedServices = getPublishedServices();
 
   const caseStudyBySlug = new Map(
@@ -97,7 +95,7 @@ export default function CaseStudiesIndexPage() {
   const collectionSchema = buildCollectionPageSchema({
     name: 'Software development case studies & client results',
     description:
-      'Explore verified software development case studies covering custom web apps, Apple & Google Wallet passes, AI workflows, and Search Console growth.',
+      'See how organic search leads to booking requests and roofing estimates, then explore the systems that let teams follow up and deliver the work.',
     url: '/case-studies',
     items: publishedCaseStudies.map((cs) => ({
       name: cs.title,
@@ -128,7 +126,7 @@ export default function CaseStudiesIndexPage() {
               Software development case studies &amp; client results
             </h1>
             <p className="pv-subpage-lead">
-              Our software development case studies pair live client systems with dated Google Search Console and crawl proof. Across seven production builds, three include full source-verified breakdowns and four appear as capability summaries pending owner release. We never publish invented lift numbers or unverified client quotes.
+              See how Glitz generated 314 organic booking requests and how Rise Up manages 21 active deals worth over $150,000. Explore the screens their teams use to turn inquiries into work.
             </p>
             <p className="pv-subpage-intro">
               <InlineText text="Explore our three full case studies and four compact builds below, or jump straight to our [10 business and technical services](/services), [13 workflow solutions](/solutions), and [written fixed-quote pricing](/pricing)." />
@@ -155,21 +153,63 @@ export default function CaseStudiesIndexPage() {
               sceneKey="improve"
               width={250}
               height={200}
-              caption="Matched-window search & production verification."
+              caption="Bookings, lead generation and business software."
               priority
               mobileStatic
             />
           </aside>
         </header>
 
+        <section className="pv-subpage-band" aria-labelledby="cs-featured-heading">
+          <span className="pv-work-bp-kicker pv-kicker-mb-8">
+            3 published full case studies.
+          </span>
+          <h2 id="cs-featured-heading" className="pv-subpage-h2">
+            Explore the client projects
+          </h2>
+
+          <CaseStudiesDirectory
+            caseStudies={publishedCaseStudies}
+            upcomingProjects={[]}
+            clients={CLIENTS}
+            mode="all"
+          />
+
+          <div className="pv-cs-shot-grid pv-mt-20">
+            {publishedCaseStudies.filter(study => study.showcaseScreens?.[1] && study.slug !== 'telal-al-bidaya').map(study => {
+              const shot = study.showcaseScreens[1];
+              return <figure className="pv-cs-figure" key={study.slug}>
+                <Link href={`/case-studies/${study.slug}`}><img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" style={{width:'100%',height:'auto'}} /></Link>
+                <figcaption className="pv-cs-figcaption">{shot.caption}</figcaption>
+              </figure>;
+            })}
+              <figure className="pv-cs-figure">
+                <div className="pv-work-shot-wrap">
+                  <img
+                    src="/case-studies/telal/showcase-bilingual-hero.webp"
+                    alt="Telal Al-Bidaya sanitized EN/AR RTL property management ERP showcase interface"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="pv-work-shot-img"
+                  />
+                </div>
+                <figcaption className="pv-cs-figcaption">
+                  Sanitized Telal Al-Bidaya EN/AR RTL ERP view uniting 0.001 OMR ledgers, 5% VAT invoices, and bilingual contracts.
+                </figcaption>
+              </figure>
+            </div>
+        </section>
+
         <section className="pv-subpage-band" aria-labelledby="cs-verify-heading">
           <div className="pv-surface-box pv-stack-lg">
-            <span className="pv-work-bp-kicker">Measurement discipline.</span>
+            <span className="pv-work-bp-kicker">Behind the numbers</span>
             <h2 id="cs-verify-heading" className="pv-subpage-h2 pv-m-0">
               How we verify software development case studies.
             </h2>
             <p className="pv-card-p--wide">
-              Many agencies quote big percentage jumps across mismatched date ranges or show mockups that never ran in production. We check every claim against source code and primary reports. Search numbers come straight from{' '}
+              We use booking and CRM reports to count inquiries and track the next steps. For historical search visibility, we use{' '}
               <a
                 href="https://support.google.com/webmasters/answer/7576553"
                 target="_blank"
@@ -190,13 +230,13 @@ export default function CaseStudiesIndexPage() {
               and Google Wallet specs.
             </p>
             <p className="pv-card-p--wide">
-              <InlineText text="In San Marcos Suite 101, our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) reached 266 clicks and 11,851 impressions over 90 days (as of Dec 1, 2026), with 64 of 69 sitemap URLs indexed, auto-stamped Wallet passes, a 7-stage (29-step) EN/ES contract wizard in [custom software](/services/custom-software-development), and one-click staff takeover in [AI automation](/services/ai-automation). In California roofing, [Rise Up Roofing & Construction](/case-studies/rise-up-construction) runs an organized 15-stage enquiry-to-job CRM plus Proposal Studio with 68 clicks and 24,081 impressions (exported Oct 11, 2026). In Oman, [Telal Al-Bidaya](/case-studies/telal-al-bidaya) runs an internal ERP on SQLite WAL with EN/AR RTL views, 0.001 OMR ledgers, 5% VAT invoice features, and Puppeteer PDF contracts." />
+              <InlineText text="At [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio), a visitor can go from a salon service to a booking request and register for a digital loyalty card. [Rise Up Roofing](/case-studies/rise-up-construction) received 16 website leads from organic Google Search in 90 days. Its CRM connects estimates with the crew’s job checklist. In Oman, [Telal Al-Bidaya](/case-studies/telal-al-bidaya) brings contracts, rentals and invoices into a bilingual system." />
             </p>
             <p className="pv-card-p--wide">
               Each full case study follows the same twelve-part check. We list the everyday problem before launch, what customers and staff can do now, and a clear workflow diagram. We separate measured search counts from daily operational benefits, and we list remaining hosting or Apple Developer membership fees honestly.
             </p>
             <p className="pv-card-p--wide">
-              Before we publish any claim, our team checks the live code repo, SQL tables, and test logs next to real HTTP crawl output. We check whole-cent and baisa money math, double-tap webhook locks, staff role gates, and fast server-rendered HTML with zero hidden blocks. Search numbers come straight from matched 90-day Google Search Console exports, never from short spikes or rough traffic guesses.
+              The booking and CRM dashboards tell us how many inquiries reached the team. We report each period separately and keep clicks to call distinct from submitted forms. The same homeowner can do both. For opportunities still in progress, we show pipeline value separately from payments received.
             </p>
             <p className="pv-card-p--wide">
               We also list ongoing client costs next to software savings so owners see the true net budget. Replacing a monthly booking or punch-card plan removes per-seat tool rent, while cloud hosting, domain fees, email sends, and the $99/year Apple Developer account stay as plain direct bills in your own name.
@@ -211,91 +251,6 @@ export default function CaseStudiesIndexPage() {
               When your team asks for a new flow later, clean code and plain SQL keep changes fast and cheap. We hand over full Git logs, setup notes, and schema scripts so you stay in charge of your platform for years to come.
             </p>
           </div>
-        </section>
-
-        <section className="pv-subpage-band" aria-labelledby="cs-featured-heading">
-          <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            3 published full case studies.
-          </span>
-          <h2 id="cs-featured-heading" className="pv-subpage-h2">
-            Glitz &amp; Glamour, Rise Up Roofing &amp; Telal Al-Bidaya: full verified breakdowns.
-          </h2>
-
-          <CaseStudiesDirectory
-            caseStudies={publishedCaseStudies}
-            upcomingProjects={[]}
-            clients={CLIENTS}
-            mode="all"
-          />
-
-          {featuredStudy ? (
-            <div className="pv-cs-shot-grid pv-mt-20">
-              <figure className="pv-cs-figure">
-                <div className="pv-work-shot-wrap">
-                  <img
-                    src="/case-studies/glitz/storefront-hero.webp"
-                    alt="Glitz & Glamour Studio storefront in San Marcos Suite 101"
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                    className="pv-work-shot-img"
-                  />
-                </div>
-                <figcaption className="pv-cs-figcaption">
-                  San Marcos Suite 101 storefront reaching 64 of 69 indexed sitemap URLs as of Dec 1, 2026.
-                </figcaption>
-              </figure>
-              <figure className="pv-cs-figure">
-                <div className="pv-work-shot-wrap">
-                  <img
-                    src="/case-studies/glitz/loyalty-wallet-pass.webp"
-                    alt="Glitz & Glamour 10-stamp digital loyalty pass synced to Apple & Google Wallet"
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                    className="pv-work-shot-img"
-                  />
-                </div>
-                <figcaption className="pv-cs-figcaption">
-                  10-stamp Apple &amp; Google Wallet pass auto-updated when visits finish—removing prior monthly loyalty SaaS fees.
-                </figcaption>
-              </figure>
-              <figure className="pv-cs-figure">
-                <div className="pv-work-shot-wrap">
-                  <img
-                    src="/case-studies/riseup/crm-pipeline-kanban.webp"
-                    alt="Rise Up Roofing 5-macro and 15-stage enquiry-to-job Kanban CRM board"
-                    width={1200}
-                    height={750}
-                    loading="lazy"
-                    decoding="async"
-                    className="pv-work-shot-img"
-                  />
-                </div>
-                <figcaption className="pv-cs-figcaption">
-                  Rise Up Roofing 15-stage enquiry-to-job CRM tracking 24h–168h SLA clocks and Proposal Studio quotes.
-                </figcaption>
-              </figure>
-              <figure className="pv-cs-figure">
-                <div className="pv-work-shot-wrap">
-                  <img
-                    src="/case-studies/telal/showcase-bilingual-hero.webp"
-                    alt="Telal Al-Bidaya sanitized EN/AR RTL property management ERP showcase interface"
-                    width={1200}
-                    height={750}
-                    loading="lazy"
-                    decoding="async"
-                    className="pv-work-shot-img"
-                  />
-                </div>
-                <figcaption className="pv-cs-figcaption">
-                  Sanitized Telal Al-Bidaya EN/AR RTL ERP view uniting 0.001 OMR ledgers, 5% VAT invoices, and bilingual contracts.
-                </figcaption>
-              </figure>
-            </div>
-          ) : null}
         </section>
 
         <section className="pv-subpage-band" aria-labelledby="cs-production-directory-heading">

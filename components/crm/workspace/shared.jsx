@@ -212,7 +212,6 @@ export function WorkspaceDialog({
     >
       <header className="cw-dialog-head">
         <div>
-          <span className="cw-eyebrow">PROJEKTS WORKSPACE</span>
           <h2 id={labelId}>{discard ? "Discard unsaved changes?" : title}</h2>
         </div>
         <button
@@ -446,12 +445,12 @@ export function DateText({ value, time = false }) {
 }
 export function PageHead({ title, description, children }) {
   return (
-    <header className="cw-page-head">
+    <header className="cw-page-head cw-module-header cw-studio-glass">
       <div>
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
-      <div className="cw-actions">{children}</div>
+      {children && <div className="cw-actions">{children}</div>}
     </header>
   );
 }

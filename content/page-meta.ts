@@ -254,8 +254,8 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     author: 'zeeshan-khan',
     reviewedBy: 'christian-lavalle',
     primaryKeyword: 'custom business software development',
-    expectedTitle: 'Custom Business Software Development | Projekts Vision',
-    expectedH1: 'Custom business software that works the way you do.',
+    expectedTitle: 'Custom Software & CRM Development | Projekts Vision',
+    expectedH1: 'Custom software and CRM development for small businesses',
     secondaryKeywords: [
       'custom CRM development',
       'custom business software',
@@ -462,23 +462,23 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
     evidence: [
       {
         type: 'screenshot',
-        ref: '/case-studies/glitz/storefront-hero.webp',
-        note: 'Production Next.js 16 storefront of Glitz & Glamour Studio (glitzandglamours.com) in San Marcos, CA.',
+        ref: '/case-studies/glitz/bookings-dec26.webp',
+        note: 'Glitz & Glamour booking desk with 314 actual requests and fictional clients.',
       },
       {
         type: 'screenshot',
-        ref: '/case-studies/glitz/loyalty-wallet-pass.webp',
-        note: 'Production 10-stamp Apple & Google Wallet loyalty card auto-updated on completed bookings.',
+        ref: '/case-studies/glitz/clients-dec26.webp',
+        note: 'Client list and digital member card showing the same loyalty stamp balance.',
       },
       {
         type: 'metric',
-        ref: '.local-seo/evidence/glitz.md',
-        note: 'Verified Dec 1, 2026 Search Console 90-day report (266 clicks, 11,851 impressions; 64 of 69 sitemap URLs indexed; 80/80 clean H1 crawl).',
+        ref: 'glitz-organic-bookings',
+        note: '314 organic booking requests and 69 registered clients.',
       },
       {
         type: 'metric',
-        ref: '.local-seo/evidence/riseup.md',
-        note: 'Rise Up Roofing 5-macro / 15-Kanban CRM + Proposal Studio and Oct 11, 2026 Search Console export (68 clicks, 24,081 impressions).',
+        ref: 'riseup-google-leads',
+        note: '16 organic Google leads in 90 days and an all-source pipeline of 21 active deals worth over $150,000.',
       },
     ],
   },

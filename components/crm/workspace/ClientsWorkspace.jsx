@@ -24,6 +24,11 @@ import {
   Followups,
   ConfirmAction,
 } from "./shared";
+
+function clientInitials(name) {
+  return (name.match(/[\p{L}\p{N}]+/gu) || []).slice(0, 2).map((word) => word[0]).join("");
+}
+
 function ClientForm({ client, onClose, onSaved }) {
   const { actor } = useWorkspace(),
     [input, setInput] = useState(
@@ -259,18 +264,25 @@ function ClientRecordDialog({ clientId, onClose }) {
               {tab === "Overview" && (
                 <>
                   <div className="cw-record-identity">
-                    <span className="cw-avatar">
-                      {client.name
-                        .split(" ")
-                        .map((x) => x[0])
-                        .slice(0, 2)
-                        .join("")}
+                    <span className="cw-avatar" aria-hidden="true">
+                      {clientInitials(client.name)}
                     </span>
                     <h2>{client.name}</h2>
                     <p>
                       {client.kind === "company" ? "Company" : "Individual"} ·{" "}
                       {client.email || "No billing email"}
                     </p>
+                  </div>
+                  <div className="cw-client-sections" role="group" aria-label="Client sections">
+                    {[
+                      { name: "Contacts", icon: "clients", count: client.contacts.length },
+                      { name: "Deals", icon: "leads", count: client.deals.length },
+                      { name: "Documents", icon: "proposals", count: client.documents.length },
+                    ].map(({ name, icon, count }) => (
+                      <button type="button" key={name} onClick={() => setTab(name)}>
+                        <Icon name={icon} /> <span>{name}</span> <strong>{count}</strong>
+                      </button>
+                    ))}
                   </div>
                   <div className="cw-record-actions">
                     <button
@@ -468,7 +480,7 @@ function ClientRecordDialog({ clientId, onClose }) {
 export default function ClientsWorkspace() {
   const params = useSearchParams(),
     router = useRouter(),
-    { actor, dirty } = useWorkspace();
+    { actor } = useWorkspace();
   const [q, setQ] = useState(""),
     [archived, setArchived] = useState(false),
     [offset, setOffset] = useState(0),
@@ -480,7 +492,7 @@ export default function ClientsWorkspace() {
     }),
     writable = !actor.legacy && canAccess(actor.role, "clients", true);
   useEffect(() => setOffset(0), [q, archived]);
-  const select = (id, force = false) => {
+  const select = (id) => {
     const next = new URLSearchParams(params);
     if (id) next.set("client", id);
     else next.delete("client");
@@ -490,7 +502,7 @@ export default function ClientsWorkspace() {
     <>
       <PageHead
         title="Clients"
-        description="Relationships, contacts and the work you do together."
+        description="Company details, contacts and linked work."
       >
         <button
           className="cw-primary"
@@ -526,13 +538,11 @@ export default function ClientsWorkspace() {
         <Loading />
       ) : state.data?.items.length ? (
         <div className="cw-table-scroll">
-          <table className="cw-table">
+          <table className="cw-table cw-client-directory">
             <thead>
               <tr>
                 <th>Client</th>
-                <th>Type</th>
-                <th>Email</th>
-                <th>Phone</th>
+                <th>Billing contact</th>
                 <th>Currency</th>
               </tr>
             </thead>
@@ -541,15 +551,20 @@ export default function ClientsWorkspace() {
                 <tr key={client.id}>
                   <td>
                     <button
-                      className="cw-text-button"
+                      className="cw-text-button cw-directory-entry"
                       onClick={() => select(client.id)}
                     >
-                      {client.name}
+                      <span className="cw-directory-icon" aria-hidden="true">{clientInitials(client.name)}</span>
+                      <span className="cw-directory-label">
+                        <strong>{client.name}</strong>
+                        <small>{client.kind === "company" ? "Company" : "Individual"}</small>
+                      </span>
                     </button>
                   </td>
-                  <td>{client.kind}</td>
-                  <td>{client.email || "—"}</td>
-                  <td>{client.phone || "—"}</td>
+                  <td>
+                    {client.email || client.phone || "—"}
+                    {client.email && client.phone && <small>{client.phone}</small>}
+                  </td>
                   <td>{client.currency || "Not specified"}</td>
                 </tr>
               ))}
@@ -582,14 +597,14 @@ export default function ClientsWorkspace() {
       {create && (
         <ClientForm
           onClose={() => setCreate(false)}
-          onSaved={(id) => select(id, true)}
+          onSaved={select}
         />
       )}
       {params.get("client") && (
         <ClientRecordDialog
           key={params.get("client")}
           clientId={params.get("client")}
-          onClose={() => select(null, true)}
+          onClose={() => select(null)}
         />
       )}
     </>

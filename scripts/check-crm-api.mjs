@@ -19,6 +19,7 @@ const env = {
   ...process.env,
   CRM_DB_PATH: path.join(root, "api.sqlite"),
   CRM_DOCUMENTS_PATH: path.join(root, "private"),
+  TELAL_PULSE_STATUS_FILE: path.join(root, "telal-pulse.json"),
   CRM_ADMIN_PASSWORD: "Isolated API setup password",
   CONTACT_WEBHOOK_URL: "",
   RESEND_API_KEY: "",
@@ -98,7 +99,9 @@ try {
     if (n === 99) throw Error("Preview did not start.");
   }
   expected(await call("/api/crm/workspace?view=board"), 401);
+  expected(await call("/api/crm/workspace?view=analytics-snapshot"), 401);
   expected(await call("/api/crm/leads/export"), 401);
+  expected(await call("/api/crm/telal-pulse"), 401);
   const html = await call("/crm/leads", { raw: true });
   expected(html, 200);
   assert.match(html.body, /Sign in/);
@@ -135,6 +138,31 @@ try {
     password: "Fictional API admin password",
   });
   const admin = cookieOf(setup);
+  const pulse = (cookie = admin) => call("/api/crm/telal-pulse", { cookie });
+  assert.equal(expected(await pulse(), 200).body.state, "waiting");
+  const pulseTime = new Date();
+  const pulseFixture = {
+    version: 1,
+    checkedAt: pulseTime.toISOString(),
+    intervalMinutes: 5,
+    appHost: "system.telal.example",
+    checks: ["website", "api", "pdf", "database", "storage"].map((id) => ({
+      id,
+      status: id === "pdf" ? "down" : "working",
+      message: id === "pdf" ? "The PDF service could not be reached." : "Working.",
+      downSince: id === "pdf" ? pulseTime.toISOString() : null,
+    })),
+    events: [],
+  };
+  fs.writeFileSync(env.TELAL_PULSE_STATUS_FILE, JSON.stringify(pulseFixture));
+  const currentPulse = expected(await pulse(), 200);
+  assert.equal(currentPulse.body.state, "current");
+  assert.equal(currentPulse.body.checks.find(({ id }) => id === "pdf").message, "The PDF service could not be reached.");
+  assert.match(currentPulse.response.headers.get("cache-control"), /no-store/);
+  const servicesPage = expected(await call("/crm/services", { cookie: admin, raw: true }), 200);
+  assert.match(servicesPage.body, /\/crm\/services/);
+  fs.writeFileSync(env.TELAL_PULSE_STATUS_FILE, JSON.stringify({ ...pulseFixture, checkedAt: new Date(pulseTime.valueOf() - 20 * 60_000).toISOString() }));
+  assert.equal(expected(await pulse(), 200).body.state, "stale");
   const meta = expected(
     await call("/api/crm/workspace?view=meta", { cookie: admin }),
     200,
@@ -185,6 +213,11 @@ try {
     403,
   );
   expected(await call("/api/crm/overview", { cookie: sales }), 403);
+  expected(await pulse(sales), 200);
+  expected(await pulse(finance), 200);
+  for (const cookie of [sales, finance]) {
+    expected(await call("/api/crm/workspace?view=analytics-snapshot", { cookie }), 403);
+  }
   expected(
     await call("/api/crm/workspace?view=board", { cookie: finance }),
     403,
@@ -313,6 +346,13 @@ try {
       stage: "scoping",
     })
   ).body.result;
+  const contactBoard = expected(
+    await call("/api/crm/workspace?view=board&stageGroup=in-contact", { cookie: sales }),
+    200,
+  ).body.result;
+  assert.deepEqual(contactBoard.columns.map(({ id }) => id), ["contacted", "scoping"]);
+  assert.ok(contactBoard.columns[1].items.some(({ id }) => id === lead.id));
+  assert.equal(contactBoard.total, contactBoard.columns.reduce((sum, column) => sum + column.count, 0));
   let client = (
     await action(sales, "client.fromLead", {
       lead_id: lead.id,
@@ -497,6 +537,21 @@ try {
   ]);
   pair.forEach((r) => expected(r, 200));
   assert.equal(pair[0].body.leadId, pair[1].body.leadId);
+  expected(await call("/api/analytics/collect", {
+    method: "POST",
+    body: {
+      visitorId: "crm-api-pipeline-visitor",
+      sessionId: "crm-api-pipeline-session",
+      events: [{ type: "pageview", path: "/" }],
+    },
+  }), 200);
+  const snapshot = expected(await call("/api/crm/workspace?view=analytics-snapshot&preset=30d", { cookie: admin }), 200);
+  assert.match(snapshot.response.headers.get("cache-control"), /no-store/);
+  assert.equal(snapshot.body.result.range.preset, "30d");
+  assert.ok(snapshot.body.result.visitors >= 1);
+  assert.equal(snapshot.body.result.trend.length, 30);
+  assert.equal(snapshot.body.result.formLeads, 1);
+  assert.ok(snapshot.body.result.channels.some((channel) => channel.name === "Direct" && channel.sessions > 0));
   expected(
     await call("/api/contact", {
       method: "POST",

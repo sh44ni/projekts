@@ -1,3 +1,4 @@
+import { quoteLink } from '../../../../../lib/lead-context';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Container from '../../../../../components/shared/Container';
@@ -115,7 +116,7 @@ export default async function BlogPostPage({ params }) {
   const otherPosts = selectRelatedPosts(post);
   const readingTime = getPostReadingTime(post);
   const takeawaysHeading = getTakeawaysHeading(post.category);
-  const contactHref = `/contact?service=${post.relatedServiceSlug || 'custom-software-development'}`;
+  const contactHref = quoteLink(post.relatedServiceSlug || 'custom-software-development','nextjs-audit');
   const ctaLabel = post.ctaLabel || 'Scope a similar build';
 
   const tocItems = (post.body || [])
@@ -147,7 +148,7 @@ export default async function BlogPostPage({ params }) {
             />
 
             <div className="pv-subpage-actions">
-              <Link className="btn-primary" href={contactHref}>
+              <Link className="btn-primary" data-placement="guide" href={contactHref}>
                 {ctaLabel}
               </Link>
               <Link className="btn-secondary" href="/blog">
@@ -300,7 +301,7 @@ export default async function BlogPostPage({ params }) {
               </p>
             </div>
             <div className="pv-subpage-actions">
-              <Link className="btn-primary" href={contactHref}>
+              <Link className="btn-primary" data-placement="guide" href={contactHref}>
                 {ctaLabel}
               </Link>
               <Link className="btn-secondary" href="/pricing">

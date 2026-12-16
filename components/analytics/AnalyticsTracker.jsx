@@ -1,5 +1,6 @@
 'use client';
 
+import { currentOffer, validOffer, publicPath } from '../../lib/lead-context';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { detectDeviceTier } from '../../lib/device-tier.js';
@@ -10,7 +11,7 @@ import {
   isCrawlerUserAgent,
 } from '../../lib/analytics.js';
 
-const CTA_SELECTOR = '[data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
+const CTA_SELECTOR = '[data-placement][href], [data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
 const IMMEDIATE_EVENTS = new Set(['lead_submitted', 'probo_chat_lead_submit', 'chat_open']);
 const MAX_ENGAGED_SLICE_MS = 10 * 60 * 1000;
 
@@ -83,6 +84,8 @@ export default function AnalyticsTracker() {
     // Capture landing session IDs & UTM/referrer attribution before any internal navigation
     getClientTelemetryIds();
     getSessionAttribution();
+    currentOffer();
+    window.addEventListener('hashchange', currentOffer);
 
     const now = Date.now();
     const state = stateRef.current;
@@ -119,14 +122,12 @@ export default function AnalyticsTracker() {
       const dev = getClientDeviceContext();
       const tierCheck = detectDeviceTier();
       return {
-        entryPath: attr.entryPath || pathname,
-        exitPath: exitPath || state.path || pathname,
+        entryPath: attr.entryPath || '',
+        exitPath: publicPath(exitPath || state.path || pathname) || '',
         referrer: attr.referrer || '',
         utmSource: attr.utmSource || '',
         utmMedium: attr.utmMedium || '',
         utmCampaign: attr.utmCampaign || '',
-        utmTerm: attr.utmTerm || '',
-        utmContent: attr.utmContent || '',
         hasClickId: Boolean(attr.hasClickId),
         deviceType: dev.deviceType,
         deviceTier: tierCheck?.tier || dev.deviceTier,
@@ -204,7 +205,7 @@ export default function AnalyticsTracker() {
         visitorId,
         sessionId,
         sessionMeta: buildSessionMeta(activePath),
-        events,
+        events: events.map(event => ({...event, path:publicPath(event.path) || ''})),
       });
     };
 
@@ -301,12 +302,14 @@ export default function AnalyticsTracker() {
           ? e.target.closest(CTA_SELECTOR)
           : null;
       if (!el) return;
-      const label = (el.getAttribute('aria-label') || el.textContent || '')
-        .trim()
-        .replace(/\s+/g, ' ')
-        .slice(0, 80);
-      const href = (el.getAttribute('href') || '').trim().slice(0, 160);
-      enqueueEvent('cta_click', { label, href });
+      const url = new URL(el.getAttribute('href') || '', window.location.href);
+      const serviceId = url.searchParams.get('service') || '';
+      const offerId = validOffer(url.searchParams.get('offer'), serviceId);
+      enqueueEvent('cta_click', {
+        page: publicPath(pathname),
+        serviceId: /^[a-z][a-z-]{1,64}$/.test(serviceId) ? serviceId : '',
+        offerId, placement: el.dataset.placement || 'navigation',
+      });
     };
 
     const onVisibilityChange = () => {
@@ -348,6 +351,7 @@ export default function AnalyticsTracker() {
       window.removeEventListener('projekts:analytics', onCustomAnalytics);
       document.removeEventListener('click', onDelegatedClick, { capture: true });
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('hashchange', currentOffer);
       window.removeEventListener('pagehide', onPageHide);
 
       if (idleId !== null && typeof window.cancelIdleCallback === 'function') {

@@ -31,7 +31,7 @@ export const spreadsheetToCustomCrmSolution: Solution = {
     'custom CRM data reconciliation',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   published: true,
@@ -116,7 +116,7 @@ export const spreadsheetToCustomCrmSolution: Solution = {
   body: [
     {
       type: 'p',
-      text: 'Spreadsheets feel fast when two people run ten jobs a week. They fall apart when five reps edit the same tab, someone drags a `VLOOKUP` off by one row, and last month’s sales total shifts overnight. In our [custom software development](/services/custom-software-development) work, we run a **spreadsheet to custom CRM** project as a tested cutover—never a blind CSV upload.',
+      text: 'Spreadsheets feel fast when two people run ten jobs a week. They fall apart when five reps edit the same tab, someone drags a `VLOOKUP` off by one row, and last month’s sales total shifts overnight. In our [custom CRM development](/services/custom-software-development#custom-crm) work, we run a **spreadsheet to custom CRM** project as a tested cutover—never a blind CSV upload.',
     },
     {
       type: 'h2',

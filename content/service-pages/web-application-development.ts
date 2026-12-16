@@ -20,7 +20,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   reviewerId: 'umar-farooq',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   sources: [
@@ -48,7 +48,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
     },
     {
       type: 'screenshot',
-      ref: 'public/case-studies/glitz/booking-pipeline.webp',
+      ref: 'public/case-studies/glitz/bookings-dec26.webp',
       note: 'Live Glitz & Glamour Studio front-desk booking queue, first-party traffic dashboard, and service catalog.',
     },
     {
@@ -122,7 +122,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
       body:
         'Runs 28 services across 5 hubs, multi-service booking with photo uploads, member stamp cards, and a front-desk admin panel in one app.',
       example:
-        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA (Suite 101) runs a [custom booking platform](/solutions/custom-booking-platform) on Next.js 16.1.1 and PostgreSQL, earning 266 clicks and 11,851 search impressions over 90 days with 64 of 69 sitemap URLs indexed (as of Dec 1, 2026).',
+        '[Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) generated 314 organic booking requests. The [custom booking platform](/solutions/custom-booking-platform) connects the front desk with 69 registered clients and their digital loyalty cards.',
     },
     {
       title: 'Travel & visa document portal',

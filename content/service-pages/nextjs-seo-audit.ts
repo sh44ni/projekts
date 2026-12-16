@@ -3,11 +3,11 @@ import type { ServiceItem } from '../types';
 export const nextjsSeoService: ServiceItem = {
   slug: 'nextjs-seo-audit',
   title: 'Next.js SEO audit & implementation',
-  h1: 'Next.js SEO audit and code implementation',
-  seoTitle: 'Next.js SEO Audit & Technical SEO Agency | Projekts Vision',
-  ogTitle: 'Next.js SEO Audit & Technical SEO Agency — Raw HTML to GSC',
+  h1: 'Next.js SEO audits with fixes your team can ship',
+  seoTitle: 'Next.js SEO Audit & Implementation | Projekts Vision',
+  ogTitle: 'Next.js SEO Audit & Implementation | Projekts Vision',
   metaDescription:
-    'Next.js SEO audit and technical SEO agency services: fix App Router SSR, canonicals, sitemaps, and page speed directly in your codebase. Book an audit.',
+    'Request a Next.js SEO audit for missing pages or indexing issues. Get a prioritized repair plan, optional code changes and a test for every fix.',
   author: 'zeeshan-khan',
   reviewedBy: 'bilal-ahmed',
   reviewerId: 'bilal-ahmed',
@@ -20,7 +20,7 @@ export const nextjsSeoService: ServiceItem = {
     'Next.js canonical and sitemap check',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   sources: [
@@ -141,7 +141,7 @@ export const nextjsSeoService: ServiceItem = {
       body:
         'Dynamic routes stall when thin templates overlap or old alias paths stay live without redirects.',
       example:
-        'On [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) (`Next.js 16.1.1` in San Marcos, CA), cleaning up 11 alias URLs via 308s lifted indexed pages to 64 of 69 sitemap URLs (as of Dec 1, 2026), with 266 clicks and 11,851 impressions in 90 days.',
+        'On [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) (`Next.js 16.1.1` in San Marcos, CA), the team consolidated alias URLs with permanent redirects. We checked the destinations, sitemap entries and canonical tags together so the team could spot a regression after deployment.',
     },
     {
       title: 'Keeping private portals out of Google.',

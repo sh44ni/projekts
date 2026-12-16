@@ -1,3 +1,5 @@
+import Results from '../../../../../components/case-studies/Results';
+import { RESULTS_BY_SLUG } from '../../../../../content/case-results';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Container from '../../../../../components/shared/Container';
@@ -50,6 +52,7 @@ export async function generateMetadata({ params }) {
   return buildMetadata({
     title: study.seoTitle || `${study.client} Case Study`,
     ogTitle: study.ogTitle,
+    image: RESULTS_BY_SLUG[slug] ? study.heroVisual?.src : undefined,
     description: study.metaDescription || study.headline,
     path: `/case-studies/${study.slug}`,
     published: Boolean(study.published && !study.sample),
@@ -118,10 +121,11 @@ export default async function CaseStudyDetailPage({ params }) {
     .sort((a, b) => postRank(a) - postRank(b))
     .slice(0, 1);
   const otherStudies = getPublishedCaseStudies().filter((item) => item.slug !== study.slug);
-  const contactHref = `/contact?service=${study.services[0] || 'custom-software-development'}`;
-  const showInteractive =
-    study.slug === 'glitz-and-glamour-studio' ||
-    (Array.isArray(study.gallery) && study.gallery.length > 0);
+  const result = RESULTS_BY_SLUG[slug];
+  const contactHref = result
+    ? `/contact?service=${result.service}&offer=${result.offer}&case=${study.slug}`
+    : `/contact?service=${study.services[0] || 'custom-software-development'}`;
+  const showInteractive = !result && study.gallery?.length > 0;
 
   if (study.kind === 'snapshot') {
     return (
@@ -134,8 +138,8 @@ export default async function CaseStudyDetailPage({ params }) {
                 <h1 className="pv-subpage-h1">{study.title}</h1>
                 <p className="pv-subpage-lead">{study.headline}</p>
                 <div className="pv-subpage-actions">
-                  <Link className="btn-primary" href={contactHref}>
-                    Let&apos;s talk about your business
+                  <Link className="btn-primary" href={contactHref} data-offer={result?.offer} data-placement="case-footer">
+                    {result?.action || 'Let’s talk about your business'}
                   </Link>
                   <Link className="btn-secondary" href="/case-studies">
                     Browse all case studies
@@ -163,7 +167,10 @@ export default async function CaseStudyDetailPage({ params }) {
         <div className="pv-reading-progress" aria-hidden="true" />
 
         <Container>
-          {/* 1. Client identity, industry, location & plain-language outcome H1 */}
+          {result ? (
+            <Results study={study} result={result} contactHref={contactHref} />
+          ) : (<>
+
           {/* 2. 1-paragraph summary of what changed and why it matters */}
           <header className="pv-subpage-hero-split">
             <div className="pv-subpage-hero-copy">
@@ -198,7 +205,7 @@ export default async function CaseStudyDetailPage({ params }) {
 
               <div className="pv-subpage-actions">
                 <Link className="btn-primary" href={contactHref}>
-                  Let&apos;s talk about your business
+                  {result?.action || 'Let’s talk about your business'}
                 </Link>
                 <Link className="btn-secondary" href="/case-studies">
                   Browse all case studies
@@ -274,30 +281,7 @@ export default async function CaseStudyDetailPage({ params }) {
             </div>
           </section>
 
-          {/* 4. 2–4 dated, sourced evidence cards referencing content/claims.ts */}
-          {approvedClaims.length > 0 ? (
-            <section className="pv-subpage-band" aria-labelledby="cs-evidence-heading">
-              <h2 id="cs-evidence-heading" className="pv-subpage-h2">
-                Dated evidence and verified claim records
-              </h2>
-              <div className="pv-two-col-cards">
-                {approvedClaims.map((claim) => (
-                  <article key={claim.claimId} className="pv-surface-box pv-stack-sm pv-stack-start">
-                    <span className="pv-work-bp-kicker">
-                      {`Verified ${claim.dateWindow}`}
-                    </span>
-                    <p className="pv-card-p pv-card-p--text">
-                      {claim.statement}
-                    </p>
-                    <p className="pv-growth-status">
-                      {`Source: ${claim.sourceRef}.`}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
+          </>)}
           {/* 5. Before: everyday operational friction */}
           {study.beforeDayCopy ? (
             <section className="pv-subpage-band" aria-labelledby="cs-before-heading">
@@ -406,7 +390,7 @@ export default async function CaseStudyDetailPage({ params }) {
                 </article>
 
                 <article className="pv-surface-box pv-stack-md pv-stack-start">
-                  <span className="pv-work-bp-kicker">Qualitative enablement</span>
+                  <span className="pv-work-bp-kicker">How the team works</span>
                   <h3 className="pv-card-h pv-card-h--lg">
                     {study.businessImpact.enablementTitle}
                   </h3>
@@ -495,13 +479,37 @@ export default async function CaseStudyDetailPage({ params }) {
             </section>
           ) : null}
 
+          {/* 4. 2–4 dated, sourced evidence cards referencing content/claims.ts */}
+          {approvedClaims.length > 0 ? (
+            <section className="pv-subpage-band" aria-labelledby="cs-evidence-heading">
+              <h2 id="cs-evidence-heading" className="pv-subpage-h2">
+                Sources and reporting periods
+              </h2>
+              <div className="pv-two-col-cards">
+                {approvedClaims.map((claim) => (
+                  <article key={claim.claimId} className="pv-surface-box pv-stack-sm pv-stack-start">
+                    <span className="pv-work-bp-kicker">
+                      {`${claim.dateWindow}`}
+                    </span>
+                    <p className="pv-card-p pv-card-p--text">
+                      {claim.statement}
+                    </p>
+                    <p className="pv-growth-status">
+                      {`${claim.sourceRef}.`}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           {/* 11. Technical implementation & methodology appendix */}
           <section className="pv-subpage-band" aria-labelledby="cs-appendix-heading">
             <h2 id="cs-appendix-heading" className="pv-subpage-h2">
-              Technical implementation and methodology appendix
+              How the system works
             </h2>
             <p className="pv-card-p--subwide">
-              Engineering architecture, source-verified module notes, authorship review metadata, and documented scope boundaries for technical stakeholders.
+              Explore the design decisions, integrations and operational limits behind the system.
             </p>
 
             {Array.isArray(study.pillars) && study.pillars.length ? (
@@ -715,7 +723,7 @@ export default async function CaseStudyDetailPage({ params }) {
                 </p>
                 <div className="pv-subpage-actions">
                   <Link className="btn-primary" href={contactHref}>
-                    Let&apos;s talk about your business
+                    {result?.action || 'Let’s talk about your business'}
                   </Link>
                   <Link className="btn-secondary" href="/pricing">
                     Compare fixed quotes &amp; plans

@@ -103,12 +103,12 @@ try {
     () => {
       assert.equal(
         db.prepare("SELECT COUNT(*) n FROM crm_migrations").get().n,
-        4,
+        5,
       );
       applyCrmMigrations(db);
       assert.equal(
         db.prepare("SELECT COUNT(*) n FROM crm_migrations").get().n,
-        4,
+        5,
       );
       const l = leads.leadDetails(77);
       assert.equal(l.currency, null);
@@ -782,7 +782,9 @@ try {
   );
   closeCrmDb();
   const oldCode = source
-    .replace("import { applyCrmMigrations } from './crm/schema.js';", "")
+    .replaceAll("from './", "from '" + pathToFileURL(path.resolve("lib")).href + "/")
+    .replace(/import \{ applyCrmMigrations \} from '[^']+';/, "")
+    .replace("if (input.intake) assignIntake(db,leadId,input,serviceSlug,linkedSession,inferred && !!linkedSession,now);", "")
     .replace("  applyCrmMigrations(db);", "");
   const oldFile = path.join(root, "legacy-crm-db.mjs");
   fs.writeFileSync(oldFile, oldCode);

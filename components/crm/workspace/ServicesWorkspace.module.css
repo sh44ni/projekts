@@ -1,0 +1,81 @@
+
+.panel {
+  margin-block: 0 1rem;
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  min-width: 0;
+}
+
+.panel h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+}
+
+.heading,
+.check,
+.overview {
+  display: flex;
+  gap: .65rem 1.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.heading {
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.heading h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.heading h2 svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.overview {
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: .875rem;
+}
+
+.checks {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.check {
+  padding: .9rem 0;
+  border-top: 1px solid var(--cw-panel-edge, #3b4453);
+}
+
+.check h3 {
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+}
+
+.panel p {
+  margin: .25rem 0 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.status,
+.eventTime {
+  flex-shrink: 0;
+}
+
+.panel .notice {
+  border: 1px solid var(--cw-panel-edge, #3b4453);
+  border-radius: .55rem;
+  padding: .7rem .9rem;
+  margin: 0 0 .9rem;
+}
+
+@media (max-width: 540px) {
+  .check { flex-wrap: wrap; }
+}

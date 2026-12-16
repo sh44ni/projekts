@@ -90,18 +90,18 @@ async function main() {
       await page.getByRole("button", { name: "Sign in", exact: true }).click();
       await page
         .getByRole("heading", {
-          name: role === "finance" ? "Invoices" : "Leads",
+          name: role === "finance" ? "Invoices" : "Studio overview",
           exact: true,
         })
         .waitFor();
       if (role !== "finance")
-        await page.locator(".cw-column h2").first().waitFor();
+        await page.locator(".cw-studio-lane h3").first().waitFor();
     };
     const goto = async (section) => {
       await page.goto(base + "/crm/" + section, { waitUntil: "networkidle" });
       await page
         .getByRole("heading", {
-          name: section[0].toUpperCase() + section.slice(1),
+          name: section === "overview" ? "Studio overview" : section[0].toUpperCase() + section.slice(1),
           exact: true,
         })
         .waitFor();
@@ -122,6 +122,42 @@ async function main() {
       0,
     );
     check("named sign-in, original brand and private tracking isolation");
+    const dock = page.getByRole("navigation", { name: "CRM modules", exact: true });
+    const pipeline = page.getByRole("region", { name: "Lead pipeline", exact: true });
+    assert.equal(await dock.getByRole("link").count(), 11);
+    assert.equal(await dock.getByRole("link", {name:"Services", exact:true}).count(), 1);
+    assert.equal(await dock.getByRole("link", { name: "Overview" }).getAttribute("aria-current"), "page");
+    assert.deepEqual(await pipeline.locator("h3").allTextContents(), ["New Leads", "In Contact", "Proposal", "Active Job"]);
+    assert.equal(await page.getByRole("heading", { name: /follow-ups/i }).count(), 0);
+    await pipeline.getByRole("region", { name: "Active Job" }).getByRole("button").first().click();
+    await open().getByRole("button", { name: "Edit lead", exact: true }).waitFor();
+    await page.keyboard.press("Escape");
+    await page.waitForURL((url) => !url.searchParams.has("lead"));
+    await pipeline.getByRole("button", { name: /^Lost/ }).click();
+    await page.getByText("Fictional QA closed deal", { exact: true }).waitFor();
+    await pipeline.getByRole("button", { name: /^Lost/ }).click();
+    await pipeline.getByRole("link", { name: "In Contact", exact: true }).click();
+    await page.waitForURL(/stageGroup=in-contact/);
+    const contactLane = page.locator('.cw-column[data-group="in-contact"]');
+    await contactLane.locator('[data-stage="scoping"]').waitFor();
+    assert.equal(await page.locator(".cw-column").count(), 1);
+    assert.deepEqual(await contactLane.locator("[data-stage]").evaluateAll((stages) => stages.map((stage) => stage.dataset.stage)), ["contacted", "scoping"]);
+    await dock.getByRole("link", { name: "Overview" }).click();
+    const range = page.getByRole("combobox", { name: "Website analytics period", exact: true });
+    await range.selectOption("30d");
+    await page.getByRole("region", { name: "Website analytics", exact: true }).getByText("Unique visitors").waitFor();
+    await page.getByRole("link", { name: "Full analytics" }).click();
+    await page.getByRole("tab", { name: "Website analytics", exact: true, selected: true }).waitFor();
+    assert.equal(await page.getByLabel("Report date range").inputValue(), "30d");
+    await dock.getByRole("link", { name: "Overview" }).click();
+    await pipeline.getByRole("button", { name: /Add lead/ }).click();
+    await open().getByRole("heading", { name: "Add lead", exact: true }).waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByText("Unique visitors", { exact: true }).waitFor();
+    await shot("studio-overview");
+    check("live dashboard, four pipeline lanes, Lost view, grouped drill-down and analytics navigation");
+
+    await page.setViewportSize({ width: 720, height: 844 });
     const launcher = page.getByRole("button", {
       name: "Open workspace navigation",
       exact: true,
@@ -129,9 +165,10 @@ async function main() {
     await launcher.click();
     await open().waitFor();
     assert.equal(await open().count(), 1);
-    assert.equal(await open().getByRole("link").count(), 9);
+    assert.equal(await open().getByRole("link").count(), 11);
+    assert.equal(await open().getByRole("link", {name:"Services", exact:true}).count(), 1);
     const box = await open().boundingBox();
-    assert.ok(Math.abs(box.x + box.width / 2 - 720) < 2);
+    assert.ok(Math.abs(box.x + box.width / 2 - 360) < 2);
     for (let i = 0; i < 15; i++) {
       await page.keyboard.press("Tab");
       assert.equal(
@@ -149,6 +186,25 @@ async function main() {
     check(
       "centered module chooser, focus containment, Escape and focus return",
     );
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await dock.getByRole("link", { name: "Leads", exact: true }).click();
+    await page.waitForURL(/\/crm\/leads$/);
+    await page.locator('.cw-column[data-group="won"]').waitFor();
+    assert.deepEqual(await page.locator(".cw-column").evaluateAll((lanes) => lanes.map((lane) => lane.dataset.group)), ["new", "in-contact", "proposal", "won"]);
+    await page.getByRole("button", { name: /^Lost/ }).click();
+    await page.getByText("Fictional QA closed deal", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Back to pipeline", exact: true }).click();
+    const sample = (await read("board")).columns.find((stage) => stage.id === "new").items.find((lead) => lead.company === "Harbor Systems");
+    const sampleCard = page.locator(".cw-lead-card").filter({ hasText: sample.company });
+    await sampleCard.dragTo(contactLane.locator("header"));
+    await eventually(() => read("lead", sample.id), (lead) => lead.status === "contacted");
+    const draggableSample = page.locator('.cw-lead-card[draggable="true"]').filter({ hasText: sample.company });
+    await draggableSample.dragTo(contactLane.getByRole("button", { name: /^Scoping/ }));
+    const scoped = await eventually(() => read("lead", sample.id), (lead) => lead.status === "scoping");
+    await draggableSample.dragTo(contactLane.locator("header h2"));
+    const moved = await eventually(() => read("lead", sample.id), (lead) => lead.version > scoped.version);
+    assert.equal(moved.status, "scoping");
+    check("shared Leads lanes, Lost reason and Contacted/Scoping drag destinations");
 
     await page.getByRole("button", { name: "Add lead", exact: true }).click();
     await open()
@@ -499,7 +555,8 @@ async function main() {
       .click();
     await page.waitForURL(/client=/);
     const newClientId = new URL(page.url()).searchParams.get("client");
-    await open().getByRole("tab", { name: "Contacts", exact: true }).click();
+    await open().getByRole("group", { name: "Client sections" }).getByRole("button", { name: /^Contacts/ }).click();
+    assert.equal(await open().getByRole("tab", { name: "Contacts", exact: true }).getAttribute("aria-selected"), "true");
     await open()
       .getByRole("button", { name: /Add contact/ })
       .click();
@@ -685,6 +742,7 @@ async function main() {
 
     const fits = [];
     for (const section of [
+      "overview",
       "leads",
       "clients",
       "proposals",
@@ -723,7 +781,7 @@ async function main() {
       await shot(section + "-mobile");
       await page.setViewportSize({ width: 1440, height: 1000 });
     }
-    check("all nine modules fit desktop/tablet/mobile; Accounts stays DIP");
+    check("all ten modules fit desktop/tablet/mobile; Accounts stays DIP");
     await goto("inbox");
     const chats = page.locator(".crm-chat-session-card");
     if (await chats.count()) {
@@ -841,23 +899,23 @@ async function main() {
       await context.clearCookies();
       await page.setViewportSize({ width: 1440, height: 1000 });
       await login(role);
-      await page
-        .getByRole("button", { name: "Open workspace navigation", exact: true })
-        .click();
       assert.equal(
-        await open()
+        await dock
           .getByRole("link", { name: "Settings", exact: true })
           .count(),
         0,
       );
-      if (role === "finance")
+      if (role === "finance") {
         assert.equal(
-          await open()
+          await dock
             .getByRole("link", { name: "Leads", exact: true })
             .count(),
           0,
         );
-      await page.keyboard.press("Escape");
+        assert.equal(await dock.getByRole("link", { name: "Overview", exact: true }).count(), 0);
+      } else {
+        assert.equal(await page.getByRole("heading", { name: "Website analytics", exact: true }).count(), 0);
+      }
       await goto("accounts");
       const denied = await context.request.get(
         base + "/api/crm/workspace?view=settings",

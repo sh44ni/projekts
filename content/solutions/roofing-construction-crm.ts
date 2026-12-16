@@ -11,12 +11,11 @@ export const roofingConstructionCrmSolution: Solution = {
   intro:
     'Custom roofing CRM software links your roof inspections, photo checklists, versioned estimates, and crew dispatch on one owned database. You track each job across clear pipeline stages with response timers and role locks. Your team stops paying per-seat SaaS fees and stops losing field photos in text threads.',
   visual: {
-    src: '/case-studies/riseup/crm-pipeline-kanban.webp',
-    alt: 'Rise Up Roofing 5-macro and 15-stage Kanban CRM pipeline with SLA status badges',
-    caption:
-      'Rise Up Roofing FastAPI and React 19 CRM pipeline organizing roofing jobs across 5 macro stages, 15 Kanban columns, and 24h–168h SLA timers.',
-    width: 1200,
-    height: 750,
+    src: '/case-studies/riseup/pipeline-dec26.webp',
+    alt: 'Rise Up Roofing CRM with 21 active deals from new leads to active jobs',
+    caption: 'The office tracks 21 active deals worth over $150,000 in the current pipeline. The screen shows sample job details.',
+    width: 2368,
+    height: 1133,
   },
   service: 'custom-software-development',
   study: 'rise-up-construction',
@@ -31,7 +30,7 @@ export const roofingConstructionCrmSolution: Solution = {
     'contractor pipeline management software',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   published: true,
@@ -138,7 +137,7 @@ export const roofingConstructionCrmSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Each macro stage runs its own SLA clock (`24h`, `48h`, `72h`, `48h`, and `168h`). Deal cards show live `ok`, `warning`, and `breached` badges so slow follow-ups stand out fast. On the search side, the 81-URL site logged **68 clicks and 24,081 impressions** in Google Search Console from Sep 5 to Oct 8, 2026 (as of Oct 11, 2026). Every form lead flows straight into stage one.',
+      text: 'Each macro stage runs its own SLA clock (`24h`, `48h`, `72h`, `48h`, and `168h`). Deal cards show live `ok`, `warning`, and `breached` badges so slow follow-ups stand out fast. Organic Google Search generated **16 website leads in 90 days**. The office uses [one custom CRM workflow](/services/custom-software-development#custom-crm) to assign a first response and take each project through estimating and dispatch.',
     },
     {
       type: 'image',
@@ -279,7 +278,7 @@ export const roofingConstructionCrmSolution: Solution = {
       title: 'Scope your roofing and construction CRM',
       text: 'Share your current inspection sheet, proposal PDF, and crew size. We will map a clean Phase 1 build under a written fixed quote.',
       ctaLabel: 'Request a roofing CRM quote',
-      href: '/contact?service=custom-software-development',
+      href: '/contact?service=custom-software-development&offer=custom-crm',
     },
   ],
   faqs: [

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   useWorkspace,
   useData,
@@ -12,14 +13,14 @@ import {
   Loading,
   Empty,
 } from "./shared";
-import { STAGES } from "../../../lib/crm/definitions";
+import { canAccess, PIPELINE_GROUPS } from "../../../lib/crm/definitions";
 const Analytics = dynamic(() => import("../AnalyticsView"), {
   loading: () => <Loading />,
 });
-function Marketing() {
+function Marketing({ initialPreset }) {
   const { refreshKey, meta } = useWorkspace(),
     router = useRouter(),
-    [preset, setPreset] = useState("30d"),
+    [preset, setPreset] = useState(initialPreset),
     [compare, setCompare] = useState("prev_period"),
     [bucket, setBucket] = useState("auto"),
     [from, setFrom] = useState(""),
@@ -137,7 +138,10 @@ function Marketing() {
 }
 export default function ReportsWorkspace() {
   const { actor } = useWorkspace(),
-    [tab, setTab] = useState("Sales & billing"),
+    params = useSearchParams(),
+    router = useRouter(),
+    website = actor.role === "admin" && params.get("view") === "website",
+    initialPreset = params.get("preset") === "7d" ? "7d" : "30d",
     state = useData("summary");
   return (
     <>
@@ -150,11 +154,16 @@ export default function ReportsWorkspace() {
           "Sales & billing",
           ...(actor.role === "admin" ? ["Website analytics"] : []),
         ]}
-        value={tab}
-        onChange={setTab}
+        value={website ? "Website analytics" : "Sales & billing"}
+        onChange={(tab) => {
+          const query = new URLSearchParams(params);
+          if (tab === "Website analytics") query.set("view", "website");
+          else query.delete("view");
+          router.replace(query.size ? `/crm/reports?${query}` : "/crm/reports", { scroll: false });
+        }}
       />
-      {tab === "Website analytics" ? (
-        <Marketing />
+      {website ? (
+        <Marketing key={initialPreset} initialPreset={initialPreset} />
       ) : (
         <>
           <ErrorBox error={state.error} />
@@ -163,22 +172,33 @@ export default function ReportsWorkspace() {
           ) : (
             state.data && (
               <>
+                {!!state.data.offerActivity?.length && <section className="cw-section">
+                  <h2>Organic inquiries · last 90 days</h2>
+                  <p>Tracked search sessions by offer. A buyer can request a quote directly from a guide or case study.</p>
+                  {state.data.offerActivity.map(row=><div key={row.offer} className="cw-notice">
+                    <strong>{row.label}</strong>
+                    <div>{row.views} viewed · {row.actions} quote actions · {row.forms} form starts · {row.handoffs} advisor starts · {row.failures} errors in {row.affected} sessions</div>
+                  </div>)}
+                  <h3>Saved inquiries by offer and landing page</h3>
+                  <p>Includes exact session and submission evidence. First qualifications survive later losses.</p>
+                  {!state.data.organic.length && <p>No matching inquiries recorded in this period.</p>}
+                  {state.data.organic.map(row => <div className="cw-notice" key={row.offer+row.landing} style={{overflowWrap:'anywhere'}}>
+                    <strong>{row.offer} · {row.landing}</strong>
+                    <div>{row.inquiries} saved · {row.google} Google · {row.advisor} via advisor · {row.replied} replied · {row.qualified} qualified · {row.proposals} proposed · {row.won} won · {row.lost} lost · {row.open} open</div>
+                  </div>)}
+                </section>}
                 <p className="cw-notice">
                   {state.data.qualification} Accounting remains DIP.
                 </p>
-                {state.data.stages.length > 0 && (
+                {canAccess(actor.role, "leads") && (
                   <section className="cw-section">
-                    <h2>Current pipeline counts</h2>
-                    <div className="cw-metric-grid">
-                      {STAGES.map((stage) => (
-                        <article key={stage.id}>
-                          <span>{stage.label}</span>
-                          <strong>
-                            {state.data.stages.find(
-                              (x) => x.status === stage.id,
-                            )?.count || 0}
-                          </strong>
-                        </article>
+                    <h2>Pipeline by stage</h2>
+                    <div className="cw-metric-grid cw-report-pipeline">
+                      {PIPELINE_GROUPS.map((group) => (
+                        <Link key={group.id} prefetch={false} className="cw-studio-glass cw-report-lane" href={`/crm/leads?stageGroup=${group.id}`}>
+                          <span>{group.label}</span>
+                          <strong>{state.data.stages.reduce((total, stage) => group.stages.includes(stage.status) ? total + stage.count : total, 0)}</strong>
+                        </Link>
                       ))}
                     </div>
                   </section>

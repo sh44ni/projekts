@@ -4,83 +4,19 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Container from '../shared/Container';
 
-const GLITZ_SCREENS = [
-  {
-    id: 'storefront',
-    label: 'Storefront',
-    src: '/case-studies/glitz/storefront-hero.webp',
-    alt: 'Glitz & Glamour Studio booking website and service pages in San Marcos, California',
-    caption: 'Custom Next.js storefront and online booking platform in San Marcos, California.',
-    width: 1200,
-    height: 750,
-  },
-  {
-    id: 'wallet',
-    label: 'Wallet Loyalty',
-    src: '/case-studies/glitz/loyalty-wallet-pass.webp',
-    alt: 'Apple Wallet and Google Wallet salon loyalty stamp card for Glitz & Glamour Studio',
-    caption: 'Automatic Apple Wallet and Google Wallet stamp cards after completed visits.',
-    width: 1200,
-    height: 750,
-  },
-  {
-    id: 'contracts',
-    label: 'Bridal Wizard',
-    src: '/case-studies/glitz/contract-signing-wizard.webp',
-    alt: 'Bilingual 29-step mobile bridal contract signing flow for Glitz & Glamour Studio',
-    caption: '29-step bilingual English and Spanish mobile contract and deposit wizard.',
-    width: 1200,
-    height: 750,
-  },
-  {
-    id: 'concierge',
-    label: 'AI Concierge',
-    src: '/case-studies/glitz/ai-kitty-concierge.webp',
-    alt: 'AI booking concierge with staff takeover inside Glitz & Glamour Studio portal',
-    caption: '24/7 AI style assistant with instant desk staff takeover inside one inbox.',
-    width: 1200,
-    height: 750,
-  },
-];
+import { GLITZ_RESULTS, RISE_RESULTS } from '../../content/case-results';
 
-const RISEUP_SCREENS = [
-  {
-    id: 'platform',
-    label: 'Service Platform',
-    src: '/case-studies/riseup/storefront-hero.webp',
-    alt: 'Rise Up Roofing & Construction customer website and project enquiry portal',
-    caption: '32 California city landing pages connected straight to estimating.',
-    width: 1200,
-    height: 750,
-  },
-  {
-    id: 'map',
-    label: 'Local Coverage',
-    src: '/case-studies/riseup/san-diego-projects-map.webp',
-    alt: 'San Diego county roofing project map and local search pages on riseuprac.com',
-    caption: 'Regional project map reinforcing local city visibility across riseuprac.com.',
-    width: 1200,
-    height: 750,
-  },
-  {
-    id: 'audit',
-    label: 'Drone Roof Audit',
-    src: '/case-studies/riseup/drone-roof-audit.webp',
-    alt: 'Drone roof inspection capture and technical proposal workflow for Rise Up Roofing',
-    caption: 'Inspection photo intake flowing straight into Proposal Studio PDF quotes.',
-    width: 1200,
-    height: 750,
-  },
-  {
-    id: 'pipeline',
-    label: '15-Stage CRM',
-    src: '/diagrams/roofing-construction-crm-pipeline.svg',
-    alt: 'Diagram of Rise Up Roofing 15-stage enquiry-to-job CRM pipeline',
-    caption: 'Enquiries route cleanly from initial lead through SLA stages and signed roof job.',
-    width: 960,
-    height: 540,
-  },
-];
+function resultProps(result) {
+  return {
+    title: result.cardHeadline,
+    summary: result.cardSummary,
+    screens: result.screens,
+    kpis: result.metrics.map((m) => ({
+      value: (m.prefix || '') + m.value.toLocaleString('en-US') + (m.suffix || ''),
+      label: m.shortLabel,
+    })),
+  };
+}
 
 const LIVE_SYSTEMS_RAIL = [
   {
@@ -148,15 +84,14 @@ function FlagshipShowcase({
         />
       </div>
       <div className="pv-work-stage-bar">
-        <div className="pv-work-tabs" role="tablist" aria-label={`${title} product screens`}>
+        <div className="pv-work-tabs" role="group" aria-label={`${title} product screens`}>
           {screens.map((screen) => {
             const isSelected = screen.id === current.id;
             return (
               <button
                 key={screen.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 className={`pv-work-tab${isSelected ? ' is-active' : ''}`}
                 onClick={() => setActiveId(screen.id)}
               >
@@ -165,7 +100,7 @@ function FlagshipShowcase({
             );
           })}
         </div>
-        <p className="pv-work-stage-caption">{current.caption}</p>
+        <p aria-live="polite" className="pv-work-stage-caption">{current.caption}</p>
       </div>
     </div>
   );
@@ -230,11 +165,10 @@ export default function HomeWorkShowcase() {
         <div className="pv-home-section-head">
           <div>
             <h2 id="work-heading" className="pv-h2">
-              Real businesses. Real solutions.
+              What happens after a customer finds you?
             </h2>
             <p className="pv-home-lead">
-              Every platform below runs live today. Each system carries measured Search Console data
-              and workflows shaped around how the team works.
+              A salon visitor can request a time while choosing a service. A homeowner can ask for an estimate and get a call from the right person. These projects show how we connect organic search to the work your team does after an inquiry arrives.
             </p>
           </div>
           <Link href="/case-studies" prefetch={false} className="pv-section-link">
@@ -247,55 +181,21 @@ export default function HomeWorkShowcase() {
           <FlagshipShowcase
             id="work-glitz"
             regionLine="Beauty & Appointments · San Marcos, California."
-            title="Glitz & Glamour Studio — owned online booking platform, Wallet loyalty, and local SEO."
-            summary="We replaced monthly loyalty SaaS fees and paper bridal forms with one owned booking site. The launch includes Apple and Google mobile wallet loyalty cards, an AI style assistant with staff takeover, and bilingual contracts."
-            kpis={[
-              {
-                value: '+77.7%',
-                label: 'Search impressions vs prior 90 days.',
-              },
-              {
-                value: '64 / 69',
-                label: 'Submitted sitemap URLs indexed (Dec 1, 2026).',
-              },
-              {
-                value: '266',
-                label: 'Organic clicks across 11,851 impressions.',
-              },
-            ]}
-            screens={GLITZ_SCREENS}
-            defaultScreenId="storefront"
+            {...resultProps(GLITZ_RESULTS)}
             primaryHref="/case-studies/glitz-and-glamour-studio"
             primaryLabel="Read the Glitz & Glamour case study"
-            secondaryHref="/solutions/salon-loyalty-software"
-            secondaryLabel="See salon loyalty blueprint"
+            secondaryHref="/solutions/custom-booking-platform"
+            secondaryLabel="Explore custom booking systems"
           />
 
           <FlagshipShowcase
             id="work-riseup"
             regionLine="Roofing & Construction · riseuprac.com · California."
-            title="Rise Up Roofing & Construction — local search pages connected to a custom CRM."
-            summary="We linked 32 California city service pages to one 15-stage CRM pipeline. Digital estimates and Proposal Studio contracts help enquiries move cleanly from first call to finished roof."
-            kpis={[
-              {
-                value: '24,081',
-                label: 'Search impressions in 34 days (Sep 5 – Oct 8, 2026).',
-              },
-              {
-                value: '81',
-                label: 'Canonical URLs live on riseuprac.com.',
-              },
-              {
-                value: '15-Stage',
-                label: 'Custom CRM pipeline and Proposal Studio PDFs.',
-              },
-            ]}
-            screens={RISEUP_SCREENS}
-            defaultScreenId="platform"
+            {...resultProps(RISE_RESULTS)}
             primaryHref="/case-studies/rise-up-construction"
             primaryLabel="Read the Rise Up Roofing case study"
             secondaryHref="/solutions/roofing-construction-crm"
-            secondaryLabel="See roofing CRM blueprint"
+            secondaryLabel="Explore roofing CRM development"
             reverse
           />
 

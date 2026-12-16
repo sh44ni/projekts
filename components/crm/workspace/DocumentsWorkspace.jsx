@@ -1537,11 +1537,11 @@ export default function DocumentsWorkspace({ kind }) {
     <>
       <PageHead
         title={`${kind[0].toUpperCase() + kind.slice(1)}s`}
-        description={
-          kind === "invoice"
-            ? "Billing, receipts and outstanding amounts"
-            : "Reviewed scope, immutable revisions and recorded external events"
-        }
+        description={{
+          proposal: "Build project scopes, track revisions and record client decisions.",
+          contract: "Review agreements and record signatures.",
+          invoice: "Track outstanding amounts, credits and recorded payments.",
+        }[kind]}
       >
         <button
           className="cw-primary"
@@ -1647,11 +1647,14 @@ export default function DocumentsWorkspace({ kind }) {
                 <tr key={doc.id}>
                   <td>
                     <button
-                      className="cw-text-button"
+                      className="cw-text-button cw-directory-entry"
                       onClick={() => select(doc.id)}
                     >
-                      <strong>{doc.number || "Draft"}</strong>
-                      <span>{doc.title}</span>
+                      <span className="cw-directory-icon"><Icon name={`${kind}s`} /></span>
+                      <span className="cw-directory-label">
+                        <strong>{doc.title}</strong>
+                        <small>{doc.number || "Draft"}</small>
+                      </span>
                     </button>
                   </td>
                   <td>{doc.client_name}</td>

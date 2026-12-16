@@ -77,7 +77,7 @@ export function CrmLogin() {
               const data = await response.json();
               if (!response.ok) throw Error(data.error || "Sign-in failed.");
               location.assign(
-                data.actor?.role === "finance" ? "/crm/invoices" : "/crm/leads",
+                data.actor?.role === "finance" ? "/crm/invoices" : "/crm/overview",
               );
             } catch (err) {
               setError(err.message);
@@ -221,6 +221,7 @@ export default function CrmShell({ actor, children }) {
   );
   const refresh = () => setRefreshKey((x) => x + 1);
   const active = MODULES.find((x) => path === `/crm/${x.id}`);
+  const accessibleModules = MODULES.filter((module) => canAccess(actor.role, module.id));
   const logout = async () => {
     try {
       const response = await fetch("/api/crm/auth", { method: "DELETE" });
@@ -291,6 +292,7 @@ export default function CrmShell({ actor, children }) {
     >
       <div
         data-crm-root
+        data-cw-section={active?.id}
         className="cw-root"
         onClickCapture={(e) => {
           const link = e.target.closest("a[href]");
@@ -349,6 +351,7 @@ export default function CrmShell({ actor, children }) {
                     .slice(0, 2)
                     .join("") || "PV"}
                 </span>
+                <span className="cw-profile-name">{actor.name}</span>
                 <Icon name="chevron" />
               </button>
             </div>
@@ -363,10 +366,25 @@ export default function CrmShell({ actor, children }) {
               </Link>
             </div>
           )}
-          <main className="cw-main">
-            <ErrorBox error={error} />
-            {children}
-          </main>
+          <div className="cw-workspace-body">
+            <nav className="cw-dock" aria-label="CRM modules">
+              {accessibleModules.map((module) => (
+                <Link
+                  key={module.id}
+                  prefetch={false}
+                  href={`/crm/${module.id}`}
+                  aria-current={active?.id === module.id ? "page" : undefined}
+                >
+                  <span className="cw-dock-icon"><Icon name={module.id} /></span>
+                  {module.label}
+                </Link>
+              ))}
+            </nav>
+            <main className="cw-main">
+              <ErrorBox error={error} />
+              {children}
+            </main>
+          </div>
         </div>
         {navOpen && (
           <Modal
@@ -376,7 +394,7 @@ export default function CrmShell({ actor, children }) {
           >
             <p className="cw-dialog-intro">Where would you like to go?</p>
             <nav className="cw-module-grid" aria-label="Workspace modules">
-              {MODULES.filter((module) => canAccess(actor.role, module.id)).map(
+              {accessibleModules.map(
                 (module) => (
                   <Link
                     key={module.id}

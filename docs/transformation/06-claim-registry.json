@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-16",
   "specReference": "BUSINESS-TRANSFORMATION-SPEC-2026-12-03.md (§10.1, §10.3, §15 #5)",
   "proofPriority": [
     "1. Verified bookings / qualified enquiries",
@@ -15,6 +15,54 @@
     "4 compact portfolio studies (published: false; metrics/screenshots/quotes unconfirmed pending owner approval)"
   ],
   "claims": [
+    {
+      "claimId": "glitz-organic-bookings",
+      "clientId": "glitz-and-glamour-studio",
+      "statement": "Organic traffic generated 314 booking requests. The studio also recorded 69 registered clients. Each registration includes a digital loyalty card.",
+      "status": "verified-internal",
+      "sourceRef": "Glitz bookings and clients dashboards, with organic attribution confirmed by Projekts",
+      "dateWindow": "Snapshot on December 16, 2026",
+      "metricDefinition": "Requests at submission, including later cancellations. Accounts are counted separately from bookings and Wallet installs.",
+      "owner": "zeeshan-khan",
+      "permissionStatus": "approved-public",
+      "lastReviewedAt": "2026-12-16"
+    },
+    {
+      "claimId": "glitz-subscription-cost",
+      "clientId": "glitz-and-glamour-studio",
+      "statement": "Replacing the third-party loyalty plan removed a $120 monthly fee, equivalent to $1,440 per year.",
+      "status": "verified-internal",
+      "sourceRef": "Former monthly subscription cost supplied by Projekts",
+      "dateWindow": "Annualized on December 16, 2026",
+      "metricDefinition": "Monthly subscription multiplied by twelve. Excludes other operating and build costs.",
+      "owner": "zeeshan-khan",
+      "permissionStatus": "approved-public",
+      "lastReviewedAt": "2026-12-16"
+    },
+    {
+      "claimId": "riseup-google-leads",
+      "clientId": "rise-up-construction",
+      "statement": "Organic Google Search brought in all 16 website leads. The website also recorded 31 clicks on phone links.",
+      "status": "verified-internal",
+      "sourceRef": "Rise Up Web & Marketing dashboard, with Google organic attribution confirmed by Projekts",
+      "dateWindow": "90 days reported December 16, 2026",
+      "metricDefinition": "Website leads from estimate and contact forms. Phone link clicks may overlap with form submissions.",
+      "owner": "zeeshan-khan",
+      "permissionStatus": "approved-public",
+      "lastReviewedAt": "2026-12-16"
+    },
+    {
+      "claimId": "riseup-active-pipeline",
+      "clientId": "rise-up-construction",
+      "statement": "Rise Up managed 21 active deals with over $150,000 in pipeline value across all sources.",
+      "status": "verified-internal",
+      "sourceRef": "Rise Up sales board and aggregate pipeline value supplied by Projekts",
+      "dateWindow": "Snapshot on December 16, 2026",
+      "metricDefinition": "Active opportunities across all sources, separate from the 90-day organic leads and collected revenue.",
+      "owner": "zeeshan-khan",
+      "permissionStatus": "approved-public",
+      "lastReviewedAt": "2026-12-16"
+    },
     {
       "claimId": "glitz-gsc-90d-clicks-impr",
       "clientId": "glitz-and-glamour-studio",

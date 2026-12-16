@@ -14,7 +14,7 @@ export const aiChatbotPost: BlogPost = {
   isPillar: true,
   readingTime: '13 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
@@ -102,7 +102,7 @@ export const aiChatbotPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Service teams rarely lose buyers at 2:00 PM on Tuesday—you lose them at 10:15 PM on Sunday when shoppers check Friday openings and book whoever answers first. Yet a polite chat reply never proves a slot was locked safely. Drawing on our [AI workflow automation](/services/ai-automation) and [custom software development](/services/custom-software-development) builds, this guide covers build-vs-buy math, calendar race guards, staff takeover, privacy, and salon proof.',
+      text: 'A Sunday inquiry can become a Friday appointment only if the time is still free. Our [AI automation](/services/ai-automation) and [custom software](/services/custom-software-development) teams test what happens when two buyers want that same slot.',
     },
     {
       type: 'h2',
@@ -111,7 +111,7 @@ export const aiChatbotPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Most buyers treat chatbot selection as a binary choice between a $49 widget and a long custom build. In reality, you choose among three architectures: a rented SaaS link bot, a no-code webhook wrapper, or an owned database concierge.',
+      text: 'Compare a booking link, a connected widget and a custom assistant against the hardest appointment your team handles.',
     },
     {
       type: 'image',
@@ -470,9 +470,13 @@ export async function commitConciergeBooking(raw: unknown) {
       ],
     },
     {
+      type: 'p',
+      text: 'If staff still check rooms and deposits by hand, start with [custom booking software](/solutions/custom-booking-platform) that both the desk and the bot can use.',
+    },
+    {
       type: 'cta',
       title: 'Want an AI booking concierge wired to your live calendar?',
-      text: 'Share 20 real booking questions and your scheduling rules—we will map the tool boundaries, takeover locks, and fixed build quote.',
+      text: 'Send a few anonymized booking questions so we can scope where the assistant hands off to staff.',
       ctaLabel: 'Scope your AI booking concierge',
       href: '/contact?service=ai-automation',
     },

@@ -1,4 +1,12 @@
 const paths = {
+  overview: (
+    <>
+      <rect x="3" y="3" width="7" height="11" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      <rect x="3" y="18" width="7" height="3" rx="1.5" />
+    </>
+  ),
   leads: (
     <>
       <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -45,6 +53,7 @@ const paths = {
       <path d="M3 3v18h18M8 17v-6M13 17V5M18 17v-8" />
     </>
   ),
+  services: <path d="M2 12h5l3-6 4 12 3-6h5" />,
   settings: (
     <>
       <path

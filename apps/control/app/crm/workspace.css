@@ -191,7 +191,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Header and module navigation. There is deliberately no permanent sidebar. */
+/* Workspace header and module chooser. */
 .cw-root {
   display: block;
 }
@@ -1014,16 +1014,12 @@
 }
 .cw-board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cw-board-columns, 4), minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
   min-height: 350px;
   height: calc(100dvh - 440px);
   max-width: 100%;
-}
-.cw-board[data-closed="true"] {
-  grid-template-columns: repeat(6, minmax(235px, 1fr));
-  overflow-x: auto;
 }
 .cw-column {
   min-width: 0;
@@ -1042,22 +1038,6 @@
   font-size: 13px;
   font-weight: 550;
   letter-spacing: 0;
-}
-.cw-column h2:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border: 2px solid #9facbf;
-  border-radius: 50%;
-}
-.cw-column[data-stage="contacted"] h2:before {
-  border-color: #7aa4e2;
-}
-.cw-column[data-stage="scoping"] h2:before {
-  border-color: #c8ac79;
-}
-.cw-column[data-stage="proposal"] h2:before {
-  border-color: #80b69d;
 }
 .cw-column h2 > span {
   color: #96a5ba;
@@ -1191,18 +1171,6 @@
   margin-top: 10px;
   flex-shrink: 0;
   font-size: 12px;
-}
-.cw-closed-summary {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin-top: 23px;
-  padding-top: 16px;
-  border-top: 1px solid #2c3541;
-}
-.cw-closed-summary button {
-  font-size: 12px;
-  min-height: 34px;
 }
 .cw-mobile-stage {
   display: none;
@@ -1612,10 +1580,6 @@
   }
   .cw-mobile-stage select {
     max-width: 350px;
-  }
-  .cw-board[data-closed="true"] {
-    display: block;
-    overflow: visible;
   }
   .cw-topbar .cw-search-trigger > span,
   .cw-topbar kbd {

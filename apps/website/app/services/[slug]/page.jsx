@@ -1,3 +1,5 @@
+import OfferIntro, { pilots } from '../../../../../components/sections/OfferIntro';
+import { quoteLink } from '../../../../../lib/lead-context';
 import { ViewTransition } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -143,7 +145,7 @@ export default async function ServiceDetailPage({ params }) {
   const heroScene = service.heroScene;
   const pricingModelId = service.pricingModel || SERVICE_PRICING[service.slug] || 'project';
   const pricingCopy = PRICING_MODEL_COPY[pricingModelId];
-  const contactHref = `/contact?service=${service.slug}`;
+  const contactHref = quoteLink(service.slug, 'nextjs-audit');
 
   const matchedPillar =
     relatedCaseStudy && service.proofPillarId && Array.isArray(relatedCaseStudy.pillars)
@@ -177,6 +179,7 @@ export default async function ServiceDetailPage({ params }) {
     <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={service.evidence?.length}>
       <Container>
+        {pilots[service.slug] ? <OfferIntro item={service} /> : (
         <header className="pv-subpage-hero-split">
           <div className="pv-subpage-hero-copy">
             <div className="pv-work-tags">
@@ -202,7 +205,7 @@ export default async function ServiceDetailPage({ params }) {
             />
 
             <div className="pv-subpage-actions">
-              <Link className="btn-primary" href={contactHref}>
+              <Link className="btn-primary" data-placement="hero" href={contactHref}>
                 Start a project
               </Link>
               <Link className="btn-secondary" href="/case-studies">
@@ -243,6 +246,7 @@ export default async function ServiceDetailPage({ params }) {
             </ViewTransition>
           ) : null}
         </header>
+        )}
 
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="interactive-workbench-heading">
           <div className="pv-service-workbench">
@@ -285,7 +289,7 @@ export default async function ServiceDetailPage({ params }) {
                   {service.proboTip ||
                     `Senior engineering, clear architecture boundaries, and full source ownership for ${service.title.toLowerCase()}.`}
                 </p>
-                <Link className="pv-work-cta" href={contactHref}>
+                <Link className="pv-work-cta" data-placement="proof" href={contactHref}>
                   <span>Scope {SERVICE_CTA_LABELS[service.slug] || 'this project'}</span>
                   <ArrowRightIcon />
                 </Link>
@@ -597,7 +601,7 @@ export default async function ServiceDetailPage({ params }) {
               <p className="pv-card-p">
                 Want a walkthrough of how a system like this could work for your team?
               </p>
-              <Link className="btn-primary" href={contactHref}>
+              <Link className="btn-primary" data-placement="pricing" href={contactHref}>
                 Request a scope &amp; walkthrough
               </Link>
             </div>
@@ -830,7 +834,7 @@ export default async function ServiceDetailPage({ params }) {
                 Share a short note about your workflow, timeline or product idea and we will reply within 1 business day with practical next steps and a written scope.
               </p>
               <div className="pv-subpage-actions">
-                <Link className="btn-primary" href={contactHref}>
+                <Link className="btn-primary" data-placement="closing" href={contactHref}>
                   Start a project
                 </Link>
                 <Link className="btn-secondary" href="/case-studies">

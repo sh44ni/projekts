@@ -33,7 +33,7 @@ const port = await new Promise((resolve,reject)=>{const s=net.createServer();s.o
 const base = `http://127.0.0.1:${port}`;
 const dbFile = path.join(root, 'crm.sqlite');
 const child = spawn(process.execPath, ['node_modules/next/dist/bin/next','start','apps/control','--hostname','127.0.0.1','--port',String(port)], {
-  env: { ...process.env, NODE_ENV:'production', CRM_DB_PATH:dbFile, CRM_DOCUMENTS_PATH:path.join(root,'files'), CRM_ADMIN_PASSWORD:'Isolated split fixture', CRM_APP_ORIGIN:base, SITE_API_SECRET:secret, LEGACY_SITE_HOSTS:'', OPENAI_API_KEY:'', CONTACT_WEBHOOK_URL:'', RESEND_API_KEY:'', PROBO_ADVISOR_V2:'true' },
+  env: { ...process.env, NODE_ENV:'production', CRM_DB_PATH:dbFile, CRM_DOCUMENTS_PATH:path.join(root,'files'), CRM_ADMIN_PASSWORD:'Isolated split fixture', CRM_APP_ORIGIN:base, SITE_API_SECRET:secret, LEGACY_SITE_HOSTS:'', OPENAI_API_KEY:'', CONTACT_WEBHOOK_URL:process.argv.includes('--organic') ? base+'/api/health/missing-fixture' : '', RESEND_API_KEY:'', PROBO_ADVISOR_V2:'true' },
   stdio:['ignore','pipe','pipe'], windowsHide:true,
 });
 let output=''; child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
@@ -70,10 +70,24 @@ try {
   assert.ok(session);checks++;
   equal(chat.headers.get('x-chat-session-id'),session.chat_session_id,'Backend chat session reaches the visitor');
   db.close();
-  const handoff={submissionId:randomUUID(),chatSessionId:session.chat_session_id,consentConfirmed:true,name:'Handoff fixture',email:'handoff@example.test',projectType:'other',shareReport:false,shareTranscript:true};
+  const handoff={submissionId:randomUUID(),offerId:'nextjs-audit',serviceSlug:'nextjs-seo-audit',sessionId:'session-audit',visitorId:'visitor-audit',entryPath:'/services/nextjs-seo-audit',pagePath:'/services/nextjs-seo-audit',referrer:'https://www.google.com/search?q=private',chatSessionId:session.chat_session_id,consentConfirmed:true,name:'Handoff fixture',email:'handoff@example.test',projectType:'other',shareReport:false,shareTranscript:true};
   equal((await bridge('chat/handoff',{body:handoff})).status,403,'Missing chat cookie rejected');
   const authCookie=cookie.split(';')[0];
+  equal((await bridge('chat/handoff',{body:{...handoff,consentConfirmed:false},cookie:authCookie})).status,400,'Declined handoff');
+  const review = new DatabaseSync(dbFile,{readOnly:true});
+  equal(review.prepare('SELECT count(*) n FROM leads').get().n,1,'No inquiry without consent');
   equal((await bridge('chat/handoff',{body:handoff,cookie:authCookie})).status,200,'Chat cookie and consent preserved');
+  const audit = review.prepare("SELECT * FROM leads WHERE session_id='session-audit'").get();
+  equal(audit.offer_id,'nextjs-audit','Advisor offer');
+  equal(audit.channel,'Organic Search','Advisor acquisition');
+  equal(audit.referrer,'https://www.google.com','No search text');
+  equal(review.prepare('SELECT share_report FROM lead_consents WHERE lead_id=?').get(audit.id).share_report,0);
+  equal(review.prepare('SELECT share_transcript FROM lead_consents WHERE lead_id=?').get(audit.id).share_transcript,1);
+  review.close();
+  if (process.argv.includes('--organic')) {
+    const { checkJourneys } = await import('./check-organic-journeys.mjs');
+    await checkJourneys({dbFile,bridge});
+  }
   equal((await bridge('chat/report?reportId=unknown',{method:'GET',cookie:authCookie})).status,404);
   const directStatus = await new Promise((resolve,reject)=>{
     const req=http.request(base+'/api/contact',{method:'POST',headers:{Host:'control.projektsvision.com','content-type':'application/json'}},res=>{res.resume();resolve(res.statusCode);});

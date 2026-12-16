@@ -163,7 +163,8 @@ html.is-intro-active .probo-chat-launcher,
   z-index: 160;
   width: min(384px, calc(100vw - 32px));
   height: min(560px, calc(var(--pv-probo-vh, 100dvh) - 40px));
-  max-height: calc(var(--pv-probo-vh, 100dvh) - 40px);
+  /* Keep the panel within the screen while visualViewport resize events settle. */
+  max-height: calc(min(100dvh, var(--pv-probo-vh, 100dvh)) - 40px);
   display: flex;
   flex-direction: column;
   border-radius: 20px;
@@ -1026,7 +1027,7 @@ html.is-intro-active .probo-chat-launcher,
     bottom: 12px;
     width: auto;
     height: min(560px, calc(var(--pv-probo-vh, 100dvh) - 24px));
-    max-height: calc(var(--pv-probo-vh, 100dvh) - 24px);
+    max-height: calc(min(100dvh, var(--pv-probo-vh, 100dvh)) - 24px);
     border-radius: 20px;
     transform-origin: bottom center;
   }

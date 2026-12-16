@@ -1166,14 +1166,14 @@ export default function AnalyticsView({
           </div>
         </article>
 
-        {/* KPI 3: Captured Leads */}
+        {/* KPI 3: CRM lead records */}
         <article
           className={`crm-kpi-card ${onOpenLeadsFilter ? 'is-interactive' : ''}`.trim()}
           onClick={onOpenLeadsFilter ? () => onOpenLeadsFilter() : undefined}
           style={onOpenLeadsFilter ? { cursor: 'pointer' } : undefined}
         >
           <div className="crm-kpi-top">
-            <span className="crm-kpi-label">Captured Leads</span>
+            <span className="crm-kpi-label">CRM lead records</span>
             <DeltaBadge
               value={kpis.leads?.deltaPct}
               current={kpis.leads?.current}
@@ -1191,16 +1191,16 @@ export default function AnalyticsView({
               data={spark.leads}
               prevData={spark.prevLeads}
               color="#34D399"
-              label="Captured leads sparkline"
+              label="CRM lead records sparkline"
             />
           </div>
           <div className="crm-kpi-foot">
             <div className="crm-kpi-pills">
               <span className="crm-pill">
-                Form: {formatInt(kpis.leads?.formLeads)}
+                Other: {formatInt(kpis.leads?.formLeads)}
               </span>
               <span className="crm-pill crm-pill-violet">
-                AI Chat: {formatInt(kpis.leads?.chatLeads)}
+                Probo: {formatInt(kpis.leads?.chatLeads)}
               </span>
             </div>
             {onOpenLeadsFilter ? (
@@ -1218,10 +1218,10 @@ export default function AnalyticsView({
           </div>
         </article>
 
-        {/* KPI 4: Visitor -> Lead Conv. Rate % */}
+        {/* KPI 4: Lead records per visitor */}
         <article className="crm-kpi-card">
           <div className="crm-kpi-top">
-            <span className="crm-kpi-label">Visitor-to-Lead Conv. Rate</span>
+            <span className="crm-kpi-label">Lead records per visitor</span>
             <DeltaBadge
               value={kpis.conversionRatePct?.deltaPct}
               current={kpis.conversionRatePct?.current}
@@ -1240,7 +1240,7 @@ export default function AnalyticsView({
             <MiniSparkline
               data={spark.conv}
               prevData={spark.prevConv}
-              label="Conversion rate sparkline"
+              label="Lead records per visitor sparkline"
             />
           </div>
           <div className="crm-kpi-foot crm-tabular">

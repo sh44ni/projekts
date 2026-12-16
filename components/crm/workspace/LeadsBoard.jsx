@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Icon from "./Icon";
-import { STAGES } from "../../../lib/crm/definitions";
+import { PIPELINE_GROUPS, STAGES } from "../../../lib/crm/definitions";
 import { fromMinor } from "../../../lib/crm/money";
 import { LEAD_SERVICE_OPTIONS } from "../../../lib/probo-chat-knowledge";
 import {
@@ -30,7 +30,7 @@ import {
   Followups,
   ConfirmAction,
 } from "./shared";
-const serviceName = (value) =>
+export const serviceName = (value) =>
   LEAD_SERVICE_OPTIONS.find((x) => x.value === value)?.label ||
   value ||
   "General enquiry";
@@ -42,6 +42,7 @@ const filterKeys = [
   "service",
   "priority",
   "archived",
+  "stageGroup",
 ];
 function leadForm(row) {
   return {
@@ -61,9 +62,11 @@ function leadForm(row) {
         ? ""
         : fromMinor(row.amount_minor, row.currency),
     brief: row.brief,
+    exclusion_reason: row.exclusion_reason || "",
   };
 }
 export function MoveDialog({ lead, onClose, onMove, columns }) {
+  const action = useAction();
   const [stage, setStage] = useState(lead.requestedStage || lead.status),
     [before, setBefore] = useState(""),
     [reason, setReason] = useState(""),
@@ -77,8 +80,17 @@ export function MoveDialog({ lead, onClose, onMove, columns }) {
           e.preventDefault();
           setBusy(true);
           setError("");
-          if (await onMove(lead, stage, before || null, reason)) onClose();
-          else
+          const moved = onMove
+            ? await onMove(lead, stage, before || null, reason)
+            : await action.run("lead.move", {
+                id: lead.id,
+                version: lead.version,
+                stage,
+                before_id: before || null,
+                reason,
+              });
+          if (moved) onClose();
+          else if (onMove)
             setError(
               "The move could not be saved. Close this dialog, review the board error and reload before retrying.",
             );
@@ -127,7 +139,7 @@ export function MoveDialog({ lead, onClose, onMove, columns }) {
           <button type="button" onClick={onClose}>
             Cancel
           </button>
-          <ErrorBox error={error} />
+          <ErrorBox error={error || action.error} />
           <button className="cw-primary" disabled={busy}>
             {busy ? "Moving..." : "Move lead"}
           </button>
@@ -136,7 +148,7 @@ export function MoveDialog({ lead, onClose, onMove, columns }) {
     </Modal>
   );
 }
-function NewLead({ onClose, onCreated }) {
+export function NewLead({ onClose, onCreated }) {
   const action = useAction(),
     [input, setInput] = useState({
       name: "",
@@ -207,7 +219,7 @@ function NewLead({ onClose, onCreated }) {
     </Modal>
   );
 }
-function LeadRecordDialog({ leadId, onClose, columns, onMove }) {
+export function LeadRecordDialog({ leadId, onClose, columns, onMove }) {
   const { data, error, loading } = useData("lead", { id: leadId }),
     { actor, meta, dirty: workspaceDirty } = useWorkspace();
   const [tab, setTab] = useState("Summary"),
@@ -281,6 +293,19 @@ function LeadRecordDialog({ leadId, onClose, columns, onMove }) {
                       <dd>{data.owner || "Unassigned"}</dd>
                       <dt>Service</dt>
                       <dd>{serviceName(data.service_slug)}</dd>
+                      <dt>Requested scope</dt><dd>{data.offer_id || "General inquiry"}</dd>
+                      <dt>Acquisition</dt><dd>{data.attribution_basis ? data.channel + " · " + data.attribution_basis : "Unknown"}</dd>
+                      <dt>Landing</dt><dd>{data.entry_path_at_submit || "Unknown"}</dd>
+                      <dt>Submitted from</dt><dd>{data.page_path || "Unknown"} · {data.source}</dd>
+                      <dt>Human reply</dt><dd>{data.first_human_reply_at || "Pending"}</dd>
+                      <dt>First qualified</dt><dd>{data.first_qualified_at || "Pending review"}</dd>
+                      {data.notification_failed_at && <><dt>Delivery failed</dt><dd>Check the follow-up task</dd></>}
+                      {data.status === "lost" && (
+                        <>
+                          <dt>Lost reason</dt>
+                          <dd>{data.lost_reason || "No reason recorded"}</dd>
+                        </>
+                      )}
                       <dt>Priority</dt>
                       <dd>
                         <Badge>{data.priority}</Badge>
@@ -381,6 +406,14 @@ function LeadRecordDialog({ leadId, onClose, columns, onMove }) {
                           ))}
                         </select>
                       </Field>
+                      <Field label="Sales reporting">
+                        <select value={form.exclusion_reason} onChange={e=>update("exclusion_reason",e.target.value)}>
+                          <option value="">Include inquiry</option>
+                          {["duplicate","test","spam","support","employment","vendor"].map(item=><option key={item} value={item}>Exclude · {item}</option>)}
+                        </select>
+                      </Field>
+                      {!data.first_human_reply_at && <label><input type="checkbox" checked={!!form.confirm_reply} onChange={e=>update("confirm_reply",e.target.checked)} /> I sent the first personal reply</label>}
+                      {!data.first_qualified_at && !form.exclusion_reason && <label><input type="checkbox" checked={!!form.confirm_qualified} onChange={e=>update("confirm_qualified",e.target.checked)} /> I confirmed a reachable buyer, a matching paid project and an agreed next step with a dated task</label>}
                       <Field label="Currency">
                         <CurrencySelect
                           value={form.currency}
@@ -659,10 +692,70 @@ function LeadRecordDialog({ leadId, onClose, columns, onMove }) {
     </RecordDialog>
   );
 }
+
+function sumEstimates(columns) {
+  const amounts = new Map();
+  for (const column of columns)
+    for (const { currency, amount_minor } of column.amounts)
+      amounts.set(currency, (amounts.get(currency) || 0) + amount_minor);
+  return [...amounts].sort(([a], [b]) => a.localeCompare(b));
+}
+
+function PipelineCard({ lead, canMove, moving, onOpen, onMove, onDrop }) {
+  const title = lead.company || lead.client_name || lead.name || lead.email || `Lead ${lead.id}`;
+  const contact = lead.name || lead.email;
+  const overdue = lead.next_followup_at && new Date(lead.next_followup_at) < new Date();
+  return (
+    <article
+      className={`cw-lead-card${moving ? " is-pending" : ""}`}
+      draggable={canMove}
+      onDragStart={(event) => {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(lead.id));
+      }}
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={onDrop}
+    >
+      <button type="button" className="cw-card-open" onClick={() => onOpen(lead.id)}>
+        <strong>{title}</strong>
+        <span className="cw-card-service">{serviceName(lead.service_slug)}</span>
+        {contact && contact !== title && <span className="cw-card-person">{contact}</span>}
+        {lead.currency && lead.amount_minor !== null ? (
+          <Money value={lead.amount_minor} currency={lead.currency} />
+        ) : (
+          <span className="cw-value-unset">
+            {lead.estimated_value != null && !lead.currency ? "Currency unconfirmed" : "Estimate pending"}
+          </span>
+        )}
+      </button>
+      <footer>
+        <span className="cw-card-owner">
+          <span className="cw-avatar" aria-hidden="true">
+            {lead.owner?.split(" ").map((word) => word[0]).slice(0, 2).join("") || "—"}
+          </span>
+          <span>{lead.owner || "Unassigned"}</span>
+        </span>
+        <button type="button" className="cw-icon" aria-label={`Move ${lead.name || title}`} disabled={!canMove} onClick={() => onMove(lead)}>
+          <Icon name="more" />
+        </button>
+      </footer>
+      {lead.status === "lost" ? (
+        <p className="cw-card-followup">{lead.lost_reason || "No reason recorded"}</p>
+      ) : lead.next_followup_at && (
+        <p className={`cw-card-followup${overdue ? " cw-overdue" : ""}`}>
+          <Icon name="clock" />
+          <span>{overdue ? "Overdue · " : "Follow-up · "}<DateText value={lead.next_followup_at} time /></span>
+        </p>
+      )}
+      {lead.priority === "hot" && <Badge tone="red">Hot</Badge>}
+    </article>
+  );
+}
+
 export default function LeadsBoard() {
   const params = useSearchParams(),
     router = useRouter(),
-    { actor, meta, refreshKey, dirty } = useWorkspace();
+    { actor, meta, refreshKey } = useWorkspace();
   const [q, setQ] = useState(params.get("q") || ""),
     [debounced, setDebounced] = useState(params.get("q") || ""),
     [view, setView] = useState(params.get("view") || "board"),
@@ -671,9 +764,9 @@ export default function LeadsBoard() {
     [move, setMove] = useState(null),
     [moreFilters, setMoreFilters] = useState(false),
     [filterDraft, setFilterDraft] = useState({}),
+    [contactStage, setContactStage] = useState(""),
     [savedName, setSavedName] = useState(""),
     [saveViewOpen, setSaveViewOpen] = useState(false),
-    [closed, setClosed] = useState(false),
     [mobileStage, setMobileStage] = useState("new"),
     [moving, setMoving] = useState(null),
     [moreBusy, setMoreBusy] = useState(""),
@@ -710,7 +803,7 @@ export default function LeadsBoard() {
     );
     router.replace(`/crm/leads?${next}`, { scroll: false });
   };
-  const openLead = (id, force = false) => {
+  const openLead = (id) => {
     const next = new URLSearchParams(params);
     if (id) next.set("lead", id);
     else next.delete("lead");
@@ -756,20 +849,17 @@ export default function LeadsBoard() {
     setMoving(null);
     return Boolean(result);
   };
-  const drop = (event, stage, beforeId = null) => {
+  const canMove = !actor.legacy && !loading && !moving && !filters.archived;
+  const drop = (event, stages, beforeId = null) => {
     event.preventDefault();
     event.stopPropagation();
-    if (loading || moving) return;
-    try {
-      const transfer = JSON.parse(event.dataTransfer.getData("text/plain"));
-      const lead = columns
-        .flatMap((c) => c.items)
-        .find((x) => x.id === transfer.id);
-      if (lead && lead.id !== beforeId) {
-        if (stage === "lost") setMove({ ...lead, requestedStage: stage });
-        else moveCard(lead, stage, beforeId);
-      }
-    } catch {}
+    if (!canMove) return;
+    const id = event.dataTransfer.getData("text/plain");
+    const lead = columns.flatMap((column) => column.items).find((item) => String(item.id) === id);
+    if (!lead || lead.id === beforeId) return;
+    const stage = stages.includes(lead.status) ? lead.status : stages[0];
+    if (stage === "lost") setMove({ ...lead, requestedStage: stage });
+    else moveCard(lead, stage, beforeId);
   };
   const loadMore = async (column) => {
     const requestKey = key;
@@ -805,16 +895,25 @@ export default function LeadsBoard() {
       setMoreBusy("");
     }
   };
-  const visible = columns.filter(
-      (c) => closed || !["won", "lost"].includes(c.id),
-    ),
-    allItems = columns.flatMap((c) => c.items),
+  const stageGroup = PIPELINE_GROUPS.find((group) => group.id === filters.stageGroup),
+    lanes = (stageGroup ? [stageGroup] : PIPELINE_GROUPS.filter((group) => group.id !== "lost"))
+      .map((group) => ({ ...group, columns: columns.filter((column) => group.stages.includes(column.id)) })),
+    visible = lanes.flatMap((lane) => lane.columns),
+    matchingCount = (data?.columns || []).reduce((total, column) => (
+      (stageGroup ? stageGroup.stages.includes(column.id) : column.id !== "lost") ? total + column.count : total
+    ), 0),
+    activeStage = lanes.some((lane) => lane.id === mobileStage) ? mobileStage : lanes[0]?.id,
+    allItems = visible.flatMap((column) => column.items),
+    openColumns = (data?.columns || []).filter((column) => !["won", "lost"].includes(column.id)),
+    openCount = openColumns.reduce((total, column) => total + column.count, 0),
+    lost = columns.find((column) => column.id === "lost"),
+    showLost = stageGroup?.id === "lost",
     legacy = actor.legacy;
   return (
     <>
       <PageHead
         title="Leads"
-        description="Pipeline, ownership and the next action."
+        description="Manage new enquiries, proposals and active jobs."
       >
         <a
           className="cw-button cw-export"
@@ -835,37 +934,12 @@ export default function LeadsBoard() {
       <div className="cw-board-stats">
         <span>
           <Icon name="leads" />
-          <strong>
-            {data
-              ? data.columns
-                  .filter((c) => !["won", "lost"].includes(c.id))
-                  .reduce((n, c) => n + c.count, 0)
-              : "…"}
-          </strong>{" "}
-          open leads
+          <strong>{data ? openCount : "…"}</strong> {openCount === 1 ? "open lead" : "open leads"}
         </span>
         <div className="cw-pipeline-totals">
-          {data &&
-            [
-              ...new Set(
-                data.columns.flatMap((c) => c.amounts.map((a) => a.currency)),
-              ),
-            ].map((currency) => (
-              <span key={currency}>
-                <Money
-                  currency={currency}
-                  value={data.columns
-                    .filter((c) => !["won", "lost"].includes(c.id))
-                    .reduce(
-                      (n, c) =>
-                        n +
-                        (c.amounts.find((a) => a.currency === currency)
-                          ?.amount_minor || 0),
-                      0,
-                    )}
-                />
-              </span>
-            ))}
+          {sumEstimates(openColumns).map(([currency, value]) => (
+            <Money key={currency} currency={currency} value={value} />
+          ))}
         </div>
       </div>
       <div className="cw-toolbar cw-leads-toolbar">
@@ -1087,19 +1161,25 @@ export default function LeadsBoard() {
           <option value="overdue">Overdue</option>
           <option value="recent">Recent / last 7 days</option>
         </select>
-        <span>{data?.total ?? "…"} matching leads</span>
-        <label>
-          <input
-            type="checkbox"
-            checked={closed}
-            onChange={(e) => {
-              setClosed(e.target.checked);
-              if (!e.target.checked && ["won", "lost"].includes(mobileStage))
-                setMobileStage("new");
-            }}
-          />{" "}
-          Include won / lost
-        </label>
+        <select
+          aria-label="Filter by pipeline group"
+          value={filters.stageGroup}
+          onChange={(e) => setFilters({ stageGroup: e.target.value })}
+        >
+          <option value="">All pipeline groups</option>
+          {PIPELINE_GROUPS.map((group) => (
+            <option key={group.id} value={group.id}>{group.label}</option>
+          ))}
+        </select>
+        <span>{data ? matchingCount : "…"} matching leads</span>
+        <button
+          type="button"
+          aria-pressed={showLost}
+          onClick={() => setFilters({ stageGroup: showLost ? "" : "lost" })}
+        >
+          {showLost ? "Back to pipeline" : "Lost"}
+          {!showLost && lost && <span className="cw-studio-count">{lost.count}</span>}
+        </button>
         {meta?.savedViews.length > 0 && (
           <select
             aria-label="Apply saved view"
@@ -1135,177 +1215,93 @@ export default function LeadsBoard() {
             Stage
             <select
               aria-label="Pipeline stage"
-              value={mobileStage}
-              onChange={(e) => {
-                setMobileStage(e.target.value);
-                if (["won", "lost"].includes(e.target.value)) setClosed(true);
-              }}
+              value={activeStage || ""}
+              onChange={(event) => setMobileStage(event.target.value)}
             >
-              {columns.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.label} ({c.count})
-                </option>
+              {lanes.map((lane) => (
+                <option key={lane.id} value={lane.id}>{lane.label}</option>
               ))}
             </select>
           </label>
           <div
             className="cw-board"
-            data-closed={closed}
+            style={{ "--cw-board-columns": lanes.length }}
+            data-single={lanes.length === 1}
             aria-label="Lead board"
             aria-busy={loading}
           >
-            {visible.map((column) => (
-              <section
-                className={`cw-column${mobileStage === column.id ? " cw-column-mobile-active" : ""}`}
-                key={column.id}
-                data-stage={column.id}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => drop(e, column.id)}
-              >
-                <header>
-                  <h2>
-                    {column.label} <span>{column.count}</span>
-                  </h2>
-                  <div className="cw-column-amounts">
-                    {column.amounts.map((amount) => (
-                      <Money
-                        key={amount.currency}
-                        value={amount.amount_minor}
-                        currency={amount.currency}
-                      />
-                    ))}
-                    {column.unknownCurrency > 0 && (
-                      <small>
-                        {column.unknownCurrency} currency unconfirmed
-                      </small>
+            {lanes.map((lane) => {
+              const count = lane.columns.reduce((total, column) => total + column.count, 0);
+              const unknown = lane.columns.reduce((total, column) => total + column.unknownCurrency, 0);
+              return (
+                <section
+                  className={`cw-column cw-studio-glass${activeStage === lane.id ? " cw-column-mobile-active" : ""}`}
+                  key={lane.id}
+                  data-group={lane.id}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={(event) => drop(event, lane.stages)}
+                >
+                  <header>
+                    <h2>{lane.label} <span className="cw-studio-count">{count}</span></h2>
+                    <div className="cw-column-amounts">
+                      {sumEstimates(lane.columns).map(([currency, value]) => (
+                        <Money key={currency} value={value} currency={currency} />
+                      ))}
+                      {unknown > 0 && <small>{unknown} currency unconfirmed</small>}
+                    </div>
+                    {lane.id === "in-contact" && (
+                      <div className="cw-lane-filters" role="group" aria-label="In Contact stages">
+                        {lane.columns.map((column) => (
+                          <button
+                            type="button"
+                            key={column.id}
+                            aria-pressed={contactStage === column.id}
+                            onClick={() => setContactStage((stage) => stage === column.id ? "" : column.id)}
+                            onDragOver={(event) => event.preventDefault()}
+                            onDrop={(event) => drop(event, [column.id])}
+                          >
+                            {column.label} <span>{column.count}</span>
+                          </button>
+                        ))}
+                      </div>
                     )}
-                  </div>
-                </header>
-                <div className="cw-cards">
-                  {column.items.map((lead) => (
-                    <article
-                      key={lead.id}
-                      className={`cw-lead-card${moving === lead.id ? " is-pending" : ""}`}
-                      draggable={
-                        !legacy && !loading && !moving && !filters.archived
-                      }
-                      onDragStart={(e) =>
-                        e.dataTransfer.setData(
-                          "text/plain",
-                          JSON.stringify({ id: lead.id }),
-                        )
-                      }
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => drop(e, column.id, lead.id)}
-                    >
-                      <button
-                        className="cw-card-open"
-                        onClick={() => openLead(lead.id)}
+                  </header>
+                  <div className="cw-cards">
+                    {lane.columns.filter((column) => lane.id !== "in-contact" || !contactStage || column.id === contactStage).map((column) => (
+                      <div
+                        className="cw-lane-stage"
+                        data-stage={column.id}
+                        key={column.id}
+                        onDragOver={(event) => event.preventDefault()}
+                        onDrop={(event) => drop(event, [column.id])}
                       >
-                        <span className="cw-card-service">
-                          {serviceName(lead.service_slug)}
-                        </span>
-                        <strong>
-                          {lead.company ||
-                            lead.client_name ||
-                            lead.name ||
-                            lead.email ||
-                            `Lead ${lead.id}`}
-                        </strong>
-                        <span className="cw-card-person">
-                          {lead.name || lead.email || "Contact details pending"}
-                        </span>
-                        {lead.currency && lead.amount_minor !== null ? (
-                          <Money
-                            value={lead.amount_minor}
-                            currency={lead.currency}
-                          />
-                        ) : (
-                          <span className="cw-value-unset">
-                            Estimate not specified
-                          </span>
+                        {lane.stages.length > 1 && (
+                          <h3>{column.label} <span>{column.count}</span></h3>
                         )}
-                      </button>
-                      <footer>
-                        <span className="cw-card-owner">
-                          <span className="cw-avatar" aria-hidden="true">
-                            {lead.owner
-                              ?.split(" ")
-                              .map((x) => x[0])
-                              .slice(0, 2)
-                              .join("") || "—"}
-                          </span>
-                          <span>{lead.owner || "Unassigned"}</span>
-                        </span>
-                        <button
-                          className="cw-icon"
-                          aria-label={`Move ${lead.name || `Lead ${lead.id}`}`}
-                          disabled={
-                            legacy ||
-                            loading ||
-                            Boolean(moving) ||
-                            Boolean(filters.archived)
-                          }
-                          onClick={() => setMove(lead)}
-                        >
-                          •••
-                        </button>
-                      </footer>
-                      {lead.next_followup_at && (
-                        <p
-                          className={
-                            new Date(lead.next_followup_at) < new Date()
-                              ? "cw-card-followup cw-overdue"
-                              : "cw-card-followup"
-                          }
-                        >
-                          <Icon name="clock" />
-                          <span>
-                            {new Date(lead.next_followup_at) < new Date()
-                              ? "Overdue · "
-                              : "Follow-up · "}
-                            <DateText value={lead.next_followup_at} time />
-                          </span>
-                        </p>
-                      )}
-                      {lead.priority === "hot" && <Badge tone="red">Hot</Badge>}
-                    </article>
-                  ))}
-                  {!column.items.length && (
-                    <p className="cw-column-empty">No leads in this stage.</p>
-                  )}
-                </div>
-                {column.cursor && (
-                  <button
-                    className="cw-load-more"
-                    disabled={moreBusy === column.id}
-                    onClick={() => loadMore(column)}
-                  >
-                    {moreBusy === column.id
-                      ? "Loading…"
-                      : `Load more · ${column.count - column.items.length} remaining`}
-                  </button>
-                )}
-              </section>
-            ))}
+                        {column.items.map((lead) => (
+                          <PipelineCard
+                            key={lead.id}
+                            lead={lead}
+                            moving={moving === lead.id}
+                            canMove={canMove}
+                            onOpen={openLead}
+                            onMove={setMove}
+                            onDrop={(event) => drop(event, [column.id], lead.id)}
+                          />
+                        ))}
+                        {!column.items.length && <p className="cw-column-empty">No leads in this stage.</p>}
+                        {column.cursor && (
+                          <button type="button" className="cw-load-more" disabled={Boolean(moreBusy)} onClick={() => loadMore(column)}>
+                            {moreBusy === column.id ? "Loading…" : `Load more · ${column.count - column.items.length} remaining`}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
-          {!closed && (
-            <div className="cw-closed-summary">
-              {columns
-                .filter((c) => ["won", "lost"].includes(c.id))
-                .map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => {
-                      setClosed(true);
-                      setMobileStage(c.id);
-                    }}
-                  >
-                    {c.label} <Badge>{c.count}</Badge>
-                  </button>
-                ))}
-            </div>
-          )}
         </>
       ) : (
         <div className="cw-table-scroll">
@@ -1321,9 +1317,7 @@ export default function LeadsBoard() {
               </tr>
             </thead>
             <tbody>
-              {allItems
-                .filter((x) => closed || !["won", "lost"].includes(x.status))
-                .map((lead) => (
+              {allItems.map((lead) => (
                   <tr key={lead.id}>
                     <td>
                       <button
@@ -1349,7 +1343,7 @@ export default function LeadsBoard() {
                     </td>
                     <td>
                       <button
-                        disabled={legacy || Boolean(filters.archived)}
+                        disabled={!canMove}
                         onClick={() => setMove(lead)}
                       >
                         Move
@@ -1360,12 +1354,12 @@ export default function LeadsBoard() {
             </tbody>
           </table>
           <div className="cw-actions">
-            {columns
+            {visible
               .filter((c) => c.cursor)
               .map((c) => (
                 <button
                   key={c.id}
-                  disabled={moreBusy === c.id}
+                  disabled={Boolean(moreBusy)}
                   onClick={() => loadMore(c)}
                 >
                   Load more {c.label.toLowerCase()}
@@ -1393,7 +1387,7 @@ export default function LeadsBoard() {
         <LeadRecordDialog
           key={params.get("lead")}
           leadId={params.get("lead")}
-          onClose={() => openLead(null, true)}
+          onClose={() => openLead(null)}
           columns={columns}
           onMove={moveCard}
         />

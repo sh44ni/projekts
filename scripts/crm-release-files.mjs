@@ -5,9 +5,12 @@ import { createHash } from "node:crypto";
 export function crmSourceHash() {
   const files = [
     "apps/control/app/layout.jsx",
+    "apps/control/public/workspace-studio.webp",
     "components/analytics/GoogleTagManager.jsx",
     "lib/tag-manager.js",
     "lib/crm-db.js",
+    "lib/lead-context.js",
+    "lib/analytics.js",
     "lib/crm-auth.js",
     "components/crm/ChatsView.jsx",
     "components/crm/AnalyticsView.jsx",
@@ -36,9 +39,11 @@ export function crmSourceHash() {
   const hash = createHash("sha256");
   for (const file of files.sort()) {
     const bytes = fs.readFileSync(file);
-    new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-    if (bytes.toString("utf8").includes("\ufffd"))
-      throw Error(`Invalid replacement character in ${file}`);
+    if (!file.endsWith(".webp")) {
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      if (text.includes("\ufffd"))
+        throw Error(`Invalid replacement character in ${file}`);
+    }
     hash.update(file.replaceAll("\\", "/"));
     hash.update("\0");
     hash.update(bytes);

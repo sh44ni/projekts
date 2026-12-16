@@ -13,7 +13,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   cluster: 'SEO & Ads',
   readingTime: '10 min read',
   publishedAt: '2026-11-30',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
@@ -283,9 +283,9 @@ console.table({
     {
       type: 'cta',
       title: 'Seeing "Crawled — currently not indexed" on your Next.js routes?',
-      text: 'Send us your domain and Next.js version. We inspect raw SSR HTML, Suspense boundaries, canonicals, and sitemaps under a fixed project quote.',
+      text: 'If the checks still disagree, our [Next.js SEO audit and implementation service](/services/nextjs-seo-audit) traces the affected template and includes a retest. Start with one public URL and what changed.',
       ctaLabel: 'Request a Next.js SEO audit',
-      href: '/contact?service=nextjs-seo-audit',
+      href: '/contact?service=nextjs-seo-audit&offer=nextjs-audit',
     },
   ],
   faqs: [

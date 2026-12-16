@@ -3,6 +3,7 @@ import { CRM_COOKIE_NAME, getCrmActor } from "../../../../lib/crm-auth";
 import CrmShell, { CrmLogin } from "../../../../components/crm/workspace/CrmShell";
 import "./crm.css";
 import "./workspace.css";
+import "./studio.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = {

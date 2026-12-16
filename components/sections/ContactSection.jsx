@@ -1,5 +1,6 @@
 'use client';
 
+import { currentOffer, validOffer, offers } from '../../lib/lead-context';
 import './ContactSection.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -329,6 +330,7 @@ function readServiceFromLocation(allowedServices) {
 export default function ContactSection({
   services = SERVICES,
   defaultService = '',
+  defaultOffer = '',
   defaultGoal = '',
   heading = 'Tell us where you want your business to go.',
 }) {
@@ -363,6 +365,7 @@ export default function ContactSection({
     normalizeServiceSlug(defaultGoal, allowedServiceSlugs) ||
     '';
 
+  const [offerId, setOfferId] = useState(() => validOffer(defaultOffer,initialSelection));
   const [values, setValues] = useState(() => ({
     name: '',
     email: '',
@@ -408,10 +411,13 @@ export default function ContactSection({
 
   useEffect(() => {
     const applyServiceParam = () => {
+      const offer = currentOffer();
       const matched =
+        offers[offer]?.service ||
         readServiceFromLocation(allowedServiceSlugs) ||
         normalizeServiceSlug(defaultService, allowedServiceSlugs) ||
         normalizeServiceSlug(defaultGoal, allowedServiceSlugs);
+      setOfferId(validOffer(offer,matched));
       if (matched) {
         setValues(prev => ({ ...prev, projectType: matched }));
         setErrors(prev => {
@@ -430,7 +436,7 @@ export default function ContactSection({
       window.removeEventListener('hashchange', applyServiceParam);
       window.removeEventListener('popstate', applyServiceParam);
     };
-  }, [allowedServiceSlugs, defaultService, defaultGoal]);
+  }, [allowedServiceSlugs, defaultService, defaultGoal, defaultOffer]);
 
   const handleFocus = e => {
     const { name } = e.target;
@@ -440,7 +446,7 @@ export default function ContactSection({
     });
     if (!hasFocusedFormRef.current) {
       hasFocusedFormRef.current = true;
-      trackEvent('contact_focus', { field: name || 'form' });
+      trackEvent('contact_focus', { offerId, placement:'contact_form' });
     }
     if (typeof window !== 'undefined' && name) {
       window.dispatchEvent(
@@ -453,6 +459,7 @@ export default function ContactSection({
     const { name, value } = e.target;
     setValues(prev => ({ ...prev, [name]: value }));
     if (name === 'projectType') {
+      setOfferId(previous => validOffer(previous, value));
       setFocusedField('projectType');
       setCoachSwaps(c => c + 1);
       if (BUYER_GOAL_BY_ID.has(value)) {
@@ -511,6 +518,7 @@ export default function ContactSection({
       setShowErrorSummary(true);
       setErrorFocusTick(t => t + 1);
       trackTransformationEvent('lead_failed', {
+        offerId,
         page: pagePath,
         ...(goalRecord ? { goalId: goalRecord.id } : {}),
         ...(mappedSlug ? { serviceId: mappedSlug } : {}),
@@ -549,6 +557,7 @@ export default function ContactSection({
       resolvedGoal,
       apiProjectType,
       apiMessage,
+      offerId,
     ]);
     if (submissionRef.current?.fingerprint !== fingerprint) {
       submissionRef.current = {
@@ -578,6 +587,8 @@ export default function ContactSection({
           visitorId,
           sessionId,
           pagePath,
+          offerId: validOffer(offerId,apiProjectType),
+          entryPath: attr.entryPath,
           referrer: attr.referrer,
           utmSource: attr.utmSource,
           utmMedium: attr.utmMedium,
@@ -602,6 +613,7 @@ export default function ContactSection({
         );
         setStatus('idle');
         trackTransformationEvent('lead_failed', {
+          offerId,
           page: pagePath,
           ...(resolvedGoal ? { goalId: resolvedGoal } : {}),
           serviceId: apiProjectType,
@@ -611,9 +623,18 @@ export default function ContactSection({
         return;
       }
 
+      if (!data?.leadId) {
+        if (values.companyWebsite) setStatus('success');
+        else {
+          setFormError('We could not confirm receipt. Please retry.');
+          setStatus('idle');
+        }
+        return;
+      }
       setStatus('success');
       setCoachSwaps(c => c + 1);
-      trackTransformationEvent('lead_submitted', {
+      if (!data.replayed) trackTransformationEvent('lead_submitted', {
+        offerId,
         page: pagePath,
         ...(resolvedGoal ? { goalId: resolvedGoal } : {}),
         serviceId: apiProjectType,
@@ -634,6 +655,7 @@ export default function ContactSection({
       );
       setStatus('idle');
       trackTransformationEvent('lead_failed', {
+        offerId,
         page: pagePath,
         ...(resolvedGoal ? { goalId: resolvedGoal } : {}),
         serviceId: apiProjectType,
@@ -943,6 +965,12 @@ export default function ContactSection({
                         <option value="other">Not sure yet / multiple services</option>
                       </optgroup>
                     </select>
+                    {offerId && (
+                      <div className="pv-contact-offer" role="status">
+                        <span>Requested scope · <strong>{offers[offerId].label}</strong></span>
+                        <button type="button" onClick={() => setOfferId('')}>Remove</button>
+                      </div>
+                    )}
                     {errors.projectType ? (
                       <p
                         id="contact-project-type-error"

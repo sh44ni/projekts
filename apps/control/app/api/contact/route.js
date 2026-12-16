@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { SERVICES } from '../../../../../content/services';
 import { SITE } from '../../../../../content/site';
-import { createContactLeadOnce } from '../../../../../lib/crm-db.js';
+import { publicPath, validOffer } from '../../../../../lib/lead-context.js';
+import { createContactLeadOnce, recordNotificationFailure } from '../../../../../lib/crm-db.js';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
@@ -180,7 +181,8 @@ export async function POST(request) {
   const chatSessionId = cleanField(body?.chatSessionId ?? body?.chat_session_id, 128);
   const visitorId = cleanField(body?.visitorId ?? body?.visitor_id, 128);
   const sessionId = cleanField(body?.sessionId ?? body?.session_id, 128);
-  const pagePath = cleanField(body?.pagePath ?? body?.page_path ?? '/', 200) || '/';
+  const pagePath = publicPath(body?.pagePath ?? body?.page_path) || '';
+  const offerId = validOffer(body?.offerId, resolvedProjectType);
   const referrer = cleanField(body?.referrer || attrObj?.referrer, 500);
   const utmSource = cleanField(body?.utmSource || attrObj?.utmSource, 120);
   const utmMedium = cleanField(body?.utmMedium || attrObj?.utmMedium, 120);
@@ -225,6 +227,8 @@ export async function POST(request) {
       brief: rawMessage || requirementsSummary,
       requirements: requirementsPayload,
       pagePath,
+      entryPath: publicPath(body?.entryPath),
+      offerId,
       referrer,
       utmSource,
       utmMedium,
@@ -236,7 +240,7 @@ export async function POST(request) {
       visitorId,
       sessionId,
       chatSessionId,
-    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source])).digest('hex'));
+    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source, ...(offerId ? [offerId] : [])])).digest('hex'));
     savedLead = accepted.lead;
     if (accepted.replayed) return NextResponse.json({ ok: true, leadId: savedLead?.id, replayed: true });
   } catch (dbErr) {
@@ -308,7 +312,8 @@ export async function POST(request) {
       console.info('[contact-intake]', JSON.stringify({ leadId: savedLead?.id, projectType: resolvedProjectType, goal: resolvedGoal || undefined, receivedAt }));
     }
   } catch (err) {
-    console.error('[contact-intake-error]', err);
+    if (savedLead?.id) recordNotificationFailure(savedLead.id);
+    console.error('[contact-intake-error] delivery failed');
     if (!savedLead?.id) {
       return NextResponse.json(
         {

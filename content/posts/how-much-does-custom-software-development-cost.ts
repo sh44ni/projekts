@@ -13,7 +13,7 @@ export const costPost: BlogPost = {
   cluster: 'Custom software planning',
   readingTime: '7 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   author: 'christian-lavalle',
   reviewedBy: 'zeeshan-khan',
@@ -103,6 +103,31 @@ export const costPost: BlogPost = {
     {
       type: 'p',
       text: 'Budget pain usually starts in week one when a vendor counts twelve screens and guesses a flat bracket. Months later, that "simple checkout" needs deposit splits, bilingual initials, retry queues, and S3 PDF storage. Across our [custom software development](/services/custom-software-development), [web application development](/services/web-application-development), and [startup MVP development](/services/mvp-development) builds, we price real server work rather than wireframes.',
+    },
+    {
+      type: 'h2',
+      id: 'sample-crm-scope',
+      text: 'What would a first CRM release cost?',
+    },
+    {
+      type: 'p',
+      text: 'For a comparable quote, give each supplier the same test. Imagine one office and one field crew. A customer submits a request, the office books an inspection and the crew receives the address and checklist. Everyone should see the next step without calling the office.',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**Base quote.** One website form, two staff roles, one pipeline and a single clean spreadsheet import. Include training and a handover of the code.',
+        '**Quote separately.** Reconcile duplicate contacts, sync invoices with accounting or support crews working offline. Each option introduces another failure case to test.',
+        '**Recurring costs.** Ask for hosting, backups, messages and support as separate monthly amounts. Compare the build plus 24 months of running costs with 24 months of current subscriptions.',
+        '**Acceptance test.** Submit a request twice. The office should see one inquiry and one follow-up. A crew member can see the checklist while pricing stays private.',
+      ],
+    },
+    {
+      type: 'cta',
+      title: 'Price one workflow first',
+      text: 'Use the [custom CRM scope](/services/custom-software-development#custom-crm) as a starting point. Tell us who receives an inquiry, what they do next and which system must stay in place. We can then price the base release and options separately.',
+      ctaLabel: 'Request my CRM scope',
+      href: '/contact?service=custom-software-development&offer=custom-crm',
     },
     {
       type: 'h2',
@@ -302,8 +327,8 @@ export interface MilestoneScopeSpec {
     {
       type: 'ul',
       items: [
-        '**Glitz & Glamour Studio (San Marcos, CA — Suite 101):** Built on Next.js 16.1.1 and PostgreSQL ([read the Glitz case study](/case-studies/glitz-and-glamour-studio)). Scope covers 28 salon services, idempotent Wallet stamping (!booking.stampAwarded), Kitty 2.0 vision AI (10 tools + staff takeover), and a 7-stage / 29-step EN/ES bridal contract wizard with 23 initials. As of Dec 1, 2026, Search Console records 266 clicks and 11,851 impressions over 90 days, with 64 of 69 sitemap URLs indexed.',
-        '**Rise Up Roofing & Construction (California):** Built on Next.js 16.3.3 (81 canonical URLs), React 19 CRM, and FastAPI 0.115.6 + PostgreSQL 16 + Redis 7 ([see roofing and construction CRM](/solutions/roofing-construction-crm)). It enforces a 5-macro / 15-Kanban stage pipeline with 24h–168h SLA timers and 53 RBAC permissions. Its AI Proposal Studio passed 13 scenarios across 103 Playwright PDF pages, alongside 68 clicks and 24,081 impressions as of Oct 11, 2026.',
+        '**Glitz & Glamour Studio (San Marcos, CA — Suite 101):** Built on Next.js 16.1.1 and PostgreSQL ([read the Glitz case study](/case-studies/glitz-and-glamour-studio)). Scope covers 28 salon services, idempotent Wallet stamping (!booking.stampAwarded), Kitty 2.0 vision AI (10 tools + staff takeover), and a 7-stage / 29-step EN/ES bridal contract wizard with 23 initials. The platform handled 314 organic booking requests and includes loyalty cards for 69 registered clients.',
+        '**Rise Up Roofing & Construction (California):** Built on Next.js 16.3.3 (81 canonical URLs), React 19 CRM, and FastAPI 0.115.6 + PostgreSQL 16 + Redis 7 ([see roofing and construction CRM](/solutions/roofing-construction-crm)). It enforces a 5-macro / 15-Kanban stage pipeline with 24h–168h SLA timers and 53 RBAC permissions. Its AI Proposal Studio passed 13 scenarios across 103 Playwright PDF pages. [Rise Up](/case-studies/rise-up-construction) received 16 organic Google leads in 90 days. The CRM tracks 21 active deals worth over $150,000 across all sources.',
         '**Telal Al-Bidaya v2 (Muscat, Oman):** An internal ERP built on Next.js 16.3.3, FastAPI, and SQLite WAL ([see property management ERP](/solutions/property-management-erp)). Scope covers bilingual EN/AR RTL screens, 3-decimal OMR baisa math, bulk building setup, and a 14-day overdue rent state machine. It also generates 5% Oman VAT TaxInvoice rows with soft-cancel audit trails and Puppeteer PDF contracts.',
       ],
     },
@@ -353,8 +378,8 @@ export interface MilestoneScopeSpec {
     },
     {
       type: 'cta',
-      title: 'Want a milestone fixed quote instead of vague brackets?',
-      text: 'Send us your current spreadsheet, SaaS pain points, or rough workflow notes. We return a written Phase 1 scope and fixed project quote within 1 business day.',
+      title: 'Need a quote for a different workflow?',
+      text: 'Describe the task, who performs it and what slows them down. We reply within one business day to clarify the work before preparing a written scope.',
       ctaLabel: 'Get a fixed project quote',
       href: '/contact?service=custom-software-development',
     },

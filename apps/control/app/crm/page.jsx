@@ -17,5 +17,5 @@ export default async function CrmPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get(CRM_COOKIE_NAME)?.value || "";
   const actor = getCrmActor(token);
-  redirect(actor?.role === "finance" ? "/crm/invoices" : "/crm/leads");
+  redirect(actor?.role === "finance" ? "/crm/invoices" : "/crm/overview");
 }

@@ -3,11 +3,11 @@ import type { ServiceItem } from '../types';
 export const customSoftwareDevelopmentService: ServiceItem = {
   slug: 'custom-software-development',
   title: 'Custom software development',
-  h1: 'Custom business software that works the way you do.',
-  seoTitle: 'Custom Business Software Development | Projekts Vision',
-  ogTitle: 'Custom Business Software Development — Fixed Quotes & Full Ownership',
+  h1: 'Custom software and CRM development for small businesses',
+  seoTitle: 'Custom Software & CRM Development | Projekts Vision',
+  ogTitle: 'Custom Software & CRM Development | Projekts Vision',
   metaDescription:
-    'Custom business software development for small business CRMs, ERPs, and integrations—fixed milestone quotes and 100% code ownership. Scope yours today.',
+    'Get a written scope for custom software or a CRM that connects sales, office staff and field crews. See how Rise Up manages estimates and jobs.',
   primaryKeyword: 'custom business software development',
   secondaryKeywords: [
     'custom software development for small business',
@@ -20,7 +20,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   reviewerId: 'umar-farooq',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   sources: [
@@ -133,7 +133,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
       body:
         'Inspectors and office staff share one job board. Built-in 24h to 168h SLA timers flag late leads, and Proposal Studio builds clean Letter PDFs.',
       example:
-        'Shipped proof: [Rise Up Roofing & Construction](/case-studies/rise-up-construction) (riseuprac.com) runs a FastAPI, PostgreSQL 16, and React 19 [roofing and construction CRM](/solutions/roofing-construction-crm) with 53 granular RBAC permissions, Proposal Studio passing 13 PDF QA checks (103 pages), and 68 clicks across 24,081 Search Console impressions (as of Oct 11, 2026).',
+        '[Rise Up Roofing & Construction](/case-studies/rise-up-construction) generated 16 leads from organic Google Search in 90 days. Staff use one [roofing and construction CRM](/solutions/roofing-construction-crm) to manage 21 active deals worth over $150,000 across all sources.',
     },
     {
       title: 'Property ERP & 5% VAT ledger',
@@ -147,7 +147,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
       body:
         'Event teams swap flat PDF attachments for a clear mobile signing flow. The server computes 50% retainers, checks clause initials, and saves locked PDFs.',
       example:
-        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA runs an EN/ES [contract signing wizard](/solutions/bilingual-contract-signing) with 7 section groups (29 mobile steps) across 31 clauses and 23 tap-to-initial marks, plus 266 clicks and 11,851 search impressions over 90 days (as of Dec 1, 2026).',
+        'Shipped proof: [Glitz & Glamour Studio](/case-studies/glitz-and-glamour-studio) in San Marcos, CA runs an EN/ES [contract signing wizard](/solutions/bilingual-contract-signing) with 7 section groups (29 mobile steps) across 31 clauses and 23 tap-to-initial marks.',
     },
     {
       title: 'Security quote & guard dispatch CRM',
@@ -287,7 +287,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   proofPillarId: 'contract-wizard',
   proofScreens: ['telal-dashboard-rent-collection', 'riseup-crm-pipeline-kanban'],
   portfolioIds: ['rise-up-construction', 'telal-al-bidaya', 'himalaya-security'],
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedCaseStudySlug: 'rise-up-construction',
   relatedServiceSlugs: ['web-application-development', 'ai-automation', 'mvp-development', 'product-design'],
   relatedPostSlugs: [
     'how-much-does-custom-software-development-cost',

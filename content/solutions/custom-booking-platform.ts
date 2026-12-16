@@ -2,11 +2,11 @@ import type { Solution } from './index';
 
 export const customBookingPlatformSolution: Solution = {
   slug: 'custom-booking-platform',
-  title: 'Custom Booking Platform for Multi-Resource Schedules and Deposits',
-  seoTitle: 'Custom Booking Platform | Slot Holds & Deposit Rules',
-  ogTitle: 'Custom Booking Platform — Atomic Holds, Deposits & Queues',
+  title: 'Custom booking systems for staff, rooms and deposits',
+  seoTitle: 'Custom Booking Platform Development | Projekts Vision',
+  ogTitle: 'Custom Booking Platform Development | Projekts Vision',
   metaDescription:
-    'Build a custom booking platform with atomic slot holds, 50% deposit rules, and staff queues—backed by live Next.js + PostgreSQL proof. Scope your build.',
+    'Commission a custom booking platform for your staff, rooms and deposits. See how Glitz handles organic requests and get a written scope for your team.',
   group: 'workflow',
   primaryKeyword: 'custom booking platform',
   secondaryKeywords: [
@@ -19,18 +19,18 @@ export const customBookingPlatformSolution: Solution = {
   searchIntent: 'commercial',
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
-  updatedAt: '2026-12-01',
+  updatedAt: '2026-12-16',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
   intro:
     'A custom booking platform is owned software built around your real staff, rooms, prep buffers, and deposit rules. Unlike basic calendar links, it prevents double bookings in one instant step. It also handles online deposits safely and gives your front desk a clear daily queue.',
   visual: {
-    src: '/case-studies/glitz/booking-pipeline.webp',
+    src: '/case-studies/glitz/bookings-dec26.webp',
     alt: 'Glitz & Glamour Studio booking pipeline showing pending, in-talks, confirmed, and completed appointments',
     caption:
-      'Live Glitz & Glamour Studio booking pipeline tracking IN TALKS, PENDING, CONFIRMED, and COMPLETED appointments with one-stamp completion guards.',
-    width: 1200,
-    height: 750,
+      'Glitz staff can review requests before confirming an appointment. Client details are illustrative.',
+    width: 1952,
+    height: 1082,
   },
   service: 'web-application-development',
   study: 'glitz-and-glamour-studio',
@@ -97,7 +97,7 @@ export const customBookingPlatformSolution: Solution = {
   evidence: [
     {
       type: 'screenshot',
-      ref: 'public/case-studies/glitz/booking-pipeline.webp',
+      ref: 'public/case-studies/glitz/bookings-dec26.webp',
       note: 'Glitz & Glamour Studio live admin booking queue showing IN TALKS, PENDING, CONFIRMED, and COMPLETED states.',
     },
     {
@@ -145,15 +145,15 @@ export const customBookingPlatformSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'The public site links 28 services across 5 category hubs, 7 local city pages, and 5 event funnels straight to live slots. In Google Search Console, the site earned **266 clicks** and **11,851 impressions** over 90 days (Sep 1 – Nov 29, 2026). After a Nov 28 redirect cleanup, **64 of 69** sitemap URLs stood indexed as of Dec 1, 2026.',
+      text: 'Glitz generated **314 booking requests through organic traffic**. That figure includes requests later cancelled. The front desk can follow up before confirming. **69 clients registered** for accounts that include a digital loyalty card, replacing a separate $120 monthly subscription.',
     },
     {
       type: 'image',
-      src: '/case-studies/glitz/booking-pipeline.webp',
-      alt: 'Custom booking platform dashboard at Glitz & Glamour Studio showing pending, in-talks, and confirmed slots',
-      caption: 'Live Glitz & Glamour Studio backoffice: staff review IN TALKS and PENDING requests, confirm slots, and mark visits done.',
-      width: 1440,
-      height: 900,
+      src: '/case-studies/glitz/clients-dec26.webp',
+      alt: 'Glitz client directory alongside a matching loyalty card',
+      caption: 'The desk and the client see the same stamp count. This example uses fictional customer details.',
+      width: 1888,
+      height: 1224,
     },
     {
       type: 'p',
@@ -288,7 +288,7 @@ export const customBookingPlatformSolution: Solution = {
       title: 'Scope a custom booking platform around your floor rules.',
       text: 'Send us your current booking link, staff schedule rules, and deposit policy. We will tell you honestly if SaaS still fits or send a fixed project plan.',
       ctaLabel: 'Scope your booking platform',
-      href: '/contact?service=web-application-development',
+      href: '/contact?service=web-application-development&offer=booking-system',
     },
   ],
   faqs: [

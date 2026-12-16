@@ -20,19 +20,26 @@ assert(!/<img|<picture|<video/i.test(robotButton), 'The robot must never show a 
 assert(!/data-probo-poster|class="probo-poster"/.test(html), 'Unexpected robot poster');
 assert(
   (html.includes('pv-work-stage-tabs') || html.includes('data-featured-work')) &&
-    html.includes('/case-studies/glitz/storefront-hero.webp'),
+    html.includes('/case-studies/glitz/bookings-dec26.webp') &&
+    html.includes('/case-studies/riseup/pipeline-dec26.webp'),
   'Missing redesigned case study stage'
 );
 const workSectionHtml = html.split('id="work"')[1]?.split('</section>')[0] || '';
+for (const result of ['314', '69', '$1,440', '16', '31', '21', '$150K+', 'Current pipeline value', 'Organic booking requests']) {
+  assert(workSectionHtml.includes(result), `Missing result in the homepage work section: ${result}`);
+}
 assert(!workSectionHtml.includes('pv-work-diagram-dots'), 'Case study card must not render nested browser-dot chrome');
 const serviceHtml = fs.readFileSync('apps/website/.next/server/app/services/custom-software-development.html', 'utf8');
 assert(
-  serviceHtml.includes('pv-service-hero-photo') &&
-    serviceHtml.includes('/services/custom-software-development.webp') &&
+  serviceHtml.includes('data-pilot="custom-crm"') &&
+    serviceHtml.includes('/case-studies/riseup/pipeline-dec26.webp') &&
+    serviceHtml.includes('offer=custom-crm') &&
     serviceHtml.includes('pv-service-workbench') &&
     serviceHtml.includes('/services/media/thumb-ops.webp'),
   'Missing editorial service hero scene or realistic deliverable media'
 );
+const webService = fs.readFileSync('apps/website/.next/server/app/services/web-application-development.html','utf8');
+assert(webService.includes('pv-service-hero-photo') && webService.includes('/services/web-application-development.webp'), 'Non-pilot service hero missing');
 const proboSrc = fs.readFileSync('lib/probo.js', 'utf8');
 const waveLine = proboSrc.match(/^\s*wave:\s*\{.*$/m)?.[0] || '';
 const shZ = Number(waveLine.match(/shoulderL:\s*\[[^\]]*,\s*([-\d.]+)\s*\]/)?.[1]);

@@ -49,28 +49,6 @@ const BLUEPRINTS = [
   },
 ];
 
-const GLITZ_VERIFIED_HOME_METRICS = [
-  {
-    value: 64,
-    suffix: '/69',
-    shortLabel: 'Indexed Sitemap URLs.',
-    delta: 'Dec 1, 2026 GSC.',
-    label: 'Submitted sitemap URLs indexed as of Dec 1, 2026.',
-  },
-  {
-    value: 266,
-    shortLabel: 'Clicks (90d GSC).',
-    delta: 'as of Dec 1, 2026.',
-    label: 'Google Search Console clicks over 90 days (as of Dec 1, 2026).',
-  },
-  {
-    value: 11851,
-    shortLabel: 'Impressions (90d).',
-    delta: '+77.7% vs prior 90d.',
-    label: 'Google Search Console impressions over 90 days (as of Dec 1, 2026).',
-  },
-];
-
 function sanitizeLocationText(str = '') {
   return String(str || '')
     .replace(/\s*&\s*Vista,\s*CA/gi, ', CA')
@@ -142,10 +120,8 @@ export function CaseStudiesDirectory({
               };
 
               const cardTitle = study.title || study.cardHeadline || study.headline;
-              const cardCopy = isGlitz
-                ? 'Built for San Marcos Suite 101 on Next.js 16 and PostgreSQL. Bookings auto-stamp Apple & Google Wallet cards, Kitty 2.0 checks live slots with staff takeover, a 7-stage (29-step) EN/ES wizard signs contracts, and Search Console logged 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026.'
-                : sanitizeLocationText(study.cardSummary || study.result || study.problem);
-              const displayMetrics = isGlitz ? GLITZ_VERIFIED_HOME_METRICS : study.metrics;
+              const cardCopy = sanitizeLocationText(study.cardSummary || study.result || study.problem);
+              const displayMetrics = study.metrics;
 
               return (
                 <Reveal
@@ -184,7 +160,7 @@ export function CaseStudiesDirectory({
                     {Array.isArray(displayMetrics) && displayMetrics.length > 0 ? (
                       mode === 'home' ? (
                         <ul className="pv-work-tags" aria-label="Verified metrics">
-                          {displayMetrics.slice(0, 3).map((m) => (
+                          {displayMetrics.map((m) => (
                             <li key={m.label} className="pv-work-tag">
                               {`${m.prefix || ''}${m.value.toLocaleString('en-US')}${m.suffix || ''} ${m.shortLabel || m.label}`}
                             </li>

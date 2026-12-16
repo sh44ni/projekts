@@ -29,6 +29,40 @@ if (!reuse) {
     clients = await import("../lib/crm/clients.js"),
     workspace = await import("../lib/crm/workspace.js"),
     docs = await import("../lib/crm/documents.js");
+  const { recordAnalyticsBatch, upsertChatSession, appendChatMessage } = await import("../lib/crm-db.js");
+  const dailyVisits = [4, 7, 5, 9, 8, 12, 15, 4];
+  dailyVisits.forEach((visits, day) => {
+    const hoursAgo = day === 7 ? 14 * 24 : (6 - day) * 24 + 4;
+    const at = new Date(Date.now() - hoursAgo * 3600000).toISOString();
+    for (let i = 0; i < visits; i++) {
+      const id = `preview-${day}-${i}`;
+      recordAnalyticsBatch({
+        visitorId: id,
+        sessionId: id,
+        nowIso: at,
+        sessionMeta: { channel: ["Organic Search", "Direct", "Referral", "Social", "Organic Search"][i % 5] },
+        events: [{ type: "pageview", path: "/", createdAt: at }],
+      });
+    }
+  });
+  const chatSessionId = "preview-probo-warehouse";
+  upsertChatSession({
+    id: chatSessionId,
+    pathname: "/solutions/spreadsheet-to-custom-crm",
+    detectedService: "custom-software-development",
+    extractedName: "Alex Reed",
+    extractedRequirements: "A custom enquiry and quoting workspace with a searchable company directory.",
+  });
+  appendChatMessage({
+    chatSessionId,
+    role: "user",
+    visibleContent: "Our teams track enquiries and quotes in separate spreadsheets. Can we bring both into one workspace?",
+  });
+  appendChatMessage({
+    chatSessionId,
+    role: "assistant",
+    visibleContent: "Yes. I’d start with one enquiry pipeline and a shared company directory. Who needs to approve quotes today?",
+  });
   const admin = access.createUser(
     {
       name: "QA Administrator",

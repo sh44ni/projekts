@@ -1,3 +1,5 @@
+import OfferIntro, { pilots } from '../../../../../components/sections/OfferIntro';
+import { quoteLink, pathOffer } from '../../../../../lib/lead-context';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Container from '../../../../../components/shared/Container';
@@ -39,6 +41,7 @@ export default async function SolutionPage({ params }) {
   const s = getSolution((await params).slug);
   if (!s) notFound();
   const service = getServiceBySlug(s.service);
+  const contactHref = quoteLink(s.service, pathOffer('/solutions/' + s.slug));
   const study = getPublishedCaseStudies().find((c) => c.slug === s.study);
   const guides = getPublishedPosts().filter((p) => s.guides.includes(p.slug));
   const breadcrumbs = [
@@ -67,6 +70,7 @@ export default async function SolutionPage({ params }) {
     <>
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={s.evidence?.length}>
       <Container>
+        {pilots[s.slug] ? <OfferIntro item={s} /> : (
         <header className="pv-growth-hero">
           <span className="pv-eyebrow">Business workflow · {service?.title || 'Custom software'}</span>
           <h1 className="pv-subpage-h1">{s.title}</h1>
@@ -79,7 +83,7 @@ export default async function SolutionPage({ params }) {
             updatedAt={s.updatedAt}
           />
           <div className="pv-subpage-actions">
-            <Link className="btn-primary" href={`/contact?service=${s.service}`}>
+            <Link className="btn-primary" data-placement="hero" href={contactHref}>
               Discuss this workflow
             </Link>
             <Link className="btn-secondary" href={`/services/${s.service}`}>
@@ -93,8 +97,9 @@ export default async function SolutionPage({ params }) {
             />
           </div>
         </header>
+        )}
 
-        {s.visual ? (
+        {s.visual && !pilots[s.slug] ? (
           <figure className="pv-prose-figure">
             <div className="pv-work-shot-wrap">
               <img
@@ -157,7 +162,7 @@ export default async function SolutionPage({ params }) {
                   </li>
                 ))}
               </ul>
-              <Link className="btn-primary" href={`/contact?service=${s.service}`}>
+              <Link className="btn-primary" data-placement="proof" href={contactHref}>
                 Scope a suitable first release
               </Link>
             </aside>
@@ -271,7 +276,7 @@ export default async function SolutionPage({ params }) {
                   </li>
                 ))}
               </ul>
-              <Link className="btn-primary" href={`/contact?service=${s.service}`}>
+              <Link className="btn-primary" data-placement="closing" href={contactHref}>
                 Scope a suitable first release
               </Link>
             </aside>

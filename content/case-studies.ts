@@ -1,3 +1,4 @@
+import { GLITZ_RESULTS, RISE_RESULTS } from './case-results';
 import type { CaseStudy } from './types';
 import { LEADER_IDS } from './portfolio';
 import { assertSeoFields } from './validate';
@@ -57,11 +58,10 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'glitz-and-glamour-studio',
     kind: 'full',
-    title: 'Helping a salon attract, book and retain customers with one custom platform.',
-    seoTitle: 'Glitz & Glamour: 64/69 URLs & Owned Salon Platform',
-    metaDescription:
-      'How Glitz & Glamour Studio in San Marcos launched an owned booking site, Apple & Google Wallet loyalty passes, and reached 11,851 Google impressions.',
-    ogTitle: 'Glitz & Glamour Studio: Booking, Wallet Loyalty & Local SEO',
+    title: GLITZ_RESULTS.title,
+    seoTitle: 'Glitz & Glamour | 314 Organic Booking Requests',
+    metaDescription: 'See how Glitz generated 314 organic booking requests, registered 69 clients and replaced a $120 monthly loyalty subscription with a custom salon platform.',
+    ogTitle: 'How Glitz generated 314 organic booking requests',
     author: 'zeeshan-khan',
     reviewedBy: 'bilal-ahmed',
     primaryKeyword: 'custom salon booking platform',
@@ -72,13 +72,11 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'local salon SEO Next.js case study',
     ],
     searchIntent: 'commercial',
-    lastReviewedAt: '2026-12-03',
+    lastReviewedAt: '2026-12-16',
     review: 'pending-sme',
     claimIds: [
-      'glitz-gsc-90d-clicks-impr',
-      'glitz-gsc-indexed-urls',
-      'glitz-single-h1-crawl',
-      'glitz-wallet-loyalty-saas-removal',
+      'glitz-organic-bookings',
+      'glitz-subscription-cost',
     ],
     sources: [
       {
@@ -100,8 +98,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     evidence: [
       {
         type: 'metric',
-        ref: '.local-seo/evidence/glitz.md',
-        note: 'Dec 1, 2026 GSC 90d report (266 clicks, 11,851 impressions; 64/69 URLs indexed) and 80/80 single-H1 crawl.',
+        ref: 'glitz-organic-bookings',
+        note: 'Bookings and clients dashboards, December 16, 2026. Aggregate results confirmed by Projekts.',
       },
       {
         type: 'code',
@@ -110,21 +108,20 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
       {
         type: 'screenshot',
-        ref: '/case-studies/glitz/storefront-hero.webp',
-        note: 'Production San Marcos Suite 101 storefront (glitzandglamours.com) and local North County pages.',
+        ref: GLITZ_RESULTS.screens[0].src,
+        note: GLITZ_RESULTS.screens[0].alt,
       },
       {
         type: 'screenshot',
-        ref: '/case-studies/glitz/loyalty-wallet-pass.webp',
-        note: 'Production 10-stamp Apple & Google Wallet pass (glitzandglamours.com/card).',
+        ref: GLITZ_RESULTS.screens[1].src,
+        note: GLITZ_RESULTS.screens[1].alt,
       },
     ],
-    headline:
-      'Glitz & Glamour Studio in San Marcos (Suite 101) replaced a monthly loyalty subscription and static event PDFs with one custom booking platform. Guests save stamp cards straight to Apple Wallet or Google Wallet, book with an AI style assistant backed by staff takeover, and sign bilingual English or Spanish contracts on any phone.',
-    cardHeadline:
-      'Owned booking platform, automated Wallet loyalty & local search — replacing paid loyalty SaaS.',
-    cardSummary:
-      'San Marcos Suite 101 salon platform on Next.js 16 and PostgreSQL with auto-stamped Wallet passes, Kitty 2.0 vision AI, and a 7-stage (29-step) EN/ES contract wizard.',
+    headline: GLITZ_RESULTS.headline,
+    cardHeadline: GLITZ_RESULTS.cardHeadline,
+    cardSummary: GLITZ_RESULTS.cardSummary,
+    ctaTitle: 'Want more people who find your salon to book?',
+    ctaDescription: 'Tell us how you take appointments today, what clients need to choose and which subscriptions you want to replace. We’ll map the first booking flow and outline a build you can price.',
     industry: 'Beauty & Salon Studio',
     location: 'San Marcos, CA (Suite 101)',
     client: 'Glitz & Glamour Studio',
@@ -172,8 +169,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'Glitz & Glamour Studio paid a monthly loyalty app fee while desk staff still scanned QR codes by hand. Only 7 of 45 sitemap URLs were indexed in May 2026, and bilingual bridal forms used flat PDFs.',
     approach:
       'We unified booking, [web portals](/services/web-application-development), an Expo [mobile app](/services/mobile-app-development), and [salon loyalty software](/solutions/salon-loyalty-software) in PostgreSQL. Finished visits auto-stamp Wallet passes. [Guarded AI](/services/ai-automation) inspects style photos against live slots, and [custom software](/services/custom-software-development) runs EN/ES contracts.',
-    result:
-      'In Google Search Console (Dec 1, 2026), Glitz hit 266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, +77.7% impressions vs prior 90d). Sitemap indexing reached 64 of 69 URLs, 80/80 pages pass single-H1 checks, and the monthly loyalty SaaS fee was removed.',
+    result: '314 organic booking requests, 69 registered clients and $1,440 in annual loyalty subscription costs avoided.',
     beforeDayCopy: {
       title: 'Before: front-desk friction and low local visibility',
       paragraphs: [
@@ -258,21 +254,20 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       ],
     },
     businessImpact: {
-      title: 'Business impact: measured search coverage vs daily studio enablement',
-      measuredTitle: 'Measured Search Console & crawl outcomes',
+      title: 'What changed for the studio',
+      measuredTitle: 'From local discovery to booking requests',
       measuredBullets: [
-        '266 clicks and 11,851 impressions over 90 days (Sep 1 – Nov 29, 2026, reported Dec 1) — +77.7% impressions and +6.8% clicks vs prior 90d (249 clicks, 6,670 impressions); all-history Mar 20 – Nov 29 logged 612 clicks and 21,755 impressions (98.5% US clicks).',
-        '64 of 69 submitted sitemap URLs indexed as of Dec 1, 2026, vs 7 of 45 on May 7, 2026 (sitemap denominator changed after Nov 28 URL consolidation).',
-        '80 of 80 indexable HTML pages passed Screaming Frog single-H1 checks on Nov 12, 2026.',
+        'Organic traffic brought in 314 appointment requests. The total includes requests that were later cancelled.',
+        '69 clients registered for an account with a digital loyalty card. Guests can still request appointments without signing up.',
+        'The studio replaced a $120 monthly third-party loyalty plan, equivalent to $1,440 a year.',
       ],
-      enablementTitle: 'Qualitative operational enablement in daily work',
+      enablementTitle: 'A single action at the front desk',
       enablementBullets: [
-        'Desk staff stop scanning QR loyalty apps because completed visits stamp Apple and Google Wallets automatically.',
-        'Spanish-speaking bridal clients initial 23 checkpoints and confirm 50% retainers directly on phones.',
-        'Staff step into AI booking threads via /admin/chats while service menus and Expo mobile read one database.',
+        'When a client calls about an appointment, the desk can see the service, the requested time and any notes in the same record.',
+        'Marking an eligible visit complete adds one stamp. Staff can check the balance without opening another loyalty tool.',
+        'Clients can see their next reward on their phone and save the card to Apple Wallet or Google Wallet.',
       ],
-      scopeNote:
-        'Measurement note: we report verified Search Console and crawl metrics alongside built features. Internal booking counts and revenue totals are not published.',
+      scopeNote: 'The booking total counts requests, including repeat bookings. The fee comparison covers the replaced subscription only. Hosting, messaging and developer costs remain separate.',
     },
     ownershipCost: {
       title: 'Ownership and ongoing cost implications',
@@ -308,34 +303,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         ],
       ],
     },
-    metrics: [
-      {
-        value: 64,
-        suffix: '/69',
-        shortLabel: 'Indexed Sitemap URLs.',
-        delta: 'up from 7/45 (May 7).',
-        label: 'Submitted sitemap URLs indexed as of Dec 1, 2026 (up from 7 of 45 on May 7, 2026).',
-      },
-      {
-        value: 266,
-        shortLabel: 'Clicks (90d GSC).',
-        delta: '+6.8% vs prior 90d.',
-        label: 'Organic clicks over 90 days (Sep 1 – Nov 29, 2026, as of Dec 1, 2026).',
-      },
-      {
-        value: 11851,
-        shortLabel: 'Impressions (90d).',
-        delta: '+77.7% vs prior 90d.',
-        label: 'Search impressions over 90 days (Sep 1 – Nov 29, 2026, as of Dec 1, 2026).',
-      },
-      {
-        value: 80,
-        suffix: '/80',
-        shortLabel: 'Single-H1 Audit.',
-        delta: '100% clean.',
-        label: 'Indexable HTML pages passing single-H1 crawl (Nov 12, 2026 Screaming Frog).',
-      },
-    ],
+    metrics: GLITZ_RESULTS.metrics,
     stack: [
       'Next.js 16.1.1 & React 19.2.3',
       'PostgreSQL & Prisma 6',
@@ -346,62 +314,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'Claude Vision AI (10 Tools)',
       'Technical SEO & JSON-LD',
     ],
-    heroVisual: {
-      src: '/case-studies/glitz/storefront-hero.webp',
-      alt: 'Glitz & Glamour Studio custom salon booking platform storefront in San Marcos Suite 101',
-      width: 1440,
-      height: 900,
-      captionTitle: 'glitzandglamours.com',
-      status: 'Production',
-      nodes: [
-        { code: 'SEO', title: 'Technical & Local SEO', meta: '64/69 indexed URLs · 80/80 clean H1' },
-        { code: 'WAL', title: 'Apple & Google Wallet', meta: 'Auto stampAwarded on COMPLETE' },
-        { code: 'AI', title: 'Kitty 2.0 Vision & CRM', meta: '4-photo inspo · 10 tools · isTakenOver' },
-        { code: 'SIG', title: '7-Stage (29-Step) Wizard', meta: 'EN/ES · 31 clauses · 23 initials' },
-      ],
-    },
-    showcaseScreens: [
-      {
-        id: 'storefront',
-        label: 'Storefront',
-        route: 'glitzandglamours.com',
-        src: '/case-studies/glitz/storefront-hero.webp',
-        alt: 'Glitz & Glamour Studio custom salon booking platform storefront in San Marcos Suite 101',
-        caption: 'San Marcos Suite 101 salon storefront anchoring North County service areas and 28 booking services.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'wallet-pass',
-        label: 'Wallet Pass',
-        route: 'glitzandglamours.com/card',
-        src: '/case-studies/glitz/loyalty-wallet-pass.webp',
-        alt: 'Glitz & Glamour 10-stamp loyalty pass synced to Apple & Google Wallet',
-        caption: '10-stamp lock-screen pass synced across Apple Wallet, Google Wallet, web, and Expo mobile.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'vision-ai',
-        label: 'Vision AI',
-        route: 'Kitty 2.0 · /api/chat',
-        src: '/case-studies/glitz/ai-kitty-concierge.webp',
-        alt: 'Kitty 2.0 AI Vision Booking Concierge drawer with live slot lookup',
-        caption: 'In-drawer AI concierge reading up to 4 style photos against live calendar slots.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'contracts',
-        label: 'Contracts',
-        route: 'EN/ES Wizard · /sign/[token]',
-        src: '/case-studies/glitz/contract-signing-wizard.webp',
-        alt: '7-Stage (29-Step) Bilingual Contract Signing Wizard computing 50% retainer across 31 clauses',
-        caption: '7-stage (29-step) EN/ES contract flow across 31 clauses and 23 initials, saving signed PDFs.',
-        width: 1440,
-        height: 900,
-      },
-    ],
+    heroVisual: { ...GLITZ_RESULTS.screens[0], captionTitle: 'Glitz & Glamour', status: 'Demo clients' },
+    showcaseScreens: GLITZ_RESULTS.screens,
     pillars: [
       {
         id: 'wallet-loyalty',
@@ -452,80 +366,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
           'Audit note: PageTracker waits 12s or interaction; native mobile Google Sign-In remains Coming Soon.',
       },
     ],
-    gallery: [
-      {
-        id: 'wallet-dual-passes',
-        src: '/case-studies/glitz/wallet-dual-passes.webp',
-        alt: 'Dual Apple Wallet .pkpass and Google Wallet RS256 10-stamp loyalty passes for Glitz & Glamour Studio',
-        caption: 'Dual Apple Wallet and Google Wallet 10-stamp cards synced from one PostgreSQL loyalty ledger.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'admin-bookings-stamps',
-        src: '/case-studies/glitz/admin-bookings-stamps.webp',
-        alt: 'Studio reception booking queue showing visit completion and automatic Wallet stamp dispatch',
-        caption: 'Reception queue marking visits completed while !booking.stampAwarded triggers automatic Wallet updates.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'customer-crm-loyalty',
-        src: '/case-studies/glitz/customer-crm-loyalty.webp',
-        alt: 'Sanitized salon customer loyalty ledger showing stamp progress, birthday spin status, and GLAM referral code',
-        caption: 'Customer loyalty profile tracking 10-visit progress, birthday spins, and GLAM referral tracking.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'mobile-member-companion',
-        src: '/case-studies/glitz/mobile-member-companion.webp',
-        alt: 'Expo iOS and Android member companion screens sharing live salon services and Wallet stamp balances',
-        caption: 'Expo iOS and Android member app sharing booking availability and loyalty balances over one API.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'gsc-growth-verified',
-        src: '/case-studies/glitz/gsc-growth-verified.webp',
-        alt: 'Google Search Console 90-day performance summary showing 266 clicks, 11,851 impressions, and 64 of 69 URLs indexed',
-        caption: 'Dec 1, 2026 Search Console milestone: 266 clicks, 11,851 impressions (+77.7% vs prior 90d), and 64/69 indexed URLs.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'services-catalog',
-        src: '/case-studies/glitz/services-catalog.webp',
-        alt: 'Glitz & Glamour Studio service catalog and pricing cards',
-        caption: 'Shared service catalog for SEO hubs, web booking, and Expo mobile.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'special-events-quiz',
-        src: '/case-studies/glitz/special-events-quiz.webp',
-        alt: '3-step special-event custom pricing quiz modal',
-        caption: '3-step Event Proposal quiz for bridal, quinceanera, and group inquiries.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'booking-pipeline',
-        src: '/case-studies/glitz/booking-pipeline.webp',
-        alt: 'Glitz & Glamour admin console booking schedule and queue',
-        caption: 'Desk queue tracking visit completion and automatic Wallet stamps.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'admin-ai-chats',
-        src: '/case-studies/glitz/admin-ai-chats.webp',
-        alt: 'Admin AI chat monitor with one-click staff takeover toggle',
-        caption: 'Live /admin/chats monitor for AI threads and one-click staff takeover.',
-        width: 1440,
-        height: 900,
-      },
-    ],
+    gallery: GLITZ_RESULTS.screens,
     nextStepsBacklog: [
       'Lower mobile LCP from the Aug 17 7.0s baseline and index the remaining 5 service URLs.',
       'Add native mobile Google Sign-In in Expo alongside Apple Sign-In and email OTP if requested.',
@@ -538,9 +379,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
           'No. Cards live in Apple Wallet and Google Wallet and update via PassKit APNs and RS256 tokens when a visit finishes.',
       },
       {
-        question: 'How do you compare Search Console growth fairly?',
-        answer:
-          'We compare matched 90-day windows: 266 clicks and 11,851 impressions (Sep 1 – Nov 29) vs 249 clicks and 6,670 impressions prior (+77.7% impressions, +6.8% clicks).',
+        question: 'What counts as one of the 314 bookings?',
+        answer: 'Each request counts when someone submits a service and time for the desk to review. An appointment that later changes or gets cancelled still began as a request. The total can include multiple visits from one client.',
       },
       {
         question: 'What ongoing costs remain after removing the loyalty SaaS app?',
@@ -549,12 +389,12 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     verificationNotes: [
-      'Location confirmed as San Marcos Suite 101 (935 W San Marcos Blvd) per studioPolicies.ts and public/llms.txt.',
-      'Search metrics reflect Dec 1, 2026 GSC exports (Sep 1 – Nov 29 90d + post-Nov 28 URL Inspection) and Nov 12 Screaming Frog crawl.',
-      'Wallet push, !booking.stampAwarded, 7-stage (29-step) wizard, and Kitty 2.0 takeover trace to glitzandglamourmvp source.',
+      'The studio’s December 16, 2026 booking and client dashboards supply the aggregate counts. Projekts confirmed the organic source of the requests.',
+      'The studio saves the former monthly loyalty fee. The annual figure uses twelve payments of $120 and excludes operating costs.',
+      'The example card shows two states of the same fictional account. Native Wallet passes and web cards use the same loyalty balance.',
     ],
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-03',
+    updatedAt: '2026-12-16',
     editorId: 'zeeshan-khan',
     featured: true,
     sample: false,
@@ -563,11 +403,10 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
   {
     slug: 'rise-up-construction',
     kind: 'full',
-    title: 'Connecting customer enquiries, roofing estimates and job management in one system.',
-    seoTitle: 'Rise Up Roofing: Custom CRM, Estimates & 24,081 Impr',
-    metaDescription:
-      'See how Rise Up Roofing connected 32 California city pages, a 15-stage enquiry-to-job CRM, and Proposal Studio PDFs with 24,081 Google impressions.',
-    ogTitle: 'Rise Up Roofing: Enquiries, Estimates & Job CRM Case Study',
+    title: RISE_RESULTS.title,
+    seoTitle: 'Rise Up Roofing | 16 Organic Google Leads in 90 Days',
+    metaDescription: 'See how Rise Up got 16 roofing leads from organic Google Search in 90 days and manages 21 active deals worth over $150,000 across all sources in one CRM.',
+    ogTitle: 'Rise Up Roofing | Organic leads and a $150K+ pipeline',
     author: 'umar-farooq',
     reviewedBy: 'zeeshan-khan',
     primaryKeyword: 'roofing and construction CRM',
@@ -579,14 +418,12 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     ],
     searchIntent: 'commercial',
     publishedAt: '2026-12-01',
-    updatedAt: '2026-12-03',
-    lastReviewedAt: '2026-12-03',
+    updatedAt: '2026-12-16',
+    lastReviewedAt: '2026-12-16',
     review: 'pending-sme',
     claimIds: [
-      'riseup-gsc-oct11',
-      'riseup-sitemap-81-urls',
-      'riseup-crm-pipeline',
-      'riseup-proposal-studio',
+      'riseup-google-leads',
+      'riseup-active-pipeline',
     ],
     sources: [
       {
@@ -608,8 +445,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     evidence: [
       {
         type: 'metric',
-        ref: 'A:\\Riseup Roofing Main Dir\\search_console_reports\\11-oct-2026\\Chart.csv',
-        note: '68 clicks and 24,081 impressions across Sep 5 – Oct 8, 2026 (exported Oct 11, 2026) plus 81 canonical URLs in website/app/sitemap.ts.',
+        ref: 'riseup-google-leads',
+        note: 'Web & Marketing and active sales pipeline, December 16, 2026. Aggregate results confirmed by Projekts.',
       },
       {
         type: 'code',
@@ -628,8 +465,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
       {
         type: 'screenshot',
-        ref: '/case-studies/riseup/storefront-hero.webp',
-        note: 'Public riseuprac.com California roofing website and 10-second ballpark range bar.',
+        ref: RISE_RESULTS.screens[0].src,
+        note: RISE_RESULTS.screens[0].alt,
       },
       {
         type: 'diagram',
@@ -637,12 +474,11 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         note: 'Enquiry-to-job workflow diagram connecting local search pages, estimates, contracts, and crew scheduling.',
       },
     ],
-    headline:
-      'Rise Up Roofing & Construction unified its California customer website, organized 15-stage enquiry-to-job CRM, and digital contracts into one platform. Homeowners explore local roofing pages, book drone roof audits, and review proposals online while office teams track every enquiry with automated response clocks.',
-    cardHeadline:
-      'Organized enquiry-to-job roofing CRM, Proposal Studio PDFs, digital contracts & 81-URL local SEO.',
-    cardSummary:
-      'Unified California roofing platform connecting an 81-URL local search site (24,081 impressions as of Oct 11, 2026) with a 15-stage enquiry-to-job CRM and tested Proposal Studio PDFs.',
+    headline: RISE_RESULTS.headline,
+    cardHeadline: RISE_RESULTS.cardHeadline,
+    cardSummary: RISE_RESULTS.cardSummary,
+    ctaTitle: 'Where does your roofing team lose track of a lead?',
+    ctaDescription: 'Show us how you assign calls, prepare estimates and pass work to the crew. We’ll identify the first handoff to fix and outline what a CRM build would involve.',
     industry: 'Construction & Roofing',
     location: 'California, USA',
     team: ['Umar Farooq', 'Zeeshan Khan', 'Christian Lavalle', 'Bilal Ahmed'],
@@ -680,8 +516,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'Roof replacements, solar detach-and-reset scopes, and ADU builds across Southern California involve long multi-step sales cycles. When enquiries, drone photos, pricing baselines, and contracts live in separate tools, follow-ups slow down and cost margins become hard to protect.',
     approach:
       'Through [custom software development](/services/custom-software-development), we connected the public Next.js website directly to a private FastAPI and PostgreSQL CRM. Leads enter an organized enquiry-to-job pipeline with automated response clocks, role-protected pricing rules, [AI-assisted proposal drafting](/services/ai-automation), and [local city search hubs](/services/search-engine-optimization).',
-    result:
-      'In Google Search Console (Sep 5 – Oct 8, 2026, exported Oct 11, 2026), riseuprac.com recorded 24,081 impressions and 68 clicks across 56 ranking pages and 81 canonical URLs. The CRM organizes 5 macro and 15 Kanban stages, and Proposal Studio passed Phase 10 QA (13 scenarios, 145 backend and 44 frontend tests) with no per-seat software fees.',
+    result: '16 Google organic leads and 31 clicks to call in 90 days. Rise Up manages 21 active deals worth more than $150,000 across all sources.',
     beforeDayCopy: {
       title: 'Before: fragmented lead handoffs and unprotected estimate math',
       paragraphs: [
@@ -770,23 +605,20 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       ],
     },
     businessImpact: {
-      title: 'Business impact: measured search coverage vs CRM enablement',
-      measuredTitle: 'Measured Search Console & coverage facts',
+      title: 'What the office can see after a homeowner makes contact',
+      measuredTitle: 'Website inquiries over 90 days',
       measuredBullets: [
-        '24,081 impressions and 68 clicks over 34 days (Sep 5 – Oct 8, 2026, exported Oct 11) across 56 ranking pages.',
-        '91.2% of clicks (62 of 68) and 95.3% of impressions (22,960 of 24,081) came from US searches.',
-        '81 canonical URLs live in sitemap.ts, including 32 California city hubs and 16 service verticals.',
-        'Proposal Studio passed Phase 10 QA across 13 test scenarios with 145 backend and 44 frontend tests green.',
+        'All 16 website leads came through organic Google Search. Homeowners could use the estimator or a contact form.',
+        'The site also recorded 31 clicks on phone links. A visitor may call and send a form, so the two figures stay separate.',
+        'On December 16, the CRM showed 21 active deals across all sources with a combined pipeline value above $150,000.',
       ],
-      enablementTitle: 'Qualitative operational enablement for staff',
+      enablementTitle: 'One job history for the office and crew',
       enablementBullets: [
-        'Every enquiry carries a live timer so leads do not stall between inspection, quoting, and signing.',
-        'Reps quote multi-option roofs while wholesale cost baselines stay behind server role checks.',
-        'Homeowners open inspections, quotes, contracts, and warranties without password friction.',
-        'Google Business Profile and Yelp syncs keep verified reviews linked to the platform.',
+        'Client 360 combines the first inquiry, inspection notes and proposal history. A colleague can answer a callback without asking the homeowner to explain everything again.',
+        'The job record shows who leads the crew, when work is scheduled and which milestones remain.',
+        'A field update about a delayed delivery stays with the job so the office can give the homeowner an informed answer.',
       ],
-      scopeNote:
-        'Measurement note: search figures reflect the Oct 11, 2026 GSC export. Private job amounts, lead counts, and client quotes stay withheld pending owner release.',
+      scopeNote: 'Pipeline value describes opportunities across all sources on the snapshot date. It includes work at different sales stages. Signed contracts and collected payments are separate measures.',
     },
     ownershipCost: {
       title: 'Ownership and ongoing cost implications',
@@ -829,32 +661,7 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         ],
       ],
     },
-    metrics: [
-      {
-        value: 24081,
-        shortLabel: 'GSC Impressions (34d).',
-        delta: 'Sep 5 – Oct 8, 2026.',
-        label: 'Google Search Console impressions across Sep 5 – Oct 8, 2026 (exported Oct 11, 2026; 68 clicks).',
-      },
-      {
-        value: 81,
-        shortLabel: 'Canonical URLs.',
-        delta: '32 CA city hubs.',
-        label: 'Canonical URLs in sitemap.ts (13 static, 16 services, 32 cities, 9 guides, 11 projects).',
-      },
-      {
-        value: 15,
-        shortLabel: 'Pipeline Stages.',
-        delta: '5 macro · 24h–168h SLA.',
-        label: 'Organized enquiry-to-job Kanban stages mapped across 5 macro stages with automated SLA timers.',
-      },
-      {
-        value: 53,
-        shortLabel: 'RBAC Permissions.',
-        delta: '17 resource keys.',
-        label: 'Seeded server-side permissions across 17 resource keys and 3 default roles.',
-      },
-    ],
+    metrics: RISE_RESULTS.metrics,
     stack: [
       'Next.js 16.3.3',
       'React 19.0 CRM (Vite 6)',
@@ -865,62 +672,8 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       'OpenAI Responses API',
       'MinIO S3 & Cloudflare Turnstile',
     ],
-    heroVisual: {
-      src: '/case-studies/riseup/storefront-hero.webp',
-      alt: 'Rise Up Roofing & Construction storefront connected to a 15-stage roofing and construction CRM',
-      width: 1440,
-      height: 900,
-      captionTitle: 'riseuprac.com',
-      status: 'Production',
-      nodes: [
-        { code: 'SEO', title: '81-URL Local Search', meta: '68 clicks · 24,081 impr (Oct 11)' },
-        { code: 'CRM', title: '5-Macro / 15-Stage CRM', meta: '24h–168h SLA · 53 RBAC keys' },
-        { code: 'PDF', title: 'Proposal Studio', meta: '13 scenarios · 103 Letter pages' },
-        { code: 'OPS', title: 'Contracts & Warranties', meta: '7-page e-sign · 30/10-yr portal' },
-      ],
-    },
-    showcaseScreens: [
-      {
-        id: 'storefront',
-        label: 'Storefront',
-        route: 'riseuprac.com',
-        src: '/case-studies/riseup/storefront-hero.webp',
-        alt: 'Rise Up Roofing & Construction storefront connected to a 15-stage roofing and construction CRM',
-        caption: 'San Diego storefront with a 10-second ballpark bar feeding leads into Macro 01 (24h SLA).',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'crm-kanban',
-        label: '15-Stage CRM',
-        route: 'pipeline.py · sla.py',
-        src: '/case-studies/riseup/crm-pipeline-kanban.webp',
-        alt: 'Rise Up 5-macro and 15-stage Kanban CRM board with 24-hour to 168-hour SLA badges',
-        caption: '5-macro / 15-stage enquiry-to-job Kanban board enforcing 24h–168h SLA status badges.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'proposal-studio',
-        label: 'Proposal Studio',
-        route: 'Letter PDF · 103-Page QA',
-        src: '/case-studies/riseup/proposal-studio-editor.webp',
-        alt: 'Proposal Studio multi-page Letter PDF editor combining AI drafting and manual section controls',
-        caption: 'Proposal Studio editor verified across 13 QA scenarios and 103 Letter PDF pages.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'drone-audit',
-        label: 'Drone Audit',
-        route: 'riseuprac.com · 21-Point Inspection',
-        src: '/case-studies/riseup/drone-roof-audit.webp',
-        alt: '21-point drone roof inspection visualizer flagging ridge peak, valleys, solar mounts, and cracked tiles',
-        caption: '21-point roof inspection flow pairing 4K DJI drone scans, FLIR thermal checks, and Tramex readings.',
-        width: 1440,
-        height: 900,
-      },
-    ],
+    heroVisual: { ...RISE_RESULTS.screens[0], captionTitle: 'Rise Up Roofing', status: 'Demo projects' },
+    showcaseScreens: RISE_RESULTS.screens,
     pillars: [
       {
         id: 'pipeline-sla',
@@ -969,94 +722,17 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
         ],
       },
     ],
-    gallery: [
-      {
-        id: 'crm-pipeline-kanban',
-        src: '/case-studies/riseup/crm-pipeline-kanban.webp',
-        alt: 'Rise Up 5-macro and 15-stage Kanban CRM pipeline with automated SLA timers',
-        caption: '5-macro / 15-Kanban enquiry-to-job board tracking 24h–168h SLA clocks across every lead.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'proposal-studio-editor',
-        src: '/case-studies/riseup/proposal-studio-editor.webp',
-        alt: 'Proposal Studio Letter PDF builder with AI-assisted drafting and versioned pricing blocks',
-        caption: 'Proposal Studio Letter PDF builder passed across 13 QA scenarios and 103 rendered pages.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'interactive-roof-estimator',
-        src: '/case-studies/riseup/interactive-roof-estimator.webp',
-        alt: 'Multi-material roofing estimator calculating shingle, tile, TPO, and standing seam metal options',
-        caption: 'Server-validated roof estimator enforcing a 30% default margin (clamped 5%–60%) and 60-month financing.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'contracts-esign-portal',
-        src: '/case-studies/riseup/contracts-esign-portal.webp',
-        alt: '7-page homeowner e-signature contract portal with locked accepted quote pricing',
-        caption: 'Token-scoped 7-page digital contract portal locking accepted quotes and recording countersignatures.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'warranty-certificate-portal',
-        src: '/case-studies/riseup/warranty-certificate-portal.webp',
-        alt: 'Homeowner digital warranty portal showing 30-year manufacturer and 10-year workmanship coverage',
-        caption: 'Passwordless /warranty/[id] certificate portal documenting completed roof specs and coverage.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'rbac-permissions-matrix',
-        src: '/case-studies/riseup/rbac-permissions-matrix.webp',
-        alt: 'Server-side RBAC matrix enforcing 53 permissions across 17 resources and 3 system roles',
-        caption: '53 server-side RBAC permissions across 17 resource keys protecting cost baselines and margin math.',
-        width: 1200,
-        height: 750,
-      },
-      {
-        id: 'riseup-projects-map',
-        src: '/case-studies/riseup/san-diego-projects-map.webp',
-        alt: 'San Diego County interactive Leaflet roof replacement map on riseuprac.com showing Oceanside shingle spec',
-        caption: 'Interactive Leaflet map on riseuprac.com showcasing completed San Diego County roofs by city, square footage, and build duration.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'riseup-drone-audit',
-        src: '/case-studies/riseup/drone-roof-audit.webp',
-        alt: 'Rise Up 21-point drone roof inspection interface highlighting ridge, valley, solar mount, and tile checks',
-        caption: 'Public 21-point drone and attic inspection walkthrough explaining how sloped tile roofs are scanned without foot damage.',
-        width: 1440,
-        height: 900,
-      },
-      {
-        id: 'riseup-pipeline-svg',
-        src: '/diagrams/case-study-riseup-pipeline.svg',
-        alt: 'Rise Up 5-macro and 15-Kanban stage pipeline diagram with 24h to 168h SLA timers and 53 RBAC permissions',
-        caption: 'Code-verified 5-macro / 15-Kanban pipeline mapping STAGE_TO_MACRO, 24h–168h SLA clocks, and 53 RBAC permissions across 17 resources.',
-        width: 1200,
-        height: 675,
-      },
-      {
-        id: 'riseup-proposal-svg',
-        src: '/diagrams/case-study-riseup-proposal-studio.svg',
-        alt: 'Rise Up Proposal Studio architecture diagram with 30% default margin calculator and 103-page Letter PDF QA',
-        caption: 'Proposal Studio and calculator flow: 30% default margin (clamped 5%–60%), 13-scenario / 103-page Letter PDF parity, and 7-page contracts.',
-        width: 1200,
-        height: 675,
-      },
-    ],
+    gallery: RISE_RESULTS.screens,
     nextStepsBacklog: [
       'Improve click-through rates on commercial (3,910 impr) and industrial roofing (3,601 impr) pages.',
       'Complete production database migration so Proposal Studio creation can turn on for all estimators.',
     ],
     idealFor: [],
     faqs: [
+      {
+        question: 'Does the $150K+ pipeline come from those 16 leads?',
+        answer: 'The 16 leads measure organic Google inquiries received over 90 days. The $150K+ figure covers all 21 active deals in the CRM on December 16, 2026, regardless of source or when the inquiry arrived.',
+      },
       {
         question: 'How does the 15-stage enquiry-to-job pipeline keep roofing leads from stalling?',
         answer:
@@ -1079,9 +755,9 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
       },
     ],
     verificationNotes: [
-      'Search metrics trace to A:\\Riseup Roofing Main Dir\\search_console_reports\\11-oct-2026\\Chart.csv and Pages.csv (Sep 5 – Oct 8, 2026, exported Oct 11, 2026). Sitemap counts match 81 canonical URLs in website/app/sitemap.ts.',
-      'Pipeline stages, 24h–168h SLAs, 53 RBAC permissions across 17 resources, and 30% default margin_pct (clamped 5%–60%) trace to pipeline.py, sla.py, rbac_seed.py, estimate.py, and calculator.py.',
-      'Proposal Studio Phase 10 PASS (13 scenarios, 103 Letter pages, Estimates-only scope) traces to qa/proposal-studio/phase-10-report.md. Private job values, named owner quote, and internal CRM lead counts stay withheld pending owner sign-off (BLOCKED-OWNER).',
+      'Projekts confirmed the acquisition channel for the 16 website leads in the 90-day Web & Marketing report. Phone clicks measure intent to call.',
+      'The seven-column dashboard summarizes a more detailed 15-stage workflow. Five columns contained active deals on December 16, 2026.',
+      'Projekts supplied the combined value of the active pipeline. Customer names, addresses, and individual job amounts in the walkthrough are fictional.',
     ],
     editorId: 'umar-farooq',
     featured: false,

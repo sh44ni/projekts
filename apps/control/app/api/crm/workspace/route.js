@@ -18,13 +18,21 @@ import {
   CRM_COOKIE_NAME,
   CRM_SESSION_MAX_AGE_SEC,
 } from "../../../../../../lib/crm-auth.js";
-import { getCrmDb } from "../../../../../../lib/crm-db.js";
+import { getAnalyticsOverview, getCrmDb } from "../../../../../../lib/crm-db.js";
 const { NextResponse } = nextServer;
 
 export const GET = privateHandler(async (request, actor) => {
   const query = Object.fromEntries(new URL(request.url).searchParams),
     view = query.view || "meta";
   if (view === "meta") return respond(workspace.metadata(actor));
+  if (view === "analytics-snapshot") {
+    ensure(actor.role === "admin", "Administrator access required.", 403);
+    return respond(getAnalyticsOverview({
+      preset: query.preset === "30d" ? "30d" : "7d",
+      bucket: "day",
+      snapshot: true,
+    }));
+  }
   if (view === "accounts")
     return respond({
       status: "DIP",

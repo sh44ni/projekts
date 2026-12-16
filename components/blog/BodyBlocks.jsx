@@ -155,7 +155,7 @@ export function renderBodyBlock(block, index) {
             <InlineText text={block.text} />
           </p>
           <div>
-            <Link className="btn-primary" href={block.href || '/contact'}>
+            <Link className="btn-primary" data-placement="article" href={block.href || '/contact'}>
               {block.ctaLabel || 'Start a project'}
             </Link>
           </div>

@@ -195,6 +195,7 @@ export default async function ContactPage({ searchParams }) {
 
       <ContactSection
         defaultService={defaultService}
+        defaultOffer={typeof resolved.offer === 'string' ? resolved.offer : ''}
         defaultGoal={defaultGoal}
         heading="Send your project brief or audit URL"
       />

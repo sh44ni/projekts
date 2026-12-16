@@ -4,7 +4,8 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SERVICES_SUMMARY } from '../../content/services-summary';
-import { trackTransformationEvent } from '../../lib/analytics';
+import { validOffer, currentOffer, offers } from '../../lib/lead-context';
+import { getClientTelemetryIds, getSessionAttribution, trackTransformationEvent } from '../../lib/analytics';
 import { PROBO_CONTACT_EMAIL, STARTER_PROMPTS_BY_CONTEXT } from '../../lib/probo-chat-knowledge';
 import { extractVisitorContact } from '../../lib/probo-conversation';
 import ProboAdvisorCards from './ProboAdvisorCards';
@@ -16,9 +17,6 @@ const IS_V2 = process.env.NEXT_PUBLIC_PROBO_ADVISOR_V2 === 'true';
 const STORAGE_KEY_R1 = 'pv_probo_chat_v1';
 const STORAGE_KEY_R2 = 'pv_probo_chat_v2';
 const CALC_SHARE_STORAGE_KEY = 'pv_calc_share_v1';
-const VISITOR_STORAGE_KEY = 'pv_vid';
-const SESSION_STORAGE_KEY = 'pv_sid';
-const ATTR_STORAGE_KEY = 'pv_attr';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const CLIENT_REFERRAL_LABELS = {
@@ -129,87 +127,9 @@ function detectClientDeviceType() {
 }
 
 function readClientTelemetry() {
-  if (typeof window === 'undefined') {
-    return {
-      visitorId: '',
-      sessionId: '',
-      attribution: {
-        referrer: '',
-        utmSource: '',
-        utmMedium: '',
-        utmCampaign: '',
-        deviceType: 'desktop',
-      },
-    };
-  }
-
-  let visitorId = '';
-  try {
-    visitorId = localStorage.getItem(VISITOR_STORAGE_KEY) || '';
-    if (!visitorId) {
-      visitorId = generateRandomToken('v');
-      localStorage.setItem(VISITOR_STORAGE_KEY, visitorId);
-    }
-  } catch {
-    if (!memoryVisitorId) memoryVisitorId = generateRandomToken('v');
-    visitorId = memoryVisitorId;
-  }
-
-  let sessionId = '';
-  try {
-    sessionId = sessionStorage.getItem(SESSION_STORAGE_KEY) || '';
-    if (!sessionId) {
-      sessionId = generateRandomToken('s');
-      sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
-    }
-  } catch {
-    if (!memorySessionId) memorySessionId = generateRandomToken('s');
-    sessionId = memorySessionId;
-  }
-
-  let storedAttr = null;
-  try {
-    const rawAttr = sessionStorage.getItem(ATTR_STORAGE_KEY);
-    if (rawAttr) {
-      storedAttr = JSON.parse(rawAttr);
-    }
-  } catch {
-    storedAttr = null;
-  }
-
-  let liveParams = null;
-  try {
-    liveParams = new URLSearchParams(window.location.search || '');
-  } catch {
-    liveParams = null;
-  }
-
-  const referrer =
-    (typeof storedAttr?.referrer === 'string' && storedAttr.referrer) ||
-    (typeof document !== 'undefined' ? document.referrer || '' : '');
-  const utmSource =
-    (typeof storedAttr?.utmSource === 'string' && storedAttr.utmSource) ||
-    liveParams?.get('utm_source') ||
-    '';
-  const utmMedium =
-    (typeof storedAttr?.utmMedium === 'string' && storedAttr.utmMedium) ||
-    liveParams?.get('utm_medium') ||
-    '';
-  const utmCampaign =
-    (typeof storedAttr?.utmCampaign === 'string' && storedAttr.utmCampaign) ||
-    liveParams?.get('utm_campaign') ||
-    '';
-
   return {
-    visitorId,
-    sessionId,
-    attribution: {
-      referrer: referrer.slice(0, 500),
-      utmSource: utmSource.slice(0, 120),
-      utmMedium: utmMedium.slice(0, 120),
-      utmCampaign: utmCampaign.slice(0, 160),
-      deviceType: detectClientDeviceType(),
-    },
+    ...getClientTelemetryIds(),
+    attribution: { ...getSessionAttribution(), deviceType: detectClientDeviceType() },
   };
 }
 
@@ -801,10 +721,14 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
   // Keep route service synced until visitor or LEAD tag sets a specific track
   useEffect(() => {
-    if (!leadServiceTouchedRef.current && defaultServiceForRoute !== 'other') {
-      setLeadService(defaultServiceForRoute);
-    }
-  }, [defaultServiceForRoute]);
+    const sync = () => {
+      const service = offers[currentOffer()]?.service || defaultServiceForRoute;
+      if (!leadServiceTouchedRef.current && service !== 'other') setLeadService(service);
+    };
+    sync();
+    window.addEventListener('hashchange',sync);
+    return () => window.removeEventListener('hashchange',sync);
+  }, [pathname,defaultServiceForRoute]);
 
   // Persist completed messages, chatSessionId, and lead draft across route navigations
   useEffect(() => {
@@ -1353,15 +1277,15 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       setLeadBrief(lastUser);
     }
     setLeadOpen(true);
-    if (IS_V2) {
-      trackTransformationEvent('probo_handoff_started', { page: pathname, placement: 'inline' });
-    }
+    trackTransformationEvent('probo_handoff_started', {
+      page: pathname, offerId: validOffer(currentOffer(), leadService), placement: 'inline'
+    });
     requestAnimationFrame(() => {
       if (!leadSubmitted && !leadName.trim() && !window.matchMedia?.('(pointer: coarse)').matches) {
         leadNameInputRef.current?.focus();
       }
     });
-  }, [leadBrief, leadName, leadSubmitted, messages, pathname]);
+  }, [leadBrief, leadName, leadSubmitted, messages, pathname, leadService]);
 
   const handleComposerSubmit = e => {
     e.preventDefault();
@@ -1415,7 +1339,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
     const activeChatId = ensureChatSessionId();
     const telemetry = readClientTelemetry();
+    const offerId = validOffer(currentOffer(), selectedService);
     const fingerprint = JSON.stringify([
+      offerId,
       trimmedName,
       trimmedEmail.toLowerCase(),
       trimmedPhone,
@@ -1451,8 +1377,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             marketingOptIn,
             consentConfirmed: true,
             pagePath: pathname,
+            offerId,
+            entryPath: telemetry.attribution.entryPath,
+            hasClickId: telemetry.attribution.hasClickId,
             visitorId: telemetry.visitorId,
             sessionId: telemetry.sessionId,
+            referrer: telemetry.attribution.referrer,
             utmSource: telemetry.attribution.utmSource,
             utmMedium: telemetry.attribution.utmMedium,
             utmCampaign: telemetry.attribution.utmCampaign,
@@ -1479,6 +1409,9 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             visitorId: telemetry.visitorId,
             sessionId: telemetry.sessionId,
             pagePath: pathname,
+            offerId,
+            entryPath: telemetry.attribution.entryPath,
+            hasClickId: telemetry.attribution.hasClickId,
             referrer: telemetry.attribution.referrer,
             utmSource: telemetry.attribution.utmSource,
             utmMedium: telemetry.attribution.utmMedium,
@@ -1496,6 +1429,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data?.ok !== true || !data?.leadId) {
+        trackTransformationEvent('lead_failed', {page:pathname, offerId, placement:'advisor', status:String(res.status)});
         if (data?.errors && typeof data.errors === 'object') {
           setLeadErrors(prev => ({ ...prev, ...data.errors }));
         }
@@ -1524,8 +1458,10 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             detail: { projectType: selectedService, source: 'probo_chat_card' },
           })
         );
+        if (data.replayed) return;
         dispatchAnalyticsEvent({
           event: 'probo_chat_lead_submit',
+          offerId,
           projectType: selectedService,
           source: 'probo_chat_card',
         });
@@ -1533,11 +1469,13 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
           trackTransformationEvent('lead_submitted', {
             page: pathname,
             serviceId: selectedService,
+            offerId,
             consentState: 'granted',
           });
         }
       }
     } catch {
+      trackTransformationEvent('lead_failed', {page:pathname, offerId, placement:'advisor', status:'network_error'});
       setLeadFormError(
         `Could not submit right now — email ${PROBO_CONTACT_EMAIL} directly.`
       );
