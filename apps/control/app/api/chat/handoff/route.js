@@ -4,6 +4,8 @@ import {
   getChatSessionById,
 } from '../../../../../../lib/crm-db.js';
 import { verifyChatSessionCookie } from '../../../../../../lib/probo-agent/tools.js';
+import { notifyNewLead } from '../../../../../../lib/crm/lead-notifications.js';
+import { SITE } from '../../../../../../content/site';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PRIVACY_VERSION = '2026-12-03-v1';
@@ -161,6 +163,19 @@ export async function POST(request) {
         { ok: false, message: 'Could not save your inquiry right now.' },
         { status: 503 }
       );
+    }
+
+    if (!committed.replayed) {
+      // Only the explicitly submitted fields belong in an alert. Keep transcripts and reports in the CRM.
+      await notifyNewLead({
+        leadId: committed.lead.id,
+        name, email, phone, company,
+        projectType: committed.lead.service_slug,
+        source: 'probo_chat_card',
+        message: briefInput,
+        pagePath: committed.lead.page_path,
+        receivedAt: committed.lead.created_at,
+      }, SITE.email);
     }
 
     return Response.json(

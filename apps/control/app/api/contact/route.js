@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { SERVICES } from '../../../../../content/services';
 import { SITE } from '../../../../../content/site';
 import { publicPath, validOffer } from '../../../../../lib/lead-context.js';
-import { createContactLeadOnce, recordNotificationFailure } from '../../../../../lib/crm-db.js';
+import { createContactLeadOnce } from '../../../../../lib/crm-db.js';
+import { notifyNewLead } from '../../../../../lib/crm/lead-notifications.js';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
@@ -264,66 +265,7 @@ export async function POST(request) {
     receivedAt,
   };
 
-  // CONFIRM: Configure CONTACT_WEBHOOK_URL or RESEND_API_KEY in production environment variables to route form submissions to info@projektsvision.com.
-  try {
-    if (process.env.CONTACT_WEBHOOK_URL) {
-      const webhookResponse = await fetch(process.env.CONTACT_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(submission),
-      });
-      if (!webhookResponse.ok) {
-        throw new Error(`Webhook responded with status ${webhookResponse.status}`);
-      }
-    } else if (process.env.RESEND_API_KEY) {
-      const resendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL || 'Projekts Vision <onboarding@resend.dev>',
-          to: [SITE.email],
-          reply_to: submission.email,
-          subject: `New project inquiry (${submission.projectType}) from ${submission.name}`,
-          text: [
-            `Name: ${submission.name}`,
-            `Email: ${submission.email}`,
-            submission.phone ? `Phone: ${submission.phone}` : null,
-            submission.company ? `Company: ${submission.company}` : null,
-            submission.businessWebsite ? `Website: ${submission.businessWebsite}` : null,
-            submission.goal ? `Business goal: ${submission.goal}` : null,
-            `Project type: ${submission.projectType}`,
-            `Source: ${submission.source}`,
-            `Page: ${submission.pagePath}`,
-            `Received at: ${submission.receivedAt}`,
-            '',
-            submission.message || '(No additional project note provided)',
-          ]
-            .filter((line) => line !== null)
-            .join('\n'),
-        }),
-      });
-      if (!resendResponse.ok) {
-        throw new Error(`Resend responded with status ${resendResponse.status}`);
-      }
-    } else {
-      console.info('[contact-intake]', JSON.stringify({ leadId: savedLead?.id, projectType: resolvedProjectType, goal: resolvedGoal || undefined, receivedAt }));
-    }
-  } catch (err) {
-    if (savedLead?.id) recordNotificationFailure(savedLead.id);
-    console.error('[contact-intake-error] delivery failed');
-    if (!savedLead?.id) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message: `We could not deliver your note right now. Please email us directly at ${SITE.email}.`,
-        },
-        { status: 502 }
-      );
-    }
-  }
+  await notifyNewLead(submission, SITE.email, process.env.CONTACT_WEBHOOK_URL);
 
   return NextResponse.json(
     {

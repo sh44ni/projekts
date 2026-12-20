@@ -32,8 +32,23 @@ equal(chatCookie('pv_crm_session=private; pv_chat_auth=visitor; unrelated=secret
 const port = await new Promise((resolve,reject)=>{const s=net.createServer();s.once('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});});
 const base = `http://127.0.0.1:${port}`;
 const dbFile = path.join(root, 'crm.sqlite');
-const child = spawn(process.execPath, ['node_modules/next/dist/bin/next','start','apps/control','--hostname','127.0.0.1','--port',String(port)], {
-  env: { ...process.env, NODE_ENV:'production', CRM_DB_PATH:dbFile, CRM_DOCUMENTS_PATH:path.join(root,'files'), CRM_ADMIN_PASSWORD:'Isolated split fixture', CRM_APP_ORIGIN:base, SITE_API_SECRET:secret, LEGACY_SITE_HOSTS:'', OPENAI_API_KEY:'', CONTACT_WEBHOOK_URL:process.argv.includes('--organic') ? base+'/api/health/missing-fixture' : '', RESEND_API_KEY:'', PROBO_ADVISOR_V2:'true' },
+// Intercept the real Resend request in the isolated child. No production credentials or mail.
+const alertLog = path.join(root,'alerts.jsonl');
+const preload = path.join(root,'mock-resend.cjs');
+fs.writeFileSync(preload, `
+  const fs = require('node:fs');
+  const original = globalThis.fetch;
+  globalThis.fetch = async (input, opts) => {
+    if (String(input?.url || input) !== 'https://api.resend.com/emails') return original(input, opts);
+    if (opts.headers.Authorization !== 'Bearer fixture-only') throw Error('Unexpected mail configuration');
+    const payload = JSON.parse(opts.body);
+    fs.appendFileSync(${JSON.stringify(alertLog)}, JSON.stringify({...payload, key:opts.headers['Idempotency-Key']})+'\\n');
+    return payload.reply_to==='failure@example.test' ? new Response(null,{status:503}) : Response.json({id:'fixture'});
+  };
+`);
+const alerts = () => fs.existsSync(alertLog) ? fs.readFileSync(alertLog,'utf8').trim().split('\n').map(line=>JSON.parse(line)) : [];
+const child = spawn(process.execPath, ['--require',preload,'node_modules/next/dist/bin/next','start','apps/control','--hostname','127.0.0.1','--port',String(port)], {
+  env: { ...process.env, NODE_ENV:'production', CRM_DB_PATH:dbFile, CRM_DOCUMENTS_PATH:path.join(root,'files'), CRM_ADMIN_PASSWORD:'Isolated split fixture', CRM_APP_ORIGIN:base, SITE_API_SECRET:secret, LEGACY_SITE_HOSTS:'', OPENAI_API_KEY:'', CONTACT_WEBHOOK_URL:process.argv.includes('--organic') ? base+'/api/health/missing-fixture' : '', RESEND_API_KEY:'fixture-only', LEAD_ALERT_BCC:'alerts@example.test', CONTACT_FROM_EMAIL:'notify@example.test', PROBO_ADVISOR_V2:'true' },
   stdio:['ignore','pipe','pipe'], windowsHide:true,
 });
 let output=''; child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
@@ -83,6 +98,24 @@ try {
   equal(audit.referrer,'https://www.google.com','No search text');
   equal(review.prepare('SELECT share_report FROM lead_consents WHERE lead_id=?').get(audit.id).share_report,0);
   equal(review.prepare('SELECT share_transcript FROM lead_consents WHERE lead_id=?').get(audit.id).share_transcript,1);
+  const handoffRetry = await bridge('chat/handoff',{body:handoff,cookie:authCookie});
+  equal((await handoffRetry.json()).replayed,true,'Handoff retry deduplicated');
+  if (!process.argv.includes('--organic')) {
+    const sent=alerts();
+    equal(sent.length,2,'Only a new form and consented handoff trigger alerts');
+    for (const [alert,record] of [[sent[0],saved],[sent[1],audit]]) {
+      equal(alert.to.join(','),'info@projektsvision.com','Team inbox preserved');
+      equal(alert.bcc.join(','),'alerts@example.test','Private server-side copy');
+      equal(alert.reply_to,record.email,'Reply goes to the prospect');
+      equal(alert.key,'projekts-lead/'+record.id,'One key per lead');
+    }
+    equal(sent[1].text.includes('Consented transcript'),false,'No chat transcript emailed');
+    const failed=await bridge('contact',{body:{...lead,submissionId:randomUUID(),email:'failure@example.test',bcc:['injected@example.test']}});
+    equal(failed.status,200,'A failed alert does not lose the inquiry');
+    const failedId=(await failed.json()).leadId;
+    equal(Boolean(review.prepare('SELECT notification_failed_at FROM leads WHERE id=?').get(failedId)?.notification_failed_at),true,'Failed alert flagged');
+    equal(alerts()[2].bcc.join(','),'alerts@example.test','Client cannot change the destination');
+  }
   review.close();
   if (process.argv.includes('--organic')) {
     const { checkJourneys } = await import('./check-organic-journeys.mjs');
