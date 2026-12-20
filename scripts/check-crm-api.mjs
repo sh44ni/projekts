@@ -312,6 +312,7 @@ try {
       name: "API workflow",
       email: "api-workflow@example.test",
       company: "Fictional API Client",
+      phone: "+14155550133",
     };
   const first = (await action(sales, "lead.create", payload, key)).body.result,
     retry = (await action(sales, "lead.create", payload, key)).body.result;
@@ -359,6 +360,26 @@ try {
       version: lead.version,
     })
   ).body.result;
+  const readSms = async cookie => expected(await call("/api/crm/workspace?view=lead&id="+lead.id,{cookie}),200).body.result.sms;
+  const clientSms = async cookie => expected(await call("/api/crm/workspace?view=client&id="+client.id,{cookie}),200).body.result.contacts[0].sms;
+  assert.equal((await readSms(sales)).events, undefined);
+  assert.equal(await clientSms(finance), undefined);
+  const initial = await readSms(admin);
+  assert.equal(initial.status, "unknown");
+  assert.deepEqual(initial.events, []);
+  const withdrawal = {...initial.target, source:"email", reason:"Fictional request #17"};
+  await action(sales, "sms.withdraw", withdrawal, randomUUID(), 403);
+  await action(finance, "sms.withdraw", withdrawal, randomUUID(), 403);
+  await action(admin, "sms.withdraw", {...withdrawal, reason:""}, randomUUID(), 400);
+  const withdrawalId = randomUUID();
+  await action(admin, "sms.withdraw", withdrawal, withdrawalId);
+  await action(admin, "sms.withdraw", withdrawal, withdrawalId);
+  const withdrawn = await readSms(admin);
+  assert.equal(withdrawn.events.length,1);
+  assert.equal(withdrawn.events[0].reason,withdrawal.reason);
+  assert.ok(withdrawn.events[0].actor_id);
+  assert.equal((await clientSms(sales)).status,"revoked");
+  await action(admin, "sms.grant", withdrawal, randomUUID(), 404);
   client = (
     await action(finance, "client.save", {
       ...client,

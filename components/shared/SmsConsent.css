@@ -1,0 +1,40 @@
+.pv-sms {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 12px 14px;
+  background: #161b26;
+  border: 1px solid #455064;
+  border-radius: 12px;
+  color: #e4e9f2;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pv-sms > label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.pv-sms label strong { display: block; margin-bottom: 3px; color: #fff; }
+.pv-sms label input[type="checkbox"] {
+  appearance: auto;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #9ed4ff;
+  cursor: pointer;
+}
+.pv-sms > p { margin: 6px 0 0 29px; font: inherit; color: #c3cedd; }
+.pv-sms p a { color: #b9e0ff; text-decoration: underline; text-underline-offset: 3px; }
+.pv-sms :is(input[type="checkbox"], a):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

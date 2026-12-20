@@ -1,5 +1,7 @@
 'use client';
 
+import SmsConsent from '../shared/SmsConsent';
+import { smsNumber, SMS_PHONE_ERROR } from '../../lib/sms-consent';
 import { currentOffer, validOffer, offers } from '../../lib/lead-context';
 import './ContactSection.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -366,6 +368,7 @@ export default function ContactSection({
     '';
 
   const [offerId, setOfferId] = useState(() => validOffer(defaultOffer,initialSelection));
+  const [smsConsent, setSmsConsent] = useState(false);
   const [values, setValues] = useState(() => ({
     name: '',
     email: '',
@@ -458,6 +461,7 @@ export default function ContactSection({
   const handleChange = e => {
     const { name, value } = e.target;
     setValues(prev => ({ ...prev, [name]: value }));
+    if (name === 'phone') setSmsConsent(false);
     if (name === 'projectType') {
       setOfferId(previous => validOffer(previous, value));
       setFocusedField('projectType');
@@ -506,6 +510,7 @@ export default function ContactSection({
       if (msg) nextErrors[field] = msg;
     }
 
+    if (smsConsent && !smsNumber(values.phone)) nextErrors.phone = SMS_PHONE_ERROR;
     setErrors(nextErrors);
     setFormError('');
 
@@ -552,6 +557,7 @@ export default function ContactSection({
       values.name.trim(),
       values.email.trim().toLowerCase(),
       trimmedPhone,
+      smsConsent,
       trimmedCompany,
       trimmedWebsite,
       resolvedGoal,
@@ -580,6 +586,7 @@ export default function ContactSection({
           ...(trimmedWebsite ? { businessWebsite: trimmedWebsite } : {}),
           ...(resolvedGoal ? { goal: resolvedGoal } : {}),
           ...(trimmedPhone ? { phone: trimmedPhone } : {}),
+          smsConsent,
           projectType: apiProjectType,
           message: apiMessage,
           companyWebsite: values.companyWebsite,
@@ -666,6 +673,7 @@ export default function ContactSection({
   };
 
   const handleReset = () => {
+    setSmsConsent(false);
     hasFocusedFormRef.current = false;
     hasTypedBriefRef.current = false;
     setValues({
@@ -1007,6 +1015,13 @@ export default function ContactSection({
                     ) : null}
                   </div>
                 </div>
+
+                <SmsConsent checked={smsConsent} onChange={checked => {
+                  setSmsConsent(checked);
+                  if (!checked && errors.phone === SMS_PHONE_ERROR) {
+                    setErrors(prev => ({ ...prev, phone: '' }));
+                  }
+                }} />
 
                 <div className="pv-field">
                   <label htmlFor="contact-message">

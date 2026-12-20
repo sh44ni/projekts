@@ -103,12 +103,12 @@ try {
     () => {
       assert.equal(
         db.prepare("SELECT COUNT(*) n FROM crm_migrations").get().n,
-        5,
+        6,
       );
       applyCrmMigrations(db);
       assert.equal(
         db.prepare("SELECT COUNT(*) n FROM crm_migrations").get().n,
-        5,
+        6,
       );
       const l = leads.leadDetails(77);
       assert.equal(l.currency, null);

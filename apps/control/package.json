@@ -5,6 +5,7 @@
   "scripts": { "dev": "next dev -p 3008", "build": "next build", "postbuild": "cd ../.. && node scripts/stamp-crm-build.mjs", "start": "next start --hostname 127.0.0.1 -p 3008" },
   "dependencies": {
     "@projekts/contracts": "1.0.0",
+    "libphonenumber-js": "1.13.19",
     "next": "16.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"

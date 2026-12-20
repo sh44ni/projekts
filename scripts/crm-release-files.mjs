@@ -10,6 +10,7 @@ export function crmSourceHash() {
     "lib/tag-manager.js",
     "lib/crm-db.js",
     "lib/lead-context.js",
+    "lib/sms-consent.js",
     "lib/analytics.js",
     "lib/crm-auth.js",
     "components/crm/ChatsView.jsx",

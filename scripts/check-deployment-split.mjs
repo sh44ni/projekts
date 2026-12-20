@@ -115,6 +115,41 @@ try {
     const failedId=(await failed.json()).leadId;
     equal(Boolean(review.prepare('SELECT notification_failed_at FROM leads WHERE id=?').get(failedId)?.notification_failed_at),true,'Failed alert flagged');
     equal(alerts()[2].bcc.join(','),'alerts@example.test','Client cannot change the destination');
+    const evidence = id => review.prepare('SELECT * FROM crm_sms_events WHERE submission_id=?').get(id);
+    equal(evidence(lead.submissionId).status,'not_granted','Omission never grants');
+    equal(evidence(lead.submissionId).wording,null,'No proof of displayed wording on legacy requests');
+    equal(evidence(handoff.submissionId).status,'not_granted','Sharing is independent');
+    const phone = '(415) 555-0133';
+    for (const extra of [{smsConsent:true},{smsConsent:true,phone:'not a number'},
+      {smsConsent:'true',phone},{smsConsent:null,phone},{smsConsent:1,phone}]) {
+      equal((await bridge('contact',{body:{...lead,submissionId:randomUUID(),...extra}})).status,400);
+    }
+    const unchecked = {...lead,submissionId:randomUUID(),phone,smsConsent:false};
+    equal((await bridge('contact',{body:unchecked})).status,200);
+    equal(evidence(unchecked.submissionId).status,'not_granted');
+    const affirmative = {...lead,submissionId:randomUUID(),phone,smsConsent:true,pagePath:'/contact?token=private',
+      smsVersion:'fake',consentedAt:'1900-01-01',smsTimestamp:'1900-01-01',wording:'fake'};
+    const accepted = await bridge('contact',{body:affirmative});
+    equal(accepted.status,200);
+    const event = evidence(affirmative.submissionId);
+    equal(event.lead_id,(await accepted.json()).leadId);
+    equal(event.phone,'+14155550133');
+    equal(event.status,'granted');
+    equal(event.page_url,'https://projektsvision.com/contact');
+    equal(event.wording_version,'2026-12-20-v1');
+    assert.ok(Math.abs(Date.now()-Date.parse(event.created_at)) < 60000);
+    equal((await (await bridge('contact',{body:affirmative})).json()).replayed,true);
+    equal((await bridge('contact',{body:{...affirmative,smsConsent:false}})).status,409);
+    const probo = {...handoff,submissionId:randomUUID(),phone,smsConsent:true,marketingOptIn:false};
+    for (const extra of [{smsConsent:'yes'},{phone:''}]) {
+      equal((await bridge('chat/handoff',{body:{...probo,...extra},cookie:authCookie})).status,400);
+    }
+    equal((await bridge('chat/handoff',{body:probo,cookie:authCookie})).status,200);
+    equal(evidence(probo.submissionId).source,'probo_chat_card');
+    equal(evidence(probo.submissionId).status,'granted');
+    equal((await (await bridge('chat/handoff',{body:probo,cookie:authCookie})).json()).replayed,true);
+    equal(review.prepare("SELECT count(*) n FROM crm_sms_events WHERE status='granted'").get().n,2);
+    assert.ok(!JSON.stringify(alerts()).includes('smsConsent') && !JSON.stringify(alerts()).includes('2026-12-20-v1'));
   }
   review.close();
   if (process.argv.includes('--organic')) {

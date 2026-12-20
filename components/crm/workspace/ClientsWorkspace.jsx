@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Icon from "./Icon";
+import SmsConsentPanel from "./SmsConsentPanel";
 import { canAccess } from "../../../lib/crm/definitions";
 import {
   useWorkspace,
@@ -316,6 +317,12 @@ function ClientRecordDialog({ clientId, onClose }) {
                       </>
                     )}
                   </dl>
+                  {client.contacts.map(person => (
+                    <SmsConsentPanel key={person.id} sms={person.sms} name={person.name} />
+                  ))}
+                  {client.contacts.length === 0 && actor.role !== "finance" && !actor.legacy && (
+                    <p className="cw-muted">SMS consent unknown · No linked contact.</p>
+                  )}
                   <Followups tasks={client.tasks} clientId={client.id} />
                 </>
               )}

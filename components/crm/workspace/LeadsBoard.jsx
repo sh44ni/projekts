@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Icon from "./Icon";
+import SmsConsentPanel from "./SmsConsentPanel";
 import { PIPELINE_GROUPS, STAGES } from "../../../lib/crm/definitions";
 import { fromMinor } from "../../../lib/crm/money";
 import { LEAD_SERVICE_OPTIONS } from "../../../lib/probo-chat-knowledge";
@@ -315,6 +316,7 @@ export function LeadRecordDialog({ leadId, onClose, columns, onMove }) {
                       <dt>Client</dt>
                       <dd>{data.client_name || "No linked client"}</dd>
                     </dl>
+                    <SmsConsentPanel key={data.id} sms={data.sms} />
                     {data.brief && (
                       <section className="cw-section">
                         <h3>Project brief</h3>

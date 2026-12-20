@@ -1,5 +1,7 @@
 'use client';
 
+import SmsConsent from '../shared/SmsConsent';
+import { smsNumber, SMS_PHONE_ERROR } from '../../lib/sms-consent';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -553,7 +555,12 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
   const [leadSubmitting, setLeadSubmitting] = useState(false);
   const [leadName, setLeadName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
-  const [leadPhone, setLeadPhone] = useState('');
+  const [leadPhone, setPhoneValue] = useState('');
+  const [smsConsent, setSmsConsent] = useState(false);
+  const setLeadPhone = useCallback(value => {
+    setSmsConsent(false);
+    setPhoneValue(value);
+  }, []);
   const [leadService, setLeadService] = useState(defaultServiceForRoute);
   const [leadBrief, setLeadBrief] = useState('');
   const [leadHoneypot, setLeadHoneypot] = useState('');
@@ -716,6 +723,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
         );
       }
     }
+    if (!isOpen) setSmsConsent(false);
     wasOpenRef.current = isOpen;
   }, [isOpen, pathname, entryContext]);
 
@@ -1305,7 +1313,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
     const trimmedName = leadName.trim();
     const trimmedEmail = leadEmail.trim();
-    const trimmedPhone = leadPhone.trim().slice(0, 60);
+    const trimmedPhone = leadPhone.trim();
     const selectedService = VALID_SERVICE_SLUGS.has(leadService) ? leadService : 'other';
 
     const nextErrors = {};
@@ -1318,6 +1326,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
     if (leadBrief.trim().length > 2500) {
       nextErrors.brief = 'Keep your project brief under 2,500 characters.';
     }
+    if (smsConsent && !smsNumber(trimmedPhone)) nextErrors.phone = SMS_PHONE_ERROR;
     if (IS_V2 && !consentConfirmed) {
       nextErrors.consent = 'Confirm that you want to send your details to our team.';
     }
@@ -1345,6 +1354,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
       trimmedName,
       trimmedEmail.toLowerCase(),
       trimmedPhone,
+      smsConsent,
       selectedService,
       effectiveBrief,
       activeChatId,
@@ -1370,6 +1380,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             name: trimmedName,
             email: trimmedEmail,
             phone: trimmedPhone,
+            smsConsent,
             serviceSlug: selectedService,
             brief: effectiveBrief,
             shareReport,
@@ -1394,6 +1405,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
             name: trimmedName,
             email: trimmedEmail,
             phone: trimmedPhone,
+            smsConsent,
             projectType: selectedService,
             message: [
               `[Via Probo Chat on ${pathname}]`,
@@ -1443,6 +1455,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
 
       setLeadSubmitted(true);
       setLeadOpen(false);
+      setSmsConsent(false);
       setCompletedAnnouncement('Your request is saved. Our team will reply by email within one business day.');
       setMessages(prev => [...prev, {
         id: `receipt-${Date.now()}`,
@@ -1735,7 +1748,7 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                         type="button"
                         className="probo-lead-dismiss"
                         aria-label="Hide team request form"
-                        onClick={() => setLeadOpen(false)}
+                        onClick={() => { setSmsConsent(false); setLeadOpen(false); }}
                       >
                         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                           <path
@@ -1815,9 +1828,17 @@ export default function ProboChatWidget({ initialOpenPayload = null }) {
                           placeholder="+1 415 555 0192 (optional)"
                           className="probo-lead-input probo-lead-input--compact"
                           value={leadPhone}
-                          onChange={e => setLeadPhone(e.target.value)}
+                          maxLength={60}
+                          aria-invalid={Boolean(leadErrors.phone)}
+                          aria-describedby={leadErrors.phone ? phoneFieldId + '-error' : undefined}
+                          onChange={e => { setLeadPhone(e.target.value); setLeadErrors(prev => ({ ...prev, phone: '' })); }}
                         />
+                        {leadErrors.phone && <p id={phoneFieldId + '-error'} role="alert">{leadErrors.phone}</p>}
                       </div>
+                      <SmsConsent checked={smsConsent} onChange={checked => {
+                        setSmsConsent(checked);
+                        if (!checked) setLeadErrors(prev => ({ ...prev, phone: '' }));
+                      }} />
 
                       <details
                         className="probo-chat-scope-details"

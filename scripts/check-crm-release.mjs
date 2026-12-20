@@ -21,7 +21,7 @@ function scan(folder) {
   }
 }
 scan(directory);
-for (const script of ['check-crm-domain.mjs', 'check-crm-api.mjs', 'check-deployment-split.mjs']) {
+for (const script of ['check-crm-domain.mjs', 'check-sms-consent.mjs', 'check-crm-api.mjs', 'check-deployment-split.mjs']) {
   const result = spawnSync(process.execPath, [`scripts/${script}`], { stdio: 'inherit', windowsHide: true });
   assert.equal(result.status, 0, `${script} failed`);
 }

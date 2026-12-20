@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@projekts/contracts": "1.0.0",
+    "libphonenumber-js": "1.13.19",
     "next": "16.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",

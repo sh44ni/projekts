@@ -6,6 +6,7 @@ import {
 import { verifyChatSessionCookie } from '../../../../../../lib/probo-agent/tools.js';
 import { notifyNewLead } from '../../../../../../lib/crm/lead-notifications.js';
 import { SITE } from '../../../../../../content/site';
+import { validateSms } from '../../../../../../lib/sms-consent.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PRIVACY_VERSION = '2026-12-03-v1';
@@ -73,6 +74,7 @@ export async function POST(request) {
   const marketingOptIn = Boolean(body?.marketingOptIn);
 
   const errors = {};
+  const sms = validateSms(body, errors);
   if (name.length < 2) errors.name = 'Enter your name (at least 2 characters).';
   if (!email || !EMAIL_REGEX.test(email)) errors.email = 'Enter a valid work email address.';
   if (Object.keys(errors).length > 0) {
@@ -135,7 +137,8 @@ export async function POST(request) {
       chatSessionId,
       name,
       email,
-      phone,
+      phone: sms.number || phone,
+      sms: { ...sms, source: reportId ? 'probo_report' : 'probo_chat_card', path: body?.pagePath },
       company,
       projectType: serviceSlug,
       brief: composedBrief,

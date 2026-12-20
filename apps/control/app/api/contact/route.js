@@ -4,6 +4,7 @@ import { SERVICES } from '../../../../../content/services';
 import { SITE } from '../../../../../content/site';
 import { publicPath, validOffer } from '../../../../../lib/lead-context.js';
 import { createContactLeadOnce } from '../../../../../lib/crm-db.js';
+import { validateSms } from '../../../../../lib/sms-consent.js';
 import { notifyNewLead } from '../../../../../lib/crm/lead-notifications.js';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -124,6 +125,7 @@ export async function POST(request) {
   const rawMessage = typeof body?.message === 'string' ? body.message.trim() : '';
 
   const errors = {};
+  const sms = validateSms(body, errors);
   const submissionId = typeof body?.submissionId === 'string' ? body.submissionId : '';
   if (submissionId && !/^[A-Za-z0-9_-]{8,128}$/.test(submissionId)) errors.submissionId = 'Invalid submission identifier.';
 
@@ -221,7 +223,8 @@ export async function POST(request) {
       createdAt: receivedAt,
       name: rawName,
       email: rawEmail,
-      phone: rawPhone,
+      phone: sms.number || rawPhone,
+      sms: { ...sms, source, path: body?.pagePath ?? body?.page_path },
       company: rawCompany,
       projectType: resolvedProjectType,
       source,
@@ -241,7 +244,7 @@ export async function POST(request) {
       visitorId,
       sessionId,
       chatSessionId,
-    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source, ...(offerId ? [offerId] : [])])).digest('hex'));
+    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source, ...(offerId ? [offerId] : []), ...(sms.granted ? ['sms:true'] : [])])).digest('hex'));
     savedLead = accepted.lead;
     if (accepted.replayed) return NextResponse.json({ ok: true, leadId: savedLead?.id, replayed: true });
   } catch (dbErr) {

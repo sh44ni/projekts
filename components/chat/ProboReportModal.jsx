@@ -1,5 +1,7 @@
 'use client';
 
+import SmsConsent from '../shared/SmsConsent';
+import { smsNumber, SMS_PHONE_ERROR } from '../../lib/sms-consent';
 import { useEffect, useId, useRef, useState } from 'react';
 import { PROBO_CONTACT_EMAIL } from '../../lib/probo-chat-knowledge';
 
@@ -27,6 +29,7 @@ export default function ProboReportModal({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [smsConsent, setSmsConsent] = useState(false);
   const [shareReport, setShareReport] = useState(true);
   const [shareTranscript, setShareTranscript] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
@@ -39,6 +42,7 @@ export default function ProboReportModal({
   const closeBtnRef = useRef(null);
   const submissionIdRef = useRef('');
 
+  useEffect(() => { setSmsConsent(false); }, [isOpen, reportId]);
   useEffect(() => {
     if (!isOpen || !reportId) return undefined;
     let active = true;
@@ -158,6 +162,11 @@ export default function ProboReportModal({
     if (submitting) return;
     setHandoffError('');
 
+    if (smsConsent && !smsNumber(phone)) {
+      setHandoffError(SMS_PHONE_ERROR);
+      return;
+    }
+
     if (!consentConfirmed) {
       setHandoffError('Please confirm consent before sending your details to our team.');
       return;
@@ -174,9 +183,13 @@ export default function ProboReportModal({
       return;
     }
 
-    if (!submissionIdRef.current) {
-      submissionIdRef.current =
-        window.crypto?.randomUUID?.() || `rep-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const fingerprint = JSON.stringify([chatSessionId, reportId, trimmedName, trimmedEmail,
+      phone.trim(), smsConsent, editNotes, shareReport, shareTranscript, marketingOptIn]);
+    if (submissionIdRef.current?.fingerprint !== fingerprint) {
+      submissionIdRef.current = {
+        fingerprint,
+        id: window.crypto?.randomUUID?.() || `rep-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      };
     }
 
     setSubmitting(true);
@@ -188,10 +201,12 @@ export default function ProboReportModal({
         body: JSON.stringify({
           chatSessionId,
           reportId,
-          submissionId: submissionIdRef.current,
+          submissionId: submissionIdRef.current.id,
           name: trimmedName,
           email: trimmedEmail,
           phone: phone.trim(),
+          smsConsent,
+          pagePath: window.location.pathname,
           brief: editNotes.trim() || reportData?.report?.summary || '',
           shareReport,
           shareTranscript,
@@ -405,6 +420,7 @@ export default function ProboReportModal({
                   type="button"
                   className="probo-lead-submit"
                   onClick={() => {
+                    setSmsConsent(false);
                     setHandoffOpen((v) => !v);
                     onTrackEvent?.('probo_handoff_started', { placement: 'report_modal' });
                   }}
@@ -452,9 +468,15 @@ export default function ProboReportModal({
                           type="tel"
                           className="probo-lead-input probo-lead-input--compact"
                           value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
+                          maxLength={60}
+                          autoComplete="tel"
+                          onChange={(e) => { setSmsConsent(false); setPhone(e.target.value); }}
                         />
                       </div>
+                      <SmsConsent checked={smsConsent} onChange={checked => {
+                        setSmsConsent(checked);
+                        if (!checked && handoffError === SMS_PHONE_ERROR) setHandoffError('');
+                      }} />
 
                       <div className="probo-consent-group">
                         <label className="probo-consent-check">

@@ -1,3 +1,4 @@
+import { withdrawSms } from "../../../../../../lib/crm/sms.js";
 import nextServer from "next/server.js";
 import {
   privateHandler,
@@ -46,7 +47,7 @@ export const GET = privateHandler(async (request, actor) => {
   }
   if (view === "lead") {
     authorize(actor, "leads");
-    return respond(leads.leadDetails(query.id));
+    return respond(leads.leadDetails(query.id, actor));
   }
   if (view === "clients") {
     authorize(actor, "clients");
@@ -54,7 +55,7 @@ export const GET = privateHandler(async (request, actor) => {
   }
   if (view === "client") {
     authorize(actor, "clients");
-    return respond(clients.clientDetails(query.id, actor));
+    return respond(clients.clientDetails(query.id, actor, true));
   }
   if (view === "documents") {
     authorize(actor, `${query.kind}s`);
@@ -85,6 +86,7 @@ export const GET = privateHandler(async (request, actor) => {
 });
 
 const operations = {
+  "sms.withdraw": ["settings", withdrawSms],
   "lead.create": ["leads", leads.createLead],
   "lead.save": ["leads", leads.saveLead],
   "lead.move": ["leads", leads.moveLead],
