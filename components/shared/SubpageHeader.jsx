@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import PrimaryLinks from './PrimaryLinks';
+import { SITE } from '../../content/site';
 
 export default function SubpageHeader() {
   return (
@@ -40,6 +41,12 @@ export default function SubpageHeader() {
           <PrimaryLinks />
 
           <div className="nav-actions">
+            <a className="nav-phone" href={`tel:${SITE.phoneE164}`} data-placement="header_phone">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.19a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92Z" />
+              </svg>
+              <span>{SITE.phone}</span>
+            </a>
             <Link className="btn-nav" href="/contact">
               Let&apos;s talk
             </Link>
@@ -73,6 +80,14 @@ export default function SubpageHeader() {
         <Link className="mobile-sheet-cta" href="/contact" data-sheet-link>
           Let&apos;s talk
         </Link>
+        <a
+          className="mobile-sheet-phone"
+          href={`tel:${SITE.phoneE164}`}
+          data-placement="mobile_nav_phone"
+          data-sheet-link="true"
+        >
+          Call {SITE.phone}
+        </a>
       </div>
     </>
   );

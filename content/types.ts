@@ -366,6 +366,8 @@ export interface SiteConfig {
   domain: string;
   url: string;
   email: string;
+  phone: string;
+  phoneE164: string;
   tagline: string;
   description: string;
 }

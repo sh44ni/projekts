@@ -62,9 +62,19 @@ export default function SiteFooter({ services = SERVICES }) {
               systems built around the way your team works.
             </p>
 
-            <a href={`mailto:${SITE.email}`} className="pv-footer-email">
-              {SITE.email}
-            </a>
+            <div className="pv-footer-contact">
+              <a
+                href={`tel:${SITE.phoneE164}`}
+                className="pv-footer-phone"
+                data-placement="footer_phone"
+              >
+                {SITE.phone}
+              </a>
+              <span className="pv-footer-phone-note">US &amp; Canada toll-free</span>
+              <a href={`mailto:${SITE.email}`} className="pv-footer-email">
+                {SITE.email}
+              </a>
+            </div>
           </div>
 
           <div className="pv-footer-col">

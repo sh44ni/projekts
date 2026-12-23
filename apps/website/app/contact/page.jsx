@@ -26,7 +26,7 @@ const CONTACT_FAQS = [
   {
     question: 'How fast will someone reply after we send a brief?',
     answer:
-      'A senior engineering or search lead replies within 1 business day from info@projektsvision.com with clear questions, architecture options, and next steps.',
+      'A senior engineering or search lead replies within 1 business day from info@projektsvision.com with clear questions, architecture options, and next steps. You can also call or text our US & Canada toll-free line at +1 (888) 516-1318.',
   },
   {
     question: 'Can you sign a mutual NDA before we share private files?',
@@ -162,13 +162,20 @@ export default async function ContactPage({ searchParams }) {
               Share your goals, workflow bottleneck, or live site URL to get a written custom software quote or monthly growth plan within 1 business day. Initial scoping is free, mutual NDAs are ready before you share private files, and we never bill by the hour.
             </p>
             <p className="pv-subpage-intro">
-              <InlineText text="Compare all 10 tracks on our [software & growth services hub](/services), model 24-month budgets in the [custom software TCO calculator](/tools/custom-software-tco-calculator), or write directly to" />{' '}
+              <InlineText text="Compare all 10 tracks on our [software & growth services hub](/services), model 24-month budgets in the [custom software TCO calculator](/tools/custom-software-tco-calculator), call our US & Canada toll-free line at" />{' '}
+              <a href={`tel:${SITE.phoneE164}`} className="pv-inline-link" data-placement="contact_hero_phone">
+                {SITE.phone}
+              </a>
+              , or write directly to{' '}
               <a href={`mailto:${SITE.email}`} className="pv-inline-link">
                 {SITE.email}
               </a>
               .
             </p>
             <div className="pv-subpage-actions">
+              <a className="btn-secondary" href={`tel:${SITE.phoneE164}`} data-placement="contact_hero_cta">
+                Call {SITE.phone}
+              </a>
               <Link className="btn-secondary" href="/pricing">
                 Compare fixed quotes &amp; monthly plans
               </Link>

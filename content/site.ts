@@ -7,6 +7,8 @@ export const SITE: SiteConfig & { sameAs: string[] } = {
   domain: 'projektsvision.com',
   url: 'https://projektsvision.com',
   email: 'info@projektsvision.com',
+  phone: '+1 (888) 516-1318',
+  phoneE164: '+18885161318',
   tagline:
     'Custom software development, web and mobile products, AI workflow automation, technical SEO, and Google & Meta Ads.',
   description:

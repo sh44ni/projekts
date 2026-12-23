@@ -328,6 +328,12 @@ export default function AboutPage() {
                   {SITE.email}
                 </a>
               </p>
+              <p className="pv-card-p">
+                US / Canada toll-free:{' '}
+                <a href={`tel:${SITE.phoneE164}`} className="pv-text-link" data-placement="about_phone">
+                  {SITE.phone}
+                </a>
+              </p>
               {caseStudies.length ? (
                 <div className="pv-work-tags pv-mt-4">
                   {caseStudies.map((cs) => (

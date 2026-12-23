@@ -616,7 +616,7 @@ export default function ContactSection({
         }
         setFormError(
           data?.message ||
-            `We could not send your note right now. Please email us directly at ${SITE.email}.`
+            `We could not send your note right now. Please call ${SITE.phone} or email us directly at ${SITE.email}.`
         );
         setStatus('idle');
         trackTransformationEvent('lead_failed', {
@@ -658,7 +658,7 @@ export default function ContactSection({
       }
     } catch {
       setFormError(
-        `We could not send your note right now. Please email us directly at ${SITE.email}.`
+        `We could not send your note right now. Please call ${SITE.phone} or email us directly at ${SITE.email}.`
       );
       setStatus('idle');
       trackTransformationEvent('lead_failed', {
@@ -1090,8 +1090,11 @@ export default function ContactSection({
                   </button>
 
                   <p className="pv-contact-direct">
-                    Prefer email? Write to{' '}
-                    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                    Prefer to call or email?{' '}
+                    <a href={`tel:${SITE.phoneE164}`} data-placement="contact_form_phone">
+                      {SITE.phone}
+                    </a>{' '}
+                    or <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   </p>
                 </div>
               </form>
@@ -1107,6 +1110,11 @@ export default function ContactSection({
                 <li>Direct reply from an engineering &amp; growth lead within 1 business day</li>
               </ul>
               <p className="pv-contact-direct pv-mt-12">
+                Direct line (US &amp; Canada toll-free):{' '}
+                <a href={`tel:${SITE.phoneE164}`} data-placement="contact_aside_phone">
+                  {SITE.phone}
+                </a>
+                <br />
                 <Link href="/about" prefetch={false} className="pv-inline-link">
                   Meet our global team
                 </Link>

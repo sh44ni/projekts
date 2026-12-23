@@ -11,8 +11,8 @@ import {
   isCrawlerUserAgent,
 } from '../../lib/analytics.js';
 
-const CTA_SELECTOR = '[data-placement][href], [data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
-const IMMEDIATE_EVENTS = new Set(['lead_submitted', 'probo_chat_lead_submit', 'chat_open']);
+const CTA_SELECTOR = 'a[href^="tel:"], [data-placement][href], [data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
+const IMMEDIATE_EVENTS = new Set(['lead_submitted', 'probo_chat_lead_submit', 'chat_open', 'phone_click']);
 const MAX_ENGAGED_SLICE_MS = 10 * 60 * 1000;
 
 function computeScrollMilestone() {
@@ -302,7 +302,21 @@ export default function AnalyticsTracker() {
           ? e.target.closest(CTA_SELECTOR)
           : null;
       if (!el) return;
-      const url = new URL(el.getAttribute('href') || '', window.location.href);
+      const rawHref = (el.getAttribute('href') || '').trim();
+      if (rawHref.startsWith('tel:')) {
+        const meta = {
+          page: publicPath(pathname),
+          placement: el.dataset.placement || 'phone_link',
+        };
+        enqueueEvent('phone_click', meta);
+        try {
+          if (typeof window.gtag === 'function') window.gtag('event', 'phone_click', meta);
+          else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'phone_click', ...meta, timestamp: Date.now() });
+          if (typeof window.fbq === 'function') window.fbq('trackCustom', 'phone_click', meta);
+        } catch {}
+        return;
+      }
+      const url = new URL(rawHref, window.location.href);
       const serviceId = url.searchParams.get('service') || '';
       const offerId = validOffer(url.searchParams.get('offer'), serviceId);
       enqueueEvent('cta_click', {

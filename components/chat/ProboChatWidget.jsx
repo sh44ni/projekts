@@ -8,7 +8,11 @@ import { usePathname } from 'next/navigation';
 import { SERVICES_SUMMARY } from '../../content/services-summary';
 import { validOffer, currentOffer, offers } from '../../lib/lead-context';
 import { getClientTelemetryIds, getSessionAttribution, trackTransformationEvent } from '../../lib/analytics';
-import { PROBO_CONTACT_EMAIL, STARTER_PROMPTS_BY_CONTEXT } from '../../lib/probo-chat-knowledge';
+import {
+  PROBO_CONTACT_EMAIL,
+  PROBO_CONTACT_PHONE_E164,
+  STARTER_PROMPTS_BY_CONTEXT,
+} from '../../lib/probo-chat-knowledge';
 import { extractVisitorContact } from '../../lib/probo-conversation';
 import ProboAdvisorCards from './ProboAdvisorCards';
 import ProboReportModal from './ProboReportModal';
@@ -376,7 +380,8 @@ export function extractCompletedCaptureTag(text) {
       }
     } else if (key === 'phone') {
       const digits = rawVal.replace(/\D/g, '');
-      if (digits.length >= 8 && digits.length <= 15) {
+      const isCompanyPhone = digits === '8885161318' || digits === '18885161318';
+      if (digits.length >= 8 && digits.length <= 15 && !isCompanyPhone) {
         result.phone = rawVal.slice(0, 60);
       }
     } else if (key === 'service') {
@@ -392,8 +397,9 @@ export function extractCompletedCaptureTag(text) {
 const BASE_INLINE_TOKEN_PATTERN =
   /\[([^\]]+)\]\((\/(?:services|case-studies|blog|about|solutions|tools|pricing|contact)(?:\/[a-zA-Z0-9-_#?=&]*)?)\)|\*\*([^*]+)\*\*|(?<![\w/])(\/(?:services|case-studies|blog|solutions|tools)(?:\/[a-zA-Z0-9-_]+)?|\/about|\/pricing|\/contact)(?![a-zA-Z0-9-_])/;
 const ESCAPED_CONTACT_EMAIL = PROBO_CONTACT_EMAIL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const CONTACT_PHONE_PATTERN = '(?:\\+?1[\\s.-]?)?(?:\\(888\\)|888)[\\s.-]?516[\\s.-]?1318';
 const INLINE_TOKEN_REGEX = new RegExp(
-  `${BASE_INLINE_TOKEN_PATTERN.source}|(${ESCAPED_CONTACT_EMAIL})`,
+  `${BASE_INLINE_TOKEN_PATTERN.source}|(${ESCAPED_CONTACT_EMAIL})|(${CONTACT_PHONE_PATTERN})`,
   'g'
 );
 
@@ -427,6 +433,17 @@ function renderInlineNodes(line, keyPrefix) {
       nodes.push(
         <a key={tokenKey} href={`mailto:${match[5]}`} className="probo-chat-inline-link">
           {match[5]}
+        </a>
+      );
+    } else if (match[6]) {
+      nodes.push(
+        <a
+          key={tokenKey}
+          href={`tel:${PROBO_CONTACT_PHONE_E164}`}
+          className="probo-chat-inline-link"
+          data-placement="probo_phone"
+        >
+          {match[6]}
         </a>
       );
     }
