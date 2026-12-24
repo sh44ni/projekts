@@ -5,10 +5,8 @@ import SubpageLayout from '../../../../../components/shared/SubpageLayout';
 import { SITE } from '../../../../../content/site';
 import { buildBreadcrumbSchema, buildMetadata } from '../../../../../lib/seo';
 
-// TODO: Replace CHROME_WEB_STORE_URL and restore live anchor once CWS review approves.
 const CHROME_WEB_STORE_URL =
-  'https://chromewebstore.google.com/detail/p-snap/coming-soon-placeholder';
-void CHROME_WEB_STORE_URL;
+  'https://chromewebstore.google.com/detail/p-snap/bmkljnpkjiefbknlddfbgpandbdfgknh';
 const REPO_URL = 'https://github.com/Projekts-Vision/psnap';
 const RELEASES_URL = 'https://github.com/Projekts-Vision/psnap/releases/tag/v1.0.0';
 const PRIVACY_PATH = '/products/p-snap/privacy';
@@ -168,6 +166,37 @@ const FAQS = [
   },
 ];
 
+function ChromeInstallLink() {
+  return (
+    <a
+      className="btn-primary"
+      href={CHROME_WEB_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Add to Chrome — P-Snap on the Chrome Web Store (opens in a new tab)"
+    >
+      <svg
+        className="ps-btn-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="9.5" />
+        <circle cx="12" cy="12" r="3.6" />
+        <path d="M12 8.4h8.2" />
+        <path d="M8.9 13.8 4.8 6.7" />
+        <path d="M15.1 13.8 11 20.9" />
+      </svg>
+      <span>Add to Chrome</span>
+    </a>
+  );
+}
+
 export default function PSnapProductPage() {
   const breadcrumbs = [
     { label: 'Home', href: '/' },
@@ -188,7 +217,7 @@ export default function PSnapProductPage() {
     description: PRODUCT_DESCRIPTION,
     url: `${SITE.url}/products/p-snap`,
     downloadUrl: RELEASES_URL,
-    installUrl: RELEASES_URL,
+    installUrl: CHROME_WEB_STORE_URL,
     codeRepository: REPO_URL,
     license: 'https://opensource.org/licenses/MIT',
     isAccessibleForFree: true,
@@ -249,51 +278,7 @@ export default function PSnapProductPage() {
             </p>
 
             <div className="ps-hero-actions">
-              <a
-                className="btn-primary"
-                href={RELEASES_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg
-                  className="ps-btn-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M12 3v12" />
-                  <path d="m7 10 5 5 5-5" />
-                  <path d="M5 20h14" />
-                </svg>
-                <span>Download v1.0.0 on GitHub</span>
-              </a>
-
-              {/* TODO: Replace CHROME_WEB_STORE_URL and restore live anchor once CWS review approves. */}
-              <a className="btn-secondary" href="#ps-install-heading">
-                <svg
-                  className="ps-btn-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <circle cx="12" cy="12" r="9.5" />
-                  <circle cx="12" cy="12" r="3.6" />
-                  <path d="M12 8.4h8.2" />
-                  <path d="M8.9 13.8 4.8 6.7" />
-                  <path d="M15.1 13.8 11 20.9" />
-                </svg>
-                <span>Chrome Web Store (Review Pending)</span>
-              </a>
+              <ChromeInstallLink />
 
               <a
                 className="btn-secondary"
@@ -695,102 +680,56 @@ export default function PSnapProductPage() {
 
           <div className="ps-install-grid">
             <article className="ps-tool-panel">
-              <h3 className="ps-sub-h3">Install on Chrome Web Store or GitHub Releases</h3>
-
+              <h3 className="ps-sub-h3">Install from the Chrome Web Store</h3>
               <div className="ps-hero-actions">
-                <a
-                  className="btn-primary"
-                  href={RELEASES_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    className="ps-btn-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M12 3v12" />
-                    <path d="m7 10 5 5 5-5" />
-                    <path d="M5 20h14" />
-                  </svg>
-                  <span>Download v1.0.0 on GitHub</span>
-                </a>
-                {/* TODO: Replace CHROME_WEB_STORE_URL and restore live anchor once CWS review approves. */}
-                <span
-                  className="btn-secondary"
-                  aria-disabled="true"
-                  style={{ opacity: 0.65, cursor: 'default' }}
-                >
-                  <svg
-                    className="ps-btn-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <circle cx="12" cy="12" r="9.5" />
-                    <circle cx="12" cy="12" r="3.6" />
-                    <path d="M12 8.4h8.2" />
-                    <path d="M8.9 13.8 4.8 6.7" />
-                    <path d="M15.1 13.8 11 20.9" />
-                  </svg>
-                  <span>Chrome Web Store (Review Pending)</span>
-                </span>
+                <ChromeInstallLink />
               </div>
-
-              <p className="ps-store-status">
-                <strong>Chrome Web Store review pending:</strong> While Chrome Web Store review is
-                in progress, use the manual steps below to install the verified v1.0.0 build with
-                SHA-256 checksums from GitHub Releases.
+              <p className="ps-prose">
+                On the store page, select <strong>Add to Chrome</strong>, review the permissions,
+                then choose <strong>Add extension</strong>. Pin P-Snap from Chrome’s Extensions
+                menu to keep it on your toolbar.
               </p>
 
-              <ol className="ps-install-steps">
-                <li>
-                  <span>
-                    Download{' '}
-                    <code className="ps-code-inline">p-snap-1.0.0-chrome.zip</code> and{' '}
-                    <code className="ps-code-inline">SHA256SUMS.txt</code> from the{' '}
-                    <a
-                      className="pv-inline-link"
-                      href={RELEASES_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      P-Snap GitHub Releases page
-                    </a>
-                    .
-                  </span>
-                </li>
-                <li>
-                  <span>
-                    Verify the archive checksum against{' '}
-                    <code className="ps-code-inline">SHA256SUMS.txt</code>, then unzip to a
-                    permanent folder on your machine.
-                  </span>
-                </li>
-                <li>
-                  <span>
-                    Open <code className="ps-code-inline">chrome://extensions</code> and enable{' '}
-                    <strong>Developer mode</strong> in the top-right corner.
-                  </span>
-                </li>
-                <li>
-                  <span>
-                    Click <strong>Load unpacked</strong> and select the extracted folder containing{' '}
-                    <code className="ps-code-inline">manifest.json</code>.
-                  </span>
-                </li>
-              </ol>
+              <details className="ps-manual-install">
+                <summary>Install manually from GitHub</summary>
+                <ol className="ps-install-steps">
+                  <li>
+                    <span>
+                      Download{' '}
+                      <code className="ps-code-inline">p-snap-1.0.0-chrome.zip</code> and{' '}
+                      <code className="ps-code-inline">SHA256SUMS.txt</code> from the{' '}
+                      <a
+                        className="pv-inline-link"
+                        href={RELEASES_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        P-Snap GitHub Releases page
+                      </a>
+                      .
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      Verify the archive checksum against{' '}
+                      <code className="ps-code-inline">SHA256SUMS.txt</code>, then unzip to a
+                      permanent folder on your machine.
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      Open <code className="ps-code-inline">chrome://extensions</code> and enable{' '}
+                      <strong>Developer mode</strong> in the top-right corner.
+                    </span>
+                  </li>
+                  <li>
+                    <span>
+                      Click <strong>Load unpacked</strong> and select the extracted folder containing{' '}
+                      <code className="ps-code-inline">manifest.json</code>.
+                    </span>
+                  </li>
+                </ol>
+              </details>
             </article>
 
             <article className="ps-tool-panel">

@@ -598,19 +598,14 @@
   color: var(--text, #F4F4F8);
 }
 
-.ps-store-status {
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(52, 211, 153, 0.06);
-  border: 1px solid rgba(52, 211, 153, 0.24);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--text-secondary, #C6C6D6);
+.ps-manual-install summary {
+  cursor: pointer;
+  color: var(--lavender-hi, #EFE6FF);
+  font-weight: 500;
 }
 
-.ps-store-status strong {
-  color: var(--status-success, #34D399);
+.ps-manual-install[open] summary {
+  margin-bottom: 16px;
 }
 
 .ps-shortcut-list {
