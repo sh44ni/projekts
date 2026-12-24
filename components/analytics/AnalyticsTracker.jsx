@@ -11,7 +11,7 @@ import {
   skipBrowserAnalytics,
 } from '../../lib/analytics.js';
 
-const CTA_SELECTOR = 'a[href^="tel:"], [data-placement][href], [data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
+const CTA_SELECTOR = 'a[href^="tel:"], a[href^="sms:"], [data-placement][href], [data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
 const IMMEDIATE_EVENTS = new Set(['lead_submitted', 'probo_chat_lead_submit', 'chat_open', 'phone_click']);
 const MAX_ENGAGED_SLICE_MS = 10 * 60 * 1000;
 
@@ -304,7 +304,7 @@ export default function AnalyticsTracker() {
           : null;
       if (!el) return;
       const rawHref = (el.getAttribute('href') || '').trim();
-      if (rawHref.startsWith('tel:')) {
+      if (rawHref.startsWith('tel:') || rawHref.startsWith('sms:')) {
         const meta = {
           page: publicPath(pathname),
           placement: el.dataset.placement || 'phone_link',

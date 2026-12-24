@@ -333,8 +333,8 @@ export default function AboutPage() {
                 </a>
               </p>
               <p className="pv-card-p">
-                US / Canada toll-free:{' '}
-                <a href={`tel:${SITE.phoneE164}`} className="pv-text-link" data-placement="about_phone">
+                Text directly:{' '}
+                <a href={`sms:${SITE.phoneE164}`} className="pv-text-link" data-placement="about_phone">
                   {SITE.phone}
                 </a>
               </p>

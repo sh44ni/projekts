@@ -78,7 +78,9 @@ const privacyHtml = fs.readFileSync('apps/website/.next/server/app/privacy.html'
 const termsHtml = fs.readFileSync('apps/website/.next/server/app/terms.html', 'utf8');
 for (const [label, doc] of [['index.html', html], ['about.html', aboutHtml], ['privacy.html', privacyHtml], ['terms.html', termsHtml]]) {
   assert(doc.includes('+1 (888) 516-1318'), `Missing display phone number in ${label}`);
-  assert(doc.includes('tel:+18885161318'), `Missing tel:+18885161318 link in ${label}`);
+  assert(doc.includes('sms:+18885161318'), `Missing sms:+18885161318 link in ${label}`);
+  assert(!doc.includes('tel:+18885161318'), `Unexpected tel:+18885161318 link in ${label}`);
+  assert(!/toll[- ]free/i.test(doc), `Unexpected toll-free copy in ${label}`);
   assert(doc.includes('"telephone":"+18885161318"'), `Missing Organization.telephone schema in ${label}`);
 }
 

@@ -24,7 +24,7 @@ const CONTACT_FAQS = [
   {
     question: 'How fast will someone reply after we send a brief?',
     answer:
-      'A senior engineering or search lead replies within 1 business day from info@projektsvision.com with clear questions, architecture options, and next steps. You can also call or text our US & Canada toll-free line at +1 (888) 516-1318.',
+      'A senior engineering or search lead replies within 1 business day from info@projektsvision.com with clear questions, architecture options, and next steps. You can also text us directly at +1 (888) 516-1318.',
   },
   {
     question: 'Can you sign a mutual NDA before we share private files?',

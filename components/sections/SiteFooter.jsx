@@ -65,13 +65,12 @@ export default function SiteFooter({ services = SERVICES }) {
 
             <div className="pv-footer-contact">
               <a
-                href={`tel:${SITE.phoneE164}`}
+                href={`sms:${SITE.phoneE164}`}
                 className="pv-footer-phone"
                 data-placement="footer_phone"
               >
-                {SITE.phone}
+                Text {SITE.phone}
               </a>
-              <span className="pv-footer-phone-note">US &amp; Canada toll-free</span>
               <a href={`mailto:${SITE.email}`} className="pv-footer-email">
                 {SITE.email}
               </a>

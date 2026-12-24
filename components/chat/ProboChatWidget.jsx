@@ -439,7 +439,7 @@ function renderInlineNodes(line, keyPrefix) {
       nodes.push(
         <a
           key={tokenKey}
-          href={`tel:${PROBO_CONTACT_PHONE_E164}`}
+          href={`sms:${PROBO_CONTACT_PHONE_E164}`}
           className="probo-chat-inline-link"
           data-placement="probo_phone"
         >

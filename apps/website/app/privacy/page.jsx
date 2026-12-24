@@ -62,10 +62,10 @@ export default function Page() {
                 <a className="pv-inline-link" href={`mailto:${SITE.email}`}>
                   {SITE.email}
                 </a>
-                , call{' '}
+                , text{' '}
                 <a
                   className="pv-inline-link"
-                  href={`tel:${SITE.phoneE164}`}
+                  href={`sms:${SITE.phoneE164}`}
                   data-placement="policy_phone"
                 >
                   {SITE.phone}
