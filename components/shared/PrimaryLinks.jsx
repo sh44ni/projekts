@@ -15,6 +15,7 @@ const PRIMARY_LINKS = [
 const RESOURCE_LINKS = [
   ['Guides', '/blog'],
   ['Tools & Calculators', '/tools'],
+  ['P-Snap (Chrome Extension)', '/products/p-snap'],
 ];
 
 const MOBILE_EXTRA_LINKS = [];

@@ -34,6 +34,7 @@ export const travelDocumentWorkflowSolution: Solution = {
   updatedAt: '2026-12-01',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
+  noIndex: true,
   published: true,
   evidence: [
     {

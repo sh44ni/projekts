@@ -546,6 +546,7 @@ try {
     submissionId: randomUUID(),
     name: "Public API regression",
     email: "public-api@example.test",
+    phone: "+14155550199",
     projectType: "nextjs-seo-audit",
     message: "Isolated CRM release regression",
     visitorId: "api-qa",

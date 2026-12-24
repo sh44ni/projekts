@@ -1864,17 +1864,34 @@
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -4px, 0); }
 }
+.probo-hero-mobile-img {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
 @media (max-width: 768px) {
   html.js-intro-pending .probo-button {
     opacity: 1 !important;
     visibility: visible !important;
   }
+  .probo-hero-mobile-img {
+    display: block;
+  }
   .probo-canvas-mount {
     opacity: 1;
-    background: url('/probo-hero-mobile.webp') center bottom / contain no-repeat;
   }
-  .probo-button.has-webgl .probo-canvas-mount {
-    background-image: none;
+  .probo-stage-wrap:has(.probo-button.has-webgl) .probo-hero-mobile-img {
+    opacity: 0;
+  }
+  .probo-stage-wrap:has(.probo-button.has-fallback) .probo-hero-mobile-img {
+    animation: proboMobileFloat 3.8s ease-in-out infinite;
   }
   .probo-button.has-fallback .probo-canvas-mount {
     animation: proboMobileFloat 3.8s ease-in-out infinite;
@@ -1884,7 +1901,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .probo-button.has-fallback .probo-canvas-mount {
+  .probo-button.has-fallback .probo-canvas-mount,
+  .probo-stage-wrap:has(.probo-button.has-fallback) .probo-hero-mobile-img {
     animation: none !important;
   }
 }

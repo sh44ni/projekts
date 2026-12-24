@@ -13,8 +13,8 @@ export const webAppVsWebsitePost: BlogPost = {
   cluster: 'Custom software planning',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   editorId: 'zeeshan-khan',
@@ -34,7 +34,7 @@ export const webAppVsWebsitePost: BlogPost = {
   relatedServiceSlug: 'web-application-development',
   relatedServiceSlugs: ['web-application-development', 'custom-software-development', 'product-design'],
   relatedSolutionSlug: 'customer-self-service-portal',
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedCaseStudySlug: 'telal-al-bidaya',
   proboScene: 'web-application-development',
   sources: [
     {

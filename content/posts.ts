@@ -2,7 +2,6 @@ import type { BlogPost } from './types';
 import { costPost } from './posts/how-much-does-custom-software-development-cost';
 import { programmaticSeoPost } from './posts/programmatic-local-seo-nextjs-technical-checklist';
 import { aiGuardrailsPost } from './posts/ai-workflow-automation-human-in-the-loop-guardrails';
-import { mvpPost } from './posts/what-is-an-mvp-and-how-do-you-build-one';
 import { flutterVsRnPost } from './posts/flutter-vs-react-native-which-should-you-choose';
 import { capiPost } from './posts/google-ads-meta-capi-server-side-attribution';
 import { webAppVsWebsitePost } from './posts/web-app-vs-website-which-does-your-business-need';
@@ -17,7 +16,6 @@ import { googleVsMetaAdsPost } from './posts/google-ads-vs-meta-ads-for-service-
 import { chooseSoftwareCompanyPost } from './posts/how-to-choose-a-software-development-company-checklist';
 import { appleWalletVsGoogleWalletLoyaltyImplementationPost } from './posts/apple-wallet-vs-google-wallet-loyalty-implementation';
 import { automaticLoyaltyStampsAfterAppointmentCompletionPost } from './posts/automatic-loyalty-stamps-after-appointment-completion';
-import { walletPassesVsLoyaltyAppPost } from './posts/wallet-passes-vs-loyalty-app';
 import { checkNextjsPageIndexabilityPost } from './posts/check-nextjs-page-indexability';
 import { websiteMigrationUrlPreservationChecklistPost } from './posts/website-migration-url-preservation-checklist';
 import { enrichPost } from './post-enrichment';
@@ -28,12 +26,10 @@ export const GUIDE_AUDIENCE_BY_SLUG: Record<string, 'business' | 'technical'> = 
   'how-much-does-custom-software-development-cost': 'business',
   'custom-software-vs-off-the-shelf-saas-tco-guide': 'business',
   'how-to-choose-a-software-development-company-checklist': 'business',
-  'what-is-an-mvp-and-how-do-you-build-one': 'business',
   'web-app-vs-website-which-does-your-business-need': 'business',
   'nextjs-vs-wordpress-for-business-sites-portals': 'business',
   'how-much-does-it-cost-to-build-a-mobile-app': 'business',
   'apple-google-wallet-loyalty-cards-for-business': 'business',
-  'wallet-passes-vs-loyalty-app': 'business',
   'ai-chatbot-for-bookings-lead-qualification-build-vs-buy': 'business',
   'google-ads-vs-meta-ads-for-service-businesses': 'business',
   'product-design-process-discovery-to-dev-ready-ui': 'business',
@@ -51,11 +47,9 @@ export const GUIDE_AUDIENCE_BY_SLUG: Record<string, 'business' | 'technical'> = 
 export const POSTS: BlogPost[] = [
   appleWalletVsGoogleWalletLoyaltyImplementationPost,
   automaticLoyaltyStampsAfterAppointmentCompletionPost,
-  walletPassesVsLoyaltyAppPost,
   checkNextjsPageIndexabilityPost,
   websiteMigrationUrlPreservationChecklistPost,
   costPost,
-  mvpPost,
   capiPost,
   flutterVsRnPost,
   aiGuardrailsPost,

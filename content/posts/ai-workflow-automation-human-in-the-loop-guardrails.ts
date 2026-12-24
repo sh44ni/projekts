@@ -13,8 +13,8 @@ export const aiGuardrailsPost: BlogPost = {
   cluster: 'Booking & AI',
   readingTime: '9 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   editorId: 'zeeshan-khan',
@@ -32,8 +32,8 @@ export const aiGuardrailsPost: BlogPost = {
   ctaLabel: 'Scope a guarded AI workflow pilot',
   relatedServiceSlug: 'ai-automation',
   relatedServiceSlugs: ['ai-automation', 'custom-software-development', 'web-application-development'],
-  relatedSolutionSlug: 'crm-lead-qualification-automation',
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedSolutionSlug: 'roofing-construction-crm',
+  relatedCaseStudySlug: 'rise-up-construction',
   proboScene: 'ai-automation',
   sources: [
     {
@@ -153,7 +153,7 @@ export const aiGuardrailsPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Reliable automation never asks an LLM to police itself in a system prompt. Your application runtime enforces four deterministic gates around every model call:',
+      text: 'Reliable automation never trusts an LLM to police itself via prompt text alone. Put four plain server checks around every model call:',
     },
     {
       type: 'image',
@@ -276,7 +276,7 @@ export async function approveQueuedProposal(approvalId: string, reviewerUserId: 
     },
     {
       type: 'p',
-      text: 'A human queue fails when staff click Approve out of habit. Keep review screens sharp with four rules we use in [CRM lead qualification automation](/solutions/crm-lead-qualification-automation):',
+      text: 'A human queue breaks down when staff click Approve on autopilot. Keep review screens practical with four rules from our [AI automation](/services/ai-automation) builds:',
     },
     {
       type: 'ul',
@@ -305,19 +305,15 @@ export async function approveQueuedProposal(approvalId: string, reviewerUserId: 
       items: [
         '**Scoped AI + manual authoring:** Staff draft proposal copy via the OpenAI Responses API or write pages by hand with drone photos and maps.',
         '**Server catalog & price math:** The model never guesses roof prices. Server `Estimate` models calculate `roof_squares`, `roof_pitch`, `stories`, `tearoff_layers`, `material_cost`, `labor_cost`, and versioned catalogs before staff share `/proposal/[id]`.',
-        '**PDF & test parity gates:** Phase 10 kept Proposal Studio strictly to Estimates (leaving 7-page e-signed contracts on a deterministic wizard). Playwright Letter PDF parity passed **13 scenarios and 103 pages** alongside **145 backend and 44 frontend tests** as of November 30, 2026.',
+        '**PDF & test parity gates:** Phase 10 kept Proposal Studio strictly to Estimates (leaving 7-page e-signed contracts on a rule-based wizard). Playwright Letter PDF parity passed **13 scenarios and 103 pages** alongside **145 backend and 44 frontend tests** as of November 30, 2026.',
       ],
     },
     {
-      type: 'p',
-      text: 'For live chats instead of proposals, we use one-click `isTakenOver` muting inside `/admin/chats` at Glitz & Glamour Studio (San Marcos, CA Suite 101).',
-    },
-    {
       type: 'image',
-      src: '/case-studies/glitz/admin-ai-chats.webp',
-      alt: 'Glitz & Glamour Studio /admin/chats staff takeover console for live AI booking threads',
+      src: '/case-studies/riseup/crm-pipeline-kanban.webp',
+      alt: 'Rise Up Roofing & Construction 15-stage Kanban CRM tracking estimates and SLA timers',
       caption:
-        'The /admin/chats console in Glitz & Glamour Studio (illustrative preview data shown): staff inspect AI conversation logs and mute automated replies in one click with isTakenOver.',
+        'Rise Up Roofing & Construction CRM pipeline: staff review AI-assisted proposal drafts at estimate_building before locking prices and sending contracts.',
       width: 1200,
       height: 750,
     },

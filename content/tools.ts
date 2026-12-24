@@ -31,7 +31,7 @@ export const TOOLS: Tool[] = [
     description:
       'This free wallet loyalty cost calculator compares a managed pass SaaS plan against a custom Apple Wallet and Google Wallet build over 1 to 120 months. Enter setup fees, monthly tiers or hosting, and front-desk hours to see total spend and your break-even month.',
     mode: 'wallet',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-24',
     lastReviewedAt: '2026-12-01',
     author: 'zeeshan-khan',
     reviewedBy: 'christian-lavalle',
@@ -177,7 +177,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       },
       {
         type: 'p',
-        text: 'Pick custom [salon loyalty software](/solutions/salon-loyalty-software) when stamps must fire from booking records, when you want SQL ownership of member history, or when weighing [Wallet passes vs a loyalty app](/blog/wallet-passes-vs-loyalty-app).',
+        text: 'Pick custom [salon loyalty software](/solutions/salon-loyalty-software) when stamps must fire from booking records, when you want SQL ownership of member history, or when comparing [Apple & Google Wallet loyalty cards](/blog/apple-google-wallet-loyalty-cards-for-business) against a custom app.',
       },
       {
         type: 'h2',
@@ -195,14 +195,14 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
       },
       {
         type: 'p',
-        text: 'Salon consultants, POS integrators, and retail bloggers may embed this wallet loyalty cost calculator in planning articles with a visible source link. Paste the HTML snippet below into any CMS block to frame `#calculator` directly:',
+        text: 'Salon consultants, POS integrators, and retail bloggers may embed this wallet loyalty cost calculator in planning articles with a visible source link. Paste the HTML snippet below into any CMS block to embed the standalone calculator widget (with no page chrome or chatbot):',
       },
       {
         type: 'code',
         lang: 'html',
-        caption: 'Embed snippet with source attribution for /tools/wallet-loyalty-cost-calculator.',
+        caption: 'Standalone embed snippet with source attribution for /tools/wallet-loyalty-cost-calculator.',
         code: `<iframe
-  src="https://projektsvision.com/tools/wallet-loyalty-cost-calculator#calculator"
+  src="https://projektsvision.com/embed/tools/wallet-loyalty-cost-calculator"
   title="Wallet Loyalty Cost Calculator — Projekts Vision"
   width="100%"
   height="760"
@@ -264,7 +264,7 @@ Crossing  = Math.ceil((Setup_B - Setup_A) / (Recurring_A - Recurring_B))`,
     description:
       'Use this free multi-subscription custom software TCO calculator to compare existing monthly or annual SaaS plans against an owned build over 12, 24, 36, or 60 months. Flag tools to replace, keep, or mark unknown, separate card-processing fees, and see total cost and break-even month.',
     mode: 'tco',
-    updatedAt: '2026-12-16',
+    updatedAt: '2026-12-24',
     lastReviewedAt: '2026-12-03',
     author: 'christian-lavalle',
     reviewedBy: 'umar-farooq',
@@ -429,9 +429,9 @@ Break_Even     = Upfront_Gap <= 0 ? 1 : Math.ceil(Upfront_Gap / (Replaced_Monthl
       {
         type: 'code',
         lang: 'html',
-        caption: 'Responsive iframe snippet for /tools/custom-software-tco-calculator.',
+        caption: 'Standalone responsive iframe snippet for /tools/custom-software-tco-calculator.',
         code: `<iframe
-  src="https://projektsvision.com/tools/custom-software-tco-calculator#calculator"
+  src="https://projektsvision.com/embed/tools/custom-software-tco-calculator"
   title="Custom Software TCO Calculator — Projekts Vision"
   width="100%"
   height="820"

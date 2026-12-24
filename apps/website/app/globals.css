@@ -2859,16 +2859,18 @@ details.pv-faq-details[open] .pv-faq-details-inner {
    Consolidated Section & Choreography Styles (Moved from inline JSX <style>)
    ========================================================================= */
 
-  #insights,
-  #work,
-  #industries,
-  #audiences,
-  #pricing,
-  #faq,
-  #contact,
-  .pv-footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 760px;
+  /* Skip off-screen paint on desktop only; mobile stacked sections exceed 760px and shift #process when expanded. */
+  @media (min-width: 961px) {
+    #insights,
+    #work,
+    #industries,
+    #audiences,
+    #faq,
+    #contact,
+    .pv-footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 760px;
+    }
   }
 
 /* Native hash links also work before the navigation enhancement has loaded. */
@@ -3073,6 +3075,25 @@ html.has-anchor-navigation :is(#insights, #work, #industries, #audiences, #prici
           display: flex;
           align-items: center;
           gap: 20px;
+        }
+        :where(.pv-footer-link) {
+          display: inline-flex;
+          align-items: center;
+          min-height: 28px;
+        }
+        :where(.pv-footer-legal-links .pv-footer-link) {
+          min-width: 44px;
+          min-height: 32px;
+          justify-content: center;
+        }
+        .pv-inline-code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          font-size: 0.875em;
+          padding: 0.1em 0.35em;
+          border-radius: 5px;
+          background: rgba(185, 166, 255, 0.1);
+          border: 1px solid rgba(185, 166, 255, 0.2);
+          color: var(--lavender-hi, #efe6ff);
         }
         @media (max-width: 960px) {
           :where(.pv-footer-grid) {

@@ -4,12 +4,10 @@ import Reveal from '../../../../components/shared/Reveal';
 import SubpageLayout from '../../../../components/shared/SubpageLayout';
 import ContactSection from '../../../../components/sections/ContactSection';
 import { getPageMeta } from '../../../../content/page-meta';
-import { SITE } from '../../../../content/site';
 import InlineText from '../../../../lib/inline-text';
 import {
   buildBreadcrumbSchema,
   buildContactPageSchema,
-  buildFaqSchema,
   buildMetadata,
 } from '../../../../lib/seo';
 
@@ -134,7 +132,6 @@ export default async function ContactPage({ searchParams }) {
       'Request a written custom software quote, Next.js SEO audit, Wallet pass build, or monthly growth plan from Projekts Vision.',
     url: '/contact',
   });
-  const faqSchema = buildFaqSchema(CONTACT_FAQS);
 
   return (
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/contact')?.evidence?.length}>
@@ -146,57 +143,16 @@ export default async function ContactPage({ searchParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
 
       <Container>
-        <header className="pv-subpage-hero-split pv-contact-hero-split">
-          <div className="pv-subpage-hero-copy">
-            <span className="pv-eyebrow">Senior reply in 1 business day · Zero hourly billing</span>
-            <h1 className="pv-subpage-h1">
-              Request a custom software quote or technical audit
-            </h1>
-            <p className="pv-subpage-lead">
-              Share your goals, workflow bottleneck, or live site URL to get a written custom software quote or monthly growth plan within 1 business day. Initial scoping is free, mutual NDAs are ready before you share private files, and we never bill by the hour.
-            </p>
-            <p className="pv-subpage-intro">
-              <InlineText text="Compare all 10 tracks on our [software & growth services hub](/services), model 24-month budgets in the [custom software TCO calculator](/tools/custom-software-tco-calculator), call our US & Canada toll-free line at" />{' '}
-              <a href={`tel:${SITE.phoneE164}`} className="pv-inline-link" data-placement="contact_hero_phone">
-                {SITE.phone}
-              </a>
-              , or write directly to{' '}
-              <a href={`mailto:${SITE.email}`} className="pv-inline-link">
-                {SITE.email}
-              </a>
-              .
-            </p>
-            <div className="pv-subpage-actions">
-              <a className="btn-secondary" href={`tel:${SITE.phoneE164}`} data-placement="contact_hero_cta">
-                Call {SITE.phone}
-              </a>
-              <Link className="btn-secondary" href="/pricing">
-                Compare fixed quotes &amp; monthly plans
-              </Link>
-              <Link className="btn-secondary" href="/services">
-                Browse all 10 services
-              </Link>
-            </div>
-          </div>
-
-          <aside className="pv-surface-box pv-surface-stack">
-            <span className="pv-work-bp-kicker">Direct senior review &amp; IP custody</span>
-            <h2 className="pv-surface-title">
-              No sales queue, no vendor lock-in
-            </h2>
-            <p className="pv-surface-copy">
-              Your brief goes straight to our founders and technical leads across the Americas, Oman, and Pakistan. Upon final payment, your company owns 100% of source code, Figma files, Wallet keys, and ad accounts.
-            </p>
-            <p className="pv-surface-note">
-              Need an NDA first? Note it in the form and we will sign a mutual NDA before reviewing internal records.
-            </p>
-          </aside>
+        <header className="pv-contact-page-hero">
+          <h1 className="pv-subpage-h1">
+            Request a custom software quote or technical audit
+          </h1>
+          <p className="pv-subpage-lead">
+            Share your goal or bottleneck for a written fixed quote or monthly plan from a senior
+            lead within 1 business day — free scoping, mutual NDA ready, zero hourly billing.
+          </p>
         </header>
       </Container>
 
@@ -205,18 +161,30 @@ export default async function ContactPage({ searchParams }) {
         defaultOffer={typeof resolved.offer === 'string' ? resolved.offer : ''}
         defaultGoal={defaultGoal}
         heading="Send your project brief or audit URL"
+        compactTop
       />
 
       <Container>
         <Reveal as="section" className="pv-subpage-band" aria-labelledby="contact-checklist-heading">
-          <span className="pv-work-bp-kicker pv-kicker-mb-8">
-            Practical preparation guide
-          </span>
           <h2 id="contact-checklist-heading" className="pv-subpage-h2">
             What to share for an accurate custom software quote
           </h2>
           <p className="pv-card-p--intro">
-            Vague briefs force agencies to pad estimates with guesswork. Sharing four simple inputs lets our engineers separate Phase 1 essentials from optional extras on day one.
+            Vague briefs force agencies to pad estimates with guesswork. Sharing four simple inputs
+            lets our engineers separate Phase 1 essentials from optional extras on day one. Compare
+            tracks on our{' '}
+            <Link href="/services" className="pv-inline-link">
+              software &amp; growth services hub
+            </Link>
+            , inspect{' '}
+            <Link href="/pricing" className="pv-inline-link">
+              fixed quotes &amp; monthly plans
+            </Link>
+            , or model 24-month budgets in the{' '}
+            <Link href="/tools/custom-software-tco-calculator" className="pv-inline-link">
+              custom software TCO calculator
+            </Link>
+            .
           </p>
 
           <div className="pv-two-col-cards">
@@ -302,7 +270,7 @@ export default async function ContactPage({ searchParams }) {
               >
                 OWASP privacy and data-minimization principles
               </a>
-              , our intake form asks only for your name, work email, and business goal, with optional fields for business name, website URL, phone, and brief. Do not paste live API keys, passwords, or customer PII into the form—if we need to inspect private spreadsheets or schemas, we sign a mutual NDA first and set up restricted read-only access.
+              , our intake form asks only for your name, mobile/WhatsApp number, work email, and project need, with optional fields for company name, website URL, and brief. Do not paste live API keys, passwords, or customer PII into the form—if we need to inspect private spreadsheets or schemas, we sign a mutual NDA first and set up restricted read-only access.
             </p>
             <p className="pv-card-p pv-card-p--wide">
               For search and migration reviews, we inspect live HTTP status codes, canonical tags, and server HTML in line with{' '}

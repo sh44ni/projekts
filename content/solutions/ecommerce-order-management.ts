@@ -34,6 +34,7 @@ export const ecommerceOrderManagementSolution: Solution = {
   updatedAt: '2026-12-01',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
+  noIndex: true,
   published: true,
   evidence: [
     {
@@ -286,7 +287,7 @@ export const ecommerceOrderManagementSolution: Solution = {
     {
       type: 'ol',
       items: [
-        '**Phase 1 — Catalog, Snapshots & Webhook Ledger:** Ship the catalog, locked checkout snapshots, idempotent payment webhooks, and clean imports from old sheets (see [spreadsheet to custom CRM migration](/solutions/spreadsheet-to-custom-crm)).',
+        '**Phase 1 — Catalog, Snapshots & Webhook Ledger:** Ship the catalog, locked checkout snapshots, idempotent payment webhooks, and clean imports from old sheets (see [custom CRM development](/services/custom-software-development)).',
         '**Phase 2 — Pick Queue, Couriers & Split Boxes:** Launch barcode pick-and-pack queues, courier label APIs, line-item split shipping, and late-callback hold queues.',
         '**Phase 3 — RMA Returns, Buyer CRM & Search:** Add buyer return portals, repeat-buyer retention lists, and [technical search engine optimization](/services/search-engine-optimization) across categories.',
       ],

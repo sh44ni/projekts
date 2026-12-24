@@ -390,6 +390,23 @@ export default function HomePage() {
                 >
                   <div className="probo-canvas-mount" data-probo-mount="" aria-hidden="true"></div>
                 </button>
+                <picture className="probo-hero-mobile-picture">
+                  <source
+                    media="(min-width: 769px)"
+                    srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  />
+                  <img
+                    className="probo-hero-mobile-img"
+                    src="/probo-hero-mobile.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={800}
+                    height={800}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>

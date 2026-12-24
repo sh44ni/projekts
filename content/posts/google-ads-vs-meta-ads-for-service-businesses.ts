@@ -32,7 +32,7 @@ export const googleVsMetaAdsPost: BlogPost = {
   ctaLabel: 'Plan your search & social ad mix',
   relatedServiceSlug: 'paid-advertising',
   relatedServiceSlugs: ['paid-advertising', 'search-engine-optimization'],
-  relatedSolutionSlug: 'crm-lead-qualification-automation',
+  relatedSolutionSlug: 'roofing-construction-crm',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'paid-advertising',
   sources: [
@@ -252,7 +252,7 @@ export const googleVsMetaAdsPost: BlogPost = {
       type: 'ul',
       items: [
         '**Spam shield first:** For **Rise Up Roofing & Construction** (`riseuprac.com`), we built an **81-page** Next.js `16.3.3` site and FastAPI backend. Early organic Search Console exports logged **68 clicks** and **24,081 impressions** over Sep 5 – Oct 8, 2026 (as of October 11, 2026). Every public form passes Cloudflare Turnstile and server checks before saving.',
-        '**CRM stage scoring:** Rise Up’s CRM tracks leads across **5 macro stages** and **15 Kanban stages** (`cold_lead` to `inspection_scheduled`, `estimate_sent`, and `closed_won`) with **24h to 168h SLA timers** and a `MarketingPage` source view (as of November 30, 2026). Uploading qualified stages via [Google Ads offline click conversions](https://developers.google.com/google-ads/api/docs/conversions/upload-clicks) trains bidding on real inspections. See our [roofing and construction CRM](/solutions/roofing-construction-crm) and [CRM lead qualification automation](/solutions/crm-lead-qualification-automation) pages.',
+        '**CRM stage scoring:** Rise Up’s CRM tracks leads across **5 macro stages** and **15 Kanban stages** (`cold_lead` to `inspection_scheduled`, `estimate_sent`, and `closed_won`) with **24h to 168h SLA timers** and a `MarketingPage` source view (as of November 30, 2026). Uploading qualified stages via [Google Ads offline click conversions](https://developers.google.com/google-ads/api/docs/conversions/upload-clicks) trains bidding on real inspections. See our [roofing and construction CRM](/solutions/roofing-construction-crm) and [AI lead routing services](/services/ai-automation).',
         '**UTM + self-reported source:** In our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) (San Marcos, CA Suite 101), PostgreSQL `PageView` rows log `utmSource`, `utmMedium`, and `utmCampaign` next to a `heardFrom` booking field (as of December 1, 2026). That pair catches Instagram viewers who browse on mobile and book later on desktop.',
       ],
     },

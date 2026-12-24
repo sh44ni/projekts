@@ -24,11 +24,19 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: '/crm/:path*', destination: 'https://control.projektsvision.com/crm/:path*', permanent: false }, ...redirectsData.map(({ source, destination }) => ({
-      source,
-      destination,
-      permanent: true,
-    }))];
+    return [
+      { source: '/crm', destination: 'https://control.projektsvision.com/crm', permanent: true },
+      {
+        source: '/crm/:path*',
+        destination: 'https://control.projektsvision.com/crm/:path*',
+        permanent: true,
+      },
+      ...redirectsData.map(({ source, destination }) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     const securityHeaders = [

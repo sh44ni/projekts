@@ -21,7 +21,6 @@ import { getPageMeta } from '../../../../content/page-meta';
 import { SITE } from '../../../../content/site';
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildMetadata,
 } from '../../../../lib/seo';
 
@@ -94,6 +93,19 @@ const QUOTE_STEPS = [
   },
 ];
 
+const ILLUSTRATIVE_SERVICE_BANDS = {
+  'nextjs-seo-audit': '$1,500–$3,500 (fixed audit)',
+  'apple-google-wallet-development': '$6,000–$15,000 (+ optional care)',
+  'product-design': '$4,000–$12,000',
+  'ai-automation': '$8,000–$22,000 (+ optional care)',
+  'mvp-development': '$12,000–$30,000',
+  'web-application-development': '$12,000–$35,000',
+  'custom-software-development': '$20,000–$60,000+',
+  'mobile-app-development': '$18,000–$45,000',
+  'search-engine-optimization': 'From $500/mo (flat monthly plan)',
+  'paid-advertising': 'From $500/mo (media spend billed direct)',
+};
+
 export default function PricingPage() {
   const services = getPublishedServices();
   const { packages } = getPublicCatalog();
@@ -102,7 +114,6 @@ export default function PricingPage() {
     { label: 'Pricing', href: '/pricing' },
   ];
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
-  const faqSchema = buildFaqSchema(PRICING_FAQS);
   const webPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -148,10 +159,6 @@ export default function PricingPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <Container>
@@ -329,10 +336,14 @@ export default function PricingPage() {
           <h2 id="pricing-service-map-heading" className="pv-subpage-h2">
             Pricing model map across all 10 software and growth services
           </h2>
+          <p className="pv-card-p--intro">
+            Each card shows its billing model and an illustrative Phase 1 planning band (not a binding quote). Exact written fixed quotes follow a free scoping review.
+          </p>
           <div className="pv-two-col-cards">
             {services.map((svc) => {
               const modelId = SERVICE_PRICING[svc.slug] || 'project';
               const modelCopy = PRICING_MODEL_COPY[modelId];
+              const illustrativeBand = ILLUSTRATIVE_SERVICE_BANDS[svc.slug];
               return (
                 <article key={svc.slug} className="pv-surface-box pv-stack-sm pv-stack-start">
                   <span className="pv-work-bp-kicker">{modelCopy.label}</span>
@@ -341,6 +352,12 @@ export default function PricingPage() {
                       {svc.title}
                     </Link>
                   </h3>
+                  {illustrativeBand ? (
+                    <p className="pv-card-p pv-card-p--sm">
+                      <strong className="pv-text-link">Illustrative Phase 1 planning band:</strong>{' '}
+                      {illustrativeBand}
+                    </p>
+                  ) : null}
                   <p className="pv-card-p pv-card-p--sm">
                     {modelCopy.summary}
                   </p>

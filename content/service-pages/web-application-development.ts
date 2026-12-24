@@ -13,15 +13,15 @@ export const webApplicationDevelopmentService: ServiceItem = {
     'web application development services',
     'custom web development company',
     'customer portal development',
-    'custom booking platform development',
+    'custom booking web app engineering',
     'B2B operational dashboard development',
   ],
   searchIntent: 'commercial',
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   reviewerId: 'umar-farooq',
-  updatedAt: '2026-12-16',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -161,25 +161,26 @@ export const webApplicationDevelopmentService: ServiceItem = {
   bodySections: [
     {
       id: 'modernizing-legacy-web-apps',
-      h2: 'Upgrading an old web app without breaking live users',
+      h2: 'How do you modernize a legacy web app without losing users?',
       paragraphs: [
-        'Many growing teams run an old PHP portal, a slow WordPress stack, or a heavy single-page app that blocks new work. Compare options in our [Next.js vs WordPress portal guide](/blog/nextjs-vs-wordpress-for-business-sites-portals).',
-        'We upgrade live apps step by step: fixing slow SQL queries, moving public pages to [Next.js Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components), and keeping ranking URLs safe via our [website migration URL checklist](/blog/website-migration-url-preservation-checklist). Later, the same API can power [mobile app development](/services/mobile-app-development) with zero duplicate logic.',
+        'Modernizing an older PHP, WordPress, or client-heavy React app safely means migrating route by route behind permanent 301/308 redirects, keeping live SQL records reconciled in staging, and preserving ranking URLs before DNS cutover. We run dual verification on auth, forms, and search metadata so existing customers never hit broken accounts or downtime.',
+        'Compare replatforming trade-offs in our [Next.js vs WordPress portal guide](/blog/nextjs-vs-wordpress-for-business-sites-portals) and [website migration URL checklist](/blog/website-migration-url-preservation-checklist). Public catalog pages run fast [Next.js Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components) and can later share the exact same REST API via our [shared web and mobile backend](/solutions/web-mobile-shared-backend) or [mobile app development](/services/mobile-app-development).',
       ],
     },
     {
       id: 'security-speed-accessibility',
-      h2: 'Security, speed, and clean forms on every web route',
+      h2: 'How do we secure web app routes, speed, and forms?',
       paragraphs: [
-        'Every API route checks session ownership before sending bookings or short-lived S3 file links, and inputs pass Zod or Pydantic checks on the server—matching the token portals in our [Rise Up Roofing case study](/case-studies/rise-up-construction) and the bilingual Next.js 16.3.3 staff views in our [Telal Al-Bidaya ERP case study](/case-studies/telal-al-bidaya). Forms follow [W3C WCAG 2.2 rules](https://www.w3.org/TR/WCAG22/) for labels and keyboard focus, while public routes target [Google Core Web Vitals](https://web.dev/articles/vitals) (LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1).',
+        'Every API route enforces server-side session ownership before returning bookings or short-lived S3 file links, and all form payloads pass strict Zod or Pydantic validation. Public pages target [Google Core Web Vitals](https://web.dev/articles/vitals) (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`) while interactive forms follow [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) labels and keyboard focus.',
+        'That same pattern runs across the token portals in our [Rise Up Roofing case study](/case-studies/rise-up-construction) and the bilingual Next.js 16.3.3 staff console in our [Telal Al-Bidaya ERP case study](/case-studies/telal-al-bidaya). Pair launches with a [Next.js SEO audit](/services/nextjs-seo-audit) to verify server HTML, canonicals, and real 404 responses.',
       ],
     },
     {
       id: 'fit-boundaries-acceptance',
-      h2: 'Where web apps fit, failure rules, and launch checks',
+      h2: 'How much does custom web application development cost and when does it fit?',
       paragraphs: [
-        'Build a web app when clients or staff repeat structured tasks each week—like slot booking, [customer self-service portal](/solutions/customer-self-service-portal) checks, file review, or order tracking—tied to live SQL tables. Payment and email timeouts save pending states safely with manual staff overrides.',
-        'Before handover, we run four staging checks with you: two isolated client accounts, bad inputs, a faked API failure, and one complete end-to-end booking or upload.',
+        'Illustrative Phase 1 planning bands for custom web application development run **$12,000–$35,000**, depending on user roles, payment/file workflows, and public SEO hubs; every build uses a written fixed quote after scoping. Build a web app when clients or staff repeat structured weekly tasks tied to live SQL tables—otherwise keep a lightweight site or SaaS tool.',
+        'Payment and email timeouts save pending states safely with manual staff overrides for [customer self-service portals](/solutions/customer-self-service-portal) and booking desks. Before handover, we run four staging checks with you: two isolated client accounts, bad inputs, a simulated API failure, and one complete end-to-end booking or upload.',
       ],
     },
     {
@@ -242,7 +243,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
   ],
   costDrivers: {
     title: 'Web app scope & fixed quote drivers',
-    status: 'Fixed project quote',
+    status: 'Illustrative $12k–$35k band',
     steps: [
       {
         code: '01',
@@ -273,9 +274,9 @@ export const webApplicationDevelopmentService: ServiceItem = {
     'Check role safety, mobile speed, keyboard access, and SEO tags before launch.',
   ],
   proofPillarId: 'crm-mobile',
-  proofScreens: ['riseup-interactive-roof-estimator', 'glitz-storefront-hero'],
+  proofScreens: ['riseup-interactive-roof-estimator', 'riseup-crm-pipeline-kanban'],
   portfolioIds: ['al-ghawali-manpower', 'think-on-trip', 'opulique-oman'],
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedCaseStudySlug: 'rise-up-construction',
   relatedServiceSlugs: ['custom-software-development', 'mobile-app-development', 'nextjs-seo-audit', 'product-design'],
   relatedPostSlugs: [
     'web-app-vs-website-which-does-your-business-need',
@@ -287,7 +288,7 @@ export const webApplicationDevelopmentService: ServiceItem = {
     {
       question: 'How much do web application development services cost?',
       answer:
-        'Your price is locked in writing before work starts—never hourly. See our [fixed project quotes and monthly plans](/pricing) and [software cost guide](/blog/how-much-does-custom-software-development-cost).',
+        'Illustrative Phase 1 planning bands run $12,000–$35,000 depending on user roles, integrations, and SEO routes. Final price is a written fixed quote after scoping—never hourly billing. See [fixed project quotes and monthly plans](/pricing) and our [software cost guide](/blog/how-much-does-custom-software-development-cost).',
     },
     {
       question: 'How long does it take to launch a custom web app?',

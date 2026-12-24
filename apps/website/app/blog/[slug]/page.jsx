@@ -8,6 +8,7 @@ import SubpageLayout from '../../../../../components/shared/SubpageLayout';
 import AuthorByline from '../../../../../components/shared/AuthorByline';
 import BlogDiagramCard from '../../../../../components/blog/BlogDiagramCard';
 import BodyBlocks, { getGuideH2Text, renderBodyBlock } from '../../../../../components/blog/BodyBlocks';
+import InlineText from '../../../../../lib/inline-text';
 import { ArrowRightIcon } from '../../../../../components/work/WorkStaticPrimitives';
 import { getPublishedPosts, getPostBySlug, getPostReadingTime } from '../../../../../content/posts';
 import { getServiceBySlug } from '../../../../../content/services';
@@ -16,7 +17,6 @@ import {
   buildMetadata,
   buildBreadcrumbSchema,
   buildArticleSchema,
-  buildFaqSchema,
 } from '../../../../../lib/seo';
 
 export function generateStaticParams() {
@@ -58,18 +58,6 @@ function getTakeawaysHeading(category) {
   return 'Key takeaways';
 }
 
-function collectFaqs(post) {
-  const list = Array.isArray(post.faqs) ? [...post.faqs] : [];
-  if (Array.isArray(post.body)) {
-    for (const block of post.body) {
-      if (block && typeof block === 'object' && block.type === 'faq' && Array.isArray(block.items)) {
-        list.push(...block.items);
-      }
-    }
-  }
-  return list;
-}
-
 function selectRelatedPosts(post) {
   const candidates = getPublishedPosts().filter((p) => p.slug !== post.slug);
   const serviceSet = new Set(
@@ -106,10 +94,8 @@ export default async function BlogPostPage({ params }) {
     { label: post.title, href: `/blog/${post.slug}` },
   ];
 
-  const allFaqs = collectFaqs(post);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const articleSchema = buildArticleSchema(post);
-  const faqSchema = allFaqs.length ? buildFaqSchema(allFaqs) : null;
 
   const relatedService = post.relatedServiceSlug ? getServiceBySlug(post.relatedServiceSlug) : null;
   const relatedStudy = post.relatedCaseStudySlug ? getCaseStudyBySlug(post.relatedCaseStudySlug) : null;
@@ -207,7 +193,9 @@ export default async function BlogPostPage({ params }) {
                   </span>
                   <ul className="pv-check-list pv-list-md">
                     {post.takeaways.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>
+                        <InlineText text={item} />
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -320,12 +308,6 @@ export default async function BlogPostPage({ params }) {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
     />
-    {faqSchema ? (
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-    ) : null}
     </>
   );
 }

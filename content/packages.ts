@@ -125,6 +125,7 @@ export const PACKAGES: CommercialPackage[] = [
     boundaries: [
       'Written milestones, scope, and sign-off terms per fixed quote.',
       '100% source code, design files, and data ownership at final payment.',
+      'Illustrative Phase 1 planning band: $6,000–$60,000+ depending on scope — exact written fixed quote after free scoping.',
     ],
     exclusions: [
       'Extra features outside written scope (quoted separately).',

@@ -285,8 +285,12 @@ export function extractJsonLd(html) {
       }
     }
     if (nodeTypes.some((t) => ['SoftwareApplication', 'WebApplication', 'MobileApplication'].includes(t))) {
-      if (!node.aggregateRating && !node.review) {
-        addIssue('SoftwareApplication missing aggregateRating or review');
+      if (!String(node.name || '').trim()) addIssue('SoftwareApplication missing name');
+      if (!String(node.applicationCategory || '').trim()) {
+        addIssue('SoftwareApplication missing applicationCategory');
+      }
+      if (!node.offers) {
+        addIssue('SoftwareApplication missing offers');
       }
     }
     if (nodeTypes.includes('Service') && parentKey !== 'itemOffered') {

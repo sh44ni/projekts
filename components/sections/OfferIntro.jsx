@@ -2,6 +2,7 @@ import { GLITZ_RESULTS, RISE_RESULTS } from '../../content/case-results';
 import Link from 'next/link';
 import { quoteLink, offers } from '../../lib/lead-context';
 import AuthorByline from '../shared/AuthorByline';
+import { RESPONSIVE_SIZES, RESPONSIVE_SRCSETS } from '../../lib/responsive-srcsets';
 import styles from './OfferIntro.module.css';
 
 export const pilots = {
@@ -19,7 +20,7 @@ export const pilots = {
     ],
     terms: 'We quote a first milestone in writing after mapping roles, integrations and data quality. The scope lists acceptance tests and timing. You own the custom code after final payment. Historical imports, hosting and ongoing support are priced separately.',
     fit: 'Keep a packaged CRM if changing its settings solves the problem. Consider a build when a missing approval or handoff forces two teams to maintain separate records for the same job.',
-    guide: '/solutions/spreadsheet-to-custom-crm', resource: 'Plan a safe spreadsheet migration',
+    guide: '/blog/custom-software-vs-off-the-shelf-saas-tco-guide', resource: 'Compare custom CRM vs SaaS TCO',
   },
   'custom-booking-platform': {
     id: 'booking-system', audience: 'For appointment businesses',
@@ -74,7 +75,17 @@ export default function OfferIntro({item}) {
         </div>
         <figure>
           {offer.screen ? (
-            <Link href={proof}><img src={offer.screen.src} alt={offer.screen.alt} width={offer.screen.width} height={offer.screen.height} fetchPriority="high" /></Link>
+            <Link href={proof}>
+              <img
+                src={offer.screen.src}
+                srcSet={RESPONSIVE_SRCSETS[offer.screen.src]}
+                sizes={RESPONSIVE_SRCSETS[offer.screen.src] ? RESPONSIVE_SIZES : undefined}
+                alt={offer.screen.alt}
+                width={offer.screen.width}
+                height={offer.screen.height}
+                fetchPriority="high"
+              />
+            </Link>
           ) : (
             <div className={styles.finding}>
               <p className={styles.kicker}>Sample finding · URL consolidation</p>

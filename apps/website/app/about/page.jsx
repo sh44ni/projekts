@@ -21,7 +21,7 @@ export const metadata = buildMetadata({
   title: `About Us | Software Company Since 2021 | ${SITE.name}`,
   ogTitle: getPageMeta('/about')?.ogTitle,
   description:
-    'Meet Projekts Vision, a software company since 2021 with 7 live builds across the Americas, Oman, and Pakistan—see our senior leads and editorial rules.',
+    'Meet Projekts Vision (est. 2021): 3 published case studies plus 4 client systems awaiting release approval across the Americas, Oman, and Pakistan.',
   path: '/about',
   published: true,
 });
@@ -126,7 +126,7 @@ export default function AboutPage() {
             </p>
             <p className="pv-subpage-intro">
               <InlineText
-                text="We help business owners replace messy spreadsheets and overlapping SaaS subscriptions with owned [custom business software](/services/custom-software-development), [online portals](/services/web-application-development), [mobile apps](/services/mobile-app-development), [AI workflows](/services/ai-automation), and [local SEO services](/services/search-engine-optimization). Today, 7 live builds run across salons, roofing, property management, staffing, travel, retail, and security."
+                text="We help business owners replace messy spreadsheets and overlapping SaaS subscriptions with owned [custom business software](/services/custom-software-development), [online portals](/services/web-application-development), [mobile apps](/services/mobile-app-development), [AI workflows](/services/ai-automation), and [local SEO services](/services/search-engine-optimization). Today we publish 3 full case studies (plus 4 client systems awaiting public release approval) across salons, roofing, property management, staffing, travel, retail, and security."
               />
             </p>
             <div className="pv-subpage-actions">
@@ -256,7 +256,11 @@ export default function AboutPage() {
             Christian Lavalle leads U.S. scoping, client calls, and TCO planning with Zeeshan Khan, who sets delivery standards across every account. Umar Farooq leads data models, FastAPI and Next.js code, and server security, while Bilal Ahmed leads local search, schema markup, and AI flow checks. Whether you launch a small site, move off rented sheets to SQL, or run flat-monthly ads and SEO, the same senior team stays with your build after launch.
           </p>
           <p className="pv-card-p pv-card-p--wide">
-            You reach the engineers who wrote your system directly by email or scheduled call, with no account reps in the middle. That direct loop cuts rework, speeds up bug fixes, and keeps your product, search pages, and CRM data in sync as your business grows.
+            You reach the engineers who wrote your system directly by email or scheduled call, with no account reps in the middle. That direct loop cuts rework, speeds up bug fixes, and keeps your product, search pages, and CRM data in sync as your business grows. We also maintain open-source engineering tools including{' '}
+            <Link className="pv-inline-link" href="/products/p-snap">
+              P-Snap for Chrome
+            </Link>{' '}
+            under the same local-first quality bar.
           </p>
         </section>
 
@@ -288,13 +292,13 @@ export default function AboutPage() {
               .
             </p>
             <p className="pv-card-p pv-card-p--wide">
-              All platform facts trace straight to primary vendor docs (Apple PassKit, Google Wallet, Next.js, FastAPI, PostgreSQL) and dated client source repos or Search Console exports. Glitz &amp; Glamour Studio reached 266 clicks and 11,851 impressions over 90 days as of Dec 1, 2026. Rise Up Roofing reached 68 clicks and 24,081 impressions as of Oct 11, 2026.
+              All platform facts trace straight to primary vendor docs (Apple PassKit, Google Wallet, Next.js, FastAPI, PostgreSQL) and dated client source repos or dashboard snapshots. As of our Dec 16, 2026 case-study snapshots, Glitz &amp; Glamour Studio recorded 314 organic booking requests and 69 registered clients (plus 266 clicks and 11,851 Search Console impressions over 90 days as of Dec 1, 2026), and Rise Up Roofing recorded 16 organic Google leads in 90 days alongside 21 active deals worth over $150,000 across all sources (plus 68 clicks and 24,081 Search Console impressions as of Oct 11, 2026).
             </p>
             <p className="pv-card-p pv-card-p--wide">
-              We review pillar guides every quarter and re-check services, solutions, and deep-dive guides every 6 months. If clicks drop 30% or more over 28 days, or average rank slips by 3 spots, we run a full refresh within 2 weeks. Displayed Updated dates change only after a real edit.
+              We review pillar guides every quarter and re-check services, solutions, and deep-dive guides every 6 months. If clicks drop 30% or more over 28 days, or average rank slips by 3 spots, we run a targeted refresh within 2 weeks. Displayed Updated dates move only on substantive content, data, or engineering revisions—never for minor link or styling edits.
             </p>
             <p className="pv-card-p pv-card-p--wide">
-              <strong>AI-assistance disclosure:</strong> Our writers and engineers may use AI tools to help draft outlines and summarize research notes. Before any page goes live, the named human author and reviewer check every code block, number, and architecture claim line by line against primary docs and shipped codebases. We never publish unverified AI claims, made-up stats, or fake client quotes.
+              <strong>AI-assistance disclosure:</strong> Our writers and engineers may use AI tools to help draft outlines and summarize research notes. Technical pages are checked against primary vendor docs and shipped codebases; internal review metadata tracks items still awaiting formal sign-off from the named reviewer so nothing gets mislabeled as externally audited or client-approved before written release. We never publish made-up stats or fake client quotes.
             </p>
             <p className="pv-card-p pv-card-p--wide">
               That same rule holds across our sales pages, cost calculators, and client case studies. Every stated metric keeps its source repo, tool export date, and exact measurement window right next to the number. If a figure cannot be checked back to primary records or a live build, it stays out of print until an owner signs off in writing.

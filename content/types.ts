@@ -95,6 +95,7 @@ export interface SeoFields {
   evidence?: Evidence[];
   ogTitle?: string;
   review?: 'pending-sme' | 'approved';
+  noIndex?: boolean;
   expectedTitle?: string;
   expectedH1?: string;
 }

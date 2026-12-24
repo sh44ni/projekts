@@ -19,8 +19,8 @@ export const salonLoyaltySoftwareSolution: Solution = {
     'hair and nail studio loyalty system',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   intro:
     'Custom salon loyalty software links your booking schedule to Apple Wallet and Google Wallet cards so clients earn stamps the moment a visit ends. Your server owns every balance, referral code, and reward rule with zero monthly SaaS fees or barcode scans at checkout.',
@@ -77,7 +77,6 @@ export const salonLoyaltySoftwareSolution: Solution = {
     'apple-google-wallet-loyalty-cards-for-business',
     'apple-wallet-vs-google-wallet-loyalty-implementation',
     'automatic-loyalty-stamps-after-appointment-completion',
-    'wallet-passes-vs-loyalty-app',
   ],
   sources: [
     {
@@ -218,6 +217,22 @@ export const salonLoyaltySoftwareSolution: Solution = {
     },
     {
       type: 'h2',
+      id: 'front-desk-stamper-and-regional-rebooking',
+      text: 'Front-desk stamper workflow and US or GCC rebooking cycles',
+    },
+    {
+      type: 'p',
+      text: 'If your salon still uses a walk-in ledger without booking webhooks, start with a fast browser-based **staff stamper view** on the front-desk tablet. Receptionists search by name or scan the pass QR token, click **Add 1 stamp**, and leave an immutable staff audit log—then upgrade to automatic `COMPLETED` triggers later without reissuing client passes.',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**US salon rhythm (3–6 week rebooking):** Automated lock-screen prompts fit root touch-ups, gel fills, lash refills, and bridal trial reminders—paired with bilingual EN/ES back-of-pass links where studios serve both languages.',
+        '**GCC salon & spa rhythm (Oman, UAE, Saudi):** Support bilingual EN/AR RTL `/card` screens, pre-Ramadan and Eid peak-slot reminders, and WhatsApp or SMS save links for ladies-only salons where privacy keeps walk-in sign-ups fast.',
+      ],
+    },
+    {
+      type: 'h2',
       id: 'comparing-salon-loyalty-software-options',
       text: 'Comparing salon suites, QR apps, and owned salon loyalty software',
     },
@@ -268,6 +283,18 @@ export const salonLoyaltySoftwareSolution: Solution = {
       ],
     },
     {
+      type: 'table',
+      caption: 'Illustrative 24-month TCO comparison (matching Wallet Loyalty Cost Calculator assumptions; not a binding quote).',
+      columns: ['Cost line (24 months)', 'Rented SaaS (1 studio)', 'Rented SaaS (3 studios)', 'Owned Wallet build'],
+      rows: [
+        ['Monthly license / pass tier', '$1,176–$3,096 ($49–$129/mo)', '$3,528–$9,288 (per site)', '$0 SaaS license fee'],
+        ['Initial custom build (illustrative)', '$0–$500 setup', '$0–$1,500 setup', '$8,000–$18,000 fixed quote'],
+        ['Apple Developer account', 'Included under vendor key', 'Included under vendor key', '$198 ($99/yr, client-owned)'],
+        ['Cloud hosting & light push/APNs', 'Included', 'Included', '$480–$1,200 ($20–$50/mo)'],
+        ['Data & cert ownership', 'Vendor holds pass certs', 'Vendor holds pass certs', '100% client-owned'],
+      ],
+    },
+    {
       type: 'p',
       text: 'Test your own studio math in our free [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator) to compare 24-month SaaS fees against an owned build.',
     },
@@ -295,7 +322,7 @@ export const salonLoyaltySoftwareSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Following [W3C data minimization rules](https://www.w3.org/TR/privacy-principles/#data-minimization), pass barcodes hold a random token instead of client phone numbers, emails, or health notes. Sensitive allergy forms and inspo photos stay locked on your server. For deeper technical detail, read our [Wallet loyalty cards for business pillar guide](/blog/apple-google-wallet-loyalty-cards-for-business), our [Apple Wallet vs Google Wallet loyalty breakdown](/blog/apple-wallet-vs-google-wallet-loyalty-implementation), and our guide to [Wallet passes vs a loyalty app](/blog/wallet-passes-vs-loyalty-app).',
+      text: 'Following [W3C data minimization rules](https://www.w3.org/TR/privacy-principles/#data-minimization), pass barcodes hold a random token instead of client phone numbers, emails, or health notes. Sensitive allergy forms and inspo photos stay locked on your server. For deeper technical detail, read our [Wallet loyalty cards for business pillar guide](/blog/apple-google-wallet-loyalty-cards-for-business), our [Apple Wallet vs Google Wallet loyalty breakdown](/blog/apple-wallet-vs-google-wallet-loyalty-implementation), and our [shared web and mobile backend architecture](/solutions/web-mobile-shared-backend).',
     },
     {
       type: 'h2',

@@ -53,8 +53,8 @@ const child = spawn(process.execPath, ['--require',preload,'node_modules/next/di
 });
 let output=''; child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
 process.env.CONTROL_API_ORIGIN=base;
-async function bridge(key, { method='POST', body, cookie='' }={}) {
-  return proxySiteRequest(new Request(`https://projektsvision.com/api/${key}`, { method, headers:{'content-type':'application/json',cookie,'x-vercel-ip-country':'PK','x-forwarded-for':'192.0.2.1'}, ...(body ? {body:JSON.stringify(body)} : {}) }), {params:Promise.resolve({path:key.split('/')})});
+async function bridge(key, { method='POST', body, cookie='', ip='192.0.2.1' }={}) {
+  return proxySiteRequest(new Request(`https://projektsvision.com/api/${key}`, { method, headers:{'content-type':'application/json',cookie,'x-vercel-ip-country':'PK','x-forwarded-for':ip}, ...(body ? {body:JSON.stringify(body)} : {}) }), {params:Promise.resolve({path:key.split('/')})});
 }
 try {
   for(let i=0;i<120;i++) {
@@ -66,7 +66,11 @@ try {
   equal((await bridge('crm/leads')).status,404,'Administrative routes excluded');
   equal((await bridge('contact',{method:'GET'})).status,404,'Method allowlist');
   equal((await bridge('contact',{body:{}})).status,400,'Validation survives bridge');
-  const lead={submissionId:randomUUID(),name:'Split transport fixture',email:'split@example.test',projectType:'other',message:'Isolated end-to-end test',visitorId:'split-visitor',sessionId:'split-session',utmSource:'split-test'};
+  const lead={submissionId:randomUUID(),name:'Split transport fixture',email:'split@example.test',phone:'+14155550199',projectType:'other',message:'Isolated end-to-end test',visitorId:'split-visitor',sessionId:'split-session',utmSource:'split-test'};
+  const { phone: _omittedPhone, ...leadWithoutPhone } = lead;
+  equal((await bridge('contact',{body:{...leadWithoutPhone,submissionId:randomUUID()},ip:'192.0.2.10'})).status,400,'Omitted phone rejected');
+  equal((await bridge('contact',{body:{...lead,submissionId:randomUUID(),phone:''},ip:'192.0.2.10'})).status,400,'Empty phone rejected');
+  equal((await bridge('contact',{body:{...lead,submissionId:randomUUID(),phone:'not-a-phone'},ip:'192.0.2.10'})).status,400,'Invalid phone rejected');
   const first=await bridge('contact',{body:lead});equal(first.status,200,'Lead accepted');
   const firstBody=await first.json();
   const retry=await bridge('contact',{body:lead});equal(retry.status,200);equal((await retry.json()).leadId,firstBody.leadId,'Retry deduplicated');
@@ -120,13 +124,21 @@ try {
     equal(evidence(lead.submissionId).wording,null,'No proof of displayed wording on legacy requests');
     equal(evidence(handoff.submissionId).status,'not_granted','Sharing is independent');
     const phone = '(415) 555-0133';
-    for (const extra of [{smsConsent:true},{smsConsent:true,phone:'not a number'},
+    for (const extra of [{smsConsent:true,phone:''},{smsConsent:true,phone:'not a number'},
       {smsConsent:'true',phone},{smsConsent:null,phone},{smsConsent:1,phone}]) {
       equal((await bridge('contact',{body:{...lead,submissionId:randomUUID(),...extra}})).status,400);
     }
     const unchecked = {...lead,submissionId:randomUUID(),phone,smsConsent:false};
     equal((await bridge('contact',{body:unchecked})).status,200);
     equal(evidence(unchecked.submissionId).status,'not_granted');
+    for (const intlPhone of ['+96891234567', '+923001234567']) {
+      const intlLead = {...lead,submissionId:randomUUID(),phone:intlPhone,smsConsent:false};
+      const intlRes = await bridge('contact',{body:intlLead,ip:'192.0.2.11'});
+      equal(intlRes.status,200,`International phone ${intlPhone} accepted without SMS opt-in`);
+      const intlBody = await intlRes.json();
+      equal(evidence(intlLead.submissionId).status,'not_granted',`No SMS grant for ${intlPhone}`);
+      equal(review.prepare('SELECT phone FROM leads WHERE id=?').get(intlBody.leadId).phone,intlPhone,`Normalized E.164 stored for ${intlPhone}`);
+    }
     const affirmative = {...lead,submissionId:randomUUID(),phone,smsConsent:true,pagePath:'/contact?token=private',
       smsVersion:'fake',consentedAt:'1900-01-01',smsTimestamp:'1900-01-01',wording:'fake'};
     const accepted = await bridge('contact',{body:affirmative});

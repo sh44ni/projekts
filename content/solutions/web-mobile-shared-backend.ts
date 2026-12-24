@@ -19,8 +19,8 @@ export const webMobileSharedBackendSolution: Solution = {
   searchIntent: 'commercial',
   author: 'umar-farooq',
   reviewedBy: 'zeeshan-khan',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   intro:
     'A shared backend for web and mobile keeps your customer records, staff permissions, bookings, and reward balances in one place. Browser portals and iPhone or Android apps read from one source of truth. You avoid rebuilding business rules twice while still supporting offline field work and smooth app updates.',
@@ -74,7 +74,7 @@ export const webMobileSharedBackendSolution: Solution = {
   example:
     'Illustrative sync rule: a member cancels a visit on weak cell signal. The app shows "Cancel pending" with a request key and flips to "Cancelled" only after PostgreSQL commits it—matching the staff web view right away.',
   guides: [
-    'wallet-passes-vs-loyalty-app',
+    'apple-google-wallet-loyalty-cards-for-business',
     'flutter-vs-react-native-which-should-you-choose',
     'how-much-does-it-cost-to-build-a-mobile-app',
   ],
@@ -180,7 +180,7 @@ export const webMobileSharedBackendSolution: Solution = {
     {
       type: 'table',
       caption: 'How web browsers and native apps share one API safely.',
-      columns: ['Area.', 'Web browser.', 'iOS & Android app.', 'Shared server rule.'],
+      columns: ['Area', 'Web browser', 'iOS & Android app', 'Shared server rule'],
       rows: [
         [
           'Session store.',
@@ -223,12 +223,65 @@ export const webMobileSharedBackendSolution: Solution = {
     },
     {
       type: 'h2',
+      id: 'bff-pattern-and-api-protocol-choice',
+      text: 'BFF pattern, REST vs GraphQL vs gRPC, and stack trade-offs',
+    },
+    {
+      type: 'p',
+      text: 'When web dashboards pull wide nested tables while mobile screens need lean paginated cards, avoid cluttering core business routes with `if (client === "mobile")` branches. Place a thin **BFF (Backend for Frontend)** adapter layer between clients and your domain services so each surface receives the exact payload it needs while authorization and pricing rules stay centralized.',
+    },
+    {
+      type: 'table',
+      caption: 'Choosing an API protocol for a shared web and mobile backend.',
+      columns: ['Protocol', 'Best fit', 'Main trade-off'],
+      rows: [
+        [
+          'REST + OpenAPI / Zod',
+          'Standard CRUD, CDN caching, Wallet webhooks, and partner APIs',
+          'Can over-fetch on wide screens unless shaped by a BFF route',
+        ],
+        [
+          'GraphQL',
+          'Rich multi-entity screens where mobile needs tight field selection',
+          'Adds query complexity limits, caching overhead, and N+1 tuning',
+        ],
+        [
+          'gRPC / WebSockets',
+          'Internal service links, live chat, or real-time dispatch tracking',
+          'Poor browser-direct ergonomics (needs gRPC-Web or proxy layer)',
+        ],
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Stack trade-offs across three common shared-backend foundations.',
+      columns: ['Stack', 'Strength', 'Watch-out'],
+      rows: [
+        [
+          'NestJS / Next.js + Zod + PostgreSQL',
+          'Shared TypeScript types and validation schemas across web, API, and Expo',
+          'Keep heavy PDF or media jobs off serverless request timeouts',
+        ],
+        [
+          'FastAPI + PostgreSQL + Redis (ARQ)',
+          'Auto-generated OpenAPI contracts, Python AI/data jobs, and crisp RBAC',
+          'Web and mobile generate TS types from OpenAPI instead of sharing files',
+        ],
+        [
+          'Supabase / BaaS',
+          'Fast MVP auth, Postgres Row-Level Security, and built-in file storage',
+          'Complex multi-step workflows still need edge/server functions for locks',
+        ],
+      ],
+    },
+    {
+      type: 'h2',
       id: 'companion-app-vs-web-and-wallet-first',
       text: 'When to add a mobile app vs launching web + Wallet passes first',
     },
     {
       type: 'p',
-      text: 'Not every business needs an App Store build in Phase 1. If guests visit once a month to check stamps or rebook, a fast Next.js web portal plus [Apple & Google Wallet loyalty cards](/services/apple-google-wallet-development) puts your brand on the lock screen with zero app install drop-off. Compare our [Wallet passes vs loyalty app guide](/blog/wallet-passes-vs-loyalty-app), our [Flutter vs React Native / Expo guide](/blog/flutter-vs-react-native-which-should-you-choose), and our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app) to see when camera tools, field queues, or weekly habits justify a full app.',
+      text: 'Not every business needs an App Store build in Phase 1. If guests visit once a month to check stamps or rebook, a fast Next.js web portal plus [Apple & Google Wallet loyalty cards](/services/apple-google-wallet-development) puts your brand on the lock screen with zero app install drop-off. Compare our [Wallet loyalty cards for business guide](/blog/apple-google-wallet-loyalty-cards-for-business), our [Flutter vs React Native / Expo guide](/blog/flutter-vs-react-native-which-should-you-choose), and our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app) to see when camera tools, field queues, or weekly habits justify a full app.',
     },
     {
       type: 'h2',
@@ -244,7 +297,7 @@ export const webMobileSharedBackendSolution: Solution = {
       items: [
         '**API & login spec (Week 1–2):** Lock JSON schemas, cookie vs Keychain login flows, offline vs live screens, and store accounts.',
         '**Shared API & webhook core (Week 3–5):** Build PostgreSQL tables, server role checks, request keys, and private S3 upload links.',
-        '**Web + Expo app build (Week 6–9):** Ship synced web and mobile screens, push token hooks, and [CRM lead or chat queues](/solutions/crm-lead-qualification-automation).',
+        '**Web + Expo app build (Week 6–9):** Ship synced web and mobile screens, push token hooks, and [AI automation or lead queues](/services/ai-automation).',
         '**Old-build QA & store launch (Week 10–12):** Test N-1 app payloads against new routes, publish in YOUR Apple and Google accounts, and hand over CI.',
       ],
     },

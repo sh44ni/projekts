@@ -34,6 +34,7 @@ export const recruitmentAgencyPortalSolution: Solution = {
   updatedAt: '2026-12-01',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
+  noIndex: true,
   published: true,
   evidence: [
     {
@@ -55,7 +56,7 @@ export const recruitmentAgencyPortalSolution: Solution = {
   workflow: [
     {
       title: 'Intake & Vet',
-      text: 'Log worker skills, spoken tongues, and source channels while checking IDs and health files.',
+      text: 'Log worker skills, languages, and source channels while checking IDs and medical clearances.',
     },
     {
       title: 'Match & Shortlist',
@@ -71,7 +72,7 @@ export const recruitmentAgencyPortalSolution: Solution = {
     },
   ],
   questions: [
-    'Which worker files are needed at intake versus after sponsor choice?',
+    'Which candidate records are needed at intake versus after sponsor choice?',
     'What fields may a sponsor read on a shortlist card versus what stays staff-only?',
     'Which languages need full parity across forms, WhatsApp or email alerts, and staff queues?',
   ],
@@ -277,7 +278,7 @@ export const recruitmentAgencyPortalSolution: Solution = {
     {
       type: 'ol',
       items: [
-        '**Phase 1 — Dossier, Vetting & Sheet Import:** Launch the SQL schema, 5-state file review queue, and dry-run imports from old sheets (see [spreadsheet to custom CRM migration](/solutions/spreadsheet-to-custom-crm)).',
+        '**Phase 1 — Dossier, Vetting & Sheet Import:** Launch the SQL schema, 5-state file review queue, and dry-run imports from old sheets (see [custom CRM development](/services/custom-software-development)).',
         '**Phase 2 — Sponsor Portal & Shortlists:** Ship public roster filters, safe shortlist links, hold requests, and two-account security tests.',
         '**Phase 3 — Visa Gates, Handover & Search:** Add expiry alerts, guarantee check-in logs, and [technical search engine optimization](/services/search-engine-optimization) for local hiring terms.',
       ],

@@ -11,6 +11,13 @@ function renderToken(tok, idx) {
       </strong>
     );
   }
+  if (tok.type === 'code') {
+    return (
+      <code key={idx} className="pv-inline-code">
+        {tok.text}
+      </code>
+    );
+  }
   if (tok.type === 'link') {
     if (tok.external) {
       return (

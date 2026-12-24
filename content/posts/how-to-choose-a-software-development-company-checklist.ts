@@ -33,7 +33,7 @@ export const chooseSoftwareCompanyPost: BlogPost = {
   ctaLabel: 'Request a fixed-quote scope review',
   relatedServiceSlug: 'custom-software-development',
   relatedServiceSlugs: ['custom-software-development', 'mvp-development'],
-  relatedSolutionSlug: 'spreadsheet-to-custom-crm',
+  relatedSolutionSlug: 'roofing-construction-crm',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'custom-software-development',
   sources: [
@@ -92,7 +92,7 @@ export const chooseSoftwareCompanyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Almost every agency promises clean code and on-time delivery during the first sales call. Trouble shows up in Month 3 when vague specs double an hourly bill, or when your database sits locked inside the vendor’s cloud account. That risk hits whether you hire for [custom software development](/services/custom-software-development), lean [MVP development](/services/mvp-development), or a [spreadsheet-to-custom-CRM](/solutions/spreadsheet-to-custom-crm) build. Use the 15 checks below to test any vendor before signing.',
+      text: 'Almost every agency promises clean code and on-time delivery during the first sales call. Trouble shows up in Month 3 when vague specs double an hourly bill, or when your database sits locked inside the vendor’s cloud account. That risk hits whether you hire for [custom software development](/services/custom-software-development), lean [MVP development](/services/mvp-development), or a [custom CRM build](/services/custom-software-development). Use the 15 checks below to test any vendor before signing.',
     },
     {
       type: 'image',

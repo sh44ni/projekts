@@ -4,7 +4,7 @@ import { SERVICES } from '../../../../../content/services';
 import { SITE } from '../../../../../content/site';
 import { publicPath, validOffer } from '../../../../../lib/lead-context.js';
 import { createContactLeadOnce } from '../../../../../lib/crm-db.js';
-import { validateSms } from '../../../../../lib/sms-consent.js';
+import { SMS_PHONE_ERROR, smsNumber, validateSms } from '../../../../../lib/sms-consent.js';
 import { notifyNewLead } from '../../../../../lib/crm/lead-notifications.js';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -162,8 +162,13 @@ export async function POST(request) {
     errors.message = 'Please keep your project note under 4,000 characters.';
   }
 
+  const normalizedPhone = smsNumber(rawPhone);
   if (typeof body?.phone === 'string' && body.phone.trim().length > 60) {
     errors.phone = 'Please keep your phone number under 60 characters.';
+  } else if (!normalizedPhone) {
+    errors.phone = sms.granted
+      ? SMS_PHONE_ERROR
+      : 'Please enter a valid mobile or WhatsApp number (include + and country code outside US/Canada).';
   }
 
   if (Object.keys(errors).length > 0) {
@@ -223,8 +228,8 @@ export async function POST(request) {
       createdAt: receivedAt,
       name: rawName,
       email: rawEmail,
-      phone: sms.number || rawPhone,
-      sms: { ...sms, source, path: body?.pagePath ?? body?.page_path },
+      phone: normalizedPhone,
+      sms: { ...sms, number: normalizedPhone, source, path: body?.pagePath ?? body?.page_path },
       company: rawCompany,
       projectType: resolvedProjectType,
       source,
@@ -244,7 +249,7 @@ export async function POST(request) {
       visitorId,
       sessionId,
       chatSessionId,
-    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), rawPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source, ...(offerId ? [offerId] : []), ...(sms.granted ? ['sms:true'] : [])])).digest('hex'));
+    }, submissionId, createHash('sha256').update(JSON.stringify([rawName, rawEmail.toLowerCase(), normalizedPhone, rawCompany, rawBusinessWebsite, resolvedGoal, resolvedProjectType, rawMessage, requirementsSummary, source, ...(offerId ? [offerId] : []), ...(sms.granted ? ['sms:true'] : [])])).digest('hex'));
     savedLead = accepted.lead;
     if (accepted.replayed) return NextResponse.json({ ok: true, leadId: savedLead?.id, replayed: true });
   } catch (dbErr) {
@@ -257,7 +262,7 @@ export async function POST(request) {
     leadId: savedLead?.id ?? null,
     name: rawName,
     email: rawEmail,
-    phone: rawPhone || undefined,
+    phone: normalizedPhone,
     company: rawCompany || undefined,
     businessWebsite: rawBusinessWebsite || undefined,
     goal: resolvedGoal || undefined,

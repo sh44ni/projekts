@@ -278,10 +278,16 @@ assert(
 
 // CRM SEO isolation & zero public CSS payload checks
 const robotsSrc = fs.readFileSync('content/robots.ts', 'utf8');
-assert(robotsSrc.includes("'/crm'"), 'content/robots.ts must disallow /crm');
+assert(robotsSrc.includes("'/api/'") && robotsSrc.includes("'/explorations'"), 'content/robots.ts must disallow /api/ and /explorations');
+assert(!robotsSrc.includes("'/crm'"), 'content/robots.ts must not disallow /crm so Googlebot can read noindex');
+assert(!/\bhost\s*:/.test(robotsSrc), 'content/robots.ts must not emit malformed Host: directive');
 assert(fs.existsSync('apps/website/.next/server/app/robots.txt.body'), 'Missing built .next/server/app/robots.txt.body');
 const robotsBody = fs.readFileSync('apps/website/.next/server/app/robots.txt.body', 'utf8');
-assert(/Disallow:\s*\/crm(\s|$)/m.test(robotsBody), 'Built robots.txt must include Disallow: /crm');
+assert(/Disallow:\s*\/api\//m.test(robotsBody) && /Disallow:\s*\/explorations(\s|$)/m.test(robotsBody), 'Built robots.txt must disallow /api/ and /explorations');
+assert(!/Disallow:\s*\/crm(\s|$)/m.test(robotsBody), 'Built robots.txt must not block /crm crawl (relies on noindex header)');
+assert(!/^Host:/m.test(robotsBody), 'Built robots.txt must not emit Host: directive');
+const nextCfgSrc = fs.readFileSync('apps/website/next.config.mjs', 'utf8');
+assert(/source:\s*['"]\/crm['"][\s\S]{0,120}permanent:\s*true/.test(nextCfgSrc), 'apps/website/next.config.mjs must permanently redirect /crm (308)');
 const crmPageSrc = fs.readFileSync('apps/control/app/crm/page.jsx', 'utf8');
 assert(crmPageSrc.includes('index: false') && crmPageSrc.includes('follow: false'), 'apps/control/app/crm/page.jsx must set robots noindex/nofollow');
 

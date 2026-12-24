@@ -492,8 +492,8 @@ export function evaluateQuality({
       }
     }
 
-    // 13. G3+ evidence & real content image
-    if (g3Plus) {
+    // 13. G3+ evidence & real content image (skip marketing gates on legal policy pages)
+    if (g3Plus && pageType !== 'legal') {
       if ((page.images?.contentImgCount || 0) < 1) {
         pushFinding(
           'error',

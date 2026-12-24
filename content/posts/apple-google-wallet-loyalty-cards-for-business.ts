@@ -14,8 +14,8 @@ export const walletLoyaltyPost: BlogPost = {
   isPillar: true,
   readingTime: '13 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'zeeshan-khan',
   reviewedBy: 'bilal-ahmed',
   editorId: 'zeeshan-khan',
@@ -31,7 +31,7 @@ export const walletLoyaltyPost: BlogPost = {
   review: 'pending-sme',
   image: '/blog/covers/wallet-pass-architecture.webp',
   ctaLabel: 'Scope an owned Wallet loyalty build',
-  relatedServiceSlug: 'mobile-app-development',
+  relatedServiceSlug: 'apple-google-wallet-development',
   relatedServiceSlugs: [
     'apple-google-wallet-development',
     'mobile-app-development',
@@ -107,15 +107,11 @@ export const walletLoyaltyPost: BlogPost = {
   body: [
     {
       type: 'p',
-      text: '**Wallet loyalty cards for business** put live stamp, point, or membership counts right inside Apple Wallet and Google Wallet with zero app download. Rent a SaaS pass builder for simple counter scans, or build an owned server ledger when rewards must sync on their own from bookings or POS sales.',
+      text: '**Wallet loyalty cards for business** put live stamps, points, or credits inside Apple Wallet and Google Wallet. Buyers add a card with zero app download. Rent a SaaS pass builder for quick counter scans. Build an owned ledger when bookings or POS orders must sync rewards automatically.',
     },
     {
       type: 'p',
-      text: 'Paper punch cards get lost in coat pockets. Single-store apps face steep rejection at checkout. Few buyers will pause at the register to search an app store, wait on cell data, and make a password just to earn one stamp. Because Apple Wallet and Google Wallet ship on modern phones out of the box, one tap places your card right next to the buyer’s debit cards.',
-    },
-    {
-      type: 'p',
-      text: 'Still, picking phone wallets solves only half the puzzle. You also must decide who owns the client database, how staff handle refunds during rush hours, and when monthly SaaS rent costs more than custom code. Drawing on our [Apple & Google Wallet development](/services/apple-google-wallet-development) and [mobile app development](/services/mobile-app-development) work, this guide covers how both wallets work, build-vs-buy math, client proof, and cohort tracking.',
+      text: 'Paper cards get lost in pockets. Single-store apps stall at checkout. Few buyers pause at the register to search an app store. Even fewer wait on cell data or pick a password for one stamp. Built-in phone wallets drop that wall. One tap puts your card beside payment cards. Your brand stays visible on the lock screen every day. From our [Apple & Google Wallet development](/services/apple-google-wallet-development) and [mobile app development](/services/mobile-app-development) work, this guide covers both APIs, build-vs-buy math, shipped proof, and honest cohort tracking.',
     },
     {
       type: 'h2',
@@ -124,25 +120,21 @@ export const walletLoyaltyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'To your buyer, saving a card feels instant. They tap a link, preview the pass, and press Add. Behind that screen, iOS and Android run two very different systems. Knowing how they differ saves you from painful vendor surprises.',
+      text: 'On iOS, [Apple Wallet docs](https://developer.apple.com/wallet/get-started/) define each pass as a signed `.pkpass` ZIP archive. It holds `pass.json`, card art, file hashes, and a Pass Type ID signature. After a stamp change, your server sends a silent HTTP/2 APNs push. The iPhone then calls your [PassKit update service](https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes) to pull the fresh file.',
     },
     {
       type: 'p',
-      text: 'On iPhones, [Apple Wallet setup docs](https://developer.apple.com/wallet/get-started/) define each pass as a `.pkpass` file. That file is a signed ZIP bundle holding `pass.json`, card art, file hashes, and a signature from your Apple Pass Type ID. When a buyer earns a stamp, your server sends a silent push over HTTP/2 APNs. The iPhone then wakes up and calls your [PassKit update service](https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes) to pull the fresh `.pkpass` file.',
-    },
-    {
-      type: 'p',
-      text: 'On Android phones, [Google Wallet loyalty docs](https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work) skip file downloads. Your server stores shared brand art in a `LoyaltyClass` and keeps each buyer’s live count in a [Google `LoyaltyObject`](https://developers.google.com/wallet/reference/rest/v1/loyaltyobject). Buyers tap an `RS256`-signed JWT link to tie that object to their Google account. Later, your server sends a `PATCH` call to Google’s REST API, and Google pushes the change to the phone.',
+      text: 'On Android, [Google Wallet docs](https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work) skip file downloads completely. Shared branding lives in a `LoyaltyClass`. Each member balance lives in a [`LoyaltyObject`](https://developers.google.com/wallet/reference/rest/v1/loyaltyobject). Buyers save the pass through a server-signed `RS256` JWT link. Your backend then sends REST `PATCH` updates straight to Google.',
     },
     {
       type: 'callout',
       tone: 'info',
       title: 'One rule keeps both wallets honest.',
-      text: 'Neither Apple Wallet nor Google Wallet decides whether a visit earned a reward. Your server database must hold the one true count and project that count out to iOS, Android, and your web fallback page.',
+      text: 'Your server database holds the sole truth for reward balances and projects updates to iOS, Android, and your web `/card` backup.',
     },
     {
       type: 'p',
-      text: 'If your developers need exact route contracts, `PUT` vs `PATCH` array traps, and annual cert renewal steps, read our technical deep-dive on [Apple Wallet vs Google Wallet loyalty implementation](/blog/apple-wallet-vs-google-wallet-loyalty-implementation).',
+      text: 'For route contracts, `PUT` vs `PATCH` traps, and cert renewal, read [Apple Wallet vs Google Wallet loyalty implementation](/blog/apple-wallet-vs-google-wallet-loyalty-implementation).',
     },
     {
       type: 'h2',
@@ -151,72 +143,31 @@ export const walletLoyaltyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Most search results for digital punch cards sell no-code SaaS tools priced from $29 to $199 per shop each month. Those tools have a real place. If you run one coffee cart or pop-up shop with no POS API and want to test an 8-stamp card today, renting a SaaS builder is the smart move.',
-    },
-    {
-      type: 'p',
-      text: 'Rented pass tools struggle once your business runs on booked slots, deposits, multiple sites, or custom referral rules. Cashiers hate scanning QR codes on a second tablet during peak lines. Balances drift away from your booking calendar. Worse, per-site and per-member SaaS tiers grow every year while the vendor holds your pass templates.',
+      text: 'No-code pass SaaS tools cost $29 to $199 per shop each month. They fit solo counters testing a basic punch card with zero API work. They break down once bookings, deposits, or POS triggers must update passes on their own. Manual tablet scans slow down peak rush lines. Monthly seat and SMS fees also climb every year. Meanwhile, the vendor keeps control of your pass templates and signing keys.',
     },
     {
       type: 'image',
       src: '/diagrams/apple-google-wallet-loyalty-cards-for-business-matrix.svg',
       alt: 'Decision matrix comparing managed SaaS, custom Wallet loyalty cards for business, and companion apps',
-      caption:
-        'Three loyalty paths: rented QR SaaS for quick counter tests, owned first-party Wallet passes for POS and booking sync, and companion apps for rich repeat tasks.',
+      caption: 'Three paths: rented QR SaaS, owned Wallet passes synced to POS/bookings, and companion apps.',
       width: 1200,
       height: 675,
     },
     {
       type: 'table',
-      caption: 'Comparing paper cards, rented Wallet SaaS, owned Wallet builds, and native apps.',
-      columns: [
-        'Criteria',
-        'Paper card or web QR',
-        'Rented Wallet SaaS',
-        'Owned Wallet + web `/card`',
-        'Standalone loyalty app',
-      ],
+      caption: 'Paper cards vs rented Wallet SaaS vs owned Wallet builds vs native apps.',
+      columns: ['Criteria', 'Paper / QR', 'Rented SaaS', 'Owned Wallet + /card', 'Loyalty app'],
       rows: [
-        [
-          'Sign-up speed.',
-          'Instant, but easy to lose.',
-          'Fast 1-tap web form.',
-          'Fast 1-tap save inside checkout.',
-          'Slow store install and login.',
-        ],
-        [
-          'Desk staff work.',
-          'Ink stamp; zero audit log.',
-          'Manual QR scan on staff tablet.',
-          'Zero clicks; fires from POS or booking.',
-          'Buyer must open app at till.',
-        ],
-        [
-          'Custom rules.',
-          'None.',
-          'Fixed vendor templates.',
-          'Stamps, tiers, spins, and referrals.',
-          'Full control, high UI upkeep.',
-        ],
-        [
-          'Key ownership.',
-          'No client list saved.',
-          'Vendor holds pass certs.',
-          'You own Apple/Google keys and code.',
-          'You own store accounts and code.',
-        ],
-        [
-          '24-month spend.',
-          'Print cost plus fraud loss.',
-          'Monthly tier and text fees.',
-          'Fixed quote + $99/yr Apple + server.',
-          'Highest build and store upkeep.',
-        ],
+        ['Sign-up', 'Instant; easily lost', '1-tap web form', '1-tap inside checkout', 'Slow store install'],
+        ['Desk work', 'Ink; no log', 'Manual tablet scan', 'Auto from POS/booking', 'Open app at till'],
+        ['Rules', 'None', 'Fixed templates', 'Stamps, tiers, spins, refs', 'Full; high UI upkeep'],
+        ['Custody', 'No list', 'Vendor holds certs', 'You own keys & code', 'You own store & code'],
+        ['24-mo cost', 'Print + loss', 'Monthly + SMS fees', 'Fixed + $99/yr + host', 'Highest build & OS'],
       ],
     },
     {
       type: 'p',
-      text: 'Want to check where your own break-even line sits? Plug your shop count, monthly SaaS quote, and member volume into our [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator) to view a 24-month cost split.',
+      text: 'Model your break-even with the [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator).',
     },
     {
       type: 'h2',
@@ -224,17 +175,13 @@ export const walletLoyaltyPost: BlogPost = {
       text: 'Five useful pass formats beyond basic punch cards',
     },
     {
-      type: 'p',
-      text: 'Once your server signs `.pkpass` files and updates Google `LoyaltyObject` records, you can run far more than "buy nine, get one free." Different margins call for different card layouts:',
-    },
-    {
       type: 'ol',
       items: [
-        '**Visit stamp cards:** Great for hair salons, nail bars, barbers, med-spas, and car washes where service margins stay steady. Stamp strips show clear progress on the front of the card.',
-        '**Spend points and VIP tiers:** Built for clinics, specialty shops, and dining groups where ticket sizes swing from $30 to $400. Higher tiers can grant priority booking slots.',
-        '**Monthly club & credit passes:** Fits wash clubs, blowout bars, and wellness plans where members get 2 or 4 prepaid visits each month and check left-over credits on their lock screen.',
-        '**Prepaid bundles & gift cards:** Swaps paper slips for a live dollar or session balance that drops safely after each visit.',
-        '**Referral & event check-in cards:** Puts a buyer’s personal referral code on the back of the pass next to arrival times and map links.',
+        '**Visit stamp cards:** Salons, nail bars, barbers, med-spas, and car washes with steady margins.',
+        '**Spend points & VIP tiers:** Clinics and dining groups where tickets swing from $30 to $400.',
+        '**Monthly club passes:** Prepaid 2- or 4-visit plans showing remaining credits on the lock screen.',
+        '**Prepaid bundles & gift cards:** Live balances replacing paper slips after each visit.',
+        '**Referral & event cards:** Personal referral codes next to arrival times and map links.',
       ],
     },
     {
@@ -244,15 +191,26 @@ export const walletLoyaltyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'The best part of an owned Wallet system is dropping the checkout scanner. When your booking system, web cart, or POS marks an order completed, your server logs the reward and updates the phone on its own.',
+      text: 'Webhook retries and edited bookings double-award stamps without database locks. Staff often reopen a finished visit to edit notes, then mark it done again. Wrap every earn and redeem write inside one ACID SQL transaction. Key that write by `(booking_id, event_kind)`. Queue APNs and Google REST calls after commit. Record refunds as signed reversal rows instead of deleting history. Read [automatic loyalty stamps after appointment completion](/blog/automatic-loyalty-stamps-after-appointment-completion) for the retry worker design.',
     },
     {
-      type: 'p',
-      text: 'That speed needs strong database guards. Webhooks retry when networks lag. Desk staff also flip bookings from `COMPLETED` back to `CONFIRMED` to fix a note, then close them again. Without a database lock, one visit can award two or three stamps by mistake.',
-    },
-    {
-      type: 'p',
-      text: 'In production, we wrap every earn and redeem step inside an ACID SQL transaction. We check a unique `(booking_id, event_kind)` key or `stampAwarded` flag, save the new count once, and send Apple APNs and Google REST calls from a retry queue. When a buyer gets a refund later, an admin logs a signed reversal row instead of deleting past records. Read our full guide on [automatic loyalty stamps after appointment completion](/blog/automatic-loyalty-stamps-after-appointment-completion) for the SQL schema and terminal lock code.',
+      type: 'code',
+      lang: 'sql',
+      caption: 'Idempotent PostgreSQL stamp guard blocking duplicate webhook or double-click awards.',
+      code: `CREATE TABLE wallet_stamp_events (
+  id BIGSERIAL PRIMARY KEY,
+  member_id UUID NOT NULL,
+  booking_id UUID NOT NULL,
+  event_kind TEXT NOT NULL CHECK (event_kind IN ('EARN', 'REVERSAL', 'REDEEM')),
+  delta_stamps INT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (booking_id, event_kind)
+);
+
+INSERT INTO wallet_stamp_events (member_id, booking_id, event_kind, delta_stamps)
+VALUES ($1, $2, 'EARN', 1)
+ON CONFLICT (booking_id, event_kind) DO NOTHING
+RETURNING id;`,
     },
     {
       type: 'h2',
@@ -263,31 +221,26 @@ export const walletLoyaltyPost: BlogPost = {
       type: 'image',
       src: '/case-studies/glitz/loyalty-wallet-pass.webp',
       alt: 'Glitz & Glamour Studio 10-stamp digital loyalty pass synced with Apple Wallet and Google Wallet',
-      caption:
-        'Live 10-stamp VIP card at Glitz & Glamour Studio (935 W San Marcos Blvd, Suite 101, San Marcos, CA). Completed bookings update PostgreSQL, Apple Wallet, Google Wallet, web /card, and the Expo app.',
+      caption: 'Live 10-stamp VIP card at Glitz & Glamour Studio (935 W San Marcos Blvd, Suite 101, San Marcos, CA).',
       width: 1440,
       height: 900,
     },
     {
       type: 'p',
-      text: 'You can inspect a live build of this system in our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) (and browse six more shipped client builds on our [case studies hub](/case-studies)). The studio works by appointment at 935 W San Marcos Blvd, Suite 101 in San Marcos, California, with mobile bridal teams serving North County from Oceanside. Before working with us, they paid monthly fees for a separate loyalty app that forced staff to scan QR codes during busy weekend shifts.',
-    },
-    {
-      type: 'p',
-      text: 'We replaced that rented tool inside their owned Next.js `16.1.1` and PostgreSQL platform. That backend links 28 hair, nail, pedicure, waxing, and facial services straight to client phone wallets:',
+      text: 'Our [Glitz & Glamour Studio case study](/case-studies/glitz-and-glamour-studio) (see all [case studies](/case-studies)) replaced a monthly QR loyalty app inside their Next.js `16.1.1` + PostgreSQL platform across 28 services at Suite 101, San Marcos, CA:',
     },
     {
       type: 'ul',
       items: [
-        '**Owned PassKit & Google REST sync:** Custom `/api/apple-wallet/v1/*` routes sign `.pkpass` bundles with `passkit-generator` and send silent HTTP/2 APNs pushes (`@parse/node-apn`). Android passes sign `RS256` JWT links with `jose` against `walletobjects.googleapis.com`.',
-        '**Safe 10-stamp & spin engine:** Marking a visit `COMPLETED` checks `!booking.stampAwarded`, adds 1 to `currentStamps` (`% 10`, unlocking `spinAvailable` at 10 stamps) and `lifetimeStamps`, sets `stampAwarded: true`, and grants referral perks.',
-        '**Four synced client views:** Clients see the exact same stamp count, birthday spin state, and `GLAM-*` referral code across Apple Wallet, Google Wallet, the browser `/card` page, and the Expo `~54.0.0` app (`com.glitzandglamours.member`).',
-        '**Verified search results:** Alongside cutting out monthly loyalty SaaS fees, the studio’s unified site earned **266 clicks** and **11,851 impressions** in Google Search Console over 90 days through November 29, 2026 (verified December 1, 2026). **64 of 69** current sitemap URLs sit indexed after a November 28 URL cleanup.',
+        '**PassKit & Google sync:** `/api/apple-wallet/v1/*` signs `.pkpass` files (`passkit-generator`, `@parse/node-apn`); Android uses `jose` `RS256` JWTs against `walletobjects.googleapis.com`.',
+        '**Idempotent 10-stamp engine:** `COMPLETED` checks `!booking.stampAwarded`, increments `currentStamps` (`% 10`, unlocking `spinAvailable`) and `lifetimeStamps`, and locks `stampAwarded: true`.',
+        '**Four synced views:** Same balance, spin state, and `GLAM-*` code across Apple Wallet, Google Wallet, web `/card`, and Expo `~54.0.0` (`com.glitzandglamours.member`).',
+        '**Search proof:** **266 clicks** and **11,851 impressions** over 90 days through Nov 29, 2026 (verified Dec 1, 2026); **64 of 69** sitemap URLs indexed after Nov 28 cleanup.',
       ],
     },
     {
       type: 'p',
-      text: 'If you run a salon, med-spa, or clinic, visit our [salon loyalty software](/solutions/salon-loyalty-software) page to see how chair schedules, deposits, and desk exceptions fit together.',
+      text: 'See front-desk workflows on [salon loyalty software](/solutions/salon-loyalty-software).',
     },
     {
       type: 'h2',
@@ -296,55 +249,33 @@ export const walletLoyaltyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Vendor sales pages love bold lines like "wallet cards lift repeat visits by 40%." Treat loose uplift numbers with care. Buyers who join a rewards club already like your shop and visit more often than one-time guests. Comparing members with non-members mostly measures self-selection, not what the card caused.',
-    },
-    {
-      type: 'p',
-      text: 'An honest loyalty report splits button clicks from real phone installs and tracks fixed monthly cohorts:',
+      text: 'Vendor claims like "40% repeat lift" ignore self-selection. Loyal regulars join rewards clubs more often than one-time guests. Separate save-button clicks from real phone installs. Track fixed monthly cohorts over identical windows. Compare results against a clear pre-launch baseline before claiming any causal lift.',
     },
     {
       type: 'image',
       src: '/diagrams/apple-google-wallet-loyalty-cards-for-business-measurement.svg',
       alt: 'Cohort measurement funnel for Wallet loyalty cards for business showing enrolment, saves, and repeat visits',
-      caption:
-        'Illustrative 60-day cohort funnel. Show clear denominators, split link clicks from device saves, and never call raw return rates a causal lift.',
+      caption: 'Illustrative 60-day cohort funnel separating save clicks from device saves and repeat visits.',
       width: 1200,
       height: 675,
     },
     {
       type: 'ul',
       items: [
-        '**Split link clicks from saved cards:** Tapping "Add to Wallet" does not prove the pass stayed on the phone. On iOS, count `POST /registrations` callbacks minus `DELETE` removals and APNs `410 Gone` codes. If a platform lacks an install callback, label that number as a save-click proxy.',
-        '**Group cohorts by join month:** Track everyone who joined in one calendar month (say, `N = 100` October sign-ups) over the exact same 60-day or 90-day window.',
-        '**Report counts next to totals:** **Illustrative cohort example:** Suppose 100 new members yield 68 active pass saves, 35 repeat visits in 60 days, and 12 used rewards. Report **35 of 100 (35%) with a 60-day repeat visit**. Do not call that a "35% lift" without a pre-launch baseline or holdout test.',
-        '**Keep analytics lean:** Per [W3C data minimization rules](https://www.w3.org/TR/privacy-principles/#data-minimization), track cohort events by internal member ID and keep names, phones, and service notes inside locked admin tables.',
+        '**Real saves vs clicks:** On iOS, count `POST /registrations` minus `DELETE` and APNs `410 Gone`. Label lacking callbacks as click proxies.',
+        '**Fixed monthly cohorts:** Track join-month cohorts (e.g., `N = 100`) over 60 or 90 days. Illustrative example: 68 active saves, 35 repeats, 12 redemptions -> report **35/100 (35%)**, never "35% lift" without a baseline.',
+        '**Data minimization:** Per [W3C rules](https://www.w3.org/TR/privacy-principles/#data-minimization), log cohorts by internal ID without PII.',
       ],
     },
     {
       type: 'table',
-      caption: 'Clean loyalty cohort metrics vs common reporting mistakes.',
-      columns: ['Metric', 'Server event to log', 'Mistake to avoid'],
+      caption: 'Clean loyalty cohort metrics vs reporting mistakes.',
+      columns: ['Metric', 'Server event', 'Mistake to avoid'],
       rows: [
-        [
-          'Enrolled.',
-          'Member account saved with terms.',
-          'Counting page views as members.',
-        ],
-        [
-          'Saved pass.',
-          'Device callback minus removals.',
-          'Calling button clicks active installs.',
-        ],
-        [
-          'Repeat visit.',
-          'Paid visit within 60 or 90 days.',
-          'Claiming causal lift without a baseline.',
-        ],
-        [
-          'Redeemed perk.',
-          'Server-verified reward on closed bill.',
-          'Counting unused perks as new sales.',
-        ],
+        ['Enrolled', 'Account saved with terms', 'Counting page views'],
+        ['Saved pass', 'Device callback minus removals', 'Treating clicks as installs'],
+        ['Repeat visit', 'Paid visit in 60 or 90 days', 'Claiming lift without baseline'],
+        ['Redeemed', 'Verified perk on closed bill', 'Counting unused perks as sales'],
       ],
     },
     {
@@ -354,15 +285,19 @@ export const walletLoyaltyPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Many owners ask whether they should skip Wallet cards and build a native iOS and Android app—or build both on day one. For most shops and service brands, shipping **Wallet passes plus a fast mobile web portal (`/card` and `/book`)** first wins on speed, budget, and sign-up rate.',
+      text: 'Most service brands should ship **Wallet passes plus a fast mobile web portal (`/card`, `/book`)** first. A pass shows live points and a lookup QR code. It also refreshes right on the lock screen. Back-of-pass links open `/book` or waivers with zero App Store delay. Add an Expo companion app only when weekly tasks outgrow a card. Examples include photo uploads, chat threads, or offline field forms. Keep both clients on one API via a [shared web and mobile backend](/solutions/web-mobile-shared-backend).',
     },
     {
-      type: 'p',
-      text: 'A pass does one job well: showing live points, surfacing a lookup QR code, and refreshing on the lock screen. When a buyer needs to move an appointment or sign a waiver, a tap on the back of the pass opens your web portal right away with zero App Store delay.',
-    },
-    {
-      type: 'p',
-      text: 'A native React Native / Expo app earns its cost in Phase 2 when members repeat rich tasks between visits—like uploading multiple inspo photos, chatting with stylists, or filling offline forms. Because both views share one PostgreSQL database, you never migrate balances later. Read our full guide on [Wallet passes vs a loyalty app](/blog/wallet-passes-vs-loyalty-app) to pick the right Phase 1 scope.',
+      type: 'table',
+      caption: 'Buyer-task decision matrix: smallest mobile surface that works.',
+      columns: ['Buyer task', 'Wallet pass only', 'Pass + web (/card & /book)', 'Pass + companion app'],
+      rows: [
+        ['5-second checkout join', 'Great (1 tap, no install)', 'Great + browser backup', 'Drop-off if app forced'],
+        ['Check stamps/credits', 'Great on lock screen', 'Same in Safari/Chrome', 'Must open app'],
+        ['Book or pay deposit', 'No calendar UI', 'Back link opens /book', 'Native weekly tabs'],
+        ['Photo upload / waivers', 'Not supported', 'Web wizard fits well', 'Best for weekly use'],
+        ['Offline field sync', 'Not supported', 'Weak offline storage', 'Local queue & sync'],
+      ],
     },
     {
       type: 'h2',
@@ -370,17 +305,13 @@ export const walletLoyaltyPost: BlogPost = {
       text: 'Account custody, security, and pre-launch checklist',
     },
     {
-      type: 'p',
-      text: 'Before launching any business Wallet program, check five core safeguards:',
-    },
-    {
       type: 'ul',
       items: [
-        '**Own your issuer accounts:** Register your Apple Developer account (`$99/year`) and Google Wallet Console under your own company name so you control every Pass Type ID and `LoyaltyClass`.',
-        '**Use random barcode tokens:** Never put raw emails, phone numbers, or simple counters (`id=14`) inside a pass QR code. Use random tokens and check reward rights on your server.',
-        '**Ship a web `/card` backup:** Give buyers without Apple Wallet or Google Play—and anyone with a new phone—a browser page showing the same stamps and a fresh save link.',
-        '**Track annual cert dates:** Apple Pass Type ID certs expire every year. Set a 30-day alert and test updates on a real iPhone so saved cards never freeze.',
-        '**Lock scope with a fixed quote:** Every custom Wallet build we ship uses a written [fixed project quote](/pricing) with clear milestones, zero hourly billing, and 100% code handover.',
+        '**Own issuer accounts:** Register Apple Developer (`$99/yr`) and Google Wallet Console under your company.',
+        '**Random barcode tokens:** Never encode emails, phones, or sequential IDs in QR payloads.',
+        '**Web `/card` backup:** Support non-Wallet phones and device switches.',
+        '**Cert renewal alerts:** Alert 30 days before annual Pass Type ID expiry and test updates on iOS.',
+        '**Fixed milestone quote:** See [fixed project quotes](/pricing)—zero hourly billing, 100% code handover.',
       ],
     },
     {
@@ -391,51 +322,51 @@ export const walletLoyaltyPost: BlogPost = {
     {
       type: 'ul',
       items: [
-        '[Apple Developer — Apple Wallet Get Started](https://developer.apple.com/wallet/get-started/) — Pass Type IDs and signed bundles.',
-        '[Apple Developer — Adding a Web Service to Update Passes](https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes) — Device callbacks and APNs refresh.',
-        '[Google for Developers — How Google Wallet Loyalty Classes and Objects Work](https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work) — Shared classes vs member objects.',
-        '[Google for Developers — LoyaltyObject REST Reference](https://developers.google.com/wallet/reference/rest/v1/loyaltyobject) — Points, barcodes, and state fields.',
-        '[W3C — Privacy Principles: Data Minimization](https://www.w3.org/TR/privacy-principles/#data-minimization) — Keeping pass and cohort data minimal.',
+        '[Apple Wallet Get Started](https://developer.apple.com/wallet/get-started/)',
+        '[PassKit Web Service Updates](https://developer.apple.com/documentation/walletpasses/adding-a-web-service-to-update-passes)',
+        '[Google Wallet Classes & Objects](https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work)',
+        '[Google LoyaltyObject REST](https://developers.google.com/wallet/reference/rest/v1/loyaltyobject)',
+        '[W3C Data Minimization](https://www.w3.org/TR/privacy-principles/#data-minimization)',
       ],
     },
     {
       type: 'cta',
       title: 'Scope an owned Apple & Google Wallet loyalty system.',
-      text: 'Tell us how your team books visits or rings up orders today. We will map out a fixed-quote Wallet integration with clean database sync.',
+      text: 'Share your booking or POS setup for a written fixed-quote Wallet scope.',
       ctaLabel: 'Request your written Wallet scope',
-      href: '/contact?service=mobile-app-development',
+      href: '/contact?service=apple-google-wallet-development',
     },
   ],
   faqs: [
     {
-      question: 'Do customers need to install an app to save Apple or Google Wallet loyalty cards?',
+      question: 'Do customers need to install an app to save Wallet loyalty cards?',
       answer:
-        'No. Apple Wallet is built into iPhones, and Google Wallet comes on Android phones with Google Play. Buyers tap one save link on a booking page, receipt, or text, while a web `/card` view covers any other phone.',
+        'No. Apple Wallet and Google Wallet ship on iPhone and Android. Buyers save via one link, with web `/card` covering other phones.',
     },
     {
-      question: 'When should a business rent a Wallet SaaS tool instead of building custom passes?',
+      question: 'When should a business rent Wallet SaaS instead of building custom passes?',
       answer:
-        'Rent a monthly SaaS tool when you want to test a basic punch card at one counter in a few days and do not mind scanning QR codes by hand. Build an owned system when stamps must fire from bookings or POS sales, or when multi-shop SaaS fees top a one-time build.',
+        'Rent SaaS for a fast solo-counter punch card with manual scans. Build custom when bookings/POS must sync automatically or multi-site SaaS fees overtake a fixed build.',
     },
     {
-      question: 'How do Apple Wallet and Google Wallet cards update when a customer earns a stamp?',
+      question: 'How do Apple and Google Wallet cards update after a stamp?',
       answer:
-        'Your server saves the new stamp count in PostgreSQL first. It then sends a silent HTTP/2 APNs push so iPhones pull the fresh `.pkpass` file, and sends a REST `PATCH` call to update the buyer’s Google `LoyaltyObject`.',
+        'PostgreSQL commits the new count first, then triggers a silent HTTP/2 APNs pull on iOS and a REST `PATCH` to the Google `LoyaltyObject`.',
     },
     {
-      question: 'Can someone fake a reward by showing a screenshot of a full stamp card?',
+      question: 'Can someone fake a reward with a screenshot?',
       answer:
-        'Not when checkout checks the server. The card art and QR code only look up the member ID. Staff or the POS check live server stamps and mark the reward used once.',
+        'No. QR tokens only look up the member ID; staff or POS verify the live server balance and redeem once.',
     },
     {
-      question: 'What happens to installed Apple Wallet passes if our signing certificate expires?',
+      question: 'What happens if the Apple Pass Type ID certificate expires?',
       answer:
-        'Cards already saved on iPhones stay visible, but your server cannot sign new `.pkpass` files or push stamp updates until you renew the Pass Type ID cert in your Apple account.',
+        'Saved cards stay visible on iPhones, but new passes and updates fail until you renew under the same Pass Type ID.',
     },
     {
-      question: 'How do we measure whether Wallet loyalty cards improve customer retention?',
+      question: 'How do we measure Wallet retention honestly?',
       answer:
-        'Group sign-ups by join month and track a fixed 60-day or 90-day window. Split link clicks from real device saves, paid repeat visits, and used perks, and compare against a pre-launch baseline before claiming causal lift.',
+        'Track join-month cohorts over 60 or 90 days, separating clicks from real device saves, repeat visits, and redemptions against a baseline.',
     },
   ],
   published: true,

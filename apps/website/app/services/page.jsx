@@ -17,7 +17,6 @@ import {
 } from '../../../../content/pricing';
 import {
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildItemListSchema,
   buildMetadata,
 } from '../../../../lib/seo';
@@ -140,7 +139,6 @@ export default function ServicesHubPage() {
     url: '/services',
     items: services.map((s) => ({ name: s.title, url: `/services/${s.slug}` })),
   });
-  const faqSchema = buildFaqSchema(hubFaqs);
 
   return (
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={getPageMeta('/services')?.evidence?.length}>
@@ -151,10 +149,6 @@ export default function ServicesHubPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <Container>

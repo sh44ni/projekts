@@ -20,8 +20,8 @@ export const searchEngineOptimizationService: ServiceItem = {
     'Search Console indexing fixes',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -149,7 +149,7 @@ export const searchEngineOptimizationService: ServiceItem = {
     {
       title: 'Linking organic leads to owned CRMs.',
       body:
-        'Clicks do not pay bills if enquiries sit in messy inboxes. We route search forms into [spreadsheet-to-custom-CRM workflows](/solutions/spreadsheet-to-custom-crm) so staff track every quote.',
+        'Clicks do not pay bills if enquiries sit in messy inboxes. We route search forms into [custom CRM workflows](/services/custom-software-development) so staff track every quote.',
       example:
         'Need a one-time App Router teardown first? Start with our fixed-quote [Next.js SEO audit](/services/nextjs-seo-audit).',
     },
@@ -185,17 +185,18 @@ export const searchEngineOptimizationService: ServiceItem = {
   bodySections: [
     {
       id: 'local-small-business-seo-foundation',
-      h2: 'How local and small business SEO brings steady customer enquiries',
+      h2: 'How does local and small business SEO generate steady enquiries?',
       paragraphs: [
-        'Small business buyers rarely search for technical buzzwords. They search for the exact service they need in their city or region. We structure clear service pages, local landing hubs, and Google Business alignment so nearby customers find accurate hours, proof, and a direct booking or quote link.',
+        'Local SEO converts nearby buyer intent by matching dedicated service and city pages to clear business proof, accurate hours, and crawlable server HTML. Combining genuine regional copy with Google Business alignment and fast enquiry forms lets nearby customers discover your business without paying per click on every search.',
         'Every local page carries genuine service scope, real client proof, and direct enquiry paths rather than thin city-swapped clones. Underneath that plain-language copy, our engineers keep your HTML, canonicals, and schema clean.',
       ],
     },
     {
       id: 'technical-seo-audit-checklist',
-      h2: 'What our technical SEO audit checks in your code and Search Console',
+      h2: 'What does a technical SEO audit inspect in code and Search Console?',
       paragraphs: [
-        'Every monthly plan starts with a full crawl and repository check against [Google canonical rules](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and [Core Web Vitals targets](https://developers.google.com/search/docs/appearance/core-web-vitals). We report real baselines honestly—for instance, logging a 7.0s mobile LCP lab score on Glitz in Aug 2026 before moving metadata server-side and scheduling hero image compression.',
+        'A technical SEO audit checks crawl rules (`robots.txt`, XML sitemaps), HTTP status codes, raw server HTML, single-H1 hierarchy, self-referencing canonicals, linked JSON-LD schema, and Core Web Vitals field scores. Every finding maps straight to the source file and Search Console coverage state rather than a generic automated PDF.',
+        'We benchmark against [Google canonical rules](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and [Core Web Vitals targets](https://developers.google.com/search/docs/appearance/core-web-vitals) honestly—for example, logging a 7.0s mobile LCP lab score on Glitz in Aug 2026 before moving metadata server-side and scheduling hero image compression.',
       ],
       h3s: [
         {
@@ -218,18 +219,18 @@ export const searchEngineOptimizationService: ServiceItem = {
     },
     {
       id: 'why-engineers-and-portfolio',
-      h2: 'Verified Search Console results across local and multi-city client builds',
+      h2: 'Why does engineering-led SEO ship fixes faster than content agencies?',
       paragraphs: [
-        'Because our search team works beside the developers building [web applications](/services/web-application-development), [custom software](/services/custom-software-development), and [product design](/services/product-design), technical fixes go live in days instead of quarters.',
+        'Content-only agencies send audit spreadsheets that stall in developer backlogs for months. Pairing search leads directly with engineers who ship [web applications](/services/web-application-development), [custom software](/services/custom-software-development), and [Next.js SEO audits](/services/nextjs-seo-audit) gets canonical, redirect, schema, and Core Web Vitals pull requests deployed in days.',
         'Alongside Glitz & Glamour Studio (7 North County city hubs and 5 active special-event pages) and Rise Up Roofing (81 canonical URLs paired with a 5-macro / 15-Kanban stage CRM), we build search-ready platforms for Himalaya Security Services (`himalayasecurity.com` multi-city hubs in Pakistan), Think On Trip (`thinkontrip.com` destination and visa routes in Oman), and Opulique Oman (`opuliqueoman.com` Product schema and catalog SEO).',
       ],
     },
     {
       id: 'scope-limits-and-verification',
-      h2: 'Search scope limits, honest timelines, and release verification',
+      h2: 'How much does ongoing SEO cost and how long do results take?',
       paragraphs: [
-        'A valid sitemap, clean schema, or 100/100 lab score never guarantees Google indexing or page-one rankings. We separate directly observed code defects from ranking hypotheses and never mix client numbers with agency baselines.',
-        'Before every release, we check your full URL list, HTTP status codes, self-canonicals, H1s, and internal links on staging—see our [Next.js indexability guide](/blog/check-nextjs-page-indexability) and [Next.js vs WordPress comparison](/blog/nextjs-vs-wordpress-for-business-sites-portals). Review monthly terms on our [pricing page](/pricing) or request a Search Console review via [contact](/contact?service=search-engine-optimization).',
+        'Illustrative ongoing SEO plans start **from $500/month** as a flat monthly plan sized to your URL count, engineering pull requests, and new page pace—final terms are scoped in writing. Indexation fixes typically show in Search Console within 2 to 4 weeks, while competitive rankings build over 3 to 6 months.',
+        'A valid sitemap, clean schema, or 100/100 lab score never guarantees page-one rankings. Before every release, we check your URL list, HTTP status codes, canonicals, H1s, and internal links on staging—see our [Next.js indexability guide](/blog/check-nextjs-page-indexability), review [monthly plans](/pricing), or start via [contact](/contact?service=search-engine-optimization).',
       ],
     },
   ],
@@ -275,7 +276,7 @@ export const searchEngineOptimizationService: ServiceItem = {
   ],
   costDrivers: {
     title: 'What shapes an SEO monthly contract scope',
-    status: 'Monthly contract',
+    status: 'From $500/mo (flat plan)',
     steps: [
       {
         code: '01',
@@ -325,7 +326,7 @@ export const searchEngineOptimizationService: ServiceItem = {
     {
       question: 'How much do your technical SEO services cost?',
       answer:
-        'Ongoing SEO runs on a fixed monthly plan sized to your URL count, codebase fixes, and content pace—with zero hourly billing. If you only want a one-off codebase diagnosis and fix sprint first, we quote that as a fixed project. Compare [monthly SEO plans and fixed quotes](/pricing).',
+        'Ongoing SEO runs on a flat monthly plan starting from $500/month, sized to your URL count, codebase fixes, and content pace—zero hourly billing. One-off App Router teardowns use a fixed [Next.js SEO audit](/services/nextjs-seo-audit) quote ($1,500–$3,500 illustrative band). Compare [monthly SEO plans and fixed quotes](/pricing).',
     },
     {
       question: 'Do your engineers write code fixes or only send audit spreadsheets?',

@@ -5,7 +5,7 @@ import SubpageLayout from '../../../../../components/shared/SubpageLayout';
 import BodyBlocks, { renderBodyBlock } from '../../../../../components/blog/BodyBlocks';
 import CostCalculator from '../../../../../components/tools/CostCalculator';
 import { getPublishedTools, getTool } from '../../../../../content/tools';
-import { buildMetadata, buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema } from '../../../../../lib/seo';
+import { buildMetadata, buildBreadcrumbSchema, buildWebPageSchema, buildWebApplicationSchema } from '../../../../../lib/seo';
 
 export const dynamicParams = false;
 
@@ -34,7 +34,28 @@ export default async function ToolPage({ params }) {
     { label: tool.title, href: `/tools/${tool.slug}` },
   ];
   const hasRichBody = Array.isArray(tool.body) && tool.body.length > 0;
-  const faqSchema = Array.isArray(tool.faqs) && tool.faqs.length > 0 ? buildFaqSchema(tool.faqs) : null;
+  const webAppSchema = buildWebApplicationSchema({
+    name: tool.seoTitle ?? tool.title,
+    description: tool.metaDescription ?? tool.description,
+    path: `/tools/${tool.slug}`,
+    category: 'BusinessApplication',
+    featureList:
+      tool.mode === 'tco'
+        ? [
+            'Multi-subscription SaaS vs custom software TCO comparison',
+            'Replace, keep, and unknown status flags with incomplete-estimate warnings',
+            'Separate card payment-processing fee isolation',
+            'Integer minor-unit math including USD, GBP, EUR, OMR, and PKR',
+            'URL-shareable scenario links, copy summary, and print view',
+          ]
+        : [
+            'Managed pass SaaS vs custom Apple & Google Wallet cost comparison',
+            '1 to 120 month horizon with break-even month calculation',
+            '1-click illustrative vendor presets',
+            'Multi-currency support (USD, GBP, EUR, OMR, PKR)',
+            'URL-shareable scenario links, copy summary, and print view',
+          ],
+  });
 
   return (
     <SubpageLayout breadcrumbs={breadcrumbs} evidenceCount={tool.evidence?.length}>
@@ -43,6 +64,11 @@ export default async function ToolPage({ params }) {
           <span className="pv-eyebrow">Your inputs. A transparent comparison.</span>
           <h1 className="pv-subpage-h1">{tool.title}</h1>
           <p className="pv-subpage-lead">{tool.description}</p>
+          {tool.updatedAt ? (
+            <p className="pv-growth-status">
+              Updated <time dateTime={tool.updatedAt}>{tool.updatedAt}</time>
+            </p>
+          ) : null}
           {!hasRichBody ? (
             <p>
               Start with zeros and enter comparable costs, or load the fictional worked example. Values stay in your browser and are not submitted to our CRM. We record tool-use events, not the amounts you enter.
@@ -165,12 +191,10 @@ export default async function ToolPage({ params }) {
           ),
         }}
       />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+      />
     </SubpageLayout>
   );
 }

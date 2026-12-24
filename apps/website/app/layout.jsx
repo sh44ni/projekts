@@ -1,8 +1,6 @@
 import './globals.css';
 import './growth.css';
-import { SITE } from '../../../content/site';
 import {
-  buildMetadata,
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from '../../../lib/seo';
@@ -12,12 +10,6 @@ import GoogleTagManager from '../../../components/analytics/GoogleTagManager';
 import DevReviewNotes from '../../../components/dev/DevReviewNotes';
 
 export const metadata = {
-  ...buildMetadata({
-    title: `Custom Software & AI Automation Company | ${SITE.name}`,
-    description:
-      'Custom software, web and mobile apps, startup MVPs, AI automation, technical SEO, and Google & Meta Ads built since 2021 with full code ownership.',
-    path: '/',
-  }),
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
   },

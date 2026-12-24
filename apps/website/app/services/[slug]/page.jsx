@@ -36,7 +36,6 @@ import {
   buildMetadata,
   buildServiceSchema,
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildWebPageSchema,
 } from '../../../../../lib/seo';
 
@@ -66,6 +65,7 @@ export async function generateMetadata({ params }) {
     description: service.metaDescription || service.shortLine,
     path: `/services/${service.slug}`,
     published: service.published,
+    noIndex: Boolean(service.noIndex),
   });
 }
 
@@ -129,7 +129,6 @@ export default async function ServiceDetailPage({ params }) {
 
   const serviceSchema = buildServiceSchema(service);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
-  const faqSchema = service.faqs?.length ? buildFaqSchema(service.faqs) : null;
   const reviewerRef = service.reviewedBy || service.reviewerId;
   const webPageSchema =
     service.author || reviewerRef
@@ -870,12 +869,6 @@ export default async function ServiceDetailPage({ params }) {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
     />
-    {faqSchema ? (
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-    ) : null}
     {webPageSchema ? (
       <script
         type="application/ld+json"

@@ -13,8 +13,8 @@ export const websiteMigrationUrlPreservationChecklistPost: BlogPost = {
   cluster: 'SEO & Ads',
   readingTime: '8 min read',
   publishedAt: '2026-11-30',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
   editorId: 'bilal-ahmed',
@@ -34,7 +34,7 @@ export const websiteMigrationUrlPreservationChecklistPost: BlogPost = {
   relatedServiceSlug: 'search-engine-optimization',
   relatedServiceSlugs: ['search-engine-optimization', 'nextjs-seo-audit'],
   relatedSolutionSlug: 'custom-booking-platform',
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedCaseStudySlug: 'rise-up-construction',
   proboScene: 'search-engine-optimization',
   sources: [
     {
@@ -334,7 +334,7 @@ export async function checkRedirects(origin, rules) {
     },
     {
       type: 'p',
-      text: 'Deploy your app build, redirect config, and 200-only sitemap.xml together. Keep the prior build artifact ready on your server—just as in a [spreadsheet-to-custom-crm rollout](/solutions/spreadsheet-to-custom-crm)—so you can roll back fast if a proxy rule breaks.',
+      text: 'Deploy your app build, redirect config, and 200-only sitemap.xml together. Keep the prior build artifact ready on your server—just as in a [custom software rollout](/services/custom-software-development)—so you can roll back fast if a proxy rule breaks.',
     },
     {
       type: 'ol',

@@ -207,7 +207,7 @@ export default function ToolsPage() {
             When a small team fits a standard SaaS tool for 90% of daily work, renting often costs less over two years. Both calculators show that clearly. Owned code wins when seat fees punish growth or split tools force manual copy-paste across bookings, contracts, and billing.
           </p>
           <p>
-            <InlineText text="Keep the limits in mind: neither tool guesses revenue lift or vendor price hikes. Nor does it replace a written project scope. For exact scope numbers, inspect our [fixed project quotes and monthly plans](/pricing), view [custom software development](/services/custom-software-development), or [send us your brief](/contact) for a 1-day reply." />
+            <InlineText text="Keep the limits in mind: neither tool guesses revenue lift or vendor price hikes. Nor does it replace a written project scope. For exact scope numbers, inspect our [fixed project quotes and monthly plans](/pricing), view [custom software development](/services/custom-software-development), try our free local-first Chrome capture studio [P-Snap](/products/p-snap), or [send us your brief](/contact) for a 1-day reply." />
           </p>
           <div className="pv-subpage-actions">
             <Link className="btn-secondary" href="/pricing">

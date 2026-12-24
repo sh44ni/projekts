@@ -2,6 +2,7 @@
 
 import { ViewTransition, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
+import { RESPONSIVE_SIZES, RESPONSIVE_SRCSETS } from '../../lib/responsive-srcsets';
 import { ArrowRightIcon } from './WorkStaticPrimitives';
 
 /**
@@ -132,6 +133,8 @@ export function WorkPreviewVisual({
         <img
           key={`out-${outgoingScreen.id}`}
           src={outgoingScreen.src}
+          srcSet={RESPONSIVE_SRCSETS[outgoingScreen.src]}
+          sizes={RESPONSIVE_SRCSETS[outgoingScreen.src] ? RESPONSIVE_SIZES : undefined}
           alt=""
           aria-hidden="true"
           width={outgoingScreen.width || 1440}
@@ -144,6 +147,8 @@ export function WorkPreviewVisual({
       <img
         key={activeScreen.id}
         src={activeScreen.src}
+        srcSet={RESPONSIVE_SRCSETS[activeScreen.src]}
+        sizes={RESPONSIVE_SRCSETS[activeScreen.src] ? RESPONSIVE_SIZES : undefined}
         alt={activeScreen.alt}
         width={activeScreen.width || 1440}
         height={activeScreen.height || 900}

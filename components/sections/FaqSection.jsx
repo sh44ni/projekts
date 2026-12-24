@@ -2,11 +2,9 @@ import Container from '../shared/Container';
 import Reveal from '../shared/Reveal';
 import ProboContextTrigger from '../ui/ProboContextTrigger';
 import { FAQ_ITEMS } from '../../content/faq';
-import { buildFaqSchema } from '../../lib/seo';
 
 export default function FaqSection({ items = FAQ_ITEMS }) {
   const safeItems = Array.isArray(items) && items.length > 0 ? items : FAQ_ITEMS;
-  const faqSchema = buildFaqSchema(safeItems);
 
   return (
     <section
@@ -14,10 +12,6 @@ export default function FaqSection({ items = FAQ_ITEMS }) {
       aria-labelledby="faq-heading"
       className="pv-section pv-section--spacious"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <Container>
         <div className="pv-faq-layout">
           <Reveal className="pv-faq-sidebar">

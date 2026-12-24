@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   calculateSubscriptionSavings,
   compareCosts,
@@ -84,6 +84,137 @@ const ILLUSTRATIVE_TCO_STATE = {
   ],
 };
 
+// Illustrative planning presets (dated 2026-12 — verify current vendor quote before budgeting)
+const TCO_VENDOR_PRESETS = [
+  {
+    id: 'jobnimbus-roofing',
+    label: 'JobNimbus / Roofing CRM',
+    state: {
+      currency: 'USD',
+      horizonMonths: 36,
+      existingSetupRemaining: '500',
+      buildCost: '22000',
+      migrationCost: '1500',
+      trainingCost: '1000',
+      customMonthlyCost: '200',
+      rows: [
+        {
+          id: 'jn-1',
+          name: 'Roofing CRM seats (illustrative, 10 users)',
+          billingCycle: 'monthly',
+          knownMonthlyTotal: '0',
+          baseFee: '0',
+          seats: '10',
+          perSeatFee: '75',
+          usageFee: '120',
+          status: 'replace',
+          isPaymentProcessing: false,
+        },
+        {
+          id: 'jn-2',
+          name: 'Accounting & email suite (kept)',
+          billingCycle: 'monthly',
+          knownMonthlyTotal: '70',
+          baseFee: '0',
+          seats: '0',
+          perSeatFee: '0',
+          usageFee: '0',
+          status: 'keep',
+          isPaymentProcessing: false,
+        },
+      ],
+    },
+  },
+  {
+    id: 'hubspot-sales',
+    label: 'HubSpot / Sales Stack',
+    state: {
+      currency: 'USD',
+      horizonMonths: 36,
+      existingSetupRemaining: '1000',
+      buildCost: '25000',
+      migrationCost: '2000',
+      trainingCost: '1500',
+      customMonthlyCost: '250',
+      rows: [
+        {
+          id: 'hs-1',
+          name: 'Sales Hub seats (illustrative, 10 seats)',
+          billingCycle: 'monthly',
+          knownMonthlyTotal: '0',
+          baseFee: '0',
+          seats: '10',
+          perSeatFee: '90',
+          usageFee: '150',
+          status: 'replace',
+          isPaymentProcessing: false,
+        },
+        {
+          id: 'hs-2',
+          name: 'Email & payroll (kept)',
+          billingCycle: 'monthly',
+          knownMonthlyTotal: '60',
+          baseFee: '0',
+          seats: '0',
+          perSeatFee: '0',
+          usageFee: '0',
+          status: 'keep',
+          isPaymentProcessing: false,
+        },
+      ],
+    },
+  },
+];
+
+const WALLET_VENDOR_PRESETS = [
+  {
+    id: 'fresha-loyalty',
+    label: 'Fresha / Salon Loyalty',
+    currency: 'USD',
+    values: {
+      months: '24',
+      adminRate: '25',
+      aSetup: '250',
+      aMonthly: '149',
+      aPeople: '0',
+      aPerPerson: '0',
+      aAdminHours: '4',
+      bSetup: '7500',
+      bMonthly: '60',
+      bPeople: '0',
+      bPerPerson: '0',
+      bAdminHours: '1',
+    },
+  },
+  {
+    id: 'square-loyalty',
+    label: 'Square Loyalty',
+    currency: 'USD',
+    values: {
+      months: '24',
+      adminRate: '25',
+      aSetup: '150',
+      aMonthly: '105',
+      aPeople: '0',
+      aPerPerson: '0',
+      aAdminHours: '2',
+      bSetup: '7500',
+      bMonthly: '60',
+      bPeople: '0',
+      bPerPerson: '0',
+      bAdminHours: '1',
+    },
+  },
+];
+
+const EXAMPLE_WALLET_STRINGS = Object.fromEntries(
+  Object.entries(EXAMPLE_WALLET).map(([k, v]) => [k, String(v)])
+);
+
+const ZERO_WALLET_STRINGS = Object.fromEntries(
+  Object.keys(EXAMPLE_WALLET).map((k) => [k, k === 'months' ? '24' : '0'])
+);
+
 function formatMoney(amount, currency) {
   const isOmr = currency === 'OMR';
   return new Intl.NumberFormat('en-US', {
@@ -94,14 +225,56 @@ function formatMoney(amount, currency) {
   }).format(amount);
 }
 
-function WalletCalculator() {
-  const [values, setValues] = useState(() =>
-    Object.fromEntries(
-      Object.keys(EXAMPLE_WALLET).map((k) => [k, k === 'months' ? '24' : '0'])
-    )
-  );
+function copyText(text, onDone) {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => onDone('copied'),
+      () => onDone('error')
+    );
+    return;
+  }
+  onDone('error');
+}
+
+function safeParamNum(params, key) {
+  const raw = params.get(key);
+  if (raw === null || raw.trim() === '') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 ? String(n) : null;
+}
+
+function WalletCalculator({ embed = false }) {
+  const [values, setValues] = useState(() => ({ ...EXAMPLE_WALLET_STRINGS }));
   const [currency, setCurrency] = useState('USD');
+  const [scenarioLabel, setScenarioLabel] = useState('Sample scenario');
   const [touched, setTouched] = useState(false);
+  const [actionStatus, setActionStatus] = useState('');
+
+  // Hydrate optional shareable query params on client mount (keeps SSR deterministic)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const cur = params.get('currency')?.toUpperCase();
+    const hasCustom =
+      params.has('months') ||
+      params.has('aSetup') ||
+      params.has('aMonthly') ||
+      params.has('bSetup') ||
+      params.has('bMonthly');
+    if (!cur && !hasCustom) return;
+    if (cur && CURRENCIES.includes(cur)) setCurrency(cur);
+    if (hasCustom) {
+      setValues((prev) => {
+        const next = { ...prev };
+        for (const k of ['months', 'adminRate', 'aSetup', 'aMonthly', 'aAdminHours', 'bSetup', 'bMonthly', 'bAdminHours']) {
+          const parsed = safeParamNum(params, k);
+          if (parsed !== null) next[k] = parsed;
+        }
+        return next;
+      });
+      setScenarioLabel('Shared link');
+    }
+  }, []);
 
   const result = useMemo(() => {
     try {
@@ -114,10 +287,83 @@ function WalletCalculator() {
   const money = (n) => formatMoney(n, currency);
   const update = (key, value) => {
     setValues((v) => ({ ...v, [key]: value }));
+    setScenarioLabel('');
+    setActionStatus('');
     if (!touched) {
       setTouched(true);
       trackEvent('tool_used', { tool: 'wallet' });
     }
+  };
+
+  const resetToZero = () => {
+    setValues({ ...ZERO_WALLET_STRINGS });
+    setScenarioLabel('');
+    setActionStatus('');
+  };
+
+  const loadPreset = (preset) => {
+    setCurrency(preset.currency);
+    setValues({ ...preset.values });
+    setScenarioLabel(`${preset.label} (illustrative)`);
+    setActionStatus('');
+    trackEvent('tool_example_loaded', { tool: 'wallet', preset: preset.id });
+  };
+
+  const handleCopyShareLink = () => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('currency', currency);
+    for (const k of ['months', 'adminRate', 'aSetup', 'aMonthly', 'aAdminHours', 'bSetup', 'bMonthly', 'bAdminHours']) {
+      url.searchParams.set(k, String(values[k] ?? '0'));
+    }
+    copyText(url.toString(), (state) => {
+      setActionStatus(state === 'copied' ? 'Share link copied.' : 'Could not copy link.');
+    });
+  };
+
+  const handleCopySummary = () => {
+    if (!result.data) return;
+    const d = result.data;
+    const text = [
+      `Wallet Loyalty Cost Summary (${currency}, ${d.months} months)`,
+      `- Managed pass SaaS: ${money(d.a.total)} (${money(d.a.setup)} setup, ${money(d.a.recurring)}/mo)`,
+      `- Custom Apple & Google Wallet: ${money(d.b.total)} (${money(d.b.setup)} setup, ${money(d.b.recurring)}/mo)`,
+      `- Difference: ${money(Math.abs(d.difference))} (${d.difference === 0 ? 'even' : d.difference > 0 ? 'custom lower' : 'SaaS lower'})`,
+      d.crossingMonth ? `- Break-even: Month ${d.crossingMonth}` : '- Break-even: None in model window',
+      `Calculator: https://projektsvision.com/tools/wallet-loyalty-cost-calculator`,
+    ].join('\n');
+    copyText(text, (state) => {
+      setActionStatus(state === 'copied' ? 'Summary copied.' : 'Could not copy summary.');
+    });
+  };
+
+  const handleOpenProbo = () => {
+    if (typeof window === 'undefined' || !result.data) return;
+    const d = result.data;
+    const summary = {
+      version: 1,
+      source: 'calculator',
+      mode: 'wallet',
+      currency,
+      horizonMonths: d.months,
+      saasTotal: d.a.total,
+      customTotal: d.b.total,
+      difference: d.difference,
+      crossingMonth: d.crossingMonth,
+      isIllustrativeExample: Boolean(scenarioLabel),
+    };
+    try {
+      window.sessionStorage?.setItem('pv_calc_share_v1', JSON.stringify(summary));
+    } catch {
+      // Ignore quota or private-browsing errors
+    }
+    window.dispatchEvent(
+      new CustomEvent('pv:open-probo', {
+        detail: { source: 'calculator', mode: 'wallet', horizonMonths: d.months, currency },
+      })
+    );
+    setActionStatus('Summary ready for Probo.');
+    trackEvent('tool_probo_handoff', { tool: 'wallet', currency, horizonMonths: d.months });
   };
 
   const field = (key, label, max = 1e9) => (
@@ -145,7 +391,10 @@ function WalletCalculator() {
           <select
             id="cost-currency"
             value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
+            onChange={(e) => {
+              setCurrency(e.target.value);
+              setActionStatus('');
+            }}
           >
             {CURRENCIES.map((c) => (
               <option key={c} value={c}>
@@ -156,21 +405,44 @@ function WalletCalculator() {
         </div>
         {field('months', 'Program horizon (months)', 120)}
         {field('adminRate', 'Staff hourly rate')}
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={() => {
-            setValues(
-              Object.fromEntries(
-                Object.entries(EXAMPLE_WALLET).map(([k, v]) => [k, String(v)])
-              )
-            );
-            trackEvent('tool_example_loaded', { tool: 'wallet' });
-          }}
-        >
-          Load pass example
-        </button>
+        <div className="pv-row-wrap">
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              setValues({ ...EXAMPLE_WALLET_STRINGS });
+              setScenarioLabel('Sample scenario');
+              setActionStatus('');
+              trackEvent('tool_example_loaded', { tool: 'wallet' });
+            }}
+          >
+            Load pass example
+          </button>
+          <button type="button" className="btn-secondary" onClick={resetToZero}>
+            Reset to zero
+          </button>
+        </div>
       </div>
+
+      <div className="pv-row-wrap" role="group" aria-label="Illustrative vendor presets">
+        <span className="pv-growth-status">Illustrative presets (2026-12, edit to match quote):</span>
+        {WALLET_VENDOR_PRESETS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            className="btn-secondary"
+            onClick={() => loadPreset(preset)}
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+
+      {scenarioLabel ? (
+        <div className="pv-card-note-box" role="note">
+          <strong>{scenarioLabel} loaded</strong> — edit any field or click Reset to zero. Fictional planning figures, not a Projekts Vision quote.
+        </div>
+      ) : null}
 
       <p id="cost-assumptions">
         Enter all loyalty figures in one currency. Numbers stay inside your browser with zero email gate.
@@ -198,12 +470,17 @@ function WalletCalculator() {
         ))}
       </div>
 
-      <div className="pv-cost-result" aria-live="polite" aria-atomic="true">
+      <div className="pv-cost-result pv-stack-md" aria-live="polite" aria-atomic="true">
         {result.error ? (
           <p role="alert">{result.error}</p>
         ) : (
           <>
-            <h2>{`Loyalty pass cost over ${result.data.months} months`}</h2>
+            <div className="pv-banner-row pv-banner-row--gap12">
+              <h2 className="pv-m-0">{`Loyalty pass cost over ${result.data.months} months`}</h2>
+              {scenarioLabel ? (
+                <span className="pv-work-bp-kicker">{scenarioLabel}</span>
+              ) : null}
+            </div>
             <dl className="pv-cost-totals">
               <div>
                 <dt>Managed pass SaaS</dt>
@@ -218,7 +495,7 @@ function WalletCalculator() {
                 <dd>{money(Math.abs(result.data.difference))}</dd>
               </div>
             </dl>
-            <p>
+            <p className="pv-m-0">
               {result.data.difference === 0
                 ? 'Both loyalty paths match at zero difference.'
                 : `${
@@ -227,9 +504,32 @@ function WalletCalculator() {
                       : 'Managed pass SaaS'
                   } costs less over this window.`}
             </p>
-            {result.data.crossingMonth && (
-              <p>{`Pass break-even near month ${result.data.crossingMonth}.`}</p>
+            {result.data.crossingMonth ? (
+              <p className="pv-m-0">{`Pass break-even near month ${result.data.crossingMonth}.`}</p>
+            ) : (
+              <p className="pv-m-0">No break-even crossing inside this recurring cost structure.</p>
             )}
+            <div className="pv-row-wrap pv-mt-4">
+              {!embed ? (
+                <button type="button" className="btn-primary" onClick={handleOpenProbo}>
+                  Review my wallet costs with Probo
+                </button>
+              ) : null}
+              <button type="button" className="btn-secondary" onClick={handleCopyShareLink}>
+                Copy share link
+              </button>
+              <button type="button" className="btn-secondary" onClick={handleCopySummary}>
+                Copy summary
+              </button>
+              <button type="button" className="btn-secondary" onClick={() => window.print()}>
+                Print summary
+              </button>
+              {actionStatus ? (
+                <span className="pv-growth-status" role="status">
+                  {actionStatus}
+                </span>
+              ) : null}
+            </div>
           </>
         )}
       </div>
@@ -237,19 +537,59 @@ function WalletCalculator() {
   );
 }
 
-function MultiSubscriptionTcoCalculator() {
-  const [currency, setCurrency] = useState('USD');
-  const [horizonMonths, setHorizonMonths] = useState(36);
-  const [existingSetupRemaining, setExistingSetupRemaining] = useState('0');
-  const [buildCost, setBuildCost] = useState('0');
-  const [migrationCost, setMigrationCost] = useState('0');
-  const [trainingCost, setTrainingCost] = useState('0');
-  const [customMonthlyCost, setCustomMonthlyCost] = useState('0');
-  const [rows, setRows] = useState(() => [makeEmptyRow(1)]);
-  const [nextRowId, setNextRowId] = useState(2);
-  const [isExampleLoaded, setIsExampleLoaded] = useState(false);
+function MultiSubscriptionTcoCalculator({ embed = false }) {
+  const [currency, setCurrency] = useState(ILLUSTRATIVE_TCO_STATE.currency);
+  const [horizonMonths, setHorizonMonths] = useState(ILLUSTRATIVE_TCO_STATE.horizonMonths);
+  const [existingSetupRemaining, setExistingSetupRemaining] = useState(
+    ILLUSTRATIVE_TCO_STATE.existingSetupRemaining
+  );
+  const [buildCost, setBuildCost] = useState(ILLUSTRATIVE_TCO_STATE.buildCost);
+  const [migrationCost, setMigrationCost] = useState(ILLUSTRATIVE_TCO_STATE.migrationCost);
+  const [trainingCost, setTrainingCost] = useState(ILLUSTRATIVE_TCO_STATE.trainingCost);
+  const [customMonthlyCost, setCustomMonthlyCost] = useState(
+    ILLUSTRATIVE_TCO_STATE.customMonthlyCost
+  );
+  const [rows, setRows] = useState(() => ILLUSTRATIVE_TCO_STATE.rows.map((r) => ({ ...r })));
+  const [nextRowId, setNextRowId] = useState(10);
+  const [scenarioLabel, setScenarioLabel] = useState('Sample scenario');
   const [touched, setTouched] = useState(false);
-  const [proboShared, setProboShared] = useState(false);
+  const [actionStatus, setActionStatus] = useState('');
+
+  // Hydrate optional shareable query params on client mount (keeps SSR deterministic)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const cur = params.get('currency')?.toUpperCase();
+    const horizon = Number(params.get('horizon'));
+    const build = safeParamNum(params, 'build');
+    const customMo = safeParamNum(params, 'customMo');
+    const replaced = safeParamNum(params, 'replaced');
+    if (!cur && !Number.isInteger(horizon) && build === null && customMo === null && replaced === null) {
+      return;
+    }
+    if (cur && CURRENCIES.includes(cur)) setCurrency(cur);
+    if (HORIZONS.includes(horizon)) setHorizonMonths(horizon);
+    if (build !== null) setBuildCost(build);
+    if (customMo !== null) setCustomMonthlyCost(customMo);
+    if (replaced !== null) {
+      setRows([
+        {
+          id: 'shared-1',
+          name: 'Replaced software stack (shared link)',
+          billingCycle: 'monthly',
+          knownMonthlyTotal: replaced,
+          baseFee: '0',
+          seats: '0',
+          perSeatFee: '0',
+          usageFee: '0',
+          status: 'replace',
+          isPaymentProcessing: false,
+        },
+      ]);
+      setNextRowId(2);
+    }
+    setScenarioLabel('Shared link');
+  }, []);
 
   const markUsed = () => {
     if (!touched) {
@@ -298,39 +638,43 @@ function MultiSubscriptionTcoCalculator() {
 
   const money = (n) => formatMoney(n, currency);
 
+  const applyTcoState = (state, label) => {
+    setCurrency(state.currency);
+    setHorizonMonths(state.horizonMonths);
+    setExistingSetupRemaining(state.existingSetupRemaining);
+    setBuildCost(state.buildCost);
+    setMigrationCost(state.migrationCost);
+    setTrainingCost(state.trainingCost);
+    setCustomMonthlyCost(state.customMonthlyCost);
+    setRows(state.rows.map((r) => ({ ...r })));
+    setScenarioLabel(label);
+    setActionStatus('');
+  };
+
   const updateRow = (id, patch) => {
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
-    setIsExampleLoaded(false);
-    setProboShared(false);
+    setScenarioLabel('');
+    setActionStatus('');
     markUsed();
   };
 
   const addRow = () => {
     setRows((prev) => [...prev, makeEmptyRow(nextRowId)]);
     setNextRowId((n) => n + 1);
-    setIsExampleLoaded(false);
-    setProboShared(false);
+    setScenarioLabel('');
+    setActionStatus('');
     markUsed();
   };
 
   const removeRow = (id) => {
     setRows((prev) => prev.filter((r) => r.id !== id));
-    setIsExampleLoaded(false);
-    setProboShared(false);
+    setScenarioLabel('');
+    setActionStatus('');
     markUsed();
   };
 
   const loadIllustrativeExample = () => {
-    setCurrency(ILLUSTRATIVE_TCO_STATE.currency);
-    setHorizonMonths(ILLUSTRATIVE_TCO_STATE.horizonMonths);
-    setExistingSetupRemaining(ILLUSTRATIVE_TCO_STATE.existingSetupRemaining);
-    setBuildCost(ILLUSTRATIVE_TCO_STATE.buildCost);
-    setMigrationCost(ILLUSTRATIVE_TCO_STATE.migrationCost);
-    setTrainingCost(ILLUSTRATIVE_TCO_STATE.trainingCost);
-    setCustomMonthlyCost(ILLUSTRATIVE_TCO_STATE.customMonthlyCost);
-    setRows(ILLUSTRATIVE_TCO_STATE.rows.map((r) => ({ ...r })));
-    setIsExampleLoaded(true);
-    setProboShared(false);
+    applyTcoState(ILLUSTRATIVE_TCO_STATE, 'Sample scenario');
     trackEvent('tool_example_loaded', { tool: 'tco' });
   };
 
@@ -343,8 +687,43 @@ function MultiSubscriptionTcoCalculator() {
     setCustomMonthlyCost('0');
     setRows([makeEmptyRow(1)]);
     setNextRowId(2);
-    setIsExampleLoaded(false);
-    setProboShared(false);
+    setScenarioLabel('');
+    setActionStatus('');
+  };
+
+  const handleCopyShareLink = () => {
+    if (typeof window === 'undefined' || !result.data) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('currency', currency);
+    url.searchParams.set('horizon', String(horizonMonths));
+    url.searchParams.set('build', String(buildCost || '0'));
+    url.searchParams.set('customMo', String(customMonthlyCost || '0'));
+    url.searchParams.set('replaced', String(result.data.replacedMonthly));
+    copyText(url.toString(), (state) => {
+      setActionStatus(state === 'copied' ? 'Share link copied.' : 'Could not copy link.');
+    });
+  };
+
+  const handleCopySummary = () => {
+    if (!result.data) return;
+    const d = result.data;
+    const text = [
+      `Custom Software TCO Summary (${d.currency}, ${d.horizonMonths} months)`,
+      `- Current software total: ${money(d.existingTotal)} (${money(d.replacedMonthly)}/mo replaced, ${money(d.retainedMonthly)}/mo kept)`,
+      `- Owned custom total: ${money(d.customTotal)} (${money(d.upfrontTotal)} upfront, ${money(d.customMonthlyCost)}/mo hosting & care)`,
+      `- Net difference: ${money(Math.abs(d.netSavings))} (${d.netSavings >= 0 ? 'estimated net savings' : 'SaaS lower'})`,
+      d.breakEvenMonth !== null ? `- Break-even: Month ${d.breakEvenMonth}` : '- Break-even: None under current rates',
+      d.unknownCount > 0 ? `- Unknown tools excluded: ${d.unknownCount}` : null,
+      d.paymentProcessingMonthly > 0
+        ? `- Payment processing isolated: ${money(d.paymentProcessingMonthly)}/mo`
+        : null,
+      `Calculator: https://projektsvision.com/tools/custom-software-tco-calculator`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    copyText(text, (state) => {
+      setActionStatus(state === 'copied' ? 'Summary copied.' : 'Could not copy summary.');
+    });
   };
 
   const handleOpenProbo = () => {
@@ -370,7 +749,7 @@ function MultiSubscriptionTcoCalculator() {
       netSavings: data.netSavings,
       breakEvenMonth: data.breakEvenMonth,
       paymentProcessingMonthly: data.paymentProcessingMonthly,
-      isIllustrativeExample: isExampleLoaded,
+      isIllustrativeExample: Boolean(scenarioLabel),
     };
     try {
       window.sessionStorage?.setItem('pv_calc_share_v1', JSON.stringify(summary));
@@ -386,7 +765,7 @@ function MultiSubscriptionTcoCalculator() {
         },
       })
     );
-    setProboShared(true);
+    setActionStatus('Summary ready for Probo.');
     trackEvent('tool_probo_handoff', {
       tool: 'tco',
       currency: data.currency,
@@ -404,7 +783,7 @@ function MultiSubscriptionTcoCalculator() {
             value={currency}
             onChange={(e) => {
               setCurrency(e.target.value);
-              setProboShared(false);
+              setActionStatus('');
               markUsed();
             }}
           >
@@ -418,11 +797,7 @@ function MultiSubscriptionTcoCalculator() {
 
         <div className="pv-cost-field">
           <span id="cost-horizon-label">Ownership horizon (months)</span>
-          <div
-            className="pv-cs-tab-row"
-            role="group"
-            aria-labelledby="cost-horizon-label"
-          >
+          <div className="pv-cs-tab-row" role="group" aria-labelledby="cost-horizon-label">
             {HORIZONS.map((m) => (
               <button
                 key={m}
@@ -431,7 +806,7 @@ function MultiSubscriptionTcoCalculator() {
                 className={`pv-cs-tab-btn${horizonMonths === m ? ' is-active' : ''}`}
                 onClick={() => {
                   setHorizonMonths(m);
-                  setProboShared(false);
+                  setActionStatus('');
                   markUsed();
                 }}
               >
@@ -442,30 +817,39 @@ function MultiSubscriptionTcoCalculator() {
         </div>
 
         <div className="pv-row-wrap">
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={loadIllustrativeExample}
-          >
+          <button type="button" className="btn-secondary" onClick={loadIllustrativeExample}>
             Load illustrative example
           </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={resetCalculator}
-          >
+          <button type="button" className="btn-secondary" onClick={resetCalculator}>
             Reset to zero
           </button>
         </div>
+      </div>
+
+      <div className="pv-row-wrap" role="group" aria-label="Illustrative vendor presets">
+        <span className="pv-growth-status">Illustrative presets (2026-12, edit to match quote):</span>
+        {TCO_VENDOR_PRESETS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              applyTcoState(preset.state, `${preset.label} (illustrative)`);
+              trackEvent('tool_example_loaded', { tool: 'tco', preset: preset.id });
+            }}
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
 
       <p id="cost-assumptions" className="pv-card-p pv-card-p--sm">
         Calculations run locally in your browser with zero email gate. Enter all figures in one currency. Card-processing fees stay separate from software subscriptions and are never counted as software savings.
       </p>
 
-      {isExampleLoaded ? (
+      {scenarioLabel ? (
         <div className="pv-card-note-box" role="note">
-          <strong>Illustrative example loaded:</strong> These fictional planning numbers demonstrate multi-subscription math and are not a Projekts Vision quote.
+          <strong>{scenarioLabel} loaded</strong> — edit any field or click Reset to zero. Fictional planning figures demonstrate multi-subscription math and are not a Projekts Vision quote.
         </div>
       ) : null}
 
@@ -517,9 +901,7 @@ function MultiSubscriptionTcoCalculator() {
                     <select
                       id={`sub-cycle-${row.id}`}
                       value={row.billingCycle}
-                      onChange={(e) =>
-                        updateRow(row.id, { billingCycle: e.target.value })
-                      }
+                      onChange={(e) => updateRow(row.id, { billingCycle: e.target.value })}
                     >
                       <option value="monthly">Monthly</option>
                       <option value="annual">Annual (normalized / 12)</option>
@@ -537,9 +919,7 @@ function MultiSubscriptionTcoCalculator() {
                       max={1e9}
                       step="any"
                       value={row.knownMonthlyTotal}
-                      onChange={(e) =>
-                        updateRow(row.id, { knownMonthlyTotal: e.target.value })
-                      }
+                      onChange={(e) => updateRow(row.id, { knownMonthlyTotal: e.target.value })}
                     />
                   </div>
                   <div className="pv-cost-field">
@@ -582,9 +962,7 @@ function MultiSubscriptionTcoCalculator() {
                       max={1e9}
                       step="any"
                       value={row.perSeatFee}
-                      onChange={(e) =>
-                        updateRow(row.id, { perSeatFee: e.target.value })
-                      }
+                      onChange={(e) => updateRow(row.id, { perSeatFee: e.target.value })}
                     />
                   </div>
                   <div className="pv-cost-field">
@@ -613,9 +991,7 @@ function MultiSubscriptionTcoCalculator() {
                         updateRow(row.id, { isPaymentProcessing: e.target.checked })
                       }
                     />
-                    <span>
-                      Card / payment processing fee (keep separate from software savings)
-                    </span>
+                    <span>Card / payment processing fee (keep separate from software savings)</span>
                   </label>
                   <button
                     type="button"
@@ -648,8 +1024,8 @@ function MultiSubscriptionTcoCalculator() {
               value={existingSetupRemaining}
               onChange={(e) => {
                 setExistingSetupRemaining(e.target.value);
-                setIsExampleLoaded(false);
-                setProboShared(false);
+                setScenarioLabel('');
+                setActionStatus('');
                 markUsed();
               }}
             />
@@ -673,8 +1049,8 @@ function MultiSubscriptionTcoCalculator() {
               value={buildCost}
               onChange={(e) => {
                 setBuildCost(e.target.value);
-                setIsExampleLoaded(false);
-                setProboShared(false);
+                setScenarioLabel('');
+                setActionStatus('');
                 markUsed();
               }}
             />
@@ -691,8 +1067,8 @@ function MultiSubscriptionTcoCalculator() {
               value={migrationCost}
               onChange={(e) => {
                 setMigrationCost(e.target.value);
-                setIsExampleLoaded(false);
-                setProboShared(false);
+                setScenarioLabel('');
+                setActionStatus('');
                 markUsed();
               }}
             />
@@ -709,16 +1085,14 @@ function MultiSubscriptionTcoCalculator() {
               value={trainingCost}
               onChange={(e) => {
                 setTrainingCost(e.target.value);
-                setIsExampleLoaded(false);
-                setProboShared(false);
+                setScenarioLabel('');
+                setActionStatus('');
                 markUsed();
               }}
             />
           </div>
           <div className="pv-cost-field">
-            <label htmlFor="tco-custom-monthly">
-              Monthly cloud hosting &amp; software care
-            </label>
+            <label htmlFor="tco-custom-monthly">Monthly cloud hosting &amp; software care</label>
             <input
               id="tco-custom-monthly"
               type="number"
@@ -729,8 +1103,8 @@ function MultiSubscriptionTcoCalculator() {
               value={customMonthlyCost}
               onChange={(e) => {
                 setCustomMonthlyCost(e.target.value);
-                setIsExampleLoaded(false);
-                setProboShared(false);
+                setScenarioLabel('');
+                setActionStatus('');
                 markUsed();
               }}
             />
@@ -747,9 +1121,7 @@ function MultiSubscriptionTcoCalculator() {
               <h2 className="pv-m-0">
                 {`Multi-subscription software TCO over ${result.data.horizonMonths} months`}
               </h2>
-              {isExampleLoaded ? (
-                <span className="pv-work-bp-kicker">Illustrative example</span>
-              ) : null}
+              {scenarioLabel ? <span className="pv-work-bp-kicker">{scenarioLabel}</span> : null}
             </div>
 
             {result.data.unknownCount > 0 ? (
@@ -808,16 +1180,23 @@ function MultiSubscriptionTcoCalculator() {
             </p>
 
             <div className="pv-row-wrap pv-mt-4">
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={handleOpenProbo}
-              >
-                Review my software costs with Probo
+              {!embed ? (
+                <button type="button" className="btn-primary" onClick={handleOpenProbo}>
+                  Review my software costs with Probo
+                </button>
+              ) : null}
+              <button type="button" className="btn-secondary" onClick={handleCopyShareLink}>
+                Copy share link
               </button>
-              {proboShared ? (
-                <span className="pv-growth-status">
-                  Summary ready for Probo.
+              <button type="button" className="btn-secondary" onClick={handleCopySummary}>
+                Copy summary
+              </button>
+              <button type="button" className="btn-secondary" onClick={() => window.print()}>
+                Print summary
+              </button>
+              {actionStatus ? (
+                <span className="pv-growth-status" role="status">
+                  {actionStatus}
                 </span>
               ) : null}
             </div>
@@ -828,9 +1207,9 @@ function MultiSubscriptionTcoCalculator() {
   );
 }
 
-export default function CostCalculator({ mode = 'tco' }) {
+export default function CostCalculator({ mode = 'tco', embed = false }) {
   if (mode === 'wallet') {
-    return <WalletCalculator />;
+    return <WalletCalculator embed={embed} />;
   }
-  return <MultiSubscriptionTcoCalculator />;
+  return <MultiSubscriptionTcoCalculator embed={embed} />;
 }

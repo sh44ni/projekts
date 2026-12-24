@@ -263,7 +263,7 @@ export function assertClientBuild(header: string | null) {
     },
     {
       type: 'p',
-      text: 'Before funding a store build, ask one hard question. Will buyers install a 40 MB app just to check stamps or appointment times? For loyalty cards and tickets, pairing mobile web checkout with [Wallet passes vs a loyalty app](/blog/wallet-passes-vs-loyalty-app) removes download drop-off.',
+      text: 'Before funding a store build, ask one hard question. Will buyers install a 40 MB app just to check stamps or appointment times? For loyalty cards and tickets, pairing mobile web checkout with [Wallet loyalty cards for business](/blog/apple-google-wallet-loyalty-cards-for-business) removes download drop-off.',
     },
     {
       type: 'p',

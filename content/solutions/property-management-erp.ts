@@ -31,8 +31,8 @@ export const propertyManagementErpSolution: Solution = {
     'landlord commission settlement system',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   published: true,
   evidence: [
@@ -159,7 +159,7 @@ export const propertyManagementErpSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Keeping due charges separate from cash received makes partial rent, advance deposits, and unit repair deductions easy to explain a year later. If your team still tracks rent in shared tabs, see how we run dry-run imports on our [spreadsheet to custom CRM](/solutions/spreadsheet-to-custom-crm) page.',
+      text: 'Keeping due charges separate from cash received makes partial rent, advance deposits, and unit repair deductions easy to explain a year later. If your team still tracks rent in shared tabs, see how we plan dry-run migrations inside our [custom software development](/services/custom-software-development) practice.',
     },
     {
       type: 'callout',
@@ -183,6 +183,24 @@ export const propertyManagementErpSolution: Solution = {
     {
       type: 'p',
       text: 'No user can delete a posted ledger row from the screen. Voiding a wrong entry sets `status = "cancelled"`, requires a typed `cancel_reason`, and removes that row from live totals while keeping the full audit trail.',
+    },
+    {
+      type: 'h2',
+      id: 'oman-gcc-pdc-installments-and-fm',
+      text: 'How do Oman/GCC PDC cheques, off-plan installments, and FM ticketing work?',
+    },
+    {
+      type: 'p',
+      text: 'GCC property portfolios run on post-dated cheques (PDCs), off-plan handover milestones, and multi-vendor maintenance requests—workflows generic Western SaaS tools ignore. We model PDC maturity queues, bounce-reissue alerts, installment schedules, and scoped tenant, owner, and FM vendor portals directly against your lease ledger so staff stop juggling spreadsheets and WhatsApp threads.',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**Post-Dated Cheque (PDC) maturity & bounce tracking:** Record bank name, cheque number, maturity date, deposit batch, and clear/bounced state. Bounced cheques reopen the lease balance automatically, trigger bilingual notice drafts, and preserve replacement cheque history.',
+        '**Off-plan installment milestone schedules:** Tie buyer `SaleContract` balances to construction stages (booking, foundation, handover, retention) instead of flat monthly rent rows, generating dated reminders and tax invoices as milestones come due.',
+        '**Tenant & owner self-service permissions:** Give tenants read-only rent schedules, receipt downloads, and ticket submission; give landlords occupancy and net payout statements for their own buildings only—never sibling owners’ ledgers.',
+        '**Facilities maintenance (FM) vendor ticketing:** Route AC, plumbing, and electrical tickets with photos, SLA deadlines, vendor work orders, and cost approval rules that post directly against the unit’s expense ledger.',
+      ],
     },
     {
       type: 'image',
@@ -254,6 +272,17 @@ export const propertyManagementErpSolution: Solution = {
           'Vendor cloud only.',
           'Your own VPS (SQLite WAL or clustered SQL).',
         ],
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'Illustrative 24-month comparison: Odoo/ERPNext vs per-unit SaaS vs owned custom property ERP (planning bands, exact fixed quote after scoping).',
+      columns: ['Dimension', 'Per-unit property SaaS', 'Odoo / ERPNext customization', 'Owned custom property ERP'],
+      rows: [
+        ['24-month cost shape', 'Scales per unit/user every month (often $18k–$60k+ across 200–500 units).', 'Lower license start, plus ongoing module/upgrade dev ($25k–$75k illustrative).', 'One-time Phase 1 build ($25k–$65k illustrative) + flat hosting & care; zero per-unit fees.'],
+        ['PDC & bounce workflows', 'Rarely native; manual spreadsheet trackers.', 'Requires third-party app or custom Python module.', 'Built straight into lease balance and receipt audit rows.'],
+        ['Arabic RTL & 3-decimal OMR', 'Often partial LTR translations or 2-decimal rounding.', 'Supported with careful localization testing.', 'Native EN/AR `dir="rtl"` UI, Arabic words in PDFs, exact baisa math.'],
+        ['Upgrade & lock-in risk', 'Vendor controls roadmap and annual price hikes.', 'Core version upgrades can break custom community plugins.', '100% client-owned repo, schema, and VPS/cloud deployment.'],
       ],
     },
     {

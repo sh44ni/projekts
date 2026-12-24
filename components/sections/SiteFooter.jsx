@@ -24,6 +24,7 @@ const SOLUTION_AND_PRICING_LINKS = [
 const RESOURCE_AND_COMPANY_LINKS = [
   { label: 'Guides & articles', href: '/blog' },
   { label: 'Tools & calculators', href: '/tools' },
+  { label: 'P-Snap Chrome Extension', href: '/products/p-snap' },
   { label: 'Software ownership calculator', href: '/tools/custom-software-tco-calculator' },
   { label: 'Wallet loyalty cost calculator', href: '/tools/wallet-loyalty-cost-calculator' },
   { label: 'About Projekts Vision', href: '/about' },
@@ -42,7 +43,7 @@ export default function SiteFooter({ services = SERVICES }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="pv-footer" role="contentinfo">
+    <footer className="pv-footer" role="contentinfo" data-nosnippet="">
       <Container>
         <div className="pv-footer-grid">
           <div className="pv-footer-brand">

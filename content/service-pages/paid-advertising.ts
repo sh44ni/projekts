@@ -23,6 +23,7 @@ export const paidAdvertisingService: ServiceItem = {
   updatedAt: '2026-12-01',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
+  noIndex: true,
   sources: [
     {
       label: 'Meta Marketing API: Deduplicate Pixel and Conversions API Events',
@@ -136,7 +137,7 @@ export const paidAdvertisingService: ServiceItem = {
     {
       title: 'Fast custom landing pages & CRM lead routing',
       body:
-        'Pair each ad group with a dedicated [web landing page](/services/web-application-development) and route form fills straight into [CRM lead qualification workflows](/solutions/crm-lead-qualification-automation).',
+        'Pair each ad group with a dedicated [web landing page](/services/web-application-development) and route form fills straight into [AI lead qualification workflows](/services/ai-automation).',
       example:
         'On Rise Up Roofing, Cloudflare Turnstile spam shields and a 5-macro, 15-Kanban stage CRM separate junk submissions from real inspection leads.',
     },
@@ -342,7 +343,7 @@ export const paidAdvertisingService: ServiceItem = {
     {
       question: 'How do you stop spam leads from ruining Smart Bidding?',
       answer:
-        'We add Cloudflare Turnstile or server checks on forms and fire conversion events only after backend validation succeeds. We can also route leads into a [custom CRM qualification queue](/solutions/crm-lead-qualification-automation).',
+        'We add Cloudflare Turnstile or server checks on forms and fire conversion events only after backend validation succeeds. We can also route leads into an [AI-assisted lead qualification queue](/services/ai-automation).',
     },
     {
       question: 'Do you require a 12-month lock-in or invent ROAS guarantees?',

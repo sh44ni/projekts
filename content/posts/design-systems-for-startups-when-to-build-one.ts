@@ -189,7 +189,7 @@ export interface ButtonProps {
     },
     {
       type: 'p',
-      text: 'Protecting runway means cutting decorative scope without cutting code quality, as shown in our [MVP build guide](/blog/what-is-an-mvp-and-how-do-you-build-one). Defer these four items until paying users prove demand:',
+      text: 'Protecting runway means cutting decorative scope without cutting code quality, as shown in our [MVP development service](/services/mvp-development). Defer these four items until paying users prove demand:',
     },
     {
       type: 'ul',

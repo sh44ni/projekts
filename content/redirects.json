@@ -13,7 +13,7 @@
   },
   {
     "source": "/blog/mobile-companion-app-vs-wallet-only-launch",
-    "destination": "/blog/wallet-passes-vs-loyalty-app"
+    "destination": "/blog/apple-google-wallet-loyalty-cards-for-business"
   },
   {
     "source": "/blog/loyalty-redemption-duplicate-event-prevention",
@@ -53,7 +53,7 @@
   },
   {
     "source": "/blog/ai-lead-qualification-rules-staff-review",
-    "destination": "/solutions/crm-lead-qualification-automation"
+    "destination": "/services/ai-automation"
   },
   {
     "source": "/blog/roofing-crm-requirements-inspection-to-estimate",
@@ -93,11 +93,11 @@
   },
   {
     "source": "/blog/spreadsheet-to-crm-migration-checklist",
-    "destination": "/solutions/spreadsheet-to-custom-crm"
+    "destination": "/services/custom-software-development"
   },
   {
     "source": "/blog/custom-crm-reporting-audit-trail-requirements",
-    "destination": "/solutions/spreadsheet-to-custom-crm"
+    "destination": "/services/custom-software-development"
   },
   {
     "source": "/blog/shared-web-mobile-backend-architecture",
@@ -118,5 +118,33 @@
   {
     "source": "/blog/software-agency-case-study-evidence-checklist",
     "destination": "/blog/how-to-choose-a-software-development-company-checklist"
+  },
+  {
+    "source": "/services/app-development",
+    "destination": "/services/mobile-app-development"
+  },
+  {
+    "source": "/services/ai-solutions",
+    "destination": "/services/ai-automation"
+  },
+  {
+    "source": "/services/digital-strategy",
+    "destination": "/services/search-engine-optimization"
+  },
+  {
+    "source": "/blog/wallet-passes-vs-loyalty-app",
+    "destination": "/blog/apple-google-wallet-loyalty-cards-for-business"
+  },
+  {
+    "source": "/blog/what-is-an-mvp-and-how-do-you-build-one",
+    "destination": "/services/mvp-development"
+  },
+  {
+    "source": "/solutions/spreadsheet-to-custom-crm",
+    "destination": "/services/custom-software-development"
+  },
+  {
+    "source": "/solutions/crm-lead-qualification-automation",
+    "destination": "/services/ai-automation"
   }
 ]

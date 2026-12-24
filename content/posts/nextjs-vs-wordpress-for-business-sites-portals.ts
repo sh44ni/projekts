@@ -13,8 +13,8 @@ export const nextjsVsWordpressPost: BlogPost = {
   cluster: 'SEO & Ads',
   readingTime: '9 min read',
   publishedAt: '2026-11-27',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'zeeshan-khan',
   reviewedBy: 'bilal-ahmed',
   editorId: 'zeeshan-khan',
@@ -34,7 +34,7 @@ export const nextjsVsWordpressPost: BlogPost = {
   relatedServiceSlug: 'web-application-development',
   relatedServiceSlugs: ['web-application-development', 'search-engine-optimization', 'nextjs-seo-audit'],
   relatedSolutionSlug: 'customer-self-service-portal',
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedCaseStudySlug: 'telal-al-bidaya',
   proboScene: 'web-application-development',
   sources: [
     {

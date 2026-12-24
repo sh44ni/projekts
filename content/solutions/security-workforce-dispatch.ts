@@ -34,6 +34,7 @@ export const securityWorkforceDispatchSolution: Solution = {
   updatedAt: '2026-12-01',
   lastReviewedAt: '2026-12-01',
   review: 'pending-sme',
+  noIndex: true,
   published: true,
   evidence: [
     {
@@ -273,7 +274,7 @@ export const securityWorkforceDispatchSolution: Solution = {
     {
       type: 'ol',
       items: [
-        '**Phase 1 — Corporate Inquiry CRM & Roster Engine:** Ship SLA lead routing (see [CRM lead qualification automation](/solutions/crm-lead-qualification-automation)), site risk briefs, shift overlap checks, RBAC roles, and clean imports via [spreadsheet to custom CRM migration](/solutions/spreadsheet-to-custom-crm).',
+        '**Phase 1 — Corporate Inquiry CRM & Roster Engine:** Ship SLA lead routing (see [AI workflow automation](/services/ai-automation)), site risk briefs, shift overlap checks, RBAC roles, and clean imports via [custom CRM development](/services/custom-software-development).',
         '**Phase 2 — Relief Swaps & Incident Logs:** Add mobile supervisor swap approvals, daily site incident logs, license expiry alerts, and client coverage summaries.',
         '**Phase 3 — City SEO Hubs, Check-Ins & Payroll Export:** Pair [technical search engine optimization](/services/search-engine-optimization) city hubs (see our [programmatic local SEO checklist](/blog/programmatic-local-seo-nextjs-technical-checklist)) with optional QR clock-ins or verified timesheet CSV exports.',
       ],

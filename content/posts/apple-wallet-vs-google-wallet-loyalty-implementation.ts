@@ -13,8 +13,8 @@ export const appleWalletVsGoogleWalletLoyaltyImplementationPost: BlogPost = {
   cluster: 'Wallet loyalty',
   readingTime: '9 min read',
   publishedAt: '2026-11-30',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   editorId: 'zeeshan-khan',
@@ -184,7 +184,30 @@ export const appleWalletVsGoogleWalletLoyaltyImplementationPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Note what the APNs push sends: an empty JSON body (`{}`) over HTTP/2 using your Pass Type ID cert as the topic. That push never holds the new stamp count. It just tells the iPhone to call routes #2 and #3.',
+      text: 'Note what the APNs push sends: an empty JSON body (`{}`) over HTTP/2 using your Pass Type ID cert as the topic. That push never holds the new stamp count. It just tells the iPhone to call routes #2 and #3. Apple also caps `locations` geofence pins at **10 GPS coordinates per `.pkpass`**, so multi-branch chains should embed the 10 nearest stores around each member rather than dumping every site.',
+    },
+    {
+      type: 'code',
+      lang: 'json',
+      caption: 'Minimal Apple Wallet pass.json structure with changeMessage alerts and 10-pin geofence limit.',
+      code: `{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.com.example.loyalty",
+  "teamIdentifier": "ABCDE12345",
+  "serialNumber": "m_0042",
+  "organizationName": "Example Studio",
+  "description": "VIP 10-Stamp Card",
+  "webServiceURL": "https://example.com/api/apple-wallet/",
+  "authenticationToken": "random-token-16-chars-min",
+  "locations": [
+    { "latitude": 33.1434, "longitude": -117.1661, "relevantText": "Check in to earn your stamp." }
+  ],
+  "storeCard": {
+    "primaryFields": [
+      { "key": "stamps", "label": "STAMPS", "value": "7 / 10", "changeMessage": "You now have %@ stamps." }
+    ]
+  }
+}`,
     },
     {
       type: 'code',
@@ -239,7 +262,21 @@ export async function getApplePass(req: Request, serial: string) {
     },
     {
       type: 'p',
-      text: 'Second, [Google Wallet push docs](https://developers.google.com/wallet/retail/loyalty-cards/use-cases/trigger-push-notifications) cap how many lock-screen alerts one object can fire in 24 hours. Also, NFC Smart Tap needs separate Google certification and supported POS readers. Test real phones and counter readers before promising tap-to-redeem.',
+      text: 'Second, [Google Wallet push docs](https://developers.google.com/wallet/retail/loyalty-cards/use-cases/trigger-push-notifications) cap how many lock-screen alerts one object can fire in 24 hours. Third, Google applies **Material You dynamic styling and dark-mode contrast checks** to `hexBackgroundColor` on the `LoyaltyClass`—so exact pastel or low-contrast hex codes can render darker than your Figma mockup. Test both light and dark Android themes on a real phone before finalizing card art. Also, NFC Smart Tap needs separate Google certification and supported POS readers.',
+    },
+    {
+      type: 'code',
+      lang: 'json',
+      caption: 'Partial Google Wallet LoyaltyObject PATCH payload preserving barcode and linksModuleData.',
+      code: `{
+  "loyaltyPoints": {
+    "label": "Stamps",
+    "balance": { "int": 7 }
+  },
+  "textModulesData": [
+    { "id": "reward_status", "header": "Next Reward", "body": "3 visits left for your VIP spin" }
+  ]
+}`,
     },
     {
       type: 'code',

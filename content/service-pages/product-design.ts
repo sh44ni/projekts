@@ -20,8 +20,8 @@ export const productDesignService: ServiceItem = {
     'accessible web app UI',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -185,9 +185,9 @@ export const productDesignService: ServiceItem = {
   bodySections: [
     {
       id: 'ux-audit-existing-products',
-      h2: 'UX audits for live web apps, portals, and checkout flows',
+      h2: 'When does a live web app need a UX audit instead of a redesign?',
       paragraphs: [
-        'If users drop out halfway through your booking form or message support to find basic actions, you rarely need a full rebrand. A focused UX audit traces each click, spots confusing labels or cramped tap zones, and gives your team ranked wireframe fixes.',
+        'Run a focused UX audit when users abandon forms, misclick crowded mobile tables, or message support for routine actions while your underlying product works. Tracing live drop-offs produces ranked wireframe fixes that reduce friction in small low-risk deploys without pausing roadmaps for a full visual rebrand.',
         'We inspect live screen recordings or funnel steps alongside your current code constraints. You get clear before-and-after flows that our engineers—or your own staff—can ship in small, low-risk updates.',
       ],
       h3s: [
@@ -203,17 +203,17 @@ export const productDesignService: ServiceItem = {
     },
     {
       id: 'accessibility-and-engineering-sync',
-      h2: 'WCAG 2.2 accessibility, bilingual layouts, and engineer handoff',
+      h2: 'How do WCAG 2.2 accessibility and engineer handoff prevent rework?',
       paragraphs: [
-        'Good interface craft starts with legibility and keyboard reach. We check text contrast, visible focus rings, clear input labels, and pointer target sizing against [W3C WCAG 2.2 standards](https://www.w3.org/TR/WCAG22/) (at least 24 by 24 CSS pixels on web) and [Apple touch guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) (44 by 44 points on mobile).',
-        'Because our designers sit beside the engineers who ship [startup MVP builds](/services/mvp-development), [web applications](/services/web-application-development), [mobile apps](/services/mobile-app-development), and [custom software](/services/custom-software-development), we catch API and database limits during wireframing. Read our [product design discovery-to-UI guide](/blog/product-design-process-discovery-to-dev-ready-ui) and [startup design systems guide](/blog/design-systems-for-startups-when-to-build-one) for deeper examples.',
+        'Every Figma file locks contrast ratios, visible focus rings, input labels, and touch targets (`24x24` CSS px per [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) and `44x44` pt per [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/accessibility)) alongside senior developer feasibility reviews. Catching API limits and bilingual RTL layout rules inside Figma prevents expensive backend rewrites mid-sprint.',
+        'Because our designers sit beside the engineers who ship [startup MVP builds](/services/mvp-development), [web applications](/services/web-application-development), [mobile apps](/services/mobile-app-development), and [custom software](/services/custom-software-development), we validate every state early. Read our [product design discovery-to-UI guide](/blog/product-design-process-discovery-to-dev-ready-ui) and [startup design systems guide](/blog/design-systems-for-startups-when-to-build-one) for deeper examples.',
       ],
     },
     {
       id: 'scope-boundaries-and-acceptance',
-      h2: 'Product design scope boundaries and acceptance checks',
+      h2: 'How much do product design services cost and what is included?',
       paragraphs: [
-        'Discovery maps real user tasks, screen hierarchy, and data rules before we polish colors or icons. Every written scope states which user roles, viewport sizes, accessibility checks, and research steps are included.',
+        'Illustrative Phase 1 planning bands for UI/UX and product design run **$4,000–$12,000**, covering task flows, clickable desktop and 390px mobile Figma prototypes, edge states, and semantic design tokens—final pricing is a written fixed quote after scoping. Upon completion, your company owns 100% of the Figma files and exported assets.',
         'Before final handoff, we walk through the primary task with you using realistic records, a 390px mobile frame, keyboard tabbing, and a recoverable error state. Review how fixed quotes work on our [pricing page](/pricing) or send your notes via [contact](/contact?service=product-design).',
       ],
     },
@@ -260,7 +260,7 @@ export const productDesignService: ServiceItem = {
   ],
   costDrivers: {
     title: 'What shapes UI/UX & product design fixed quotes',
-    status: 'Fixed project quote',
+    status: 'Illustrative $4k–$12k band',
     steps: [
       {
         code: '01',
@@ -302,14 +302,14 @@ export const productDesignService: ServiceItem = {
   relatedPostSlugs: [
     'product-design-process-discovery-to-dev-ready-ui',
     'design-systems-for-startups-when-to-build-one',
-    'what-is-an-mvp-and-how-do-you-build-one',
+    'web-app-vs-website-which-does-your-business-need',
     'how-much-does-custom-software-development-cost',
   ],
   faqs: [
     {
       question: 'How much do your product design services cost?',
       answer:
-        'UX audits, clickable prototypes, and UI token kits use a written fixed project quote based on your screens and user roles. We never bill by the hour. Ongoing product design support can run on a monthly plan—see [fixed quotes and monthly plans](/pricing).',
+        'Illustrative Phase 1 planning bands run $4,000–$12,000 for UX audits, clickable Figma prototypes, and UI token kits under a written fixed quote after scoping—never hourly billing. Ongoing product design support can run on a flat monthly plan—see [fixed quotes and monthly plans](/pricing).',
     },
     {
       question: 'Can we hire you for Figma UI/UX design before committing to code?',

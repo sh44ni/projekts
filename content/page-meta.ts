@@ -42,12 +42,12 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
       {
         type: 'metric',
         ref: '.local-seo/evidence/glitz.md',
-        note: 'Glitz & Glamour Studio verified Search Console performance (266 clicks and 11,851 impressions over 90 days; 64 of 69 sitemap URLs indexed as of Dec 1, 2026).',
+        note: 'Glitz & Glamour Studio verified booking desk (314 organic booking requests, 69 registered clients; Dec 16, 2026 snapshot) and Search Console export (266 clicks, 11,851 impressions over 90 days; 64/69 sitemap URLs indexed as of Dec 1, 2026).',
       },
       {
         type: 'metric',
         ref: '.local-seo/evidence/riseup.md',
-        note: 'Rise Up Roofing & Construction 5-macro / 15-Kanban stage CRM, AI Proposal Studio, and Oct 11, 2026 Search Console export (68 clicks, 24,081 impressions).',
+        note: 'Rise Up Roofing & Construction 5-macro / 15-Kanban stage CRM, AI Proposal Studio, 16 organic Google leads in 90 days, 21 active deals worth over $150,000 across all sources (Dec 16, 2026 snapshot), and Oct 11, 2026 Search Console export (68 clicks, 24,081 impressions).',
       },
       {
         type: 'code',
@@ -74,8 +74,8 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
       'Americas Oman Pakistan software team',
     ],
     searchIntent: 'commercial',
-    updatedAt: '2026-12-03',
-    lastReviewedAt: '2026-12-03',
+    updatedAt: '2026-12-24',
+    lastReviewedAt: '2026-12-24',
     ogTitle: 'About Us | Software Company Since 2021 | Projekts Vision',
     review: 'pending-sme',
     sources: [
@@ -262,8 +262,8 @@ export const PAGE_META: Record<string, SeoFields & { updatedAt?: string }> = {
       'custom software development for small business',
     ],
     searchIntent: 'commercial',
-    updatedAt: '2026-12-03',
-    lastReviewedAt: '2026-12-03',
+    updatedAt: '2026-12-24',
+    lastReviewedAt: '2026-12-24',
     ogTitle: 'Custom Business Software Development | Projekts Vision',
     review: 'pending-sme',
     sources: [

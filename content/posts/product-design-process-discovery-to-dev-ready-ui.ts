@@ -248,7 +248,7 @@ export const productDesignProcessPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'During an audit, we walk every core task on desktop and mobile screens. We log broken focus order, unclear labels, and missing error states, then deliver wireframe fixes your team can ship incrementally. Pair those updates with our [MVP build guide](/blog/what-is-an-mvp-and-how-do-you-build-one) and check our [written fixed project quotes](/pricing)—with zero hourly billing and 100% Figma ownership.',
+      text: 'During an audit, we walk every core task on desktop and mobile screens. We log broken focus order, unclear labels, and missing error states, then deliver wireframe fixes your team can ship incrementally. Pair those updates with our [MVP development service](/services/mvp-development) and check our [written fixed project quotes](/pricing)—with zero hourly billing and 100% Figma ownership.',
     },
     {
       type: 'h2',

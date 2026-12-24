@@ -264,9 +264,9 @@ export const roofingConstructionCrmSolution: Solution = {
     {
       type: 'ol',
       items: [
-        '**Phase 1 — Pipeline, RBAC & Import:** Launch PostgreSQL 16, the 15-stage Kanban board, 53 RBAC permissions, and dry-run imports from old sheets (see [spreadsheet to custom CRM](/solutions/spreadsheet-to-custom-crm)).',
+        '**Phase 1 — Pipeline, RBAC & Import:** Launch PostgreSQL 16, the 15-stage Kanban board, 53 RBAC permissions, and dry-run imports from old sheets (see [custom CRM development](/services/custom-software-development)).',
         '**Phase 2 — Inspections & Proposal Studio:** Ship mobile roof checklists, versioned price catalogs, Letter PDF exports, `/proposal/[id]`, and 7-page digital contracts.',
-        '**Phase 3 — Dispatch, Warranties & Search:** Connect crew calendars, coastal weather cards, `/warranty/[id]` portals, and [technical SEO](/services/search-engine-optimization) or [CRM lead qualification](/solutions/crm-lead-qualification-automation).',
+        '**Phase 3 — Dispatch, Warranties & Search:** Connect crew calendars, coastal weather cards, `/warranty/[id]` portals, and [technical SEO](/services/search-engine-optimization) or [AI lead routing](/services/ai-automation).',
       ],
     },
     {

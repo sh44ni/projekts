@@ -111,8 +111,10 @@ try {
     const phone=form.locator('#contact-phone');
     await form.locator('#contact-name').fill('Alex Example');
     await form.locator('#contact-email').fill('alex@example.test');
-    await form.locator('#contact-project-type').selectOption('other');
-    await phone.focus();
+    const otherPill=form.getByRole('button',{name:'AI / Other'});
+    await otherPill.click();
+    assert.equal(await otherPill.getAttribute('aria-pressed'),'true');
+    await form.locator('.pv-optional-toggle').focus();
     await page.keyboard.press('Tab');
     assert.ok(await box.evaluate(el=>document.activeElement===el));
     await page.keyboard.press('Space');
@@ -127,11 +129,18 @@ try {
     if (w!==320) {
       await box.check();
       await shot('opted-in');
-    } else await phone.fill('');
+    } else {
+      await phone.fill('');
+      await form.locator('button[type=submit]').click();
+      await page.locator('#contact-phone-error').waitFor();
+      await phone.fill('+96891234567');
+      assert.equal(await box.isChecked(),false);
+    }
     const response=page.waitForResponse(r=>r.url()===website+'/api/contact');
     await form.locator('button[type=submit]').click();
     const r=await response;
     assert.equal(r.request().postDataJSON().smsConsent,w!==320);
+    if (w===320) assert.equal(r.request().postDataJSON().phone,'+96891234567');
     const result=await r.json();
     assert.equal(r.status(),200,JSON.stringify(result));
     await page.getByText('Send another message').waitFor();

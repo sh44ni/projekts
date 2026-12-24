@@ -86,5 +86,9 @@ export default function ProboChatLoader() {
   }, [privateRoute]);
 
   if (privateRoute || !Widget) return null;
-  return <Widget initialOpenPayload={initialOpenPayload} />;
+  return (
+    <div data-nosnippet="">
+      <Widget initialOpenPayload={initialOpenPayload} />
+    </div>
+  );
 }

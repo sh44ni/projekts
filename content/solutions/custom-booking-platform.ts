@@ -251,7 +251,7 @@ export const customBookingPlatformSolution: Solution = {
         [
           'Request & intake queue.',
           'Service browse, photo upload, and staff review queue.',
-          'Triage rules and [CRM lead qualification](/solutions/crm-lead-qualification-automation) links.',
+          'Triage rules and [AI lead routing](/services/ai-automation) links.',
         ],
         [
           'Deposit booking engine.',

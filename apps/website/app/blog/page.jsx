@@ -72,12 +72,11 @@ const BLOG_CLUSTERS = [
     id: 'cluster-wallet-loyalty',
     title: 'Wallet loyalty architecture & passes.',
     intro:
-      'Customers hate downloading a separate app just to collect loyalty stamps at checkout. These four guides show you how native Apple Wallet and Google Wallet cards work from one backend database. Start with our pillar guide to compare custom Wallet passes against recurring loyalty SaaS tools. Then inspect how Apple PassKit signs .pkpass files and pushes silent lock-screen updates over APNs, while Google Wallet updates Loyalty Objects with RS256 tokens. You also see how an idempotent booking hook awards one stamp per completed visit—proven on Glitz & Glamour Studio in San Marcos, CA—and when a business needs a companion mobile app alongside lock-screen passes.',
+      'Customers hate downloading a separate app just to collect loyalty stamps at checkout. These three guides show you how native Apple Wallet and Google Wallet cards work from one backend database. Start with our pillar guide to compare custom Wallet passes against recurring loyalty SaaS tools and companion apps. Then inspect how Apple PassKit signs .pkpass files and pushes silent lock-screen updates over APNs, while Google Wallet updates Loyalty Objects with RS256 tokens. You also see how an idempotent booking hook awards one stamp per completed visit—proven on Glitz & Glamour Studio in San Marcos, CA.',
     pillarSlug: 'apple-google-wallet-loyalty-cards-for-business',
     orderedSlugs: [
       'apple-google-wallet-loyalty-cards-for-business',
       'apple-wallet-vs-google-wallet-loyalty-implementation',
-      'wallet-passes-vs-loyalty-app',
       'automatic-loyalty-stamps-after-appointment-completion',
     ],
   },
@@ -98,12 +97,11 @@ const BLOG_CLUSTERS = [
     id: 'cluster-custom-software',
     title: 'Custom software planning, MVPs & TCO.',
     intro:
-      'Software budgets slip when teams price a feature wish list instead of a clear daily workflow. These five planning guides help founders and operations leads scope builds with open eyes. You get a plain breakdown of what drives custom software quotes—roles, data imports, PDFs, and third-party APIs—plus a 24-month total cost model comparing per-seat SaaS bills against code you own. Use our 15-point checklist to vet engineering partners on real repository proof rather than slide decks. Finally, see how to ship a focused six-week MVP you will not throw away, and decide whether your team needs a marketing site or a full web app.',
+      'Software budgets slip when teams price a feature wish list instead of a clear daily workflow. These four planning guides help founders and operations leads scope builds with open eyes. You get a plain breakdown of what drives custom software quotes—roles, data imports, PDFs, and third-party APIs—plus a 24-month total cost model comparing per-seat SaaS bills against code you own. Use our 15-point checklist to vet engineering partners on real repository proof rather than slide decks, and decide whether your team needs a marketing site or a full web app.',
     orderedSlugs: [
       'how-much-does-custom-software-development-cost',
       'custom-software-vs-off-the-shelf-saas-tco-guide',
       'how-to-choose-a-software-development-company-checklist',
-      'what-is-an-mvp-and-how-do-you-build-one',
       'web-app-vs-website-which-does-your-business-need',
     ],
   },

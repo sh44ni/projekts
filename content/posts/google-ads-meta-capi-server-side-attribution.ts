@@ -13,8 +13,8 @@ export const capiPost: BlogPost = {
   cluster: 'SEO & Ads',
   readingTime: '10 min read',
   publishedAt: '2026-11-14',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
   editorId: 'bilal-ahmed',
@@ -32,7 +32,7 @@ export const capiPost: BlogPost = {
   ctaLabel: 'Audit your ad attribution & landing speed',
   relatedServiceSlug: 'paid-advertising',
   relatedServiceSlugs: ['paid-advertising', 'search-engine-optimization', 'web-application-development'],
-  relatedSolutionSlug: 'crm-lead-qualification-automation',
+  relatedSolutionSlug: 'custom-booking-platform',
   relatedCaseStudySlug: 'glitz-and-glamour-studio',
   proboScene: 'paid-advertising',
   sources: [
@@ -109,7 +109,7 @@ export const capiPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Relying solely on browser scripts (`gtag.js` and `fbevents.js`) breaks attribution in four predictable ways:',
+      text: 'Depending on device mix, consent opt-in rates, and ad-blocker share, browser-only scripts (`gtag.js` and `fbevents.js`) routinely drop **25% to 45%** of real mobile leads before ad platforms see them. Client tags break in four predictable ways:',
     },
     {
       type: 'ul',
@@ -217,6 +217,26 @@ export async function recordValidatedLead(reqBody: {
     },
     {
       type: 'h2',
+      id: 'meta-emq-score-recovery-table',
+      text: 'How do you lift Meta Event Match Quality from 4/10 to 8–9/10?',
+    },
+    {
+      type: 'p',
+      text: 'Event Match Quality (EMQ) scores how accurately Meta ties a server conversion back to a logged-in account. Sending only email typically stalls around 4/10 to 5/10. Pairing SHA-256 hashed email and E.164 phone with unhashed `_fbp`, `_fbc`, IP, and user agent lifts typical lead events into the 8/10 to 9/10 band.',
+    },
+    {
+      type: 'table',
+      caption: 'Illustrative Meta CAPI Event Match Quality (EMQ) progression by signal layer.',
+      columns: ['Signal combination sent in user_data', 'Hashing rule', 'Typical EMQ band', 'Why it matters'],
+      rows: [
+        ['Email (`em`) only', 'SHA-256 lowercase trimmed', '4.0–5.2 / 10', 'Misses buyers who booked using a work address instead of their social login email.'],
+        ['Email (`em`) + Phone (`ph`)', 'SHA-256 E.164 digits only', '6.0–7.1 / 10', 'Bridges work vs personal accounts across mobile leads.'],
+        ['`em` + `ph` + `client_ip_address` + `client_user_agent`', 'Hash `em`/`ph`; send IP & UA raw', '7.2–8.1 / 10', 'Adds session-level match confidence without touching cookies.'],
+        ['Full set + `_fbp` + `_fbc` + `external_id`', 'Never hash `_fbp` or `_fbc`', '8.2–9.3 / 10', 'Links click-level browser identity directly to the saved PostgreSQL lead.'],
+      ],
+    },
+    {
+      type: 'h2',
       id: 'google-enhanced-conversions-and-gclid',
       text: 'Google Ads Enhanced Conversions, GCLID, gbraid, and SHA-256 rules',
     },
@@ -303,7 +323,7 @@ export async function recordValidatedLead(reqBody: {
     },
     {
       type: 'p',
-      text: 'Save `gclid`, `gbraid`, `fbclid`, `utm_campaign`, and `landingUrl` on the CRM lead row. When staff mark a lead `inspection_scheduled` or `closed_won` later (see our [CRM lead qualification automation](/solutions/crm-lead-qualification-automation) page), upload that stage back to Google and Meta. Pair clean signals with fast SSR pages and [technical SEO](/services/search-engine-optimization), and review channel budgets in our [Google Ads vs Meta Ads guide](/blog/google-ads-vs-meta-ads-for-service-businesses).',
+      text: 'Save `gclid`, `gbraid`, `fbclid`, `utm_campaign`, and `landingUrl` on the CRM lead row. When staff mark a lead `inspection_scheduled` or `closed_won` later (see our [AI workflow automation services](/services/ai-automation)), upload that stage back to Google and Meta. Pair clean signals with fast SSR pages and [technical SEO](/services/search-engine-optimization), and review channel budgets in our [Google Ads vs Meta Ads guide](/blog/google-ads-vs-meta-ads-for-service-businesses).',
     },
     {
       type: 'h2',
@@ -321,8 +341,10 @@ export async function recordValidatedLead(reqBody: {
         'Mint one UUID `event_id` per saved SQL lead—never on raw button clicks.',
         'Send the exact same `event_id` to browser `fbq` (`eventID`) and Meta CAPI.',
         'Verify Meta **Test Events** receives both hits and marks one **Deduplicated**.',
+        'Check Meta Events Manager **Event Match Quality** reaches >= 8/10 after 48 hours of traffic.',
         'SHA-256 hash trimmed lowercase email and E.164 phone; keep `_fbp` and `_fbc` raw.',
         'Send matching `transaction_id` + hashed contact fields to Google Enhanced Conversions.',
+        'Open Google Ads **Enhanced Conversions Diagnostics** and confirm zero unhashed PII or formatting alerts.',
         'Wire explicit backend booking events instead of relying on passive dwell timers.',
         'Alert on non-`200` CAPI or Google API responses weekly to catch expired tokens.',
       ],

@@ -15,10 +15,9 @@ export function buildRobotsConfig(): RobotsConfig {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/crm', '/crm/', '/explorations'],
+      disallow: ['/api/', '/explorations'],
     },
     sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
   };
 }
 

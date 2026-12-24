@@ -15,7 +15,6 @@ import {
   buildMetadata,
   buildServiceSchema,
   buildBreadcrumbSchema,
-  buildFaqSchema,
   buildWebPageSchema,
 } from '../../../../../lib/seo';
 
@@ -33,6 +32,7 @@ export async function generateMetadata({ params }) {
         ogTitle: s.ogTitle,
         description: s.metaDescription ?? s.intro,
         path: `/solutions/${s.slug}`,
+        noIndex: Boolean(s.noIndex),
       })
     : { robots: { index: false } };
 }
@@ -53,7 +53,6 @@ export default async function SolutionPage({ params }) {
     ? s.title
     : s.title.charAt(0).toLowerCase() + s.title.slice(1);
   const hasRichBody = Array.isArray(s.body) && s.body.length > 0;
-  const faqSchema = Array.isArray(s.faqs) && s.faqs.length > 0 ? buildFaqSchema(s.faqs) : null;
   const webPageSchema =
     s.author || s.reviewedBy
       ? buildWebPageSchema({
@@ -300,12 +299,6 @@ export default async function SolutionPage({ params }) {
         ),
       }}
     />
-    {faqSchema ? (
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-    ) : null}
     {webPageSchema ? (
       <script
         type="application/ld+json"

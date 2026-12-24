@@ -20,8 +20,8 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   author: 'zeeshan-khan',
   reviewedBy: 'umar-farooq',
   reviewerId: 'umar-farooq',
-  updatedAt: '2026-12-16',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -172,34 +172,34 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   bodySections: [
     {
       id: 'small-business-crm-integrations',
-      h2: 'Custom software for small businesses, CRMs, and tool integrations',
+      h2: 'What does custom software solve for small businesses?',
       paragraphs: [
-        'Small and growing teams rarely need an oversized enterprise suite. They need custom business software that replaces manual quote sheets, tracks every client follow-up in one [custom CRM](/solutions/spreadsheet-to-custom-crm), and connects billing, calendar, and messaging tools cleanly.',
-        'Whether you are connecting an existing accounting app or replacing three overlapping per-seat tools, we scope Phase 1 around the daily bottlenecks costing your staff the most hours.',
+        'Custom business software replaces fragile spreadsheets, per-seat SaaS stacks, and repeated manual typing with one owned CRM, portal, or ERP built around your actual roles. Your team tracks leads, jobs, invoices, and approvals inside a single database with zero license fees per extra employee or location.',
+        'Whether you are connecting an existing accounting app or replacing three overlapping per-seat tools, we scope Phase 1 around the daily bottlenecks costing your staff the most hours. Review live workflow patterns in our [roofing and construction CRM](/solutions/roofing-construction-crm) and [property management ERP](/solutions/property-management-erp) blueprints.',
       ],
     },
     {
       id: 'architecture-migration-integrations',
-      h2: 'Custom software tables, data moves, and safe API sync',
+      h2: 'How do we migrate spreadsheet data and sync existing APIs?',
       paragraphs: [
-        'Good business software keeps core rules on the server. Web and phone views call a typed API that checks [OWASP access rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) on every request. Balances, retainers, and counts commit inside [PostgreSQL ACID transactions](https://www.postgresql.org/docs/current/transaction-iso.html), while single-office ERPs like Telal Al-Bidaya v2 run [SQLite Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html) on a private Linux VPS.',
-        'Following our [spreadsheet-to-custom-CRM steps](/solutions/spreadsheet-to-custom-crm), we clean bad dates, merge duplicate contacts, and match staging row counts against your books before cutover. Links to Stripe, S3, email, or [AI workflow automation](/services/ai-automation) use retry-safe webhook keys so network hiccups never bill twice.',
+        'Every migration cleans bad dates, merges duplicate contacts, and validates row counts in staging against your source sheets before cutover. Server routes enforce [OWASP access rules](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) on every request, committing financial balances inside [PostgreSQL ACID transactions](https://www.postgresql.org/docs/current/transaction-iso.html) or single-node [SQLite Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html).',
+        'Integrations with Stripe, S3, email, our [shared web and mobile backend](/solutions/web-mobile-shared-backend), or [AI workflow automation](/services/ai-automation) use retry-safe webhook keys so network hiccups never create duplicate invoices or lost updates. Need crawlable public portals alongside your internal desk? Pair launches with a [Next.js SEO audit](/services/nextjs-seo-audit).',
       ],
     },
     {
       id: 'pricing-ownership-leadership',
-      h2: 'Custom software pricing, code ownership, and senior leads',
+      h2: 'How much does custom business software cost and who owns it?',
       paragraphs: [
-        'Every build starts with a written fixed quote tied to clear milestones—never hourly billing. Read our [custom software cost guide](/blog/how-much-does-custom-software-development-cost) and compare [fixed quotes and monthly care plans](/pricing) before you commit.',
-        'At final payment, your company owns 100% of the Git repo, tables, and server docs. **Zeeshan Khan** and **Umar Farooq** lead every build directly; meet them on our [team page](/about) or use our [15-point software buyer checklist](/blog/how-to-choose-a-software-development-company-checklist).',
+        'Illustrative Phase 1 planning bands for custom software and internal ERPs run **$20,000–$60,000+**, depending on role complexity, VAT/tax math, API integrations, and data migration; final price is a written fixed quote after scoping. Upon final payment, your company owns 100% of the Git repository, database schema, and runbooks.',
+        'Read our [custom software cost guide](/blog/how-much-does-custom-software-development-cost) and compare [fixed quotes and monthly care plans](/pricing) before you commit. **Zeeshan Khan** and **Umar Farooq** lead every build directly; meet them on our [team page](/about) or use our [15-point software buyer checklist](/blog/how-to-choose-a-software-development-company-checklist).',
       ],
     },
     {
       id: 'fit-limits-acceptance',
-      h2: 'When custom software fits, real limits, and launch checks',
+      h2: 'When should you choose custom software over off-the-shelf SaaS?',
       paragraphs: [
-        'Pick a custom build when your price math, tax laws, or role rules break stock SaaS apps, and check our [24-month custom vs SaaS TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide). Name a clear owner for cloud hosting, backups, and API keys; if a stock tool already fits well, keep it.',
-        'Before handover, we verify four live staging checks with your lead: one full job from intake to bill, two restricted staff roles, a void or error case, and a reconciled sheet import.',
+        'Choose custom software when unique pricing math, local tax laws, strict role permissions, or climbing per-seat SaaS bills outgrow stock tools over 24 months. Keep off-the-shelf SaaS for standard payroll, email, or basic bookkeeping where custom code adds upkeep without competitive advantage.',
+        'Compare real 24-month break-even numbers in our [custom vs SaaS TCO guide](/blog/custom-software-vs-off-the-shelf-saas-tco-guide). Before handover, we verify four live staging checks with your lead: one full job from intake to bill, two restricted staff roles, a void or error case, and a reconciled sheet import.',
       ],
     },
     {
@@ -254,7 +254,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
   ],
   costDrivers: {
     title: 'Four factors that shape custom software cost',
-    status: 'Written quote drivers',
+    status: 'Illustrative $20k–$60k+ band',
     steps: [
       {
         code: '01',
@@ -299,7 +299,7 @@ export const customSoftwareDevelopmentService: ServiceItem = {
     {
       question: 'How much does custom software development cost?',
       answer:
-        'Each build is priced on a written fixed quote before work starts—never hourly. Read our [software cost guide](/blog/how-much-does-custom-software-development-cost) and check our [fixed quotes and monthly plans](/pricing).',
+        'Illustrative Phase 1 planning bands run $20,000–$60,000+ depending on workflow rules, API integrations, roles, and data migration. Final pricing uses a written fixed quote after scoping—never hourly billing. Read our [software cost guide](/blog/how-much-does-custom-software-development-cost) and check our [fixed quotes and monthly plans](/pricing).',
     },
     {
       question: 'When does custom software beat off-the-shelf SaaS?',

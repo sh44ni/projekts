@@ -19,8 +19,8 @@ export const bilingualContractSigningSolution: Solution = {
   searchIntent: 'commercial',
   author: 'zeeshan-khan',
   reviewedBy: 'christian-lavalle',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   intro:
     'Bilingual contract signing software ties lawyer-approved templates, server price math, mobile clause steps, and locked PDF files into one clear workflow. Instead of editing static two-language PDFs by hand, your team sends matched English, Spanish, or Arabic RTL deals straight from live order data.',
@@ -183,7 +183,7 @@ export const bilingualContractSigningSolution: Solution = {
     {
       type: 'table',
       caption: 'Four server controls that keep two-language contracts accurate.',
-      columns: ['Stage.', 'Manual PDF risk.', 'Controlled server rule.'],
+      columns: ['Stage', 'Manual PDF risk', 'Controlled server rule'],
       rows: [
         [
           'Template setup.',
@@ -198,7 +198,7 @@ export const bilingualContractSigningSolution: Solution = {
         [
           'Phone review.',
           'Signer skips past deposit and cancel clauses.',
-          'Require tap-to-initial checks on key clauses before unlocking the final sign box.',
+          'Require tap-to-initial checks on key clauses before enabling the final sign box.',
         ],
         [
           'After signing.',
@@ -222,6 +222,35 @@ export const bilingualContractSigningSolution: Solution = {
     },
     {
       type: 'h2',
+      id: 'rtl-shaping-hijri-pades-gcc-eid',
+      text: 'How do you verify Arabic PDF shaping, dual dates, PAdES seals, and GCC e-IDs?',
+    },
+    {
+      type: 'p',
+      text: 'Production bilingual contracts must pass four technical checks beyond screen translation: connected Arabic glyph shaping with diacritics inside exported PDFs, an explicit legal language-precedence clause, Gregorian/Hijri dual dates where required, and cryptographic SHA-256 or PAdES sealing verified independently of your web app. GCC organizations can also layer national e-ID sign-in on top.',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**Arabic RTL text-shaping & diacritics check:** Embed full Arabic OpenType fonts locally inside Chromium/Puppeteer and inspect test PDFs for disconnected letters, reversed punctuation, clipped *tashkeel* diacritics, and copy-paste Unicode order.',
+        '**Legal language-precedence clause:** Record explicitly which language version governs in case of ambiguity (for example, Arabic prevailing for local filings in Oman while English mirrors commercial schedules) and lock both versions to the same hash.',
+        '**Gregorian / Hijri dual date tracking:** Store UTC timestamps canonically and display formatted Gregorian + Hijri dates side by side on signature blocks and notice deadlines (noting official sighting differences where relevant).',
+        '**PAdES / SHA-256 sealing integrity:** Compute a SHA-256 digest of the final rendered PDF bytes upon countersignature and store it in your immutable audit log—or apply LTV-ready PAdES digital signatures via an accredited trust service provider.',
+      ],
+    },
+    {
+      type: 'table',
+      caption: 'GCC national e-ID integration options for custom bilingual contract workflows (verify current licensing and entity eligibility with each authority).',
+      columns: ['Country / Scheme', 'Typical integration pattern', 'Best fit', 'Key dependency'],
+      rows: [
+        ['Saudi Arabia — **Nafath**', 'OIDC / SSO identity verification linking verified national ID before signing.', 'High-value leases, HR, and regulated agreements in KSA.', 'Approved Saudi legal entity + integrator onboarding.'],
+        ['UAE — **UAE Pass**', 'OAuth 2.0 authentication plus qualified remote signing API where authorized.', 'Real estate, finance, and government-facing UAE flows.', 'Registered UAE entity + UAE Pass approval.'],
+        ['Oman — **PKI / Civil ID (TAM)**', 'Smart-card / mobile PKI verification alongside Civil ID record fields.', 'Oman tenancy, corporate, and attestation-bound deals.', 'Authorized Oman entity + certified PKI provider.'],
+        ['International / SMB — **Email + OTP + SHA-256**', 'Timed token link, mobile OTP, consent log, and locked PDF hash archive.', 'Event studios, agencies, and cross-border B2B contracts.', 'Local counsel confirms e-transaction rules apply.'],
+      ],
+    },
+    {
+      type: 'h2',
       id: 'revisions-private-archival-and-legal-boundaries',
       text: 'Post-sign changes, private S3 storage, and legal boundaries',
     },
@@ -242,7 +271,7 @@ export const bilingualContractSigningSolution: Solution = {
     },
     {
       type: 'p',
-      text: 'Your contract module can run on its own or link right into a [custom booking platform](/solutions/custom-booking-platform) and [CRM lead qualification queue](/solutions/crm-lead-qualification-automation). Check our [custom software cost guide](/blog/how-much-does-custom-software-development-cost) and see [how fixed project quotes work](/pricing).',
+      text: 'Your contract module can run on its own or link right into a [custom booking platform](/solutions/custom-booking-platform) and [AI workflow automation](/services/ai-automation). Check our [custom software cost guide](/blog/how-much-does-custom-software-development-cost) and see [how fixed project quotes work](/pricing).',
     },
     {
       type: 'ol',
@@ -280,7 +309,7 @@ export const bilingualContractSigningSolution: Solution = {
     {
       question: 'Can signers be required to initial key clauses before the final signature?',
       answer:
-        'Yes. In Glitz & Glamour Studio’s event wizard, signers move through 7 section groups (29 mobile steps) and tap 23 required initial boxes on deposits, cancel windows, travel fees, and health notes before the final sign button unlocks.',
+        'Yes. In Glitz & Glamour Studio’s event wizard, signers move through 7 section groups (29 mobile steps) and tap 23 required initial boxes on deposits, cancel windows, travel fees, and health notes before the final sign button becomes active.',
     },
     {
       question: 'Are custom e-signed contracts valid without paying per envelope for DocuSign?',

@@ -12,7 +12,7 @@ export function ArchitecturePreviewCard({ paused = false }) {
       aria-hidden="true"
     >
       {/* Illustrative sample data — fictional architecture metrics and nodes, not a client result */}
-      <header className="pv-mini-topbar">
+      <div className="pv-mini-topbar">
         <div className="pv-mini-title-wrap">
           <span className="pv-mini-brand-dot" />
           <span className="pv-mini-title">Core platform architecture</span>
@@ -24,7 +24,7 @@ export function ArchitecturePreviewCard({ paused = false }) {
           </span>
           <span className="pv-mini-pill pv-mini-pill--neutral">Production</span>
         </div>
-      </header>
+      </div>
 
       <div className="pv-arch-body">
         <div className="pv-mini-photo-strip">
@@ -181,7 +181,7 @@ export function RoadmapPreviewCard({ paused = false }) {
       aria-hidden="true"
     >
       {/* Illustrative sample data — fictional MVP milestones and checklist, not a client result */}
-      <header className="pv-mini-topbar">
+      <div className="pv-mini-topbar">
         <div className="pv-mini-title-wrap">
           <span className="pv-mini-brand-dot" />
           <span className="pv-mini-title">MVP launch tracker</span>
@@ -189,7 +189,7 @@ export function RoadmapPreviewCard({ paused = false }) {
         <div className="pv-mini-badges">
           <span className="pv-mini-pill pv-mini-pill--lavender">Scope locked · 6 weeks</span>
         </div>
-      </header>
+      </div>
 
       <div className="pv-roadmap-body">
         <div className="pv-mini-photo-strip">
@@ -307,7 +307,7 @@ export function DesignCanvasPreviewCard({ paused = false }) {
       aria-hidden="true"
     >
       {/* Illustrative sample data — fictional design canvas and multiplayer cursors, not a client result */}
-      <header className="pv-mini-topbar">
+      <div className="pv-mini-topbar">
         <div className="pv-mini-title-wrap">
           <span className="pv-mini-brand-dot" />
           <span className="pv-mini-title">Checkout flow · Specs</span>
@@ -329,7 +329,7 @@ export function DesignCanvasPreviewCard({ paused = false }) {
           </span>
           <span className="pv-mini-pill pv-mini-pill--neutral">Fit</span>
         </div>
-      </header>
+      </div>
 
       <div className="pv-canvas-workspace">
         <aside className="pv-canvas-rail">
@@ -444,7 +444,7 @@ export function SeoPreviewCard({ paused = false }) {
       aria-hidden="true"
     >
       {/* Illustrative sample data — fictional search inspector & SERP preview, not a client result */}
-      <header className="pv-mini-topbar">
+      <div className="pv-mini-topbar">
         <div className="pv-mini-title-wrap">
           <span className="pv-mini-brand-dot" />
           <span className="pv-mini-title">Search Discovery &amp; Technical SEO</span>
@@ -455,7 +455,7 @@ export function SeoPreviewCard({ paused = false }) {
             <span>Indexable</span>
           </span>
         </div>
-      </header>
+      </div>
 
       <div className="pv-seo-body">
         <div className="pv-seo-query-bar">
@@ -547,7 +547,7 @@ export function CampaignLabPreviewCard({ paused = false }) {
       aria-hidden="true"
     >
       {/* Illustrative sample data — fictional Google & Meta campaign structure, not a client result */}
-      <header className="pv-mini-topbar">
+      <div className="pv-mini-topbar">
         <div className="pv-mini-title-wrap">
           <span className="pv-mini-brand-dot" />
           <span className="pv-mini-title">Google Ads &amp; Meta Ads Campaign Lab</span>
@@ -559,7 +559,7 @@ export function CampaignLabPreviewCard({ paused = false }) {
             <span>CAPI + GA4</span>
           </span>
         </div>
-      </header>
+      </div>
 
       <div className="pv-campaign-body">
         <div className="pv-campaign-channels">

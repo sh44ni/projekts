@@ -898,6 +898,31 @@ export default function HeroSection() {
     let preIntroStylesCSet = false;
     const copyAlreadyRevealed = seekTimeParam === null;
 
+    let mobileHeroImg = null;
+    function ensureMobileHeroImg() {
+      if (typeof window === 'undefined' || !dom.proboBtn?.parentElement) return null;
+      if (mobileHeroImg && mobileHeroImg.isConnected) return mobileHeroImg;
+      const existing = dom.proboBtn.parentElement.querySelector('.probo-hero-mobile-img');
+      if (existing) {
+        mobileHeroImg = existing;
+        return existing;
+      }
+      const img = document.createElement('img');
+      img.className = 'probo-hero-mobile-img';
+      img.src = '/probo-hero-mobile.webp';
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      img.width = 800;
+      img.height = 800;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      img.setAttribute('fetchpriority', 'high');
+      dom.proboBtn.parentElement.insertBefore(img, dom.proboBtn);
+      mobileHeroImg = img;
+      return img;
+    }
+    if (window.innerWidth <= 768) ensureMobileHeroImg();
+
     function activateFallbackStage() {
       if (cancelled) return;
       fallbackActive = true;
@@ -915,11 +940,8 @@ export default function HeroSection() {
       if (dom.proboMount) {
         const staleCanvas = dom.proboMount.querySelector('canvas');
         if (staleCanvas) staleCanvas.remove();
-        dom.proboMount.style.backgroundImage = "url('/probo-hero-mobile.webp')";
-        dom.proboMount.style.backgroundSize = 'contain';
-        dom.proboMount.style.backgroundPosition = 'center bottom';
-        dom.proboMount.style.backgroundRepeat = 'no-repeat';
       }
+      ensureMobileHeroImg();
       if (dom.proboBtn) {
         dom.proboBtn.classList.remove('has-webgl');
         dom.proboBtn.classList.add('has-fallback');
@@ -1398,6 +1420,10 @@ export default function HeroSection() {
         dom.proboMount.style.backgroundSize = '';
         dom.proboMount.style.backgroundPosition = '';
         dom.proboMount.style.backgroundRepeat = '';
+      }
+      if (mobileHeroImg) {
+        mobileHeroImg.remove();
+        mobileHeroImg = null;
       }
       heroIO?.disconnect();
       flightResizeObserver?.disconnect();

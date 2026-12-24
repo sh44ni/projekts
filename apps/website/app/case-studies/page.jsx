@@ -16,7 +16,6 @@ import {
   buildMetadata,
   buildBreadcrumbSchema,
   buildCollectionPageSchema,
-  buildFaqSchema,
 } from '../../../../lib/seo';
 
 const CASE_STUDY_FAQS = [
@@ -91,7 +90,6 @@ export default function CaseStudiesIndexPage() {
     { label: 'Case Studies', href: '/case-studies' },
   ];
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
-  const faqSchema = buildFaqSchema(CASE_STUDY_FAQS);
   const collectionSchema = buildCollectionPageSchema({
     name: 'Software development case studies & client results',
     description:
@@ -112,10 +110,6 @@ export default function CaseStudiesIndexPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <Container>

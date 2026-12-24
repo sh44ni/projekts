@@ -493,8 +493,6 @@ export const CASE_STUDIES: CaseStudyWithMeta[] = [
     },
     relatedSolutions: [
       { slug: 'roofing-construction-crm', label: 'Explore the roofing and construction CRM blueprint' },
-      { slug: 'spreadsheet-to-custom-crm', label: 'See how teams move from spreadsheets to custom CRM' },
-      { slug: 'crm-lead-qualification-automation', label: 'Review automated CRM enquiry routing and SLAs' },
     ],
     relatedTools: [
       { slug: 'custom-software-tco-calculator', label: 'Compare per-seat CRM fees vs owned software' },

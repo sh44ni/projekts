@@ -28,11 +28,9 @@ export interface Solution extends SeoFields {
 
 import { salonLoyaltySoftwareSolution } from './salon-loyalty-software';
 import { customBookingPlatformSolution } from './custom-booking-platform';
-import { crmLeadQualificationAutomationSolution } from './crm-lead-qualification-automation';
 import { roofingConstructionCrmSolution } from './roofing-construction-crm';
 import { propertyManagementErpSolution } from './property-management-erp';
 import { recruitmentAgencyPortalSolution } from './recruitment-agency-portal';
-import { spreadsheetToCustomCrmSolution } from './spreadsheet-to-custom-crm';
 import { bilingualContractSigningSolution } from './bilingual-contract-signing';
 import { customerSelfServicePortalSolution } from './customer-self-service-portal';
 import { securityWorkforceDispatchSolution } from './security-workforce-dispatch';
@@ -43,11 +41,9 @@ import { webMobileSharedBackendSolution } from './web-mobile-shared-backend';
 export const SOLUTIONS: Solution[] = [
   salonLoyaltySoftwareSolution,
   customBookingPlatformSolution,
-  crmLeadQualificationAutomationSolution,
   roofingConstructionCrmSolution,
   propertyManagementErpSolution,
   recruitmentAgencyPortalSolution,
-  spreadsheetToCustomCrmSolution,
   bilingualContractSigningSolution,
   customerSelfServicePortalSolution,
   securityWorkforceDispatchSolution,

@@ -181,15 +181,15 @@ export const aiChatbotPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Custom code is not the right first step for every team. Rent an existing widget—launching in days with zero developer upkeep—if you use HubSpot or Salesforce, book fixed 30-minute Calendly calls, and all four conditions hold:',
+      text: 'Custom code is not step one for every team. Rent an existing widget—live in days with zero engineering upkeep—when HubSpot or Salesforce plus fixed 30-minute Calendly calls fit all four rules:',
     },
     {
       type: 'ul',
       items: [
-        '**Fixed single-resource slots:** Every call shares one length, with no multi-service math, chair pairing, or deposit holds.',
-        '**No photo triage:** Buyers pick a service from a list without uploading hair, nail, roof, or site photos.',
-        '**Low chat volume:** Per-seat or per-resolution SaaS tiers cost less than owning an API route.',
-        '**External link works:** Sending buyers to a separate Calendly tab or replying later by email does not hurt bookings.',
+        '**Single-length slots:** No multi-service duration math, chair pairing, or deposit holds.',
+        '**No photo triage:** Buyers pick from a list without uploading hair, nail, roof, or site photos.',
+        '**Low volume:** Per-seat or per-resolution SaaS pricing beats owning an API route.',
+        '**External link works:** Sending buyers to a separate booking tab does not hurt conversion.',
       ],
     },
     {
@@ -226,7 +226,7 @@ export const aiChatbotPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'An **AI lead qualification chatbot** triages group events and custom scopes before booking: date, headcount, location, and service mix. Save the raw message beside extracted fields so staff can verify every claim. Mark missing details—like an unstated budget or venue—as unknown instead of guessing intent. See our [CRM lead qualification automation](/solutions/crm-lead-qualification-automation) workflow.',
+      text: 'An **AI lead qualification chatbot** triages group events and custom scopes before booking: date, headcount, location, and service mix. Save the raw message beside extracted fields so staff can verify every claim. Mark missing details—like an unstated budget or venue—as unknown instead of guessing intent. See our [AI automation](/services/ai-automation) workflow.',
     },
     {
       type: 'h3',
@@ -299,15 +299,7 @@ export const aiChatbotPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Many chat widgets treat human takeover as a cosmetic UI toggle that hides the bot bubble while background webhooks keep firing. Real takeover must change **who has server authority to act**.',
-    },
-    {
-      type: 'p',
-      text: 'Per [OWASP AI Agent Security rules](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), never trust a prompt rule ("stop replying if staff join") or model JSON flag as tool permission. Track thread ownership on the server—automated, waiting_for_staff, or staff_owned (isTakenOver = true)—and verify it both before calling the model and inside the PostgreSQL commit transaction.',
-    },
-    {
-      type: 'p',
-      text: 'That second check stops a subtle race: if the assistant queues a create_booking call for a bridal group and your front desk claims the thread half a second earlier, re-reading isTakenOver inside the SQL transaction aborts the stale AI write and surfaces the draft to staff.',
+      text: 'Many chat widgets treat takeover as a UI toggle hiding the bubble while background webhooks still fire. Real takeover changes **server write authority**. Per [OWASP AI Agent Security rules](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), never rely on prompt text alone—store thread ownership (`isTakenOver`) on the server and recheck it both before calling the model and inside the SQL commit transaction so queued AI writes abort if staff claim the thread mid-flight.',
     },
     {
       type: 'code',
@@ -431,7 +423,7 @@ export async function commitConciergeBooking(raw: unknown) {
     },
     {
       type: 'p',
-      text: 'Assign a clear business owner for **booking chatbot privacy and retention** before launch. Document how long chats and photos stay active, and verify how deletion reaches PostgreSQL rows, S3 buckets, and backups. If deletion requires a manual step, state that honestly instead of claiming automatic expiry. A localStorage sessionId avoids third-party ad cookies yet still links visits once a guest shares an email. Use commercial zero-training API keys, and treat minimization as engineering practice rather than legal advice.',
+      text: 'Assign an owner for **booking chatbot privacy and retention**, document active chat/photo lifetimes, and verify deletion across PostgreSQL, S3, and backups. Use zero-training commercial API keys and treat minimization as engineering hygiene rather than legal advice.',
     },
     {
       type: 'h2',
@@ -463,54 +455,54 @@ export async function commitConciergeBooking(raw: unknown) {
     {
       type: 'ul',
       items: [
-        '[OWASP Cheat Sheet Series — AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — Server-side tool permissions and human override boundaries.',
-        '[OWASP Cheat Sheet Series — Transaction Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html) — Binding user confirmation to exact reservation parameters.',
-        '[W3C — Privacy Principles: Data Minimization](https://www.w3.org/TR/privacy-principles/#data-minimization) — Restricting processor and telemetry payloads to required fields.',
-        '[OWASP Cheat Sheet Series — Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — Excluding tokens and sensitive records from diagnostic logs.',
+        '[OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)',
+        '[OWASP Transaction Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)',
+        '[W3C Data Minimization](https://www.w3.org/TR/privacy-principles/#data-minimization)',
+        '[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)',
       ],
     },
     {
       type: 'p',
-      text: 'If staff still check rooms and deposits by hand, start with [custom booking software](/solutions/custom-booking-platform) that both the desk and the bot can use.',
+      text: 'Still tracking rooms or deposits manually? Start with [custom booking software](/solutions/custom-booking-platform).',
     },
     {
       type: 'cta',
       title: 'Want an AI booking concierge wired to your live calendar?',
-      text: 'Send a few anonymized booking questions so we can scope where the assistant hands off to staff.',
+      text: 'Send anonymized booking questions to scope where AI hands off to staff.',
       ctaLabel: 'Scope your AI booking concierge',
       href: '/contact?service=ai-automation',
     },
   ],
   faqs: [
     {
-      question: 'When should we buy a SaaS booking chatbot instead of building a custom concierge?',
+      question: 'When should we buy a SaaS booking chatbot vs build custom?',
       answer:
-        'Buy a SaaS widget when your team books single-length calls on Calendly or HubSpot, needs no photo triage, and asks fixed qualification questions. Build an owned concierge when bookings depend on multi-service durations, live PostgreSQL holds, client photos, or unified admin takeover.',
+        'Rent SaaS for fixed Calendly/HubSpot calls without photo triage. Build custom for multi-service durations, live SQL holds, photos, or unified staff takeover.',
     },
     {
-      question: 'How do you stop an AI booking chatbot from double-booking slots?',
+      question: 'How do you prevent double-bookings in an AI chatbot?',
       answer:
-        'Treat every calendar read as an observation, bind guest confirmation to the exact service, date, time, and studio timezone, and recheck availability inside an atomic SQL transaction with a unique requestId before saving.',
+        'Treat reads as observations, bind confirmation to exact service/time/timezone, and recheck capacity inside an atomic SQL transaction with a unique `requestId`.',
     },
     {
-      question: 'What happens if human staff take over a chat while an AI booking write is queued?',
+      question: 'What if staff take over mid-flight while a booking write is queued?',
       answer:
-        'Thread ownership (isTakenOver) lives on the server and is rechecked inside the SQL commit transaction. If staff claimed the thread mid-flight, the server blocks the stale AI write and surfaces the draft for staff review.',
+        '`isTakenOver` is stored on the server and rechecked inside the SQL commit transaction, blocking stale AI writes and surfacing the draft to staff.',
     },
     {
-      question: 'What happens when a calendar API times out during appointment creation?',
+      question: 'What happens when a calendar API times out?',
       answer:
-        'Never fire a blind duplicate create call. Record an uncertain state under a stable requestId, check whether the first request succeeded before retrying, and show an honest pending notice if the provider cannot verify state immediately.',
+        'Record an uncertain state under a stable `requestId`, check whether the first write succeeded before retrying, and show a pending notice instead of creating duplicates.',
     },
     {
-      question: 'Are customer chat messages and uploaded photos used to train public AI models?',
+      question: 'Are customer chats and photos used to train public AI models?',
       answer:
-        'Not on commercial LLM API tiers configured for zero data training. We also cap image sizes, send only current turn context instead of full CRM histories, and keep raw chats out of analytics logs.',
+        'Not on zero-training commercial API tiers. We send current-turn context only, cap images, and strip raw chats from analytics logs.',
     },
     {
-      question: 'How is a custom AI chatbot for bookings and lead qualification priced?',
+      question: 'How is a custom AI booking concierge priced?',
       answer:
-        'We scope the concierge build, calendar tools, and staff takeover console under a written fixed project quote with zero hourly billing and full code handover, plus optional flat monthly tuning.',
+        'Fixed milestone project quote with zero hourly billing and full code handover, plus optional flat monthly tuning.',
     },
   ],
   published: true,

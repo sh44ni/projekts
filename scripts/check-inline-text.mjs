@@ -52,6 +52,30 @@ assert.deepEqual(unsafe, [
   { type: 'text', text: ' now.' },
 ]);
 
+// Inline code parsing (top-level, nested inside bold, empty & unclosed backticks)
+const codeTokens = parseInlineTokens('Run `npm test` and check **the `robots.txt` file** now.');
+assert.deepEqual(codeTokens, [
+  { type: 'text', text: 'Run ' },
+  { type: 'code', text: 'npm test' },
+  { type: 'text', text: ' and check ' },
+  {
+    type: 'bold',
+    text: 'the robots.txt file',
+    children: [
+      { type: 'text', text: 'the ' },
+      { type: 'code', text: 'robots.txt' },
+      { type: 'text', text: ' file' },
+    ],
+  },
+  { type: 'text', text: ' now.' },
+]);
+
+assert.deepEqual(parseInlineTokens('Empty `` ticks and unclosed `code stay plain.'), [
+  { type: 'text', text: 'Empty ' },
+  { type: 'text', text: '``' },
+  { type: 'text', text: ' ticks and unclosed `code stay plain.' },
+]);
+
 // Plain text unchanged
 const plain = parseInlineTokens('No markup here at all.');
 assert.deepEqual(plain, [{ type: 'text', text: 'No markup here at all.' }]);

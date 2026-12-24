@@ -145,7 +145,7 @@ const LEADER_PAGE_COPY = {
         src: '/case-studies/glitz/gsc-growth-verified.webp',
         alt: 'Glitz & Glamour Studio verified Search Console growth metrics scoped with Christian Lavalle',
         caption:
-          'Glitz & Glamour Studio verified Search Console export showing 266 clicks and 11,851 impressions over 90 days.',
+          'Glitz & Glamour Studio recorded 314 organic booking requests and 69 registered clients (Dec 16, 2026 snapshot; 266 clicks and 11,851 GSC impressions over 90 days as of Dec 1, 2026).',
       },
       {
         src: '/case-studies/riseup/san-diego-projects-map.webp',
@@ -225,7 +225,7 @@ const LEADER_PAGE_COPY = {
         kicker: 'San Marcos, CA · 64/69 Indexed URLs & Kitty 2.0 AI.',
         title: 'Glitz & Glamour Studio.',
         summary:
-          'Lifted Search Console results from 7/45 indexed URLs in May 2026 to 64/69 indexed URLs, 266 clicks, and 11,851 impressions in 90 days (as of Dec 1, 2026), alongside the 10-tool Kitty 2.0 vision chat.',
+          'Built the organic acquisition pipeline reaching 314 booking requests and 69 registered clients (Dec 16, 2026 snapshot; 64/69 indexed URLs, 266 clicks, and 11,851 GSC impressions as of Dec 1, 2026), alongside the 10-tool Kitty 2.0 vision chat.',
         linkHref: '/case-studies/glitz-and-glamour-studio',
         linkLabel: 'Read the Glitz & Glamour Studio case study.',
       },
@@ -233,7 +233,7 @@ const LEADER_PAGE_COPY = {
         kicker: 'California, USA · 81-URL Local SEO Sitemap.',
         title: 'Rise Up Roofing & Construction.',
         summary:
-          'Structured 81 canonical Next.js URLs across 16 roofing services and 32 city hubs, reaching 68 clicks and 24,081 impressions across 34 days as of Oct 11, 2026.',
+          'Structured 81 canonical Next.js URLs across 16 roofing services and 32 city hubs, driving 16 organic Google leads in 90 days and 21 active deals worth over $150,000 across all sources (Dec 16, 2026; 68 clicks and 24,081 GSC impressions as of Oct 11, 2026).',
         linkHref: '/case-studies/rise-up-construction',
         linkLabel: 'Read the Rise Up Roofing case study.',
       },
@@ -243,7 +243,7 @@ const LEADER_PAGE_COPY = {
         summary:
           'Guided multi-city commercial SEO for Himalaya Security, Product schema catalog indexing for Opulique Oman, and destination search hubs for Think On Trip.',
         linkHref: '/case-studies',
-        linkLabel: 'Review all 7 client platforms on case studies.',
+        linkLabel: 'Review our 3 published case studies (plus 4 builds awaiting release approval).',
       },
     ],
     visuals: [

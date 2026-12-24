@@ -5,7 +5,7 @@ fs.mkdirSync('.local-seo',{recursive:true});
 process.env.CRM_DB_PATH=path.resolve(`.local-seo/idempotency-${Date.now()}.sqlite`);
 const {createContactLeadOnce,getCrmDb,closeCrmDb}=await import('../lib/crm-db.js');
 try {
-  const input={name:'Local QA',email:'local@example.test',projectType:'nextjs-seo-audit',source:'contact_form',brief:'Test only'};
+  const input={name:'Local QA',email:'local@example.test',phone:'+14155550199',projectType:'nextjs-seo-audit',source:'contact_form',brief:'Test only'};
   const first=createContactLeadOnce(input,'test-submission-1','same-payload');
   const retry=createContactLeadOnce(input,'test-submission-1','same-payload');
   assert.equal(first.replayed,false);assert.equal(retry.replayed,true);assert.equal(first.lead.id,retry.lead.id);

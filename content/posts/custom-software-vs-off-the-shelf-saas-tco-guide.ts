@@ -13,8 +13,8 @@ export const customVsSaasTcoPost: BlogPost = {
   cluster: 'Custom software planning',
   readingTime: '6 min read',
   publishedAt: '2026-11-27',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'umar-farooq',
   reviewedBy: 'christian-lavalle',
   editorId: 'umar-farooq',
@@ -33,8 +33,8 @@ export const customVsSaasTcoPost: BlogPost = {
   ctaLabel: 'Compare build vs SaaS for your stack',
   relatedServiceSlug: 'custom-software-development',
   relatedServiceSlugs: ['custom-software-development', 'web-application-development', 'ai-automation'],
-  relatedSolutionSlug: 'spreadsheet-to-custom-crm',
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  relatedSolutionSlug: 'roofing-construction-crm',
+  relatedCaseStudySlug: 'rise-up-construction',
   proboScene: 'custom-software-development',
   sources: [
     {
@@ -233,8 +233,20 @@ const saasTco = 1200 + months * (100 + 12 * 35 + 8 * wage);
 const customTco = 14000 + months * (180 + 3 * wage);`,
     },
     {
+      type: 'table',
+      caption: 'Illustrative 12-to-36-month TCO comparison using the exact formula above (fictional USD planning inputs, not Projekts Vision quotes).',
+      columns: ['Scenario', 'Horizon', 'Off-the-shelf SaaS', 'Owned custom build', 'Net savings'],
+      rows: [
+        ['12 seats + 8 hrs/mo CSV work', '12 months', '$9,840', '$17,060', 'SaaS saves $7,220'],
+        ['12 seats + 8 hrs/mo CSV work', '24 months', '$18,480', '$20,120', 'SaaS saves $1,640'],
+        ['15 seats + 8 hrs/mo CSV work', '24 months', '$21,000', '$20,120', 'Custom saves $880'],
+        ['20 seats + 8 hrs/mo CSV work', '24 months', '$25,200', '$20,120', 'Custom saves $5,080'],
+        ['12 seats + 8 hrs/mo CSV work', '36 months', '$27,120', '$23,180', 'Custom saves $3,940'],
+      ],
+    },
+    {
       type: 'p',
-      text: 'At **12 seats over 24 months**, this **Illustrative** calculation puts SaaS at **$18,480** vs **$20,120** custom—so SaaS saves **$1,640** when its workflow fits. Now adjust either growth lever. Raising headcount to **15 seats** pushes SaaS to **$21,000** vs **$20,120** custom, while extending the horizon to **36 months** at 12 seats pushes SaaS to **$27,120** vs **$23,180** custom. Test your own supplier numbers in the [custom software TCO calculator](/tools/custom-software-tco-calculator).',
+      text: 'At **12 seats over 24 months**, this **Illustrative** model puts SaaS at **$18,480** vs **$20,120** custom — so SaaS saves **$1,640** when it fits your process. Push headcount to **15 seats** and SaaS rises to **$21,000**, crossing above custom by **$880**; stretch to **36 months** at 12 seats and custom saves **$3,940**. Plug in your actual vendor quotes in the [custom software TCO calculator](/tools/custom-software-tco-calculator).',
     },
     {
       type: 'h2',
@@ -286,7 +298,7 @@ const customTco = 14000 + months * (180 + 3 * wage);`,
     },
     {
       type: 'p',
-      text: 'When 24-month math favors replacement, put migration and rollback in the written scope—see [spreadsheet to custom CRM migrations](/solutions/spreadsheet-to-custom-crm). Define which active rows migrate, which stay archived read-only, how staging totals reconcile, and how cutover edits are handled.',
+      text: 'When 24-month math favors replacement, put migration and rollback directly into your [custom software development](/services/custom-software-development) scope. List which active rows migrate, which stay archived read-only, how staging totals reconcile, and how edits during cutover are handled.',
     },
     {
       type: 'p',

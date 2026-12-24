@@ -64,7 +64,14 @@ export default function AuthorByline({
     );
   }
 
-  if (updatedAt) {
+  if (publishedAt && updatedAt && updatedAt !== publishedAt) {
+    segments.push(
+      <span key="date">
+        Published <time dateTime={publishedAt}>{publishedAt}</time> · Updated{' '}
+        <time dateTime={updatedAt}>{updatedAt}</time>.
+      </span>
+    );
+  } else if (updatedAt) {
     segments.push(
       <span key="date">
         Updated <time dateTime={updatedAt}>{updatedAt}</time>.

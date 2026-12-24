@@ -20,8 +20,8 @@ export const aiAutomationService: ServiceItem = {
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
   reviewerId: 'zeeshan-khan',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -106,7 +106,7 @@ export const aiAutomationService: ServiceItem = {
   whatWeBuild: [
     'Photo-aware booking and quote concierges wired to live slot tools and instant staff takeover.',
     'PDF and image intake workers turning bills, IDs, and forms into checked JSON rows.',
-    'Guarded [CRM lead qualification and routing](/solutions/crm-lead-qualification-automation) tagging urgency, service fit, and missing info.',
+    'Guarded lead qualification and routing wired into your CRM or [booking workflow](/solutions/custom-booking-platform), tagging urgency, service fit, and missing info.',
     'AI-assisted quote and proposal builders tied to fixed price catalogs and staff sign-off.',
     'Retry-safe webhook queues, token spend caps, and full prompt audit logs in your admin desk.',
   ],
@@ -162,10 +162,10 @@ export const aiAutomationService: ServiceItem = {
   bodySections: [
     {
       id: 'guardrails-kitty-proposal-studio',
-      h2: 'Live AI guardrails inside Kitty 2.0 and Proposal Studio',
+      h2: 'How do AI guardrails keep bookings and quotes accurate?',
       paragraphs: [
-        'Safe operational AI keeps the model on a tight leash. In Glitz & Glamour Studio, Kitty 2.0 never touches SQL tables on its own. Using [Anthropic tool-use patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview), the model can only ask to run 10 narrow tools—like `get_services`, `check_availability`, `create_booking`, or `transfer_to_human`. Server code checks studio hours, blocked dates, and slot lengths before saving.',
-        'In Rise Up Roofing’s Proposal Studio, the model drafts scope notes via [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs), while roof squares, pitch math, 30% margins, and 60-month payment terms stay locked in Python code. Staff get fast first drafts with zero fake math on signed quotes.',
+        'Safe operational AI restricts the model to proposing typed JSON tool calls while server code owns permissions, math, and database writes. In Rise Up Roofing’s Proposal Studio, Python locks roof squares, margins, and 60-month payment terms, and in Glitz & Glamour Studio, Kitty 2.0 validates availability and hours before any booking commits.',
+        'Using [Anthropic tool-use patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview), Kitty 2.0 calls 10 narrow tools—like `get_services`, `check_availability`, `create_booking`, or `transfer_to_human`—without direct SQL access. In Proposal Studio, [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs) drafts narrative scope notes while pricing math stays fixed in server code.',
       ],
       h3s: [
         {
@@ -188,19 +188,18 @@ export const aiAutomationService: ServiceItem = {
     },
     {
       id: 'privacy-costs-pilot-pricing',
-      h2: 'Data privacy, token caps, and fixed pilot quotes',
+      h2: 'How much does AI workflow automation cost and stay private?',
       paragraphs: [
-        'Your private client rows never train public AI models. We connect strictly to commercial API tiers (Claude, OpenAI API, or private cloud hosts) where zero-training terms apply, strip extra PII fields from prompts, and keep keys on your own server.',
-        'We also split build cost from token cost cleanly. Your workflow build, test set, and takeover UI ship on a written fixed quote with zero hourly billing. Raw API tokens bill at cost on your own account, and optional monthly care covers drift checks on a clear [monthly plan](/pricing). See our [software cost guide](/blog/how-much-does-custom-software-development-cost) for how fixed quotes work.',
+        'Illustrative Phase 1 planning bands for custom AI workflow automation run **$8,000–$22,000** for a guarded workflow, 20–50 sample eval suite, retry-safe queue, and staff takeover UI—final pricing is a written fixed quote after scoping. Commercial zero-training API tokens bill at cost on your own provider account so private records never train public models.',
+        'Optional monitoring and prompt drift evaluation run on a flat [monthly plan](/pricing) rather than open-ended hourly retainers. Read our [AI human-in-the-loop guardrails guide](/blog/ai-workflow-automation-human-in-the-loop-guardrails) and [software cost guide](/blog/how-much-does-custom-software-development-cost) to compare build scope before committing.',
       ],
     },
     {
       id: 'boundaries-failure-evaluation',
-      h2: 'Read vs write AI rules, outage fallbacks, and staging tests',
+      h2: 'What happens when an AI API fails or returns bad data?',
       paragraphs: [
-        'Always split read tools from write tools first. Read steps—checking open slots or summarizing notes—carry low risk. Write steps—saving a booking or updating a bill—must pass server rules or wait for one-click staff sign-off.',
-        'Valid JSON can still hold a bad assumption, and AI APIs sometimes time out. Every queue we ship fails safely: if a model times out or fails schema checks twice, the lead drops straight into your normal staff inbox so zero revenue slips.',
-        'Before live writes turn on, we run five staging checks with you: broken JSON output, a prompt trick asking for another client’s row, a duplicate webhook, a faked API outage, and staff takeover right after a tool suggestion.',
+        'Every workflow separates low-risk read tools (summarizing notes, checking open slots) from write tools (saving bookings or quotes), enforcing timeouts and automatic fallback queues. If OpenAI or Anthropic times out or fails schema validation twice, the request drops cleanly into your standard staff inbox with zero lost leads or broken records.',
+        'Before live writes turn on, we run five staging checks with you: broken JSON output, a prompt injection asking for another client’s row, a duplicate webhook, a simulated API outage, and staff takeover right after a tool suggestion.',
       ],
     },
     {
@@ -255,7 +254,7 @@ export const aiAutomationService: ServiceItem = {
   ],
   costDrivers: {
     title: 'Factors determining AI automation quote scope',
-    status: 'Fixed build + optional care',
+    status: 'Illustrative $8k–$22k (+ care)',
     steps: [
       {
         code: '01',
@@ -286,8 +285,8 @@ export const aiAutomationService: ServiceItem = {
     'Track token spend, outage fallbacks, and human overrides in production.',
   ],
   proofPillarId: 'crm-mobile',
-  proofScreens: ['vision-ai', 'admin-ai-chats'],
-  relatedCaseStudySlug: 'glitz-and-glamour-studio',
+  proofScreens: ['riseup-crm-pipeline-kanban', 'riseup-interactive-roof-estimator'],
+  relatedCaseStudySlug: 'rise-up-construction',
   relatedServiceSlugs: ['custom-software-development', 'web-application-development', 'mvp-development', 'search-engine-optimization'],
   relatedPostSlugs: [
     'ai-workflow-automation-human-in-the-loop-guardrails',
@@ -298,7 +297,7 @@ export const aiAutomationService: ServiceItem = {
     {
       question: 'How much do AI workflow automation services cost?',
       answer:
-        'Workflow builds and focused two-week pilots use a written fixed project quote with zero hourly billing. API tokens bill at cost on your own provider account, and optional tuning uses a clear [monthly plan](/pricing).',
+        'Illustrative Phase 1 planning bands run $8,000–$22,000 for a guarded automation workflow, sample eval suite, and staff takeover UI under a written fixed quote after scoping—zero hourly billing. API tokens bill at cost on your own provider account, and optional tuning uses a clear [monthly plan](/pricing).',
     },
     {
       question: 'How do you stop AI from inventing prices or breaking records?',

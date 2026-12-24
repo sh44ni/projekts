@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { RESPONSIVE_SIZES, RESPONSIVE_SRCSETS } from '../../lib/responsive-srcsets';
 
 const GALLERY_BY_SLUG = {
   'telal-al-bidaya': {
@@ -138,6 +139,8 @@ function AccessibleVisualGallery({ slug }) {
             <div className="pv-work-shot-wrap">
               <img
                 src={shot.src}
+                srcSet={RESPONSIVE_SRCSETS[shot.src]}
+                sizes={RESPONSIVE_SRCSETS[shot.src] ? RESPONSIVE_SIZES : undefined}
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}

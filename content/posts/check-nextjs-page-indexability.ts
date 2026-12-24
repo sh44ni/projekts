@@ -13,8 +13,8 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   cluster: 'SEO & Ads',
   readingTime: '10 min read',
   publishedAt: '2026-11-30',
-  updatedAt: '2026-12-16',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   author: 'bilal-ahmed',
   reviewedBy: 'zeeshan-khan',
   editorId: 'bilal-ahmed',
@@ -22,7 +22,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   secondaryKeywords: [
     'check Next.js page indexability',
     'Next.js App Router SEO troubleshooting',
-    'Next.js canonical and sitemap check',
+    'Next.js App Router canonical debugging',
     'Suspense hidden div S: SEO',
     'Next.js soft 200 notFound 404',
   ],
@@ -83,7 +83,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
   takeaways: [
     'An HTTP 200 status and a sitemap row prove technical eligibility, never guaranteed Google indexing.',
     'Always test one valid route (expect 200) and one fake slug (expect 404) so streamed App Router routes cannot leak soft-200 pages.',
-    'Scan raw production HTML for root-layout canonical bugs and `<div hidden id="S:...">` blocks streamed outside the closing `main` element.',
+    'Scan raw production HTML for root-layout canonical bugs and <div hidden id="S:..."> blocks streamed outside the closing main element.',
   ],
   diagram: {
     title: '5-Layer Next.js Indexability Gate',
@@ -146,7 +146,7 @@ export const checkNextjsPageIndexabilityPost: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Next, request a fake slug like `/blog/does-not-exist-999`. Per the [Next.js `notFound()` documentation](https://nextjs.org/docs/app/api-reference/functions/not-found), streaming a `<Suspense>` shell *before* awaiting the lookup that calls `notFound()` flushes HTTP `200` first. Bots then crawl hundreds of soft-404 URLs.',
+      text: 'Next, request a fake slug like `/blog/does-not-exist-999`. Per the [Next.js notFound() documentation](https://nextjs.org/docs/app/api-reference/functions/not-found), streaming a `<Suspense>` shell **before** awaiting the lookup that calls `notFound()` flushes HTTP `200` first. Bots then crawl hundreds of soft-404 URLs.',
     },
     {
       type: 'code',
@@ -176,7 +176,7 @@ curl -sSI https://example.com/blog/unknown-slug-999 | head -n 5`,
     },
     {
       type: 'p',
-      text: 'Watch how [Next.js `generateMetadata`](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) streams tags as well. For clients outside Next.js’s bot list, async tags can stream inside `<body>` instead of `<head>`. Read the full HTML body before flagging a missing canonical.',
+      text: 'Watch how [Next.js generateMetadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) streams tags as well. For clients outside Next.js’s bot list, async tags can stream inside `<body>` instead of `<head>`. Read the full HTML body before flagging a missing canonical.',
     },
     {
       type: 'h2',
@@ -191,7 +191,7 @@ curl -sSI https://example.com/blog/unknown-slug-999 | head -n 5`,
       type: 'ul',
       items: [
         '**Client `useEffect` shell:** Initial HTML shows only a spinner. Move public copy into Server Components so answers ship on the first byte.',
-        '**Broad `<Suspense>` + `dynamic(..., { ssr: false })` bailout:** Wrapping a whole page around an `ssr: false` widget streams copy in `<div hidden id="S:0">` blocks *after* the closing `main` element. Wrap only the small interactive leaf.',
+        '**Broad `<Suspense>` + `dynamic(..., { ssr: false })` bailout:** Wrapping a whole page around an `ssr: false` widget streams copy in `<div hidden id="S:0">` blocks **after** the closing `main` element. Wrap only the small interactive leaf.',
         '**Stuck reveal animation:** Full copy sits in HTML, but an `opacity: 0` script fails. Disable JavaScript in DevTools to verify text and links stay visible.',
       ],
     },
@@ -221,7 +221,7 @@ console.table({
     },
     {
       type: 'p',
-      text: 'Follow [Google canonicalization guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and the [Next.js `sitemap.ts` convention](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap). Make redirects, canonicals, internal `<a>` links, and `/sitemap.xml` agree on one URL per page.',
+      text: 'Follow [Google canonicalization guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and the [Next.js sitemap.ts convention](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap). Make redirects, canonicals, internal `<a>` links, and `/sitemap.xml` agree on one URL per page.',
     },
     {
       type: 'table',
@@ -238,6 +238,51 @@ console.table({
     {
       type: 'p',
       text: 'Keep calculator states, filter queries, and old redirecting slugs out of `app/sitemap.ts`. Never stamp `new Date()` on every build; bump `lastModified` only after real content edits. See our [website migration URL preservation checklist](/blog/website-migration-url-preservation-checklist) and [programmatic local SEO in Next.js](/blog/programmatic-local-seo-nextjs-technical-checklist) guide for multi-route rollouts.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      caption: 'Typed App Router app/sitemap.ts and app/robots.ts keeping 200-only URLs and honest lastModified dates.',
+      code: `// app/sitemap.ts
+import type { MetadataRoute } from 'next';
+
+const ORIGIN = 'https://example.com';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return getIndexablePages()
+    .filter((page) => !page.noIndex && page.published)
+    .map((page) => ({
+      url: \`\${ORIGIN}\${page.path}\`,
+      lastModified: page.updatedAt, // Real edit date — never new Date()
+    }));
+}
+
+// app/robots.ts
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/admin/'] }],
+    sitemap: \`\${ORIGIN}/sitemap.xml\`,
+    host: ORIGIN,
+  };
+}`,
+    },
+    {
+      type: 'h2',
+      id: 'cwv-and-migration-risk-checklist',
+      text: 'Core Web Vitals (INP, LCP, CLS) and migration rollback checks',
+    },
+    {
+      type: 'p',
+      text: 'Indexability audits catch crawl blockers first, then verify real-user speed and migration safety. Slow hydration or a broken redirect map can stall organic growth for months even when every page returns HTTP 200. Check these thresholds and rollback controls before any production cutover.',
+    },
+    {
+      type: 'ul',
+      items: [
+        '**LCP (`<= 2.5s` mobile):** Preload the hero image with `fetchPriority="high"` and keep above-the-fold text server-rendered instead of waiting on WebGL or JS animations.',
+        '**INP (`<= 200ms`):** Split heavy interactive widgets into leaf Client Components so hydration does not block menu taps or form input.',
+        '**CLS (`<= 0.1`):** Give every `<img>`, SVG diagram, and async banner explicit `width` and `height` attributes.',
+        '**Migration & rollback risk:** Ship one-hop `301`/`308` redirects for every replaced URL, never redirect old pages blindly to `/`, and test `404` behavior on unknown slugs before switching DNS or PM2.',
+      ],
     },
     {
       type: 'h2',

@@ -20,8 +20,8 @@ export const mobileAppDevelopmentService: ServiceItem = {
   author: 'umar-farooq',
   reviewedBy: 'zeeshan-khan',
   reviewerId: 'zeeshan-khan',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -149,7 +149,7 @@ export const mobileAppDevelopmentService: ServiceItem = {
   comparison: {
     title: 'React Native vs Flutter vs native vs Wallet passes',
     intro:
-      'Not every mobile task needs a full store download. Compare all four paths below, or read our [Flutter vs React Native guide](/blog/flutter-vs-react-native-which-should-you-choose) and [Wallet passes vs app guide](/blog/wallet-passes-vs-loyalty-app).',
+      'Not every mobile task needs a full store download. Compare all four paths below, or read our [Flutter vs React Native guide](/blog/flutter-vs-react-native-which-should-you-choose) and [Wallet loyalty cards guide](/blog/apple-google-wallet-loyalty-cards-for-business).',
     columns: ['Approach', 'Best fit', 'Code reuse', 'User install', 'Main trade-off'],
     rows: [
       ['React Native & Expo', 'Sharing TypeScript and APIs with Next.js.', 'High on iOS, Android, web.', 'App Store & Play install.', 'Custom sensors need native bridges.'],
@@ -161,26 +161,26 @@ export const mobileAppDevelopmentService: ServiceItem = {
   bodySections: [
     {
       id: 'wallet-vs-standalone-app',
-      h2: 'Apple and Google Wallet passes vs a full store app',
+      h2: 'Should you build Wallet passes or a full mobile store app?',
       paragraphs: [
-        'Many salons, clinics, and shops get faster loyalty sign-ups from native Wallet cards than a 60 MB app install. Check 24-month math in our [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator) and read our [Wallet loyalty cards business guide](/blog/apple-google-wallet-loyalty-cards-for-business).',
-        'Per [Apple Wallet setup docs](https://developer.apple.com/wallet/get-started/), we sign `.pkpass` files with your cert, push silent APNs updates, and issue RS256 Google Wallet cards. When buyers later need galleries, chat, or rebooking, we ship an [Expo EAS Build](https://docs.expo.dev/build/introduction/) iOS and Android app on the exact same PostgreSQL tables.',
+        'Choose Apple and Google Wallet passes first when you need instant two-tap loyalty sign-ups, tickets, or lock-screen balances without forcing a 60 MB store download. Choose a full React Native and Expo app when repeat customers need rich galleries, in-app chat, camera uploads, or offline field checklists on the same backend.',
+        'Check 24-month cost math in our [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator) and read our [Wallet loyalty cards business guide](/blog/apple-google-wallet-loyalty-cards-for-business). Per [Apple Wallet setup docs](https://developer.apple.com/wallet/get-started/), passes sync over silent APNs pushes and RS256 Google REST calls, and any future [Expo EAS Build](https://docs.expo.dev/build/introduction/) app shares the exact same PostgreSQL tables.',
       ],
     },
     {
       id: 'shared-backend-offline-stores',
-      h2: 'Shared backends, offline limits, and store ownership',
+      h2: 'How do shared backends keep iOS, Android, and web in sync?',
       paragraphs: [
-        'We keep price math, slot locks, and role rules inside one typed API shared with your [custom software](/services/custom-software-development), using version headers to warn old app builds cleanly. Every login app includes in-app account deletion per [Apple Guideline 5.1.1(v)](https://developer.apple.com/app-store/review/guidelines/) and Data Safety forms matching the [Google Play review checklist](https://support.google.com/googleplay/android-developer/answer/9859152).',
-        'Your company owns the Apple ($99/year) and Google Play (one-time developer registration) accounts directly. Read-only views cache offline right away, while offline edits to shared slots lock explicit conflict rules before code starts.',
+        'Keeping price math, slot locks, and role rules inside one typed REST API shared by web, iOS, Android, and Wallet passes prevents balance drift and double upkeep. Version headers warn older app installs cleanly, while client-owned Apple ($99/year) and Google Play accounts keep signing keys and store listings permanently under your company.',
+        'Read our [shared web and mobile backend architecture](/solutions/web-mobile-shared-backend) for how auth and uploads stay unified beside [custom software](/services/custom-software-development). Every login app ships in-app account deletion per [Apple Guideline 5.1.1(v)](https://developer.apple.com/app-store/review/guidelines/) and Data Safety disclosures matching the [Google Play review checklist](https://support.google.com/googleplay/android-developer/answer/9859152).',
       ],
     },
     {
       id: 'fit-limits-acceptance',
-      h2: 'When a mobile app fits, upkeep costs, and device checks',
+      h2: 'How much does custom mobile app development cost?',
       paragraphs: [
-        'Build a dedicated app when repeat member tasks, camera uploads, push alerts, or field forms beat mobile web; see our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app). Plan for yearly SDK bumps and push cert renewals via your own devs or an optional [monthly care plan](/pricing).',
-        'Before store submission, we test four checks on real phones: denied permissions, dropped Wi-Fi mid-save, an older app build call, and password reset plus full account deletion.',
+        'Illustrative Phase 1 planning bands run **$18,000–$45,000** for a cross-platform React Native and Expo iOS/Android app on a shared backend, or **$6,000–$15,000** for Wallet-only loyalty passes—every build ships on a written fixed quote after scoping. Read our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app) for regional hourly-rate comparisons and annual maintenance budgets.',
+        'Plan for yearly SDK bumps and push certificate renewals via your own developers or an optional [monthly care plan](/pricing). Before store submission, we verify four real-device checks: denied permissions, dropped Wi-Fi mid-save, an older app build header, and password reset plus complete in-app account deletion.',
       ],
     },
     {
@@ -236,7 +236,7 @@ export const mobileAppDevelopmentService: ServiceItem = {
   ],
   costDrivers: {
     title: 'Mobile app budget & timeline factors',
-    status: 'Written quote clarity',
+    status: 'Illustrative $18k–$45k band',
     steps: [
       {
         code: '01',
@@ -273,14 +273,14 @@ export const mobileAppDevelopmentService: ServiceItem = {
   relatedPostSlugs: [
     'how-much-does-it-cost-to-build-a-mobile-app',
     'flutter-vs-react-native-which-should-you-choose',
-    'wallet-passes-vs-loyalty-app',
+    'apple-wallet-vs-google-wallet-loyalty-implementation',
     'apple-google-wallet-loyalty-cards-for-business',
   ],
   faqs: [
     {
       question: 'How much do mobile app development services cost?',
       answer:
-        'Companion apps, Wallet cards, and iOS and Android builds use a written fixed quote before code starts—never hourly. Read our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app) and check [fixed quotes and monthly plans](/pricing).',
+        'Illustrative Phase 1 planning bands run $18,000–$45,000 for cross-platform iOS and Android apps on a shared backend (or $6,000–$15,000 for Wallet-only passes). Final price is a written fixed quote after scoping—never hourly. Read our [mobile app cost guide](/blog/how-much-does-it-cost-to-build-a-mobile-app) and check [fixed quotes and monthly plans](/pricing).',
     },
     {
       question: 'Should we pick React Native, Flutter, or separate native apps?',

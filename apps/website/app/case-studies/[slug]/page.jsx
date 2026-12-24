@@ -28,7 +28,6 @@ import {
   buildMetadata,
   buildBreadcrumbSchema,
   buildArticleSchema,
-  buildFaqSchema,
 } from '../../../../../lib/seo';
 
 export function generateStaticParams() {
@@ -53,6 +52,8 @@ export async function generateMetadata({ params }) {
     title: study.seoTitle || `${study.client} Case Study`,
     ogTitle: study.ogTitle,
     image: RESULTS_BY_SLUG[slug] ? study.heroVisual?.src : undefined,
+    imageWidth: RESULTS_BY_SLUG[slug] ? study.heroVisual?.width : undefined,
+    imageHeight: RESULTS_BY_SLUG[slug] ? study.heroVisual?.height : undefined,
     description: study.metaDescription || study.headline,
     path: `/case-studies/${study.slug}`,
     published: Boolean(study.published && !study.sample),
@@ -107,7 +108,6 @@ export default async function CaseStudyDetailPage({ params }) {
     },
     mentions: study.stack,
   });
-  const faqSchema = Array.isArray(study.faqs) && study.faqs.length ? buildFaqSchema(study.faqs) : null;
 
   const approvedClaims = getApprovedClaimsForStudy(study);
   const serviceItems = SERVICES.filter((svc) => study.services.includes(svc.slug));
@@ -760,12 +760,6 @@ export default async function CaseStudyDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      {faqSchema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      ) : null}
     </>
   );
 }

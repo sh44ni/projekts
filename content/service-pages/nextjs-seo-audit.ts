@@ -20,8 +20,8 @@ export const nextjsSeoService: ServiceItem = {
     'Next.js canonical and sitemap check',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-16',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -93,7 +93,7 @@ export const nextjsSeoService: ServiceItem = {
     'Listing a URL in sitemap.ts never proves it returns HTTP 200, clean server HTML, or a matching canonical.',
   contactScene: 'software',
   intro:
-    'As a specialized technical SEO agency for Next.js teams, our Next.js SEO audit inspects your App Router or Pages Router code, raw server HTML, HTTP status codes, canonicals, sitemaps, and Core Web Vitals—then ships the pull requests to fix them. You get reproducible checks under a fixed project quote, with zero hourly billing and no fake ranking promises.',
+    'A Next.js SEO audit inspects your App Router or Pages Router code, raw server HTML, HTTP status codes, canonicals, `app/sitemap.ts`, and Core Web Vitals, then ships pull requests to fix every defect. Illustrative planning bands run $1,500–$3,500 under a written fixed quote after scoping—zero hourly billing and zero fake ranking promises.',
   painPoints: [
     {
       title: 'Suspense wrappers stream copy outside `<main>`',
@@ -194,19 +194,19 @@ export const nextjsSeoService: ServiceItem = {
   bodySections: [
     {
       id: 'app-router-streaming-and-status-bugs',
-      h2: 'App Router streaming, Suspense, and soft-200 bugs we inspect in code',
+      h2: 'Which Next.js App Router bugs block crawling and indexing?',
       paragraphs: [
-        'Next.js App Router streams HTML in chunks. That speed helps users, yet small layout bugs hide pages from crawlers. As shown in our five-stage diagram above, we trace each route from raw server bytes to Google Search Console.',
+        'Three Next.js code defects cause most indexing drops: broad `<Suspense>` wrappers pushing content outside `<main>` in hidden streaming divs, late `notFound()` calls returning soft HTTP 200s on missing slugs, and shared layout `metadataBase` rules stamping homepage canonicals onto child routes. We audit raw server HTML before JavaScript runs to isolate every fault.',
         'First, we check `<Suspense>` wrappers. Putting a broad `<Suspense>` around a client widget (`ssr: false`) pushes page copy into `<div hidden id="S:...">` tags after the closing `main` element. Moving `<Suspense>` down to the leaf widget keeps H2s and FAQs inside `<main>`, matching [Google JavaScript SEO rules](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).',
         'Second, we hit fake dynamic URLs on a production build. In our Dec 1, 2026 audit on Glitz & Glamour Studio, we caught soft-200 streaming on missing `/special-events/[slug]` routes (`C01`), 23 unredirected aliases (`C02`), and stale `lastmod` dates on 27 service pages (`C03`). Checking data before streaming restores a true HTTP 404.',
       ],
     },
     {
       id: 'sample-audit-reproducible-checks',
-      h2: 'Sample Next.js SEO audit findings and reproducible acceptance checks',
+      h2: 'How do we verify `app/sitemap.ts`, `app/robots.ts`, and fixes?',
       paragraphs: [
-        'Every item in our audit names the exact file path and a fast pass/fail check. Tweaking `priority` in `sitemap.ts` never heals a broken route. Fixing the code and proving the HTTP response does.',
-        'We separate hard code bugs (duplicate titles, missing image dimensions, redirect-chain links, or 80/80 single-H1 checks) from ranking ideas that need 28-day Search Console tests.',
+        'Every audit finding pairs an exact source file path with a pass/fail HTTP check run against a production build. We verify that `app/sitemap.ts` outputs only live HTTP 200 self-canonical URLs with honest `lastModified` dates, while `app/robots.ts` allows public routes and points directly to your XML sitemap.',
+        'We separate hard code bugs (duplicate titles, missing image dimensions, redirect-chain links, or 80/80 single-H1 checks) from ranking hypotheses that require 28-day Search Console observation. See our [Next.js page indexability guide](/blog/check-nextjs-page-indexability) for sample `app/sitemap.ts` and `app/robots.ts` code.',
       ],
       h3s: [
         {
@@ -228,11 +228,37 @@ export const nextjsSeoService: ServiceItem = {
       ],
     },
     {
-      id: 'cwv-rsc-payload-and-ci-gates',
-      h2: 'Core Web Vitals, RSC flight payloads, and CI regression gates',
+      id: 'audit-pricing-tiers-and-migration-risk',
+      h2: 'How much does a Next.js SEO audit cost and what are the tiers?',
       paragraphs: [
-        'Passing full objects into `"use client"` files copies every string into `self.__next_f` scripts. We keep static copy in Server Components, pass tiny props to client islands, use native `<details>` for FAQs, and move inline `<style>` tags to CSS.',
-        'That cut trims HTML weight toward p75 goals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`). Pair this sprint with [ongoing technical SEO](/services/search-engine-optimization), [web app builds](/services/web-application-development), or [server-side ad conversion attribution](/blog/google-ads-meta-capi-server-side-attribution), read our [local SEO in Next.js checklist](/blog/programmatic-local-seo-nextjs-technical-checklist), check [fixed quotes](/pricing), or use [contact](/contact?service=nextjs-seo-audit).',
+        'Illustrative USD planning bands for a Next.js SEO audit run **$1,500** (Express Audit), **$2,500** (Full App Router Crawl + Schema), and **$3,500** (Migration + Core Web Vitals Remediation). Every project receives a written fixed quote after scoping your route count, CMS setup, and whether our engineers ship the pull requests directly.',
+        'Each tier protects migration safety by checking one-hop 301/308 redirect maps, rollback readiness, and production-build 404 checks before DNS cutover. Review [website migration URL checks](/blog/website-migration-url-preservation-checklist) or compare full [fixed project quotes](/pricing).',
+      ],
+      h3s: [
+        {
+          title: '$1,500 · Express Audit (illustrative band)',
+          text: 'Raw HTML crawl, soft-200 status checks, `app/sitemap.ts` and `app/robots.ts` review, canonical check, and prioritized fix spec.',
+        },
+        {
+          title: '$2,500 · Full App Router Crawl + Schema (illustrative band)',
+          text: 'Everything in Express plus code-level `<Suspense>` boundary audit, linked `@id` JSON-LD schema design, and PRs for core metadata fixes.',
+        },
+        {
+          title: '$3,500 · Migration + CWV Remediation (illustrative band)',
+          text: 'Staging pre-flight audit, 301/308 chain elimination, rollback checklist, RSC payload trimming toward `LCP <= 2.5s` / `INP <= 200ms`, and CI check script.',
+        },
+        {
+          title: 'Migration risk & rollback gate',
+          text: 'Keep old URLs mapped 1:1 with zero two-hop chains, hold legacy DNS TTL low during cutover, and verify Search Console coverage within 48 hours.',
+        },
+      ],
+    },
+    {
+      id: 'cwv-rsc-payload-and-ci-gates',
+      h2: 'How do RSC payloads affect Core Web Vitals in Next.js?',
+      paragraphs: [
+        'Passing full data arrays into `"use client"` components copies every string inside `self.__next_f` flight scripts, bloating HTML bytes and slowing mobile hydration and INP. Keeping static copy in Server Components, passing minimal props to client islands, and moving FAQs to native `<details>` cuts payload weight directly.',
+        'That cleanup drives p75 targets (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`). Pair this sprint with [ongoing technical SEO](/services/search-engine-optimization), [web app builds](/services/web-application-development), or [server-side ad conversion attribution](/blog/google-ads-meta-capi-server-side-attribution), read our [local SEO in Next.js checklist](/blog/programmatic-local-seo-nextjs-technical-checklist), check [fixed quotes](/pricing), or use [contact](/contact?service=nextjs-seo-audit).',
       ],
     },
   ],
@@ -278,7 +304,7 @@ export const nextjsSeoService: ServiceItem = {
   ],
   costDrivers: {
     title: 'What shapes Next.js SEO audit scope and fixed quotes',
-    status: 'Fixed project quote',
+    status: 'Illustrative $1,500–$3,500 band',
     steps: [
       {
         code: '01',
@@ -327,7 +353,7 @@ export const nextjsSeoService: ServiceItem = {
     {
       question: 'How is a Next.js SEO audit priced?',
       answer:
-        'Every Next.js SEO audit and fix sprint uses a written fixed project quote agreed before work starts—never hourly billing. Optional ongoing SEO afterward runs on a monthly plan. See [fixed quotes and monthly plans](/pricing).',
+        'Illustrative USD planning bands run $1,500 for an Express Audit, $2,500 for a Full App Router Crawl + Schema sprint, and $3,500 for Migration + CWV Remediation. Final pricing uses a written fixed project quote after scoping—never hourly billing. See [fixed quotes and monthly plans](/pricing).',
     },
     {
       question: 'Do you implement the Next.js code fixes or only write a report?',

@@ -1,12 +1,12 @@
 {
   "title": "Projekts Vision single launch page manifest",
-  "updatedOn": "2026-12-01",
+  "updatedOn": "2026-12-24",
   "deploymentMode": "Build and verify entire release on isolated staging; deploy once",
   "excludedProject": "projekts-seo-intellegence",
   "expected": {
-    "indexablePages": 62,
-    "publicNoindexPages": 2,
-    "totalPublicPages": 64,
+    "indexablePages": 57,
+    "publicNoindexPages": 5,
+    "totalPublicPages": 62,
     "existingIndexableToImprove": 32,
     "newIndexableToCreateOrComplete": 30,
     "compilationEntries": 6,
@@ -329,7 +329,7 @@
       "intent": "Commission technical SEO and content improvements",
       "requiredContent": "Specific audit and implementation deliverables; crawl/indexation example; measurement; dependencies; honest client result context",
       "linksTo": [
-        "/solutions/spreadsheet-to-custom-crm",
+        "/services/custom-software-development",
         "/case-studies",
         "/pricing",
         "/contact?service=search-engine-optimization"
@@ -342,16 +342,16 @@
       "path": "/services/paid-advertising",
       "type": "service",
       "work": "improve",
-      "indexable": true,
+      "indexable": false,
       "intent": "Commission Google or Meta campaign management",
       "requiredContent": "Channel fit; landing page and tracking scope; media spend separation; reporting; owned accounts; no invented campaign outcomes",
       "linksTo": [
-        "/solutions/crm-lead-qualification-automation",
+        "/services/ai-automation",
         "/case-studies",
         "/pricing",
         "/contact?service=paid-advertising"
       ],
-      "evidenceGate": "Verified claims and actual contributor review",
+      "evidenceGate": "Noindexed pending verified client proof, screenshots, and written release approval (Wave 3A)",
       "release": "single-launch",
       "state": "deployed-verified-production"
     },
@@ -424,23 +424,6 @@
       "state": "deployed-verified-production"
     },
     {
-      "path": "/solutions/crm-lead-qualification-automation",
-      "type": "solution",
-      "work": "create",
-      "indexable": true,
-      "intent": "Structured lead intake and CRM routing",
-      "requiredContent": "Intake fields; qualification rules; duplicate handling; routing; human queue; attribution and follow-up boundaries",
-      "linksTo": [
-        "/services/ai-automation",
-        "/case-studies/glitz-and-glamour-studio",
-        "/pricing",
-        "/contact?service=ai-automation"
-      ],
-      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
-      "release": "single-launch",
-      "state": "deployed-verified-production"
-    },
-    {
       "path": "/solutions/roofing-construction-crm",
       "type": "solution",
       "work": "create",
@@ -478,7 +461,7 @@
       "path": "/solutions/recruitment-agency-portal",
       "type": "solution",
       "work": "create",
-      "indexable": true,
+      "indexable": false,
       "intent": "Candidate intake and placement operations",
       "requiredContent": "Candidate records; employer requests; document access; placement states; localisation and operating permissions",
       "linksTo": [
@@ -487,24 +470,7 @@
         "/pricing",
         "/contact?service=web-application-development"
       ],
-      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
-      "release": "single-launch",
-      "state": "deployed-verified-production"
-    },
-    {
-      "path": "/solutions/spreadsheet-to-custom-crm",
-      "type": "solution",
-      "work": "create",
-      "indexable": true,
-      "intent": "Replace a defined spreadsheet business workflow",
-      "requiredContent": "Data inventory; cleanup; deduplication; roles; migration rehearsal; reconciliation; rollout and rollback",
-      "linksTo": [
-        "/services/custom-software-development",
-        "/case-studies",
-        "/pricing",
-        "/contact?service=custom-software-development"
-      ],
-      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "evidenceGate": "Noindexed pending verified client proof, screenshots, and written release approval (Wave 3A)",
       "release": "single-launch",
       "state": "deployed-verified-production"
     },
@@ -546,7 +512,7 @@
       "path": "/solutions/security-workforce-dispatch",
       "type": "solution",
       "work": "create",
-      "indexable": true,
+      "indexable": false,
       "intent": "Security inquiry and workforce dispatch operations",
       "requiredContent": "Inquiry routing; staff assignment; deployment records; roles; operational reporting; exact verified scope",
       "linksTo": [
@@ -555,7 +521,7 @@
         "/pricing",
         "/contact?service=custom-software-development"
       ],
-      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "evidenceGate": "Noindexed pending verified client proof, screenshots, and written release approval (Wave 3A)",
       "release": "single-launch",
       "state": "deployed-verified-production"
     },
@@ -563,7 +529,7 @@
       "path": "/solutions/travel-document-workflow",
       "type": "solution",
       "work": "create",
-      "indexable": true,
+      "indexable": false,
       "intent": "Travel document intake and progress tracking",
       "requiredContent": "Required documents; traveller intake; staff review; missing-item follow-ups; access and status; no unsupported visa promises",
       "linksTo": [
@@ -572,7 +538,7 @@
         "/pricing",
         "/contact?service=web-application-development"
       ],
-      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "evidenceGate": "Noindexed pending verified client proof, screenshots, and written release approval (Wave 3A)",
       "release": "single-launch",
       "state": "deployed-verified-production"
     },
@@ -580,7 +546,7 @@
       "path": "/solutions/ecommerce-order-management",
       "type": "solution",
       "work": "create",
-      "indexable": true,
+      "indexable": false,
       "intent": "Order and fulfilment operations",
       "requiredContent": "Catalog and order state; buyer records; fulfilment handoffs; inventory integration limits; reporting",
       "linksTo": [
@@ -589,7 +555,7 @@
         "/pricing",
         "/contact?service=web-application-development"
       ],
-      "evidenceGate": "Distinct workflow and verified delivery claims; linked case cleared before release",
+      "evidenceGate": "Noindexed pending verified client proof, screenshots, and written release approval (Wave 3A)",
       "release": "single-launch",
       "state": "deployed-verified-production"
     },
@@ -866,23 +832,6 @@
       "guideRole": "deep-dive"
     },
     {
-      "path": "/blog/what-is-an-mvp-and-how-do-you-build-one",
-      "type": "guide",
-      "work": "improve",
-      "indexable": true,
-      "intent": "What is an MVP—and how to ship one on a codebase you will not throw away",
-      "requiredContent": "Direct definition; scope and validation example; release criteria; distinguish prototype and production MVP; direct answer, original example, named review, primary citations, contextual links",
-      "linksTo": [
-        "/services/mvp-development",
-        "/case-studies",
-        "/contact?service=mvp-development"
-      ],
-      "evidenceGate": "Verified claims and actual contributor review",
-      "release": "single-launch",
-      "state": "deployed-verified-production",
-      "guideRole": "deep-dive"
-    },
-    {
       "path": "/blog/apple-wallet-vs-google-wallet-loyalty-implementation",
       "type": "guide",
       "work": "create",
@@ -912,24 +861,6 @@
         "/solutions/salon-loyalty-software",
         "/blog",
         "/contact?service=apple-google-wallet-development"
-      ],
-      "evidenceGate": "Verified claims and actual contributor review",
-      "release": "single-launch",
-      "state": "deployed-verified-production",
-      "guideRole": "deep-dive"
-    },
-    {
-      "path": "/blog/wallet-passes-vs-loyalty-app",
-      "type": "guide",
-      "work": "create",
-      "indexable": true,
-      "intent": "Wallet passes versus a loyalty app",
-      "requiredContent": "Customer enrolment and operator tradeoffs; balanced launch and maintenance comparison",
-      "linksTo": [
-        "/services/mobile-app-development",
-        "/solutions/salon-loyalty-software",
-        "/blog",
-        "/contact?service=mobile-app-development"
       ],
       "evidenceGate": "Verified claims and actual contributor review",
       "release": "single-launch",
@@ -1121,10 +1052,41 @@
       "state": "deployed-verified-production"
     },
     {
+      "path": "/products/p-snap",
+      "type": "core",
+      "work": "create",
+      "indexable": true,
+      "intent": "Download and evaluate P-Snap offline Chrome screenshot extension",
+      "requiredContent": "Verified v1.0.0 feature overview, screenshots, GitHub Releases download, Chrome Web Store CTA, privacy summary, and SoftwareApplication JSON-LD",
+      "linksTo": [
+        "/products/p-snap/privacy",
+        "/contact"
+      ],
+      "evidenceGate": "Verified local v1.0.0 build and real Playwright screenshots",
+      "release": "single-launch",
+      "state": "local-verified-wave3a"
+    },
+    {
+      "path": "/products/p-snap/privacy",
+      "type": "legal",
+      "work": "create",
+      "indexable": true,
+      "intent": "Inspect P-Snap Chrome extension local-only privacy disclosures and permissions",
+      "requiredContent": "Accurate MV3 permission justifications, zero telemetry statement, local IndexedDB storage policy, and contact details",
+      "linksTo": [
+        "/products/p-snap",
+        "/privacy",
+        "/contact"
+      ],
+      "evidenceGate": "Matches P-Snap MV3 manifest permissions",
+      "release": "single-launch",
+      "state": "local-verified-wave3a"
+    },
+    {
       "path": "/privacy",
       "type": "legal",
       "work": "improve",
-      "indexable": false,
+      "indexable": true,
       "intent": "Understand actual website data handling",
       "requiredContent": "Complete policy matching actual operations; replace unresolved placeholders; qualified owner/legal review; effective date and contact",
       "linksTo": [
@@ -1138,7 +1100,7 @@
       "path": "/terms",
       "type": "legal",
       "work": "improve",
-      "indexable": false,
+      "indexable": true,
       "intent": "Understand actual website use and engagement boundaries",
       "requiredContent": "Complete policy matching actual operations; replace unresolved placeholders; qualified owner/legal review; effective date and contact",
       "linksTo": [

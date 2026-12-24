@@ -20,8 +20,8 @@ export const walletDevelopmentService: ServiceItem = {
     'custom loyalty pass cost',
   ],
   searchIntent: 'commercial',
-  updatedAt: '2026-12-01',
-  lastReviewedAt: '2026-12-01',
+  updatedAt: '2026-12-24',
+  lastReviewedAt: '2026-12-24',
   review: 'pending-sme',
   sources: [
     {
@@ -133,7 +133,7 @@ export const walletDevelopmentService: ServiceItem = {
       body:
         'Show live tier status, expiry dates, and perks on the lock screen while keeping reward checks on your server.',
       example:
-        'See when passes beat a full app in our [Wallet passes vs loyalty app guide](/blog/wallet-passes-vs-loyalty-app).',
+        'See when passes beat a full app in our [Wallet loyalty cards business guide](/blog/apple-google-wallet-loyalty-cards-for-business).',
     },
     {
       title: 'POS, booking & custom CRM sync.',
@@ -181,26 +181,44 @@ export const walletDevelopmentService: ServiceItem = {
   bodySections: [
     {
       id: 'wallet-platform-boundaries',
-      h2: 'How Apple PassKit APNs and Google Wallet REST updates differ',
+      h2: 'How do Apple PassKit APNs and Google Wallet REST updates differ?',
       paragraphs: [
-        'As shown in our four-stage diagram above, Apple and Google refresh saved cards in two very different ways. Neither phone wallet should act as your main database. Both display live views of your server ledger.',
+        'Apple Wallet signs a `.pkpass` bundle with your Pass Type ID certificate and uses silent HTTP/2 APNs pushes so iPhones fetch fresh pass versions from your `webServiceURL`. Google Wallet stores a shared `LoyaltyClass` template and per-member `LoyaltyObject` records, saving via RS256 JWT links and updating balances directly over REST `PATCH`.',
         'On iOS, [Apple Wallet setup](https://developer.apple.com/wallet/get-started/) signs a `.pkpass` file with your Pass Type ID cert. When a buyer adds the pass, the iPhone sends its push token to your `webServiceURL` (`/api/apple-wallet/v1/*`). When stamps change, your server sends a silent HTTP/2 APNs ping (`@parse/node-apn`), and the iPhone pulls a fresh `.pkpass` bundle.',
         'On Android, [Google Wallet classes and objects](https://developers.google.com/wallet/retail/loyalty-cards/overview/how-classes-objects-work) split card style (`LoyaltyClass`) from each buyer’s count (`LoyaltyObject`). Users save cards via an RS256 JWT link (`jose`), and your server pushes new counts to `walletobjects.googleapis.com` via REST `PATCH`. See our [Apple vs Google Wallet code guide](/blog/apple-wallet-vs-google-wallet-loyalty-implementation).',
       ],
     },
     {
       id: 'wallet-scope-redemption-recovery',
-      h2: 'Idempotent stamp triggers, staff redemption, and card recovery',
+      h2: 'How do security, stamp recovery, and SaaS migration risks get handled?',
       paragraphs: [
-        'A Save to Wallet button is only one small part of a working loyalty plan. Before we style the card, we map five core flows: sign-up, idempotent stamp rules (`!stampAwarded` plus unique event keys), staff error fixes, safe reward claims, and lost-phone links.',
-        'Standard QR passes do not include certified Apple VAS or Google Smart Tap NFC hardware readers, and anyone can snap a screenshot. Staff confirm and mark redemptions against your live server record, which then updates the phone card in seconds.',
+        'We keep your PostgreSQL database as the sole authority for balances, using signed certificates, unique webhook idempotency keys (`!stampAwarded`), and server-side redemption checks to block double stamps or screenshot fraud. Standard barcode passes never grant unverified offline claims—staff redeem rewards against live server state before the phone card refreshes.',
+        'Migrating away from a closed loyalty SaaS requires careful risk handling because passes issued on a vendor’s Pass Type ID cannot be re-signed by another provider. We plan dual-run cutovers, CSV balance reconciliation, and re-save campaigns under your own Apple and Google issuer accounts so zero members lose earned stamps.',
+      ],
+      h3s: [
+        {
+          title: 'Security & issuer key custody',
+          text: 'Store `.pkpass` signing certs and Google RS256 service-account keys in encrypted server secrets under your own company accounts—never inside third-party vendor dashboards.',
+        },
+        {
+          title: 'Migration & vendor-lock risk',
+          text: 'Export historical member balances, verify stamp totals on staging, and run a staged email/SMS re-save link for passes trapped on an old SaaS vendor’s signing keys.',
+        },
+        {
+          title: 'Duplicate-event & refund guard',
+          text: 'Check unique booking or POS event keys inside one SQL transaction so retried webhooks, cancelled visits, and double taps never corrupt loyalty balances.',
+        },
+        {
+          title: 'Certificate expiry & recovery',
+          text: 'Monitor annual Apple Pass Type ID certificate dates with automated alerts; saved cards stay visible during renewal and resume silent pushes once updated.',
+        },
       ],
     },
     {
       id: 'wallet-development-cost-comparison',
-      h2: 'Wallet loyalty development costs and 24-month budget comparison',
+      h2: 'How much does Apple & Google Wallet development cost?',
       paragraphs: [
-        'A complete budget covers more than card art. Scope includes the member ledger, booking or POS webhooks, Apple and Google issuer setup, staff tools, hosting, and yearly cert care ($99/year paid straight to Apple; Google Wallet API charges zero per-pass issuer fees).',
+        'Illustrative Phase 1 planning bands for custom Apple and Google Wallet development run **$6,000–$15,000** for the owned PostgreSQL ledger, booking or POS webhooks, `.pkpass` APNs pipeline, Google REST sync, and staff redemption view—final price is a written fixed quote after scoping. You also pay Apple’s $99/year fee directly; Google Wallet charges zero per-pass issuer fees.',
         '**When SaaS still wins vs custom:** For a single-chair shop, a low-tier **SaaS loyalty tool** is often cheaper over 24 months once you add up initial build and hosting costs. Model setup, monthly fees, hosting, and manual staff check time in our [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator). Custom code wins when multi-chair volume, multi-location fees, or auto CRM stamps beat manual SaaS work.',
         'Test your own numbers in our free [Wallet loyalty cost calculator](/tools/wallet-loyalty-cost-calculator) and read our [Wallet loyalty buyer guide](/blog/apple-google-wallet-loyalty-cards-for-business). You can also check [fixed quotes and monthly care](/pricing) or ask for a scope via [contact](/contact?service=apple-google-wallet-development).',
       ],
@@ -258,7 +276,7 @@ export const walletDevelopmentService: ServiceItem = {
   ],
   costDrivers: {
     title: 'What shapes Apple & Google Wallet development scope and budget',
-    status: 'Fixed build + optional care',
+    status: 'Illustrative $6k–$15k (+ care)',
     steps: [
       {
         code: '01',
@@ -301,13 +319,13 @@ export const walletDevelopmentService: ServiceItem = {
     'apple-google-wallet-loyalty-cards-for-business',
     'apple-wallet-vs-google-wallet-loyalty-implementation',
     'automatic-loyalty-stamps-after-appointment-completion',
-    'wallet-passes-vs-loyalty-app',
+    'how-much-does-it-cost-to-build-a-mobile-app',
   ],
   faqs: [
     {
       question: 'How is Apple & Google Wallet development priced?',
       answer:
-        'The ledger, POS or booking sync, and Wallet pipeline use a written fixed project quote with zero hourly billing. Optional monitoring and cert care use a monthly plan. You pay Apple’s $99/year fee straight to Apple—see [fixed quotes and monthly plans](/pricing).',
+        'Illustrative Phase 1 planning bands run $6,000–$15,000 for the PostgreSQL ledger, POS or booking sync, and Apple/Google Wallet pipeline under a written fixed project quote after scoping—zero hourly billing. Optional monitoring and cert care use a monthly plan, and you pay Apple’s $99/year fee directly—see [fixed quotes and monthly plans](/pricing).',
     },
     {
       question: 'Do buyers need to install an app to use Wallet passes?',
