@@ -8,7 +8,7 @@ import {
   getClientDeviceContext,
   getClientTelemetryIds,
   getSessionAttribution,
-  isCrawlerUserAgent,
+  skipBrowserAnalytics,
 } from '../../lib/analytics.js';
 
 const CTA_SELECTOR = 'a[href^="tel:"], [data-placement][href], [data-primary-cta], [data-secondary-cta], .btn-nav, .mobile-sheet-cta';
@@ -79,7 +79,7 @@ export default function AnalyticsTracker() {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     if (!pathname || pathname.startsWith('/crm')) return undefined;
-    if (isCrawlerUserAgent()) return undefined;
+    if (skipBrowserAnalytics()) return undefined;
 
     // Capture landing session IDs & UTM/referrer attribution before any internal navigation
     getClientTelemetryIds();
@@ -129,6 +129,7 @@ export default function AnalyticsTracker() {
         utmMedium: attr.utmMedium || '',
         utmCampaign: attr.utmCampaign || '',
         hasClickId: Boolean(attr.hasClickId),
+        hasSocialClickId: Boolean(attr.hasSocialClickId),
         deviceType: dev.deviceType,
         deviceTier: tierCheck?.tier || dev.deviceTier,
         screenW: dev.screenW,

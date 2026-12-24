@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
+import { skipBrowserAnalytics } from '../../lib/analytics.js';
 import { GTM_INITIALIZER, GTM_SCRIPT_URL, shouldLoadTagManager } from '../../lib/tag-manager';
 
 const INTERACTION_EVENTS = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
@@ -10,7 +11,7 @@ const INTERACTION_EVENTS = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
 export default function GoogleTagManager() {
   const pathname = usePathname() || '/', [enabled, setEnabled] = useState(false);
   useEffect(() => {
-    if (!shouldLoadTagManager(window.location.hostname, pathname, process.env.NODE_ENV === 'production')) {
+    if (!shouldLoadTagManager(window.location.hostname, pathname, process.env.NODE_ENV === 'production') || skipBrowserAnalytics()) {
       setEnabled(false);
       return;
     }

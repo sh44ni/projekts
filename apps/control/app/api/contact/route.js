@@ -195,7 +195,7 @@ export async function POST(request) {
   const utmSource = cleanField(body?.utmSource || attrObj?.utmSource, 120);
   const utmMedium = cleanField(body?.utmMedium || attrObj?.utmMedium, 120);
   const utmCampaign = cleanField(body?.utmCampaign || attrObj?.utmCampaign, 160);
-  const hasClickId = Boolean(body?.hasClickId ?? attrObj?.hasClickId);
+  const hasClickId = (body?.hasClickId ?? attrObj?.hasClickId) === true;
   const deviceType = cleanField(body?.deviceType, 32).toLowerCase();
   const deviceTier = cleanField(body?.deviceTier, 32).toLowerCase();
   const requirementsSummary = cleanField(body?.requirementsSummary, 2500);
@@ -243,6 +243,7 @@ export async function POST(request) {
       utmMedium,
       utmCampaign,
       hasClickId,
+      hasSocialClickId: (body?.hasSocialClickId ?? attrObj?.hasSocialClickId) === true,
       deviceType: deviceType || undefined,
       deviceTier: deviceTier || undefined,
       country,

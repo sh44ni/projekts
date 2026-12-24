@@ -1126,7 +1126,9 @@ export default function AnalyticsView({
             />
           </div>
           <div className="crm-kpi-foot">
-            <span className="crm-muted">Distinct browser cohorts</span>
+            <span className="crm-muted">{overview?.excludedSessions
+              ? `${formatInt(overview.excludedSessions)} test sessions excluded`
+              : 'Distinct browsers'}</span>
             <span className="crm-tabular crm-muted">
               {overview?.range?.days ? `${overview.range.days}d window` : 'Active window'}
             </span>

@@ -149,6 +149,7 @@ export async function POST(request) {
       offerId: body?.offerId,
       referrer: body?.referrer,
       hasClickId: body?.hasClickId === true,
+      hasSocialClickId: body?.hasSocialClickId === true,
       visitorId: cleanStr(body?.visitorId, 128),
       sessionId: cleanStr(body?.sessionId, 128),
       utmSource: cleanStr(body?.utmSource, 120),

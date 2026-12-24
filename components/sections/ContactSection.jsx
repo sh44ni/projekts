@@ -456,6 +456,7 @@ export default function ContactSection({
           utmMedium: attr.utmMedium,
           utmCampaign: attr.utmCampaign,
           hasClickId: attr.hasClickId,
+          hasSocialClickId: attr.hasSocialClickId,
           deviceType: dev.deviceType,
           deviceTier: dev.deviceTier,
         }),

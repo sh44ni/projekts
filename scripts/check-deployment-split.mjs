@@ -53,8 +53,8 @@ const child = spawn(process.execPath, ['--require',preload,'node_modules/next/di
 });
 let output=''; child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
 process.env.CONTROL_API_ORIGIN=base;
-async function bridge(key, { method='POST', body, cookie='', ip='192.0.2.1' }={}) {
-  return proxySiteRequest(new Request(`https://projektsvision.com/api/${key}`, { method, headers:{'content-type':'application/json',cookie,'x-vercel-ip-country':'PK','x-forwarded-for':ip}, ...(body ? {body:JSON.stringify(body)} : {}) }), {params:Promise.resolve({path:key.split('/')})});
+async function bridge(key, { method='POST', body, cookie='', ip='192.0.2.1', ua='' }={}) {
+  return proxySiteRequest(new Request(`https://projektsvision.com/api/${key}`, { method, headers:{'content-type':'application/json',cookie,'user-agent':ua,'x-vercel-ip-country':'PK','x-forwarded-for':ip}, ...(body ? {body:JSON.stringify(body)} : {}) }), {params:Promise.resolve({path:key.split('/')})});
 }
 try {
   for(let i=0;i<120;i++) {
@@ -83,6 +83,11 @@ try {
   const transcript=await chat.text();
   assert.ok(transcript.trim().split('\n').every(line=>JSON.parse(line).type));checks++;
   const db=new DatabaseSync(dbFile,{readOnly:true});
+  const beacon = {visitorId:'qa-v',sessionId:'qa-s',events:[{type:'pageview',path:'/'}]};
+  for (const [ua,body] of [['HeadlessChrome/159',beacon],['Chrome/159',{...beacon,sessionMeta:{utmSource:'projekts_qa'}}],['Chrome/159',{...beacon,events:[]}]]) {
+    equal((await (await bridge('analytics/collect',{body,ua})).json()).skipped,true,'Skip automation or empty beacons');
+  }
+  equal(db.prepare("SELECT COUNT(*) n FROM analytics_sessions WHERE session_id='qa-s'").get().n,0);
   const saved=db.prepare('SELECT * FROM leads WHERE id=?').get(firstBody.leadId);
   equal(saved.country,'PK','Country forwarded');equal(saved.utm_source,'split-test','Campaign attribution preserved');
   const session=db.prepare('SELECT chat_session_id FROM chat_profiles LIMIT 1').get();

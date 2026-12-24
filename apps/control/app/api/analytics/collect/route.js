@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sanitizeAnalyticsMeta } from '../../../../../../lib/analytics.js';
+import { isCrawlerUserAgent, sanitizeAnalyticsMeta } from '../../../../../../lib/analytics.js';
 import { recordAnalyticsBatch } from '../../../../../../lib/crm-db.js';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -8,9 +8,6 @@ const MAX_BODY_CHARS = 65536;
 
 // shortcut: in-memory per-IP beacon bucket resets on process restart, move to shared edge rate-limiter when horizontally scaled
 const ipBeaconLog = new Map();
-
-const CRAWLER_UA_RE =
-  /bot|spider|crawl|slurp|bingpreview|facebookexternalhit|lighthouse|chrome-lighthouse|pagespeed/i;
 
 const TIMEZONE_COUNTRY_MAP = {
   'asia/muscat': 'OM',
@@ -148,7 +145,7 @@ export function resolveCountry(request, timezone = '', explicitCountry = '') {
 
 export async function POST(request) {
   const ua = request.headers.get('user-agent') || '';
-  if (ua && CRAWLER_UA_RE.test(ua)) {
+  if (isCrawlerUserAgent(ua)) {
     return NextResponse.json({ ok: true, skipped: true }, { status: 200 });
   }
 
@@ -209,7 +206,8 @@ export async function POST(request) {
       };
     });
 
-  if (rawEvents.length > 0 && filteredEvents.length === 0) {
+  const source = String(rawMeta.utmSource ?? rawMeta.utm_source ?? '').trim().toLowerCase();
+  if (filteredEvents.length === 0 || source === 'projekts_qa') {
     return NextResponse.json({ ok: true, skipped: true }, { status: 200 });
   }
 

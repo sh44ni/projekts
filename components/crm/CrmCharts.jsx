@@ -1079,7 +1079,7 @@ export function ChannelComparisonChart({ channels = [], campaigns = [] }) {
         <div className="crm-chart-title-group">
           <h3 className="crm-chart-title">Acquisition &amp; UTM Attribution</h3>
           <p className="crm-chart-subtitle">
-            Visitor volume and lead conversion across acquisition channels and tagged campaigns
+            Direct includes visits with no identifiable source. Paid Ads indicates ad tags or ad click IDs, not verified spend.
           </p>
         </div>
       </div>

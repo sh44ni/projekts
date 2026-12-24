@@ -58,7 +58,7 @@ function WebsiteSnapshot() {
   const data = state.data?.range.preset === preset ? state.data : null;
   const sessions = data?.channels.reduce((total, channel) => total + channel.sessions, 0);
   const metrics = data ? [
-    { label: "Unique visitors", value: data.visitors },
+    { label: "Unique visitors", value: data.visitors, detail: data.excludedSessions ? `${number.format(data.excludedSessions)} test sessions excluded` : null },
     { label: "Captured leads", value: data.formLeads + data.proboLeads, detail: `${number.format(data.formLeads)} form · ${number.format(data.proboLeads)} Probo` },
     { label: "Probo chats", value: data.proboChats },
   ] : [];
@@ -106,7 +106,7 @@ function WebsiteSnapshot() {
               const share = channelSessions * 100 / sessions;
               return (
                 <li key={name}>
-                  <span>{name}</span><strong>{share < 1 ? "<1" : Math.round(share)}%</strong>
+                  <span>{name === "Direct" ? "Direct / unknown" : name}</span><strong>{share < 1 ? "<1" : Math.round(share)}%</strong>
                   <span className="cw-studio-track" aria-hidden="true"><span style={{ width: `${share}%` }} /></span>
                 </li>
               );
